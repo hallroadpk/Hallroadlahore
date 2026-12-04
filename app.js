@@ -1377,6 +1377,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
                 '</ul></div></details>' +
                 '<details class="sidebar-info-card"><summary>Warranty &amp; 7-Day Returns</summary>' +
                 '<div class="sidebar-info-card-body"><ul>' +
+                '<li><strong>Simtek Flux PV9000 (6KW):</strong> Official Simtek warranty (per box warranty card)</li>' +
                 '<li><strong>Simtek MPPT 85A &amp; 120A:</strong> 12 months official warranty</li>' +
                 '<li><strong>Simtek DC King 70A:</strong> 6 months official warranty</li>' +
                 '<li><strong>Simtek Planet40 &amp; Chargers:</strong> 3 months official warranty</li>' +
@@ -1387,7 +1388,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
                 '</ul><p><a href="/returns.html">Full returns &amp; warranty policy →</a></p></div></details>' +
                 '<details class="sidebar-info-card"><summary>Solar &amp; Inverter Sizing Guide</summary>' +
                 '<div class="sidebar-info-card-body"><ul>' +
-                '<li><strong>Direct Solar (No Battery):</strong> Energy 1.5KW (1–3 × 585W panels) or Simko 3.2KW Black Panther (2–4 × 585W panels).</li>' +
+                '<li><strong>Direct Solar (No Battery):</strong> Simtek Flux PV9000 6KW (grid sharing, 90–430 VDC), Energy 1.5KW (1–3 × 585W panels) or Simko 3.2KW Black Panther (2–4 × 585W panels).</li>' +
                 '<li><strong>MPPT Controllers:</strong> 40A (70 VOC), 70A (110 VOC), 80A (100 VOC), 85A (150 VOC), 120A (170 VOC).</li>' +
                 '<li><strong>12V Battery Inverters:</strong> Alkaram 2000W, 3000W, 4000W &amp; 6000W.</li>' +
                 '</ul><p><a href="/tools/solar-calculator.html">Open Solar Size Calculator →</a></p></div></details>' +
