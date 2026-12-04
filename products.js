@@ -384,6 +384,11 @@ window.PRODUCTS = [
       "images/products/simtek-flux-pv9000-2.webp",
       "images/products/simtek-flux-pv9000-3.webp"
     ],
+    "zoomImages": [
+      "images/products/simtek-flux-pv9000-1-hd.webp",
+      "images/products/simtek-flux-pv9000-2-hd.webp",
+      "images/products/simtek-flux-pv9000-3.webp"
+    ],
     "variants": [
       {
         "name": "Standard (6KW / PV9000)",

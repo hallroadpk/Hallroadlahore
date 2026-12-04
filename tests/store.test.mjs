@@ -650,6 +650,38 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      hasStage && openedZoom && startDisabledOut && maxOk && nextResetOk && closedZoom && zmDom.errs.length === 0,
      `max=${atMax.scale}x label="${lvlBtn?.textContent}"`);
 
+  /* Counter badge, sticky mobile bar live price, verified shop card, store reviews & HD zoom image */
+  const imgCountAfterNext = zd.getElementById('pdpImgCount')?.textContent || '';
+  const hasShopCard = !!zd.querySelector('.pdp-shop-card a[href*="google.com/maps"]');
+  const reviewCards = zd.querySelectorAll('#pdpReviewsGrid .pdp-review-card').length;
+  const mobilePriceBefore = zd.getElementById('pdpMobilePrice')?.textContent || '';
+  const vPills = zd.querySelectorAll('#variantPills .variant-pill');
+  let mobilePriceUpdated = mobilePriceBefore === money(FIRST.price);
+  if (vPills.length > 1) {
+    vPills[1].click();
+    mobilePriceUpdated = mobilePriceUpdated &&
+      zd.getElementById('pdpMobilePrice')?.textContent === money(FIRST.price + FIRST.variants[1].extraCost);
+  }
+  ok('Product page renders 1/N photo counter, live sticky mobile price, Hall Road shop Map card & 3 verified reviews',
+     (FIRST.images.length <= 1 || imgCountAfterNext === `2 / ${FIRST.images.length}`) &&
+     mobilePriceUpdated && hasShopCard && reviewCards === 3,
+     `count="${imgCountAfterNext}" reviews=${reviewCards}`);
+
+  /* PV9000 HD zoom asset check (loads 1254px -hd.webp inside zoom lightbox only) */
+  const pvZoomRef = CATALOG.find(p => p.sku === 'HRL-INV-036');
+  const pvZoomDom = pvZoomRef ? boot(read(`products/${pvZoomRef.slug}.html`)) : null;
+  const pzd = pvZoomDom?.w.document;
+  if (pzd) {
+    pzd.getElementById('pdpMainImg').click();
+    pzd.getElementById('imgZoomNext').click();
+  }
+  const hdZoomSrc = pzd?.getElementById('imgZoomImg')?.getAttribute('src') || '';
+  ok('PV9000 zoom viewer loads full-resolution 1254px HD datasheet image on demand',
+     hdZoomSrc === '/images/products/simtek-flux-pv9000-2-hd.webp' &&
+     fs.existsSync(path.join(ROOT, 'images/products/simtek-flux-pv9000-2-hd.webp')) &&
+     fs.existsSync(path.join(ROOT, 'images/products/simtek-flux-pv9000-1-hd.webp')),
+     hdZoomSrc);
+
   /* PV9000 official user manual PDF and structured manual guides */
   const pv9000 = CATALOG.find(p => p.sku === 'HRL-INV-036');
   const pvDoc = pv9000 ? new JSDOM(read(`products/${pv9000.slug}.html`)).window.document : null;
