@@ -794,8 +794,10 @@ function $(sel, root) { return (root || document).querySelector(sel); }
   }
   function computeOrderFinancials(subTotal, shippingFee, paymentId, itemsOrCart) {
     var payCfg = CFG.payment || {};
+    var taxCfg = CFG.tax || {};
     var threshold = Number(payCfg.fullAdvanceThreshold || 50000);
-    var discRate = Number(payCfg.bankTransferDiscountPct || 0);
+    var discRate = Number(payCfg.advanceDiscountPct !== undefined ? payCfg.advanceDiscountPct : (payCfg.bankTransferDiscountPct || 0));
+    var taxPct = Number(taxCfg.ratePct !== undefined ? taxCfg.ratePct : 4);
     var list = itemsOrCart || cart;
     var hasFullAdvItem = false;
     var hasHeavyCargo = false;
@@ -807,11 +809,12 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var aboveThreshold = subTotal >= threshold;
     var requiresFullAdvance = hasFullAdvItem || aboveThreshold;
     var isFullTransfer = paymentId === 'full_advance';
+    var taxAmount = taxPct > 0 ? Math.round((subTotal * taxPct) / 100) : 0;
     var discountPct = isFullTransfer && discRate > 0 ? discRate : 0;
     var discountAmount = discountPct > 0 ? Math.round((subTotal * discountPct) / 100) : 0;
     var netSubTotal = Math.max(0, subTotal - discountAmount);
     var fee = Number(shippingFee || 0);
-    var grandTotal = netSubTotal + fee;
+    var grandTotal = netSubTotal + taxAmount + fee;
     var advanceDue = grandTotal;
     if (!isFullTransfer && !requiresFullAdvance) {
       var tiers = Array.isArray(payCfg.codTiers) && payCfg.codTiers.length ? payCfg.codTiers : [
@@ -834,6 +837,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       : (aboveThreshold ? (lang === 'ur' ? 'آرڈر Rs. 50,000 یا زائد ہے' : 'Order is Rs. 50,000 or above') : '');
     return {
       subTotal: subTotal, shippingFee: fee, paymentId: paymentId,
+      taxPct: taxPct, taxAmount: taxAmount,
       isFullTransfer: isFullTransfer, discountPct: discountPct, discountAmount: discountAmount,
       netSubTotal: netSubTotal, grandTotal: grandTotal,
       requiresFullAdvance: requiresFullAdvance, hasFullAdvItem: hasFullAdvItem,
@@ -843,50 +847,26 @@ function $(sel, root) { return (root || document).querySelector(sel); }
   }
   function officialAccountBlock(includeCopyBtn) {
     var payCfg = CFG.payment || {};
-    var acc = payCfg.advanceAccount;
-    var bank = payCfg.bankAccount;
-    var phoneDisp = (CFG.contact && CFG.contact.phoneDisplay) || '0339 6202062';
+    var acc = payCfg.advanceAccount || { label: 'EasyPaisa / JazzCash', number: '0313-8085023', title: 'G Power & Electronics' };
     var wrap = el('div', { class: 'pay-account-box' });
-    if (acc && acc.number) {
-      var row = el('div', { class: 'pay-account-row' }, [
-        el('div', {}, [
-          el('div', { class: 'pay-acc-label', text: acc.label }),
-          el('div', { class: 'pay-acc-num', text: acc.number }),
-          el('div', { class: 'pay-acc-title', text: acc.title })
-        ])
-      ]);
-      if (includeCopyBtn) {
-        row.appendChild(el('button', {
-          type: 'button', class: 'btn-copy-mini',
-          text: lang === 'ur' ? 'کاپی' : 'Copy',
-          onclick: function () { copyText(String(acc.number).replace(/\s+/g, '')); }
-        }));
-      }
-      wrap.appendChild(row);
-    }
-    if (bank && bank.enabled && (bank.accountNumber || bank.iban)) {
-      var bankLines = el('div', { class: 'pay-account-bank' }, [
-        el('div', { class: 'pay-acc-label', text: bank.bankName || 'Bank Account' }),
-        bank.accountTitle ? el('div', { class: 'pay-acc-title', text: 'Title: ' + bank.accountTitle }) : null,
-        bank.accountNumber ? el('div', { class: 'pay-acc-num', text: 'A/C: ' + bank.accountNumber }) : null,
-        bank.iban ? el('div', { class: 'pay-acc-iban', text: 'IBAN: ' + bank.iban }) : null
-      ]);
-      if (includeCopyBtn && (bank.iban || bank.accountNumber)) {
-        bankLines.appendChild(el('button', {
-          type: 'button', class: 'btn-copy-mini', style: 'margin-top:6px;',
-          text: bank.iban ? 'Copy IBAN' : 'Copy A/C',
-          onclick: function () { copyText(bank.iban || bank.accountNumber); }
-        }));
-      }
-      wrap.appendChild(bankLines);
-    } else {
-      wrap.appendChild(el('div', {
-        class: 'pay-acc-bank-note',
-        text: lang === 'ur'
-          ? 'بینک اکاؤنٹ / IBAN تفصیلات اسٹاک کنفرم ہونے کے بعد آفیشل واٹس ایپ (' + phoneDisp + ') پر شیئر کی جاتی ہیں۔'
-          : 'Bank account / IBAN details are provided on official WhatsApp (' + phoneDisp + ') after stock confirmation.'
+    var badges = el('div', { class: 'wallet-badges' }, [
+      el('span', { class: 'wallet-badge ep', text: 'EasyPaisa' }),
+      el('span', { class: 'wallet-badge jc', text: 'JazzCash' })
+    ]);
+    var left = el('div', { class: 'pay-acc-info' }, [
+      badges,
+      el('div', { class: 'pay-acc-num', text: acc.number }),
+      el('div', { class: 'pay-acc-title', text: acc.title })
+    ]);
+    var row = el('div', { class: 'pay-account-row' }, [left]);
+    if (includeCopyBtn) {
+      row.appendChild(el('button', {
+        type: 'button', class: 'btn-copy-mini',
+        text: lang === 'ur' ? 'کاپی' : 'Copy',
+        onclick: function () { copyText(String(acc.number).replace(/\s+/g, '')); }
       }));
     }
+    wrap.appendChild(row);
     return wrap;
   }
 
@@ -931,70 +911,133 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var box = $('#orderSummary');
     if (!box) return;
     box.textContent = '';
-    var ul = el('ul');
-    cart.forEach(function (c) {
-      var line = cartLine(c);
-      ul.appendChild(el('li', {}, [
-        el('span', { text: line.title + ' × ' + c.qty + '  ' }),
-        el('strong', { text: money(line.unit * c.qty) })
-      ]));
-    });
-    box.appendChild(ul);
     var ship = selectedShippingRate();
     var sub = cartTotal();
     var fin = computeOrderFinancials(sub, ship.fee, selectedPaymentId(), cart);
+    var totalQty = cartCount();
 
-    box.appendChild(el('div', { class: 'order-summary-total' }, [
-      el('span', { text: t('total') }),
+    /* Clean Shopify-style summary header */
+    box.appendChild(el('div', { class: 'chk-sum-head' }, [
+      el('span', { class: 'chk-sum-label', text: (lang === 'ur' ? 'آرڈر کی تفصیل' : 'Order summary') + ' (' + totalQty + ')' }),
+      el('strong', { class: 'chk-sum-top-total', text: money(fin.grandTotal) })
+    ]));
+
+    /* Product thumbnail rows with circular qty badge */
+    var itemsWrap = el('div', { class: 'chk-items' });
+    cart.forEach(function (c) {
+      var line = cartLine(c);
+      var p = line.product;
+      var photo = (p && p.images && p.images[0]) ? imgSrc(thumbSrc(p.images[0])) : '';
+      var opt = optionText(p, c.variant, c.size);
+      var thumbBox = el('div', { class: 'chk-item-thumb' }, [
+        photo ? el('img', { src: photo, alt: p.title.en, width: '50', height: '50' }) : null,
+        el('span', { class: 'chk-item-qty', text: String(c.qty) })
+      ]);
+      itemsWrap.appendChild(el('div', { class: 'chk-item' }, [
+        thumbBox,
+        el('div', { class: 'chk-item-meta' }, [
+          el('div', { class: 'chk-item-name', text: lang === 'ur' && p.title.ur ? p.title.ur : p.title.en }),
+          opt ? el('div', { class: 'chk-item-opt', text: opt }) : null
+        ]),
+        el('div', { class: 'chk-item-price', text: money(line.unit * c.qty) })
+      ]));
+    });
+    box.appendChild(itemsWrap);
+
+    /* Clean hairline math breakdown */
+    var lines = el('div', { class: 'chk-math' });
+    lines.appendChild(el('div', { class: 'chk-math-row' }, [
+      el('span', { text: lang === 'ur' ? 'سب ٹوٹل' : 'Subtotal' }),
       el('span', { text: money(fin.subTotal) })
     ]));
+    lines.appendChild(el('div', { class: 'chk-math-row' }, [
+      el('span', { text: lang === 'ur' ? 'ڈیلیوری' : 'Shipping' }),
+      el('span', { text: ship.fee ? money(ship.fee) : shipNote() })
+    ]));
+
+    if (fin.taxPct > 0) {
+      var taxNoteTxt = (CFG.tax && CFG.tax.note) ? L(CFG.tax.note) : 'The final tax and total will be confirmed on WhatsApp after you place your order.';
+      var tipEl = el('div', { class: 'chk-tax-tip', id: 'taxTooltip', role: 'tooltip', hidden: true, text: taxNoteTxt });
+      var tipBtn = el('button', {
+        type: 'button',
+        class: 'chk-info-dot',
+        'aria-label': lang === 'ur' ? 'ٹیکس کی تفصیل' : 'About estimated tax',
+        'aria-expanded': 'false',
+        'aria-describedby': 'taxTooltip',
+        text: '?',
+        onclick: function (ev) {
+          ev.stopPropagation();
+          var open = tipEl.hidden;
+          tipEl.hidden = !open;
+          tipBtn.setAttribute('aria-expanded', String(open));
+        }
+      });
+      var taxLabelWrap = el('span', { class: 'chk-tax-label' }, [
+        document.createTextNode((lang === 'ur' ? 'متوقع ٹیکس (' : 'Estimated tax (') + fin.taxPct + '%) '),
+        tipBtn,
+        tipEl
+      ]);
+      lines.appendChild(el('div', { class: 'chk-math-row' }, [
+        taxLabelWrap,
+        el('span', { text: money(fin.taxAmount) })
+      ]));
+    }
+
     if (fin.discountAmount > 0) {
-      box.appendChild(el('div', { class: 'cart-shipping-row order-discount-row' }, [
-        el('span', { text: (lang === 'ur' ? 'ایڈوانس ٹرانسفر ڈسکاؤنٹ (' : 'Full Advance Discount (') + fin.discountPct + '% OFF)' }),
+      lines.appendChild(el('div', { class: 'chk-math-row is-discount' }, [
+        el('span', { text: (lang === 'ur' ? 'مکمل ایڈوانس بچت (' : 'Full advance discount (') + fin.discountPct + '% OFF)' }),
         el('strong', { text: '−' + money(fin.discountAmount) })
       ]));
     }
-    box.appendChild(el('div', { class: 'cart-shipping-row', style: 'margin:4px 0 6px;' }, [
-      el('span', { text: t('shipping') + (ship.label ? ' (' + ship.label + ')' : '') }),
-      el('span', { text: ship.fee ? money(ship.fee) : shipNote() })
-    ]));
-    box.appendChild(el('div', { class: 'order-summary-total', style: 'margin-top:4px;color:var(--green-dark);font-size:15px;' }, [
-      el('span', { text: lang === 'ur' ? 'کل قابل ادائیگی (ڈیلیوری سمیت)' : 'Grand Total (with Delivery)' }),
-      el('span', { text: money(fin.grandTotal) })
-    ]));
 
-    /* Transparent Advance Now vs Balance on Delivery breakdown */
-    var advBox = el('div', { class: 'order-advance-split' }, [
-      el('div', { class: 'split-row due' }, [
+    lines.appendChild(el('div', { class: 'chk-total-row' }, [
+      el('span', { text: lang === 'ur' ? 'کل رقم' : 'Total' }),
+      el('span', { class: 'chk-total-val' }, [
+        el('small', { class: 'chk-currency', text: 'PKR' }),
+        el('strong', { text: money(fin.grandTotal) })
+      ])
+    ]));
+    box.appendChild(lines);
+
+    /* Instant 2-column Pay Now vs Pay on Delivery strip */
+    box.appendChild(el('div', { class: 'chk-pay-split' }, [
+      el('div', { class: 'chk-split-cell is-now' }, [
         el('span', { text: fin.codBalance === 0
-          ? (lang === 'ur' ? 'ابھی ادا کرنے والا ایڈوانس (100%)' : 'Advance Required Now (100%)')
-          : (lang === 'ur' ? 'آرڈر بکنگ ایڈوانس (ابھی)' : 'Booking Advance Required Now') }),
+          ? (lang === 'ur' ? 'ابھی ادا کریں (100%)' : 'Pay now (100% advance)')
+          : (lang === 'ur' ? 'ابھی ایڈوانس' : 'Pay now (advance)') }),
         el('strong', { text: money(fin.advanceDue) })
       ]),
-      el('div', { class: 'split-row cod' }, [
-        el('span', { text: lang === 'ur' ? 'باقی رقم ڈیلیوری پر (COD)' : 'Balance on Delivery (COD)' }),
-        el('strong', { text: fin.codBalance > 0 ? money(fin.codBalance) : (lang === 'ur' ? 'Rs. 0 (مکمل ایڈوانس)' : 'Rs. 0 (Paid in advance)') })
+      el('div', { class: 'chk-split-cell' }, [
+        el('span', { text: lang === 'ur' ? 'ڈیلیوری پر (COD)' : 'Pay on delivery' }),
+        el('strong', { text: fin.codBalance > 0 ? money(fin.codBalance) : 'Rs. 0' })
       ])
-    ]);
-    box.appendChild(advBox);
+    ]));
 
-    if (fin.requiresFullAdvance) {
-      box.appendChild(el('div', {
-        class: 'order-alert-pill',
-        text: '🔴 ' + (fin.fullAdvanceReason ? fin.fullAdvanceReason + ': ' : '') +
-          (lang === 'ur'
-            ? '100% ایڈوانس لازمی ہے۔ نیچے "مکمل ایڈوانس ٹرانسفر" منتخب کر کے %4 بچائیں!'
-            : '100% full advance required.' + (!fin.isFullTransfer && (CFG.payment && CFG.payment.bankTransferDiscountPct) ? ' Select Full Advance Transfer below to save ' + CFG.payment.bankTransferDiscountPct + '%!' : ''))
-      }));
-    }
-    if (fin.hasHeavyCargo) {
-      box.appendChild(el('div', {
-        class: 'order-cargo-note',
-        text: '🚚 ' + (CFG.shipping && CFG.shipping.cargoNote ? L(CFG.shipping.cargoNote) : 'Heavyweight parcels may ship via Cargo Service (charges payable on delivery).')
-      }));
+    /* Update Shipping Method card (clean single card like reference screenshot) */
+    var shipBox = $('#shippingMethodBox');
+    if (shipBox) {
+      shipBox.textContent = '';
+      var shipLeft = el('div', {}, [
+        el('div', { class: 'chk-ship-name', text: lang === 'ur' ? 'اسٹینڈرڈ ڈیلیوری (پورے پاکستان)' : 'Standard Delivery · ' + (ship.label || 'All Pakistan') }),
+        el('div', { class: 'chk-ship-sub', text: lang === 'ur' ? '3–5 کاروباری دن · 24 گھنٹوں میں ڈسپیچ (پیر تا ہفتہ)' : '3–5 business days · 24h dispatch (Mon–Sat)' }),
+        fin.hasHeavyCargo ? el('div', {
+          class: 'chk-ship-cargo',
+          text: lang === 'ur'
+            ? 'نوٹ: بھاری پارسل کارگو سروس سے بھیجا جا سکتا ہے (کارگو چارجز ڈیلیوری پر)۔'
+            : 'Heavy item: may ship via Cargo Service (cargo fee payable on delivery).'
+        }) : null
+      ]);
+      shipBox.appendChild(shipLeft);
+      shipBox.appendChild(el('strong', { class: 'chk-ship-fee', text: ship.fee ? money(ship.fee) : shipNote() }));
     }
 
-    renderPaymentCards();
+    /* Keep sticky bottom dark CTA synced with live total */
+    var subTotalSpan = $('#checkoutSubmitTotal');
+    if (subTotalSpan) subTotalSpan.textContent = money(fin.grandTotal);
+    var subLabelSpan = $('.chk-submit-label');
+    if (subLabelSpan) subLabelSpan.textContent = lang === 'ur' ? 'آرڈر مکمل کریں' : 'Complete order';
+
+    renderPaymentCards(fin);
   }
 
   function normalizePhone(raw) {
@@ -1038,23 +1081,26 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       '*Items:*'
     ];
     order.items.forEach(function (i) { lines.push('• ' + i.title + ' (x' + i.qty + ') - ' + money(i.lineTotal)); });
-    lines.push('', '*Total:* ' + money(order.total));
+    lines.push('', '*Subtotal:* ' + money(order.total));
+    if (order.taxAmount > 0) {
+      lines.push('*Estimated Tax (' + (order.taxPct || 4) + '%):* ' + money(order.taxAmount));
+    }
     if (order.discountAmount > 0) {
       lines.push('*Full Advance Discount (' + order.discountPct + '% OFF):* -' + money(order.discountAmount));
     }
     if (order.shippingFee) {
       lines.push('*Delivery (' + (order.shippingRegion || order.city) + '):* ' + money(order.shippingFee));
-      lines.push('*Grand Total (with Delivery):* ' + money(order.grandTotal || (order.total + order.shippingFee)));
     }
+    lines.push('*Total:* ' + money(order.grandTotal || (order.total + (order.taxAmount || 0) + (order.shippingFee || 0))));
     if (order.advanceDue !== undefined) {
-      lines.push('*Advance Required Now:* ' + money(order.advanceDue) + (order.codBalance === 0 ? ' (100% Full Advance)' : ' (Partial COD Advance)'));
+      lines.push('*Advance Required Now:* ' + money(order.advanceDue) + (order.codBalance === 0 ? ' (100% Full Advance)' : ' (EasyPaisa / JazzCash)'));
       lines.push('*Balance on Delivery (COD):* ' + money(order.codBalance || 0));
     }
     if (order.hasHeavyCargo) {
-      lines.push('_Note: Heavyweight item — if dispatched via Cargo Service, cargo charges are payable on delivery._');
+      lines.push('_Note: Heavy parcel — if dispatched via Cargo Service, cargo fee is payable on delivery._');
     }
     if (order.notes) lines.push('', '*Notes:* ' + order.notes);
-    lines.push('', 'Please confirm product availability before I send the advance payment slip.');
+    lines.push('', 'Please confirm availability and final total before I send payment via EasyPaisa / JazzCash.');
     lines.push('Sent from ' + (CFG.brand ? CFG.brand.url : location.origin));
     return lines.join('\n');
   }
@@ -1096,6 +1142,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       at: new Date().toISOString(),
       name: name, phone: '92' + digits, phoneDisplay: phoneDisplay, city: city, address: address,
       paymentId: paymentId, payment: payment, notes: notes, items: items, total: subTotal,
+      taxPct: fin.taxPct, taxAmount: fin.taxAmount,
       discountPct: fin.discountPct, discountAmount: fin.discountAmount,
       shippingRegion: ship.label, shippingFee: ship.fee, grandTotal: fin.grandTotal,
       advanceDue: fin.advanceDue, codBalance: fin.codBalance,
@@ -1186,49 +1233,46 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       ])
     ]));
 
-    /* Clear payment split: total, advance required now, balance on delivery */
+    /* Clear 3-column receipt summary */
     box.appendChild(el('div', { class: 'confirm-split' }, [
       el('div', {}, [
-        el('span', { text: lang === 'ur' ? 'کل رقم' : 'Grand Total' }),
+        el('span', { text: lang === 'ur' ? 'کل رقم' : 'Total' }),
         el('strong', { text: money(order.grandTotal) })
       ]),
       el('div', { class: 'highlight' }, [
         el('span', { text: order.codBalance === 0
-          ? (lang === 'ur' ? 'مکمل ایڈوانس (100%)' : 'Advance Due Now (100%)')
-          : (lang === 'ur' ? 'ایڈوانس بکنگ' : 'Advance Due Now') }),
+          ? (lang === 'ur' ? 'ابھی ادا کریں (100%)' : 'Pay Now (100%)')
+          : (lang === 'ur' ? 'ابھی ایڈوانس' : 'Pay Now') }),
         el('strong', { text: money(order.advanceDue) })
       ]),
       el('div', {}, [
-        el('span', { text: lang === 'ur' ? 'ڈیلیوری پر (COD)' : 'COD Balance' }),
+        el('span', { text: lang === 'ur' ? 'ڈیلیوری پر' : 'On Delivery' }),
         el('strong', { text: money(order.codBalance) })
       ])
     ]));
 
-    /* Zaroori Payment Alert — bilingual Roman Urdu & English */
-    box.appendChild(el('div', { class: 'confirm-alert-box' }, [
-      el('div', { class: 'confirm-alert-title', text: '⚠️ ZAROORI PAYMENT ALERT' }),
-      el('ul', {}, [
-        el('li', { text: '✅ Payment karne se pehle product ki availability zaroor confirm karein.' }),
-        el('li', { text: '🔴 MPPT Controllers, Inverters aur EcoFlow Power Stations / Batteries ke orders par 100% advance payment lazmi hai.' }),
-        el('li', { text: '🧾 Slip share karte waqt apna Order ID (' + order.id + ') zaroor likhein.' })
-      ])
-    ]));
-
-    /* Official Payment Account details (with one-tap copy) */
-    var accSection = el('div', { class: 'advance-box' }, [
-      el('strong', { text: lang === 'ur' ? 'آفیشل پیمنٹ اکاؤنٹ (اسٹاک کنفرم کرنے کے بعد بھیجیں)' : 'Official Payment Account (send after stock check)' })
+    /* Official EasyPaisa / JazzCash account (with one-tap copy) */
+    var accSection = el('div', { class: 'advance-box cfm-wallet-card' }, [
+      el('div', { class: 'cfm-wallet-heading', text: lang === 'ur' ? 'ایزی پیسا / جاز کیش اکاؤنٹ (اسٹاک کنفرم کرنے کے بعد بھیجیں)' : 'Send advance via EasyPaisa / JazzCash (after stock confirmation)' })
     ]);
     accSection.appendChild(officialAccountBlock(true));
     box.appendChild(accSection);
 
-    /* Customer Alert — Payment Fraud Warning */
+    /* Single calm combined Payment & Safety Guide (ZAROORI PAYMENT ALERT + Fraud Warning) */
     var officialList = (CFG.contact && Array.isArray(CFG.contact.officialPhones) && CFG.contact.officialPhones.length)
       ? CFG.contact.officialPhones
       : [(CFG.contact && CFG.contact.phoneDisplay) || '0339 6202062'];
-    box.appendChild(el('div', { class: 'confirm-fraud-box' }, [
-      el('div', { class: 'confirm-fraud-title', text: '⚠️ Customer Alert – Payment Fraud Warning' }),
-      el('p', { text: 'Sirf G Power & Electronics (Hall Road Lahore) ke registered accounts mein payment karein. Kisi bhi personal ya unknown account mein payment na bhejein.' }),
-      el('p', { class: 'confirm-fraud-phones', text: 'Verification Official Number: 📞 ' + officialList.join(' · ') })
+    box.appendChild(el('div', { class: 'cfm-safety-card' }, [
+      el('div', { class: 'cfm-safety-title', text: 'ZAROORI PAYMENT ALERT' }),
+      el('ul', { class: 'cfm-safety-list' }, [
+        el('li', { text: 'Payment karne se pehle WhatsApp par stock aur final total zaroor confirm karein.' }),
+        el('li', { text: 'MPPT, Inverters & EcoFlow Power Stations par 100% advance payment lazmi hai.' }),
+        el('li', { text: 'Screenshot share karte waqt apna Order ID (' + order.id + ') zaroor likhein.' })
+      ]),
+      el('div', { class: 'cfm-fraud-footer' }, [
+        el('strong', { text: 'Payment Fraud Warning: ' }),
+        document.createTextNode('Sirf hamare official number (' + officialList.join(' · ') + ') se verify karein aur sirf EasyPaisa / JazzCash 0313-8085023 (G Power & Electronics) par payment karein.')
+      ])
     ]));
 
     var supportNum = (CFG.contact && CFG.contact.whatsapp) || '923396202062';
@@ -1244,14 +1288,16 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         el('button', { type: 'button', class: 'btn-secondary', text: t('copyOrder'), onclick: function () { copyText(order.message); } })
       ]));
     } else {
-      box.appendChild(el('a', { class: 'checkout-btn', href: waUrl, target: '_blank', rel: 'noopener',
-        style: 'display:block;text-align:center;text-decoration:none;', text: lang === 'ur' ? 'واٹس ایپ پر آرڈر کنفرم کریں' : 'Confirm Order on WhatsApp' }));
+      box.appendChild(el('a', { class: 'checkout-btn cfm-primary-btn', href: waUrl, target: '_blank', rel: 'noopener',
+        text: lang === 'ur' ? 'واٹس ایپ پر آرڈر کنفرم کریں' : 'Confirm Order on WhatsApp' }));
     }
-    box.appendChild(el('a', { class: 'btn-secondary', href: supportUrl, target: '_blank', rel: 'noopener',
-      style: 'display:block;text-align:center;text-decoration:none;', text: lang === 'ur' ? 'کسٹمر سپورٹ (واٹس ایپ)' : 'Customer Support (WhatsApp)' }));
-    box.appendChild(el('button', { type: 'button', class: 'btn-secondary', text: t('copyOrder'),
-      onclick: function () { copyText(order.message); } }));
-    box.appendChild(el('button', { type: 'button', class: 'btn-secondary', text: t('keepShopping'),
+    box.appendChild(el('div', { class: 'cfm-action-row' }, [
+      el('a', { class: 'btn-secondary', href: supportUrl, target: '_blank', rel: 'noopener',
+        style: 'text-align:center;text-decoration:none;margin-top:0;', text: lang === 'ur' ? 'واٹس ایپ سپورٹ' : 'WhatsApp Support' }),
+      el('button', { type: 'button', class: 'btn-secondary', style: 'margin-top:0;', text: t('copyOrder'),
+        onclick: function () { copyText(order.message); } })
+    ]));
+    box.appendChild(el('button', { type: 'button', class: 'cfm-link-btn', text: t('keepShopping'),
       onclick: function () { closeOverlay(m); } }));
 
     openOverlay(m);
@@ -1396,14 +1442,16 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }
     renderPaymentCards();
   }
-  function renderPaymentCards() {
+  function renderPaymentCards(finArg) {
     var host = $('#paymentCards');
     var sel = $('#paymentMethod');
     if (!host || !sel) return;
     var activeId = sel.value || 'cod_advance';
     var payCfg = CFG.payment || {};
-    var discPct = Number(payCfg.bankTransferDiscountPct || 4);
+    var discPct = Number(payCfg.advanceDiscountPct !== undefined ? payCfg.advanceDiscountPct : (payCfg.bankTransferDiscountPct || 4));
+    var ship = selectedShippingRate();
     var sub = cartTotal();
+    var fin = finArg || computeOrderFinancials(sub, ship.fee, activeId, cart);
     var estSaving = Math.round((sub * discPct) / 100);
     var phoneDisp = (CFG.contact && CFG.contact.phoneDisplay) || '0339 6202062';
 
@@ -1422,42 +1470,72 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       }, [
         el('span', { class: 'pay-radio-dot', 'aria-hidden': 'true' }),
         el('span', { class: 'pay-card-title', text: isFull
-          ? (lang === 'ur' ? 'مکمل بینک / والٹ ایڈوانس ٹرانسفر' : 'Get Exclusively ' + discPct + '% OFF Through Full Advance Transfer')
-          : (lang === 'ur' ? 'کیش آن ڈیلیوری (جزوی ایڈوانس کے ساتھ)' : 'Cash on Delivery (COD) With Advance Partial Payment') }),
-        isFull ? el('span', { class: 'pay-save-badge', text: 'SAVE ' + discPct + '%' }) : null
+          ? (lang === 'ur' ? 'مکمل ایڈوانس — ایزی پیسا / جاز کیش' : 'Full Advance — EasyPaisa / JazzCash')
+          : (lang === 'ur' ? 'کیش آن ڈیلیوری (جزوی ایڈوانس)' : 'Cash on Delivery (with Advance)') }),
+        isFull ? el('span', { class: 'pay-save-badge', text: discPct + '% OFF' }) : null
       ]);
       card.appendChild(head);
 
       if (isSelected) {
         var body = el('div', { class: 'pay-card-body' });
         if (!isFull) {
-          body.appendChild(el('div', { class: 'pay-body-heading', text: lang === 'ur' ? 'کیش آن ڈیلیوری — ایڈوانس ادائیگی کی تفصیل:' : 'CASH ON DELIVERY (COD) — ADVANCE PAYMENT REQUIRED' }));
-          var ul = el('ul', { class: 'pay-tier-list' });
+          if (fin.requiresFullAdvance) {
+            body.appendChild(el('p', {
+              class: 'pay-summary-line is-full-req',
+              text: lang === 'ur'
+                ? 'اس آرڈر پر 100% ایڈوانس (' + money(fin.advanceDue) + ') لازمی ہے — ' + (fin.fullAdvanceReason || '') + '۔ %' + discPct + ' بچت کے لیے نیچے مکمل ایڈوانس منتخب کریں۔'
+                : '100% advance (' + money(fin.advanceDue) + ') is required for this order (' + (fin.fullAdvanceReason || 'MPPT / Inverter / Power Station') + '). Select Full Advance below to save ' + money(estSaving) + ' (' + discPct + '% OFF).'
+            }));
+          } else {
+            body.appendChild(el('p', { class: 'pay-summary-line' }, [
+              document.createTextNode(lang === 'ur' ? 'آرڈر کنفرم کرنے کے لیے ابھی ' : 'Send '),
+              el('strong', { text: money(fin.advanceDue) }),
+              document.createTextNode(lang === 'ur' ? ' ایڈوانس بھیجیں اور باقی ' : ' advance now via EasyPaisa / JazzCash. Pay '),
+              el('strong', { text: money(fin.codBalance) }),
+              document.createTextNode(lang === 'ur' ? ' ڈیلیوری پر ادا کریں۔' : ' cash on delivery.')
+            ]));
+          }
+          body.appendChild(officialAccountBlock(true));
+          body.appendChild(el('p', {
+            class: 'pay-how-line',
+            text: lang === 'ur'
+              ? '1. واٹس ایپ (' + phoneDisp + ') پر اسٹاک کنفرم کریں · 2. ایڈوانس بھیجیں · 3. آرڈر آئی ڈی کے ساتھ اسکرین شاٹ شیئر کریں'
+              : '1. Confirm stock on WhatsApp · 2. Send advance · 3. Share screenshot with Order ID'
+          }));
+
+          var tiersUl = el('ul', { class: 'pay-tier-list' });
           (payCfg.codTiers || []).forEach(function (tier) {
-            var amt = tier.advance === 'full' ? (lang === 'ur' ? 'مکمل ادائیگی' : 'Full Payment') : money(tier.advance);
-            ul.appendChild(el('li', {}, [
-              el('strong', { text: amt }),
-              document.createTextNode(' — ' + L(tier))
+            var amt = tier.advance === 'full' ? (lang === 'ur' ? '100% مکمل' : '100% full') : money(tier.advance);
+            tiersUl.appendChild(el('li', {}, [
+              el('span', { text: L(tier) }),
+              el('strong', { text: amt })
             ]));
           });
-          body.appendChild(ul);
-          if (payCfg.fullAdvanceNote) {
-            body.appendChild(el('p', { class: 'pay-mandatory-note', text: 'NOTE: ' + L(payCfg.fullAdvanceNote) }));
-          }
+          var det = el('details', { class: 'pay-tiers-disclosure' }, [
+            el('summary', { text: lang === 'ur' ? 'تمام ایڈوانس ریٹس دیکھیں' : 'View advance payment rates' }),
+            tiersUl,
+            payCfg.fullAdvanceNote ? el('p', { class: 'pay-tiers-note', text: L(payCfg.fullAdvanceNote) }) : null
+          ]);
+          body.appendChild(det);
         } else {
-          body.appendChild(el('div', {
-            class: 'pay-discount-callout',
-            text: estSaving > 0
-              ? (lang === 'ur' ? 'اس آرڈر پر ' + money(estSaving) + ' (' + discPct + '%) فوری بچت!' : 'You save ' + money(estSaving) + ' (' + discPct + '% OFF subtotal) by paying 100% in advance!')
-              : ('Pay 100% via Bank / JazzCash / EasyPaisa transfer and save ' + discPct + '% on subtotal.')
+          body.appendChild(el('p', { class: 'pay-discount-line' }, [
+            el('strong', { text: estSaving > 0
+              ? (lang === 'ur' ? money(estSaving) + ' فوری بچت (' + discPct + '% OFF)' : 'Save ' + money(estSaving) + ' (' + discPct + '% OFF)')
+              : (discPct + '% OFF subtotal') }),
+            document.createTextNode(lang === 'ur'
+              ? ' — متوقع ٹیکس کے برابر بچت! ڈیلیوری پر Rs. 0 ادا کرنا ہوگا۔'
+              : (fin.taxPct === discPct && estSaving > 0
+                  ? ' — offsets the ' + fin.taxPct + '% estimated tax. Rs. 0 due on delivery.'
+                  : ' — pay ' + money(fin.grandTotal) + ' upfront, Rs. 0 on delivery.'))
+          ]));
+          body.appendChild(officialAccountBlock(true));
+          body.appendChild(el('p', {
+            class: 'pay-how-line',
+            text: lang === 'ur'
+              ? 'واٹس ایپ (' + phoneDisp + ') پر اسٹاک کنفرم کر کے اسکرین شاٹ اور آرڈر آئی ڈی شیئر کریں۔'
+              : '1. Confirm stock on WhatsApp · 2. Send ' + money(fin.grandTotal) + ' · 3. Share screenshot with Order ID'
           }));
         }
-        body.appendChild(officialAccountBlock(false));
-        body.appendChild(el('ul', { class: 'pay-steps-mini' }, [
-          el('li', { text: '✅ Confirm product availability on WhatsApp (' + phoneDisp + ') before transferring.' }),
-          el('li', { text: '🧾 Share payment screenshot/slip with your Order ID as reference.' }),
-          el('li', { text: '📦 Your order is dispatched within 24 hours once payment is verified.' })
-        ]));
         card.appendChild(body);
       }
       host.appendChild(card);
@@ -1509,71 +1587,101 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }
 
     if (!$('#checkoutModal')) {
+      var phoneD = (CFG.contact && CFG.contact.phoneDisplay) || '0339 6202062';
       var cm = el('div', {
         class: 'modal-overlay', id: 'checkoutModal', role: 'dialog',
         'aria-modal': 'true', 'aria-labelledby': 'checkoutTitle', 'aria-hidden': 'true'
       }, [
-        el('div', { class: 'modal-card' }, [
-          el('div', { class: 'modal-head' }, [
-            el('h2', { id: 'checkoutTitle', text: t('completeOrder') }),
+        el('div', { class: 'modal-card chk-modal-card' }, [
+          el('div', { class: 'modal-head chk-head' }, [
+            el('div', {}, [
+              el('h2', { id: 'checkoutTitle', text: t('completeOrder') }),
+              el('p', { class: 'chk-head-sub', text: 'Fast checkout · Confirmed on WhatsApp' })
+            ]),
             el('button', {
-              type: 'button', 'data-action': 'close-checkout', 'aria-label': 'Close checkout',
-              style: 'background:none;border:none;font-size:20px;cursor:pointer;', text: '✕'
+              type: 'button', class: 'chk-close-btn', 'data-action': 'close-checkout', 'aria-label': 'Close checkout',
+              text: '✕'
             })
           ]),
-          el('div', { class: 'order-summary-box', id: 'orderSummary' }),
-          el('form', { id: 'orderForm', novalidate: true }, [
-            el('div', { class: 'form-group' }, [
-              el('label', { for: 'custName', text: 'Full Name *' }),
-              el('input', { type: 'text', id: 'custName', name: 'name', required: true, autocomplete: 'name', placeholder: 'e.g. Ali Khan' }),
-              el('p', { class: 'field-error', id: 'err-custName' })
+          el('div', { class: 'order-summary-box chk-summary', id: 'orderSummary' }),
+          el('form', { id: 'orderForm', class: 'chk-form', novalidate: true }, [
+            el('div', { class: 'chk-section' }, [
+              el('div', { class: 'chk-section-title', text: 'Delivery' }),
+              el('div', { class: 'form-group' }, [
+                el('label', { for: 'custName', text: 'Full name *' }),
+                el('input', { type: 'text', id: 'custName', name: 'name', required: true, autocomplete: 'name', placeholder: 'e.g. Ali Khan' }),
+                el('p', { class: 'field-error', id: 'err-custName' })
+              ]),
+              el('div', { class: 'chk-row-2' }, [
+                el('div', { class: 'form-group' }, [
+                  el('label', { for: 'custPhone', text: 'WhatsApp / Phone *' }),
+                  el('input', {
+                    type: 'tel', id: 'custPhone', name: 'phone', required: true, inputmode: 'numeric', autocomplete: 'tel',
+                    pattern: '(03[0-9]{2}[\\s\\-]?[0-9]{7}|\\+?92\\s?3[0-9]{2}[\\s\\-]?[0-9]{7})',
+                    placeholder: '0300 1234567', title: 'Pakistani mobile number, e.g. 0300 1234567'
+                  }),
+                  el('p', { class: 'field-error', id: 'err-custPhone' })
+                ]),
+                el('div', { class: 'form-group' }, [
+                  el('label', { for: 'custCity', text: 'City *' }),
+                  el('input', { type: 'text', id: 'custCity', name: 'city', required: true, autocomplete: 'address-level2', placeholder: 'e.g. Lahore' }),
+                  el('p', { class: 'field-error', id: 'err-custCity' })
+                ])
+              ]),
+              el('div', { class: 'form-group' }, [
+                el('label', { for: 'custAddress', text: 'Complete address *' }),
+                el('textarea', { id: 'custAddress', name: 'address', rows: '2', required: true, autocomplete: 'street-address', placeholder: 'House no., street, sector / area' }),
+                el('p', { class: 'field-error', id: 'err-custAddress' })
+              ]),
+              el('details', { class: 'chk-notes-toggle' }, [
+                el('summary', { text: '+ Add delivery note (optional)' }),
+                el('div', { class: 'form-group', style: 'margin:8px 0 0;' }, [
+                  el('label', { for: 'custNotes', class: 'sr-only', text: 'Order notes (optional)' }),
+                  el('textarea', { id: 'custNotes', name: 'notes', rows: '2', maxlength: '300', placeholder: 'Landmark, preferred delivery time, or note...' })
+                ])
+              ])
             ]),
-            el('div', { class: 'form-group' }, [
-              el('label', { for: 'custPhone', text: 'WhatsApp / Mobile Number *' }),
-              el('input', {
-                type: 'tel', id: 'custPhone', name: 'phone', required: true, inputmode: 'numeric', autocomplete: 'tel',
-                pattern: '(03[0-9]{2}[\\s\\-]?[0-9]{7}|\\+?92\\s?3[0-9]{2}[\\s\\-]?[0-9]{7})',
-                placeholder: '0300 1234567', title: 'Pakistani mobile number, e.g. 0300 1234567'
-              }),
-              el('p', { class: 'field-error', id: 'err-custPhone' })
+            el('div', { class: 'chk-section' }, [
+              el('div', { class: 'chk-section-title', text: 'Shipping method' }),
+              el('div', { class: 'sr-only-select', id: 'regionFormGroup' }, [
+                el('label', { for: 'custRegion', text: 'Delivery Region' }),
+                el('select', { id: 'custRegion', name: 'region' })
+              ]),
+              el('div', { id: 'shippingMethodBox', class: 'chk-ship-card' })
             ]),
-            el('div', { class: 'form-group' }, [
-              el('label', { for: 'custCity', text: 'City *' }),
-              el('input', { type: 'text', id: 'custCity', name: 'city', required: true, autocomplete: 'address-level2', placeholder: 'e.g. Lahore' }),
-              el('p', { class: 'field-error', id: 'err-custCity' })
-            ]),
-            el('div', { class: 'form-group', id: 'regionFormGroup' }, [
-              el('label', { for: 'custRegion', text: 'Delivery Region' }),
-              el('select', { id: 'custRegion', name: 'region' })
-            ]),
-            el('div', { class: 'form-group' }, [
-              el('label', { for: 'custAddress', text: 'Complete Delivery Address *' }),
-              el('textarea', { id: 'custAddress', name: 'address', rows: '2', required: true, autocomplete: 'street-address', placeholder: 'House No, Street, Area...' }),
-              el('p', { class: 'field-error', id: 'err-custAddress' })
-            ]),
-            el('div', { class: 'form-group' }, [
-              el('label', { for: 'paymentMethod', text: 'Payment Method' }),
+            el('div', { class: 'chk-section' }, [
+              el('div', { class: 'chk-section-head' }, [
+                el('div', { class: 'chk-section-title', text: 'Payment' }),
+                el('span', { class: 'chk-section-hint', text: 'EasyPaisa & JazzCash only' })
+              ]),
+              el('label', { for: 'paymentMethod', class: 'sr-only', text: 'Payment method' }),
               el('select', { id: 'paymentMethod', name: 'payment', class: 'sr-only-select' }),
               el('div', { id: 'paymentCards', class: 'pay-cards', role: 'radiogroup', 'aria-label': 'Payment method' })
             ]),
-            el('div', { class: 'checkout-fraud-note', role: 'note' }, [
-              el('strong', { text: '⚠️ Payment Fraud Warning: ' }),
-              document.createTextNode('Only send payment to verified G Power & Electronics accounts after confirming stock on ' + ((CFG.contact && CFG.contact.phoneDisplay) || '0339 6202062') + '. Never pay unknown personal accounts.')
+            el('p', { class: 'chk-trust-line', role: 'note' }, [
+              el('span', { html: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' }),
+              el('span', {}, [
+                document.createTextNode('Confirm stock on official WhatsApp '),
+                el('strong', { text: phoneD }),
+                document.createTextNode(' before paying. Only pay '),
+                el('strong', { text: '0313-8085023' }),
+                document.createTextNode('.')
+              ])
             ]),
-            el('div', { class: 'form-group' }, [
-              el('label', { for: 'custNotes', text: 'Order Notes (optional)' }),
-              el('textarea', { id: 'custNotes', name: 'notes', rows: '2', maxlength: '300', placeholder: 'e.g. landmark, preferred delivery time, gift message...' })
-            ]),
-            el('button', { type: 'submit', class: 'checkout-btn', text: 'Confirm Order via WhatsApp' })
+            el('div', { class: 'chk-submit-wrap' }, [
+              el('button', { type: 'submit', class: 'checkout-btn chk-submit-btn', id: 'checkoutSubmitBtn' }, [
+                el('span', { class: 'chk-submit-label', text: 'Complete order' }),
+                el('span', { class: 'chk-submit-total', id: 'checkoutSubmitTotal', text: 'Rs. 0' })
+              ])
+            ])
           ])
         ])
       ]);
       document.body.appendChild(cm);
     } else if (!$('#custRegion')) {
-      /* Inject #custRegion into existing checkout form on index.html */
       var cityGroup = $('#custCity') ? $('#custCity').closest('.form-group') : null;
       if (cityGroup && cityGroup.parentNode) {
-        var rg = el('div', { class: 'form-group', id: 'regionFormGroup' }, [
+        var rg = el('div', { class: 'sr-only-select', id: 'regionFormGroup' }, [
           el('label', { for: 'custRegion', text: 'Delivery Region' }),
           el('select', { id: 'custRegion', name: 'region' })
         ]);
@@ -1665,16 +1773,16 @@ function $(sel, root) { return (root || document).querySelector(sel); }
             html: '<div class="sidebar-section-title">Complete Store Information</div>' +
               '<div class="sidebar-info-cards" id="sidebarInfoCards">' +
                 '<details class="sidebar-info-card" open><summary>Shipping &amp; Delivery Charges</summary>' +
-                '<div class="sidebar-info-card-body"><p>Dispatched within 24 hours (Mon–Sat). Delivered in 3–5 working days nationwide.</p>' +
-                '<div class="sidebar-rate-row"><span>All Pakistan</span><strong>Rs. 849</strong></div>' +
-                '<p style="font-size:12px;margin-top:6px;">Heavyweight parcels (large inverters &amp; EcoFlow power stations) may dispatch via Cargo Service (charges payable on delivery).</p>' +
+                '<div class="sidebar-info-card-body"><p>Dispatched within 24 hours (Mon–Sat). Delivered in 3–5 business days nationwide.</p>' +
+                '<div class="sidebar-rate-row"><span>All Pakistan</span><strong>Rs. 499</strong></div>' +
+                '<p style="font-size:12px;margin-top:6px;">4% estimated tax shown at checkout. Heavyweight parcels (large inverters &amp; EcoFlow power stations) may ship via Cargo Service (cargo fee on delivery).</p>' +
                 '<p><a href="/shipping.html">Full shipping details →</a></p></div></details>' +
                 '<details class="sidebar-info-card"><summary>Payment Methods &amp; Advance Rules</summary>' +
                 '<div class="sidebar-info-card-body"><ul>' +
-                '<li><strong>COD with Partial Advance:</strong> Rs. 500 (&lt;10k), Rs. 1,000 (10k–19,999), Rs. 3,000 (20k–49,999); Full payment Rs. 50,000+.</li>' +
+                '<li><strong>EasyPaisa / JazzCash:</strong> 0313-8085023 (confirm stock on 0339 6202062 first).</li>' +
+                '<li><strong>COD Partial Advance:</strong> Rs. 500 (&lt;10k), Rs. 1,000 (10k–19,999), Rs. 3,000 (20k–49,999); Full Rs. 50,000+.</li>' +
                 '<li><strong>100% Full Advance:</strong> Required on all MPPT controllers, Inverters &amp; EcoFlow Power Stations / Batteries.</li>' +
-                '<li><strong>Exclusive 4% OFF:</strong> Pay full amount via Bank / Wallet Advance Transfer at checkout.</li>' +
-                '<li><strong>Official JazzCash / EasyPaisa:</strong> 0313-8085023 (verify stock on 0339 6202062 first).</li>' +
+                '<li><strong>4% OFF Full Advance:</strong> Pay 100% via EasyPaisa / JazzCash at checkout to save 4%.</li>' +
                 '</ul></div></details>' +
                 '<details class="sidebar-info-card"><summary>Warranty &amp; 7-Day Returns</summary>' +
                 '<div class="sidebar-info-card-body"><ul>' +
@@ -1793,8 +1901,12 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     if (seoTitle) seoTitle.textContent = lang === 'ur'
       ? 'سولر انورٹرز، MPPT کنٹرولرز اور بیٹری چارجرز — ہال روڈ لاہور'
       : 'Solar Inverters, MPPT Controllers & Battery Chargers — Hall Road Lahore';
-    var submitBtn = $('#orderForm button[type="submit"]');
-    if (submitBtn) submitBtn.textContent = lang === 'ur' ? 'واٹس ایپ پر آرڈر کنفرم کریں' : 'Confirm Order via WhatsApp';
+    var submitLabel = $('#orderForm .chk-submit-label');
+    if (submitLabel) submitLabel.textContent = lang === 'ur' ? 'آرڈر مکمل کریں' : 'Complete order';
+    else {
+      var submitBtn = $('#orderForm button[type="submit"]');
+      if (submitBtn) submitBtn.textContent = lang === 'ur' ? 'آرڈر مکمل کریں' : 'Complete order';
+    }
     var regSel = $('#custRegion');
     if (regSel && CFG.shipping && CFG.shipping.rates) {
       CFG.shipping.rates.forEach(function (r, idx) {
@@ -1802,6 +1914,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       });
     }
     renderPaymentOptions();
+    if ($('#checkoutModal') && $('#checkoutModal').classList.contains('open')) renderOrderSummary();
     renderTicker(); renderPromo(); renderCategoryTabs(); renderProducts();
     renderReviews(); renderTrust(); renderSidebar();
     var h = $('#catalogHeading');
@@ -1877,6 +1990,12 @@ function $(sel, root) { return (root || document).querySelector(sel); }
 
   function bindActions() {
     document.addEventListener('click', function (e) {
+      var tip = $('#taxTooltip');
+      if (tip && !tip.hidden && !e.target.closest('.chk-tax-label')) {
+        tip.hidden = true;
+        var tipBtn = $('.chk-info-dot');
+        if (tipBtn) tipBtn.setAttribute('aria-expanded', 'false');
+      }
       var trigger = e.target.closest('[data-action]');
       if (!trigger) return;
       var a = trigger.dataset.action;

@@ -49,7 +49,7 @@ Shukriya for choosing *hallroadlahore.com*!
 
 ✅ Payment karne se pehle product ki availability zaroor confirm karein.
 🔴 *MPPT Controllers, Inverters aur EcoFlow Power Stations / Batteries* ke orders ke liye *100% advance payment* lazmi hai.
-💚 Full Bank / Wallet advance transfer par *4% OFF* (discount) haasil karein.
+💚 EasyPaisa / JazzCash se full advance payment par *4% OFF* (discount) haasil karein.
 
 Barah-e-karam payment karne se pehle in hidayaat par amal karein.
 ```
@@ -85,22 +85,15 @@ Dear Customer,
 Stock availability confirmed hai — payment slip + *Order ID* share karein ta ke 24 ghanton mein dispatch kar diya jaye.
 ```
 
-### 6. `/bank` — Official Account Details
-*(Replace the Bank section once you add your bank account.)*
+### 6. `/account` — Official EasyPaisa / JazzCash Details
 ```text
 *Official Payment Account — G Power & Electronics (Hall Road Lahore)*
 
-*JazzCash / EasyPaisa*
-• Account Title: G Power & Electronics (Hall Road Lahore)
+*EasyPaisa / JazzCash*
+• Account Title: G Power & Electronics
 • Number: *0313-8085023*
 
-*Bank Account (Optional — fill before sending)*
-• Bank Name: [Your Bank Name]
-• Account Title: G Power & Electronics
-• Account No.: [Your Account Number]
-• IBAN: [Your IBAN]
-
-📌 Payment karne ke baad receipt / screenshot isi number (*0339 6202062*) par *Order ID* ke sath bhejein. Payment verify hote hi order dispatch ke liye confirm ho jaye ga.
+📌 Payment karne ke baad screenshot isi WhatsApp (*0339 6202062*) par *Order ID* ke sath bhejein. Payment verify hote hi order dispatch ke liye confirm ho jaye ga.
 ```
 
 ### 7. `/dispatched` — Dispatch & Tracking Update
@@ -135,7 +128,6 @@ Your static GitHub Pages website cannot send outbound messages directly to a cus
    - `WA_VERIFY_TOKEN` — any secret string for webhook verification
    - `WA_SHOP_PHONE` *(optional)* — shop alert number, e.g. `923396202062`
    - `WA_ORDER_TEMPLATE` *(optional)* — approved Meta template name for outside-24h window first messages (e.g. `order_confirmation_hrl`)
-   - `WA_BANK_TEXT` *(optional)* — formatted Bank Name / Account No. / IBAN text sent when customer taps **Account Details**
 5. In Meta Developer Portal → WhatsApp → Configuration, set:
    - **Callback URL:** `https://<your-worker>.workers.dev/whatsapp-webhook`
    - **Verify Token:** same value as `WA_VERIFY_TOKEN`
@@ -147,20 +139,5 @@ Your static GitHub Pages website cannot send outbound messages directly to a cus
    - `⚠️ Customer Alert – Payment Fraud Warning` (official number `0339 6202062`)
    - `⚠️ ZAROORI PAYMENT ALERT` (availability check + 100% advance rule on MPPT/Inverters/EcoFlow)
    - Advance payment prompt with **Account Details** and **Customer Support** buttons.
-3. Customer taps **Account Details** → Worker replies with JazzCash / EasyPaisa (`0313-8085023`) + your `WA_BANK_TEXT` details.
+3. Customer taps **Account Details** → Worker replies with **EasyPaisa / JazzCash (`0313-8085023`)**.
 4. Customer taps **Customer Support** → Worker replies with shop phone, address (`Shop No. 1, Sarwar Centre, Hall Road, Lahore`), and Mon–Sat hours.
-
----
-
-## Adding Your Bank Account to the Website Later
-Open `site.config.js` and edit `payment.bankAccount`:
-```js
-bankAccount: {
-  enabled: true,
-  bankName: "Meezan Bank",
-  accountTitle: "G Power & Electronics",
-  accountNumber: "YOUR_ACCOUNT_NUMBER",
-  iban: "PK00MEZN0000000000000000"
-}
-```
-It will automatically appear in **Checkout** and the **Order Confirmation** screen across all pages.

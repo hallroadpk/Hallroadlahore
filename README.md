@@ -49,9 +49,9 @@ Put your compressed photos in `images/products/` (e.g. `my-inverter-1.webp`), th
 Everything the shop needs to know lives in `site.config.js`, and every place you must make a real decision is marked `TODO: CONFIRM`:
 
 - `contact.whatsapp` / `phoneDisplay` — where orders and enquiries go
-- `payment.advanceAccount` — the JazzCash/EasyPaisa account (shown only after an order is confirmed, never publicly)
-- `shipping.freeShipping` / `rates` — currently flat `Rs. 849` courier delivery for all Pakistan (`freeShipping: false`) plus Cargo Service note on heavyweight parcels.
-- `payment` — tiered COD partial advance (`Rs. 500` / `Rs. 1,000` / `Rs. 3,000` / full `Rs. 50,000+`), mandatory 100% advance on Inverters, MPPT controllers & EcoFlow power stations/batteries, `4%` full-advance bank/wallet transfer discount, JazzCash/EasyPaisa (`0313-8085023`), and optional `bankAccount` slot (`enabled: false` until you paste your Bank Name, Account Number & IBAN).
+- `shipping.freeShipping` / `rates` — flat `Rs. 499` courier delivery for all Pakistan (`freeShipping: false`) plus Cargo Service note on heavyweight parcels.
+- `tax` — `4%` estimated tax applied to product subtotal at checkout (with info tooltip noting final tax/total are confirmed on WhatsApp).
+- `payment` — **EasyPaisa & JazzCash only (`0313-8085023`)** (no bank accounts displayed on-site), tiered COD partial advance (`Rs. 500` / `Rs. 1,000` / `Rs. 3,000` / full `Rs. 50,000+`), mandatory 100% advance on Inverters, MPPT controllers & EcoFlow power stations/batteries, and `4%` full-advance discount.
 - WhatsApp quick-reply templates & Meta Cloud API auto-messaging guide: see [`docs/WHATSAPP-TEMPLATES.md`](docs/WHATSAPP-TEMPLATES.md).
 - `policy.*` — warranty default, return window, who pays return shipping
 - `orderEndpoint` — paste your Cloudflare Worker URL (see below) so orders are also logged server-side
