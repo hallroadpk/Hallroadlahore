@@ -626,6 +626,30 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      allBuyBtnsOpenCheckout && pdBuy.errs.length === 0,
      `${buyBtns.length} triggers`);
 
+  /* Bounded product image zoom viewer (1x to 2.5x max) */
+  const zmDom = boot(read(`products/${FIRST.slug}.html`));
+  const zw = zmDom.w, zd = zw.document;
+  const hasStage = !!zd.querySelector('.pdp-img-stage #pdpMainImg') && !!zd.querySelector('[data-action="open-zoom"]');
+  zd.getElementById('pdpMainImg').click();
+  const zModal = zd.getElementById('imgZoomModal');
+  const openedZoom = !!zModal && zModal.classList.contains('open');
+  const inBtn = zd.getElementById('imgZoomIn');
+  const outBtn = zd.getElementById('imgZoomOut');
+  const lvlBtn = zd.getElementById('imgZoomLevel');
+  const startDisabledOut = outBtn && outBtn.disabled === true;
+  for (let k = 0; k < 8; k++) inBtn.click();   // hammer + well past max
+  zw.HRL.setImageZoom(99);                     // direct call past max
+  const atMax = zw.HRL.getImageZoomState();
+  const maxOk = atMax.scale === 2.5 && inBtn.disabled === true && lvlBtn.textContent.includes('2.5× Max');
+  zd.getElementById('imgZoomNext').click();
+  const afterNext = zw.HRL.getImageZoomState();
+  const nextResetOk = FIRST.images.length > 1 ? (afterNext.index === 1 && afterNext.scale === 1 && outBtn.disabled === true) : afterNext.scale === 1;
+  zd.dispatchEvent(new zw.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  const closedZoom = !zModal.classList.contains('open');
+  ok('Product page has borderless zoom stage & bounded lightbox (clamped 1x–2.5x, resets on next, Esc closes)',
+     hasStage && openedZoom && startDisabledOut && maxOk && nextResetOk && closedZoom && zmDom.errs.length === 0,
+     `max=${atMax.scale}x label="${lvlBtn?.textContent}"`);
+
   /* PV9000 official user manual PDF and structured manual guides */
   const pv9000 = CATALOG.find(p => p.sku === 'HRL-INV-036');
   const pvDoc = pv9000 ? new JSDOM(read(`products/${pv9000.slug}.html`)).window.document : null;
