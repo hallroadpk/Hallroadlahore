@@ -467,6 +467,7 @@ ${siteHeader('shop')}
     <div class="pdp-page-media">
       <div class="pdp-img-stage">
         <img id="pdpMainImg" class="pdp-main-img" src="${toSrc(p.images[0])}" srcset="${toSrc(thumbSrc(p.images[0]))} 400w, ${toSrc(p.images[0])} 800w" sizes="(max-width: 760px) 100vw, 620px" alt="${escapeHtml(p.title.en)}" width="800" height="800" fetchpriority="high">
+        ${p.images.length > 1 ? `<span class="pdp-img-count" id="pdpImgCount" aria-live="polite">1 / ${p.images.length}</span>` : ''}
         <button type="button" class="pdp-zoom-trigger" data-action="open-zoom" aria-label="Zoom product image">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
           <span>Zoom</span>
@@ -621,6 +622,31 @@ ${siteHeader('shop')}
         <p><a href="/terms.html">Payment rules &amp; terms</a></p>
       </div>
     </div>
+
+    <div class="pdp-shop-card" aria-label="Verified Hall Road shop location">
+      <div class="pdp-shop-main">
+        <span class="pdp-shop-pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <div>
+          <div class="pdp-shop-eyebrow">Verified Hall Road Shop</div>
+          <h3>G Power &amp; Electronics</h3>
+          <p>Shop No. 1, Sarwar Centre, Hall Road, Lahore &middot; Mon–Sat, 9:00am–5:00pm (PKT). Visit in person or verify stock on official WhatsApp before sending advance payment.</p>
+        </div>
+      </div>
+      <div class="pdp-shop-actions">
+        <a class="pdp-shop-btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Sarwar+Centre+Hall+Road+Lahore" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+        <a class="pdp-shop-btn" href="tel:03396202062">Call 0339 6202062</a>
+      </div>
+    </div>
+
+    <div class="pdp-reviews-block" id="pdpReviewsBlock" hidden>
+      <div class="pdp-reviews-head">
+        <h2 id="pdpReviewsHeading">Verified store reviews</h2>
+        <span class="pdp-reviews-sub">Real buyers across Pakistan</span>
+      </div>
+      <div class="pdp-reviews-grid" id="pdpReviewsGrid"></div>
+    </div>
   </section>
 
   <section class="related-section">
@@ -635,7 +661,11 @@ ${siteHeader('shop')}
     </div>
   </section>
 
-  <div class="pdp-mobile-cta">
+  <div class="pdp-mobile-cta${p.stock > 0 ? ' has-price' : ''}">
+    <div class="pdp-mcta-price">
+      <strong id="pdpMobilePrice">Rs. ${p.price.toLocaleString('en-PK')}</strong>
+      ${p.oldPrice && p.oldPrice > p.price ? `<s id="pdpMobileOld">Rs. ${p.oldPrice.toLocaleString('en-PK')}</s>` : '<s id="pdpMobileOld" style="display:none"></s>'}
+    </div>
     ${p.stock > 0 ? '<button type="button" class="checkout-btn" data-action="add-from-page">Add to Cart</button>' : ''}
     <a class="whatsapp-order-link${p.stock > 0 ? '' : ' primary'}" href="#" data-action="${p.stock > 0 ? 'buy-now' : 'ask-whatsapp'}" data-product-id="${p.id}" rel="nofollow">${p.stock > 0 ? 'WhatsApp' : 'Ask on WhatsApp'}</a>
   </div>
@@ -800,7 +830,10 @@ ${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${lastmodFor(u)}</lastmod><c
    Real photos are NEVER auto-deleted: an unreferenced photo is only reported,
    so removing a product from products.json cannot silently destroy an image. */
 const referenced = new Set();
-products.forEach(p => (p.images || []).forEach(i => referenced.add(path.join(ROOT, i))));
+products.forEach(p => {
+  (p.images || []).forEach(i => referenced.add(path.join(ROOT, i)));
+  (p.zoomImages || []).forEach(i => referenced.add(path.join(ROOT, i)));
+});
 const artDir = path.join(ROOT, 'images', 'products');
 const orphanedPhotos = [];
 for (const f of fs.readdirSync(artDir)) {

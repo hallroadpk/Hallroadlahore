@@ -803,7 +803,9 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var p = product || findProduct(modal.productId);
     if (!p || !p.images || !p.images.length) return;
     var overlay = ensureZoomModal();
-    zoomState.images = p.images.slice();
+    zoomState.images = p.images.map(function (im, i) {
+      return (Array.isArray(p.zoomImages) && p.zoomImages[i]) ? p.zoomImages[i] : im;
+    });
     zoomState.alt = (p.title && p.title.en) || 'Product image';
     zoomState.onSync = onSync || null;
     var hint = $('#imgZoomHint');
@@ -835,6 +837,8 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       main.setAttribute('srcset', imgSrc(thumbSrc(p.images[i])) + ' 400w, ' + src + ' 800w');
     }
     $$('.pdp-thumb').forEach(function (b, idx) { b.classList.toggle('active', idx === i); });
+    var countBadge = $('#pdpImgCount');
+    if (countBadge && p.images.length > 1) countBadge.textContent = (i + 1) + ' / ' + p.images.length;
     syncDots(i);
   }
   /* Highlight pill i inside one selector group (#sizePills / #variantPills). */
@@ -1633,6 +1637,42 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       ]));
     });
   }
+  function renderPdpReviews(prodArg) {
+    var block = $('#pdpReviewsBlock');
+    var grid = $('#pdpReviewsGrid');
+    var all = (CFG.reviews || []);
+    if (!block || !grid || !all.length) return;
+    var p = prodArg || findProduct(modal.productId);
+    var cat = (p && p.category) ? p.category.toLowerCase() : '';
+    var brand = (p && p.brand) ? p.brand.toLowerCase() : '';
+    var scored = all.map(function (r, idx) {
+      var txt = (r.en || '').toLowerCase();
+      var score = 0;
+      if (brand && txt.indexOf(brand) !== -1) score += 2;
+      if (cat === 'inverters' && /inverter/.test(txt)) score += 2;
+      else if (cat === 'solar' && /mppt|drain clip|solar/.test(txt)) score += 2;
+      else if (cat === 'chargers' && /charger/.test(txt)) score += 2;
+      else if (cat === 'waterheaters' && /water heater/.test(txt)) score += 2;
+      return { r: r, score: score, idx: idx };
+    });
+    scored.sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); });
+    var pick = scored.slice(0, 3);
+    grid.textContent = '';
+    pick.forEach(function (entry) {
+      var r = entry.r;
+      grid.appendChild(el('article', { class: 'pdp-review-card' }, [
+        el('div', { class: 'review-stars', 'aria-label': r.stars + ' out of 5 stars', text: '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars) }),
+        el('p', { class: 'pdp-review-quote', text: '“' + L(r) + '”' }),
+        el('div', { class: 'pdp-review-foot' }, [
+          el('strong', { text: r.name + ' · ' + r.city }),
+          r.verified ? el('span', { class: 'pdp-review-tag', text: lang === 'ur' ? 'تصدیق شدہ خریدار' : 'Verified buyer' }) : null
+        ])
+      ]));
+    });
+    var hd = $('#pdpReviewsHeading');
+    if (hd) hd.textContent = lang === 'ur' ? 'تصدیق شدہ کسٹمرز کی رائے' : 'Verified store reviews';
+    block.hidden = false;
+  }
   function renderTrust() {
     var host = $('#trustGrid');
     if (!host) return;
@@ -2140,7 +2180,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     renderPaymentOptions();
     if ($('#checkoutModal') && $('#checkoutModal').classList.contains('open')) renderOrderSummary();
     renderTicker(); renderPromo(); renderCategoryTabs(); renderProducts();
-    renderReviews(); renderTrust(); renderSidebar();
+    renderReviews(); renderPdpReviews(); renderTrust(); renderSidebar();
     var h = $('#catalogHeading');
     if (h) {
       var c = CATEGORIES.filter(function (x) { return x.id === currentCategory; })[0];
@@ -2204,6 +2244,10 @@ function $(sel, root) { return (root || document).querySelector(sel); }
           save.textContent = was > now ? 'Save ' + money(was - now) + (pct > 0 ? ' (' + pct + '%)' : '') : '';
           save.style.display = was > now ? '' : 'none';
         }
+        var mPrice = $('#pdpMobilePrice');
+        if (mPrice) mPrice.textContent = money(now);
+        var mOld = $('#pdpMobileOld');
+        if (mOld) { mOld.textContent = was > now ? money(was) : ''; mOld.style.display = was > now ? '' : 'none'; }
       });
     });
     var shareBtn = $('[data-action="share-product"]');
@@ -2217,6 +2261,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         }
       });
     }
+    renderPdpReviews(p);
     $$('[data-action="buy-now"]').forEach(function (buyNow) {
       buyNow.addEventListener('click', function (e) {
         e.preventDefault();

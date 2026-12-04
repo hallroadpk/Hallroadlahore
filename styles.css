@@ -868,6 +868,14 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   cursor: pointer; transition: background .15s ease, color .15s ease;
 }
 .pdp-zoom-trigger:hover { background: rgba(15, 23, 42, .14); color: #0f172a; }
+.pdp-img-count {
+  position: absolute; left: 10px; bottom: 10px; z-index: 3;
+  padding: 5px 10px; border-radius: 999px;
+  background: rgba(15, 23, 42, .07); color: #334155;
+  backdrop-filter: blur(6px);
+  font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
 /* Swipe position dots: one dot per product photo, active dot is dark. */
 .pdp-dots { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 0 0; }
 .pdp-dots:empty { display: none; }
@@ -877,7 +885,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
 }
 .pdp-dot.active { background: #1d1d1f; transform: scale(1.25); }
 .pdp-dot:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 3px; }
-.pdp-thumbs { background: transparent; border: 0; padding: 14px 0 0; gap: 10px; justify-content: flex-start; }
+.pdp-thumbs { background: transparent; border: 0; padding: 14px 0 0; gap: 10px; justify-content: center; }
 .pdp-thumb {
   width: 68px; height: 68px; border-radius: 12px; background: #f8fafc;
   border: 0; padding: 4px; box-shadow: none;
@@ -940,6 +948,11 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   .pdp-main-img,
   .pdp-page-media .pdp-main-img { padding: 0; border-radius: 0; border: 0; }
   .pdp-zoom-trigger { right: 14px; bottom: 12px; }
+  .pdp-img-count { left: 14px; bottom: 12px; }
+  .breadcrumbs { padding: 10px 0 4px; font-size: 12px; }
+  .breadcrumbs ol { flex-wrap: nowrap; overflow: hidden; align-items: center; }
+  .breadcrumbs li { white-space: nowrap; flex-shrink: 0; }
+  .breadcrumbs li:last-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .pdp-title { font-size: 28px; }
   .pdp-summary { font-size: 15px; }
 }
@@ -974,15 +987,22 @@ body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Seg
 @media (max-width: 760px) {
   .pdp-mobile-cta {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 400;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+    display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.97); backdrop-filter: blur(12px);
     border-top: 1px solid #e8e8ed; box-shadow: 0 -4px 18px rgba(0,0,0,.06);
   }
-  .pdp-mobile-cta:has(> :only-child) { grid-template-columns: 1fr; }
+  .pdp-mobile-cta.has-price { grid-template-columns: auto minmax(0, 1.15fr) minmax(0, .95fr); }
+  .pdp-mcta-price {
+    display: flex; flex-direction: column; justify-content: center;
+    padding-right: 4px; line-height: 1.15; white-space: nowrap;
+  }
+  .pdp-mcta-price strong { font-size: 14.5px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+  .pdp-mcta-price s { font-size: 10.5px; color: #64748b; font-weight: 600; font-variant-numeric: tabular-nums; }
   .pdp-mobile-cta .checkout-btn,
   .pdp-mobile-cta .whatsapp-order-link {
-    height: 46px; display: inline-flex; align-items: center; justify-content: center;
+    height: 44px; padding: 0 12px; font-size: 13px; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center;
     border-radius: 999px; margin: 0; font-weight: 700;
   }
   .pdp-page { padding-bottom: 74px; }
@@ -1557,5 +1577,73 @@ body.page-product { overflow-x: clip; }
   .img-zoom-nav.prev { left: 8px; }
   .img-zoom-nav.next { right: 8px; }
 }
+
+/* Verified Hall Road Shop Trust Card on Product Pages */
+.pdp-shop-card {
+  margin-top: 22px; padding: 20px 22px;
+  border-radius: 16px; background: #f8fafc; border: 1px solid #e2e8f0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+}
+.pdp-shop-main { display: flex; align-items: flex-start; gap: 14px; flex: 1; min-width: 240px; }
+.pdp-shop-pin {
+  width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+  background: #0f172a; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pdp-shop-eyebrow {
+  font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .06em; color: #15803d; margin-bottom: 2px;
+}
+.pdp-shop-card h3 { font-size: 16px; font-weight: 800; color: #0f172a; margin: 0 0 4px; }
+.pdp-shop-card p { font-size: 13px; color: #475569; line-height: 1.5; margin: 0; max-width: 54ch; }
+.pdp-shop-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pdp-shop-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  text-decoration: none; border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
+  white-space: nowrap; transition: background .15s ease, border-color .15s ease;
+}
+.pdp-shop-btn:hover { background: #f1f5f9; border-color: #0f172a; }
+.pdp-shop-btn.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+.pdp-shop-btn.primary:hover { background: #1e293b; }
+
+/* Verified Store Reviews Strip on Product Pages */
+.pdp-reviews-block { margin-top: 32px; }
+.pdp-reviews-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 8px; margin-bottom: 14px;
+}
+.pdp-reviews-head h2 { margin: 0; }
+.pdp-reviews-sub { font-size: 12.5px; color: #64748b; font-weight: 600; }
+.pdp-reviews-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+}
+.pdp-review-card {
+  background: #fff; border: 1px solid #e8e8ed; border-radius: 16px;
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 8px;
+}
+.pdp-review-card .review-stars { color: #f59e0b; font-size: 13.5px; letter-spacing: 1px; margin: 0; }
+.pdp-review-quote { font-size: 13px; color: #334155; line-height: 1.55; margin: 0; flex: 1; }
+.pdp-review-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; color: #0f172a; padding-top: 6px; border-top: 1px solid #f1f5f9;
+}
+.pdp-review-tag { color: #15803d; font-weight: 700; font-size: 10.5px; }
+@media (max-width: 760px) {
+  .pdp-shop-card { padding: 16px; }
+  .pdp-shop-actions { width: 100%; }
+  .pdp-shop-btn { flex: 1; }
+  .pdp-reviews-grid {
+    grid-template-columns: repeat(3, minmax(245px, 1fr));
+    overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px;
+  }
+  .pdp-review-card { scroll-snap-align: start; }
+}
+@media (max-width: 360px) {
+  .pdp-mcta-price strong { font-size: 13px; }
+  .pdp-mobile-cta .checkout-btn,
+  .pdp-mobile-cta .whatsapp-order-link { padding: 0 9px; font-size: 12px; }
+}
+
 
 
