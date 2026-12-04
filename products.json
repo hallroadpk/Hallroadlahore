@@ -94,6 +94,81 @@
       ]
     },
     {
+      "id": 36,
+      "slug": "simtek-flux-series-pv9000-6kw-grid-sharing-solar-inverter",
+      "sku": "HRL-INV-036",
+      "brand": "Simtek",
+      "category": "Inverters",
+      "stock": 6,
+      "warranty": "Official Simtek Power Services warranty (as per warranty card in the box). Tested before dispatch.",
+      "title": {
+        "en": "Simtek Flux Series PV9000 6KW Grid Sharing Solar Inverter (Battery Less)",
+        "ur": "سمٹیک فلکس سیریز PV9000 6KW گرڈ شیئرنگ سولر انورٹر (بغیر بیٹری)"
+      },
+      "price": 36000,
+      "oldPrice": 42500,
+      "summary": {
+        "en": "Powerful 6KW (6000W) battery-less pure sine wave solar inverter with real-time grid sharing and built-in auto changeover (PV to Grid). Dual AC output for smart load (L1) and heavy load (L2), 90–430 VDC PV input and >98% MPPT efficiency — ideal for homes and offices without battery investment.",
+        "ur": "طاقتور 6KW (6000W) بغیر بیٹری پیور سائن ویو سولر انورٹر، ریئل ٹائم گرڈ شیئرنگ اور بلٹ ان آٹو چینج اوور (PV تا گرڈ) کے ساتھ۔ اسمارٹ لوڈ (L1) اور ہیوی لوڈ (L2) کے لیے ڈوئل AC آؤٹ پٹ، 90–430 VDC PV ان پٹ اور 98% سے زیادہ MPPT کارکردگی — گھروں اور دفاتر کے لیے بہترین۔"
+      },
+      "features": {
+        "en": [
+          "Real-time grid sharing — instantly balances load between solar (PV) and utility grid",
+          "Built-in auto changeover (PV → Grid → PV) based on solar availability",
+          "Battery-less operation — eliminates battery cost and maintenance",
+          "6KW (6000W) pure sine wave output (230 VAC ±5%, 26A max) safe for inverter ACs, fridges and motors",
+          "Dual AC output: Smart Load (L1, 10A breaker) and Heavy Load (L2, 16A breaker, ON >205 VAC / OFF <200 VAC)",
+          "High-efficiency MPPT tracker (>98% MPPT efficiency, >93% DC/AC conversion, 430 VDC max PV)",
+          "Soft start technology prevents sudden voltage shocks and protects appliances",
+          "User-customizable parameters via backlit LCD display (ESC, UP, DOWN, ENTER)",
+          "Thermally controlled smart cooling fan and alarm system for fault detection",
+          "Advanced protection: output short circuit, output overload, overheat, string overload, high PV & low AC voltage warnings"
+        ],
+        "ur": [
+          "ریئل ٹائم گرڈ شیئرنگ — سولر (PV) اور واپڈا گرڈ کے درمیان لوڈ کو خودکار طور پر متوازن کرتا ہے",
+          "بلٹ ان آٹو چینج اوور (PV ← گرڈ ← PV) — دستیابی کے مطابق خودکار سوئچنگ",
+          "بغیر بیٹری آپریشن — بیٹری کے خرچ اور دیکھ بھال سے مکمل نجات",
+          "6KW (6000W) پیور سائن ویو آؤٹ پٹ (230 VAC ±5%، 26A میکس) — انورٹر اے سی، فریج اور موٹرز کے لیے محفوظ",
+          "ڈوئل AC آؤٹ پٹ: اسمارٹ لوڈ (L1، 10A بریکر) اور ہیوی لوڈ (L2، 16A بریکر، ON >205V / OFF <200V)",
+          "اعلیٰ کارکردگی والا MPPT ٹریکر (98% سے زیادہ MPPT، 93% سے زیادہ DC/AC کنورژن، 430 VDC میکس)",
+          "سافٹ اسٹارٹ ٹیکنالوجی — اچانک وولٹیج جھٹکوں سے آلات کی حفاظت",
+          "بیک لٹ LCD ڈسپلے کے ذریعے یوزر کسٹمائزایبل پیرامیٹرز",
+          "تھرمل کنٹرول اسمارٹ کولنگ فین اور فالٹ ڈیٹیکشن الارم سسٹم",
+          "مکمل پروٹیکشن: شارٹ سرکٹ، اوور لوڈ، اوور ہیٹ، اسٹرنگ اوور لوڈ، ہائی PV اور لو AC وولٹیج وارننگ"
+        ]
+      },
+      "specs": {
+        "Model": "STK-PV9000 (Flux Series / Flux-STK-PV9000)",
+        "Type": "Battery-Less Grid Sharing Solar Inverter",
+        "Rated Output Power": "6000 W (6KW)",
+        "Output Waveform": "Pure Sine Wave",
+        "PV Input Voltage": "90 – 430 VDC (400 VDC recommended)",
+        "Max PV Input Current": "27 A (1 MPPT tracker)",
+        "MPPT Efficiency": "> 98%",
+        "AC Grid Input": "230 VAC (90 – 280 VAC, 50/60 Hz)",
+        "Grid Sharing Range": "180 – 280 VAC (50/60 Hz auto sensing)",
+        "AC Output": "230 VAC ±5% (adjustable), 50 Hz, 26 A max",
+        "Conversion Efficiency": "> 93% (DC / AC)",
+        "Heavy Load Output (L2)": "ON > 205 VAC / OFF < 200 VAC",
+        "Bypass Mode": "Same as AC input",
+        "Recommended Breakers": "L1 (Smart Load): 10A / L2 (Heavy Load): 16A",
+        "Operating Temperature": "-10°C – 85°C",
+        "Weight": "7 kg",
+        "Battery Required": "No (battery-less)"
+      },
+      "images": [
+        "images/products/simtek-flux-pv9000-1.webp",
+        "images/products/simtek-flux-pv9000-2.webp",
+        "images/products/simtek-flux-pv9000-3.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard (6KW / PV9000)",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
       "id": 2,
       "slug": "simtek-planet40-40a-mppt-solar-charge-controller",
       "sku": "HRL-SOL-002",

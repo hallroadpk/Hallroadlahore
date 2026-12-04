@@ -578,8 +578,8 @@ const collectionDefs = [
     slug: 'inverters',
     category: 'Inverters',
     title: 'Solar & Battery Inverters',
-    description: 'Energy and Simko pure sine PV inverters plus Alkaram battery inverters from Hall Road Lahore. Compare sizes, check warranty and order with Cash on Delivery.',
-    intro: 'From battery-free daytime solar inverters to 12V battery inverters for fans, lights and TVs. Every unit is tested before dispatch and backed by our returns policy.'
+    description: 'Simtek Flux grid-sharing solar inverter, Energy and Simko pure sine PV inverters plus Alkaram battery inverters from Hall Road Lahore. Compare sizes and order on COD.',
+    intro: 'From battery-free daytime and real-time grid-sharing solar inverters to 12V battery inverters for fans, lights and TVs. Every unit is tested before dispatch and backed by our returns policy.'
   }
 ];
 for (const c of collectionDefs) {
