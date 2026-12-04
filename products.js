@@ -75,32 +75,40 @@ window.PRODUCTS = [
     "price": 36000,
     "oldPrice": 42500,
     "summary": {
-      "en": "Powerful 6KW (6000W) battery-less pure sine wave solar inverter with real-time grid sharing and built-in auto changeover (PV to Grid). Dual AC output for smart load (L1) and heavy load (L2), 90–430 VDC PV input and >98% MPPT efficiency — ideal for homes and offices without battery investment.",
-      "ur": "طاقتور 6KW (6000W) بغیر بیٹری پیور سائن ویو سولر انورٹر، ریئل ٹائم گرڈ شیئرنگ اور بلٹ ان آٹو چینج اوور (PV تا گرڈ) کے ساتھ۔ اسمارٹ لوڈ (L1) اور ہیوی لوڈ (L2) کے لیے ڈوئل AC آؤٹ پٹ، 90–430 VDC PV ان پٹ اور 98% سے زیادہ MPPT کارکردگی — گھروں اور دفاتر کے لیے بہترین۔"
+      "en": "Powerful 6KW (6000W) battery-less pure sine wave solar inverter with real-time grid sharing and built-in auto changeover (PV to Grid). Dual AC output for smart load (L1) and heavy load (L2), 90–430 VDC PV input, supports 700W+ solar panels, factory-installed anti-dust kit and >98% MPPT efficiency — ideal for homes and offices without battery investment.",
+      "ur": "طاقتور 6KW (6000W) بغیر بیٹری پیور سائن ویو سولر انورٹر، ریئل ٹائم گرڈ شیئرنگ اور بلٹ ان آٹو چینج اوور (PV تا گرڈ) کے ساتھ۔ اسمارٹ لوڈ (L1) اور ہیوی لوڈ (L2) کے لیے ڈوئل AC آؤٹ پٹ، 90–430 VDC PV ان پٹ، 700W+ سولر پینلز سپورٹ، فیکٹری انسٹالڈ اینٹی ڈسٹ کٹ اور 98% سے زیادہ MPPT کارکردگی — گھروں اور دفاتر کے لیے بہترین۔"
     },
     "features": {
       "en": [
         "Real-time grid sharing — instantly balances load between solar (PV) and utility grid",
+        "4 automatic operating modes: Inverter (solar only), Grid Sharing (solar + WAPDA), Line, and Bypass (>5 min without solar)",
         "Built-in auto changeover (PV → Grid → PV) based on solar availability",
         "Battery-less operation — eliminates battery cost and maintenance",
-        "6KW (6000W) pure sine wave output (230 VAC ±5%, 26A max) safe for inverter ACs, fridges and motors",
+        "6KW (6000W) pure sine wave output (230 VAC ±5%, 26A max) with high running capacity for motors, inverter ACs & fridges",
+        "Supports 700W+ solar panels (90–430 VDC input, 400 VDC recommended, 27A max PV current)",
         "Dual AC output: Smart Load (L1, 10A breaker) and Heavy Load (L2, 16A breaker, ON >205 VAC / OFF <200 VAC)",
-        "High-efficiency MPPT tracker (>98% MPPT efficiency, >93% DC/AC conversion, 430 VDC max PV)",
-        "Soft start technology prevents sudden voltage shocks and protects appliances",
-        "User-customizable parameters via backlit LCD display (ESC, UP, DOWN, ENTER)",
-        "Thermally controlled smart cooling fan and alarm system for fault detection",
+        "High-efficiency MPPT tracker (>98% rated datasheet tracking efficiency, >93% DC/AC conversion)",
+        "Adjustable soft start (levels 1–10) prevents sudden voltage shocks and protects appliances",
+        "Dual display: backlit LCD (PV, Grid & Output V/A/kW/kVA/%) plus 3 LED status indicators",
+        "User-customizable parameters (codes 00–08 via ESC, UP, DOWN, ENTER) and fault alarm with mute option",
+        "Factory-installed anti-dust kit with removable air filter foam & thermally controlled smart cooling fan",
+        "Optional Wi-Fi monitoring support (add-on module)",
         "Advanced protection: output short circuit, output overload, overheat, string overload, high PV & low AC voltage warnings"
       ],
       "ur": [
         "ریئل ٹائم گرڈ شیئرنگ — سولر (PV) اور واپڈا گرڈ کے درمیان لوڈ کو خودکار طور پر متوازن کرتا ہے",
+        "4 خودکار آپریٹنگ موڈز: انورٹر (صرف سولر)، گرڈ شیئرنگ (سولر + واپڈا)، لائن، اور بائی پاس (5 منٹ سے زیادہ سولر نہ ہونے پر)",
         "بلٹ ان آٹو چینج اوور (PV ← گرڈ ← PV) — دستیابی کے مطابق خودکار سوئچنگ",
         "بغیر بیٹری آپریشن — بیٹری کے خرچ اور دیکھ بھال سے مکمل نجات",
-        "6KW (6000W) پیور سائن ویو آؤٹ پٹ (230 VAC ±5%، 26A میکس) — انورٹر اے سی، فریج اور موٹرز کے لیے محفوظ",
+        "6KW (6000W) پیور سائن ویو آؤٹ پٹ (230 VAC ±5%، 26A میکس) — موٹرز، انورٹر اے سی اور فریج کے لیے ہائی رننگ کیپیسٹی",
+        "700W+ سولر پینلز سپورٹ (90–430 VDC ان پٹ، 400 VDC تجویز کردہ، 27A میکس کرنٹ)",
         "ڈوئل AC آؤٹ پٹ: اسمارٹ لوڈ (L1، 10A بریکر) اور ہیوی لوڈ (L2، 16A بریکر، ON >205V / OFF <200V)",
-        "اعلیٰ کارکردگی والا MPPT ٹریکر (98% سے زیادہ MPPT، 93% سے زیادہ DC/AC کنورژن، 430 VDC میکس)",
-        "سافٹ اسٹارٹ ٹیکنالوجی — اچانک وولٹیج جھٹکوں سے آلات کی حفاظت",
-        "بیک لٹ LCD ڈسپلے کے ذریعے یوزر کسٹمائزایبل پیرامیٹرز",
-        "تھرمل کنٹرول اسمارٹ کولنگ فین اور فالٹ ڈیٹیکشن الارم سسٹم",
+        "اعلیٰ کارکردگی والا MPPT ٹریکر (98% سے زیادہ MPPT، 93% سے زیادہ DC/AC کنورژن)",
+        "ایڈجسٹ ایبل سافٹ اسٹارٹ (لیول 1 تا 10) — اچانک وولٹیج جھٹکوں سے آلات کی حفاظت",
+        "ڈوئل ڈسپلے: بیک لٹ LCD (PV، گرڈ اور آؤٹ پٹ پیرامیٹرز) اور 3 LED اسٹیٹس انڈیکیٹرز",
+        "یوزر کسٹمائزایبل پیرامیٹرز (کوڈز 00 تا 08) اور فالٹ الارم (میوٹ آپشن کے ساتھ)",
+        "فیکٹری انسٹالڈ اینٹی ڈسٹ کٹ (قابل صفائی ایئر فلٹر فوم) اور تھرمل کنٹرول اسمارٹ کولنگ فین",
+        "اختیاری وائی فائی مانیٹرنگ سپورٹ (الگ ماڈیول)",
         "مکمل پروٹیکشن: شارٹ سرکٹ، اوور لوڈ، اوور ہیٹ، اسٹرنگ اوور لوڈ، ہائی PV اور لو AC وولٹیج وارننگ"
       ]
     },
@@ -111,18 +119,266 @@ window.PRODUCTS = [
       "Output Waveform": "Pure Sine Wave",
       "PV Input Voltage": "90 – 430 VDC (400 VDC recommended)",
       "Max PV Input Current": "27 A (1 MPPT tracker)",
-      "MPPT Efficiency": "> 98%",
+      "Solar Panel Support": "700W+ panels supported (see load chart)",
+      "MPPT Efficiency": "> 98% (datasheet rated)",
       "AC Grid Input": "230 VAC (90 – 280 VAC, 50/60 Hz)",
       "Grid Sharing Range": "180 – 280 VAC (50/60 Hz auto sensing)",
-      "AC Output": "230 VAC ±5% (adjustable), 50 Hz, 26 A max",
+      "AC Output": "230 VAC ±5% (adjustable 220–240V), 50 Hz, 26 A max",
       "Conversion Efficiency": "> 93% (DC / AC)",
-      "Heavy Load Output (L2)": "ON > 205 VAC / OFF < 200 VAC",
-      "Bypass Mode": "Same as AC input",
+      "Operating Modes": "Inverter / Grid Sharing / Line / Bypass",
+      "Heavy Load Output (L2)": "ON > 205 VAC / OFF < 200 VAC (off adj. 150–250V)",
+      "Soft Start": "Adjustable (levels 1 – 10)",
+      "Bypass Mode": "Same as AC input (auto after >5 min no solar)",
+      "Display": "Backlit LCD + 3 LED status indicators",
       "Recommended Breakers": "L1 (Smart Load): 10A / L2 (Heavy Load): 16A",
+      "Anti-Dust Kit": "Factory-installed removable air filter foam",
+      "Wi-Fi Monitoring": "Optional (add-on)",
       "Operating Temperature": "-10°C – 85°C",
       "Weight": "7 kg",
       "Battery Required": "No (battery-less)"
     },
+    "manual": {
+      "title": "Official Simtek Flux Series User Manual",
+      "subtitle": "Complete 12-page PDF with wiring diagram, LCD icons, load chart, user settings, warning codes & anti-dust maintenance.",
+      "label": "Download Manual (PDF · 2.6 MB)",
+      "url": "docs/simtek-flux-series-user-manual.pdf"
+    },
+    "guides": [
+      {
+        "title": "Recommended Solar Panel & Load Guide (Series / Parallel)",
+        "open": true,
+        "intro": "From page 6 of the official Simtek Flux Series manual. For STK-PV9000, keep total open-circuit voltage (VOC) within 90–430 VDC (400 VDC recommended), PV current at or below 27 A, and continuous AC load within 6000 W.",
+        "columns": [
+          "Panels",
+          "Wiring",
+          "Typical Load (English)",
+          "لوڈ (اردو)"
+        ],
+        "rows": [
+          [
+            "2 Panels",
+            "2 (Series)",
+            "2 fans + 4 energy saver bulbs",
+            "2 پنکھے + 4 انرجی سیور بلب"
+          ],
+          [
+            "3 Panels",
+            "3 (Series)",
+            "1 fridge + 2 fans + 4 energy saver bulbs",
+            "1 فریج + 2 پنکھے + 4 انرجی سیور بلب"
+          ],
+          [
+            "4 Panels",
+            "4 (Series)",
+            "1 fridge + 2 fans + 4 energy saver bulbs + 1/2 HP motor",
+            "1 فریج + 2 پنکھے + 4 انرجی سیور بلب + 1/2 ہارس پاور موٹر"
+          ],
+          [
+            "5 Panels",
+            "5 (Series)",
+            "1 Toka machine + 2 fans + 4 energy saver bulbs",
+            "1 ٹوکا مشین + 2 پنکھے + 4 انرجی سیور بلب"
+          ],
+          [
+            "6 Panels",
+            "6 (Series)",
+            "1-ton inverter AC + 2 fans + 4 energy saver bulbs",
+            "1 ٹن انورٹر اے سی + 2 پنکھے + 4 انرجی سیور بلب"
+          ],
+          [
+            "7 Panels",
+            "7 (Series)",
+            "1-ton inverter AC + 4 fans + 5 energy saver bulbs",
+            "1 ٹن انورٹر اے سی + 4 پنکھے + 5 انرجی سیور بلب"
+          ],
+          [
+            "8 Panels",
+            "8 (Series)",
+            "1.5-ton inverter AC + 1 fridge + 4 fans + 4 energy saver bulbs",
+            "1.5 ٹن انورٹر اے سی + 1 فریج + 4 پنکھے + 4 انرجی سیور بلب"
+          ],
+          [
+            "10 Panels",
+            "5 + 5 (Parallel)",
+            "2-ton inverter AC + 1 fridge + 6 fans + 6 energy saver bulbs",
+            "2 ٹن انورٹر اے سی + 1 فریج + 6 پنکھے + 6 انرجی سیور بلب"
+          ],
+          [
+            "12 Panels",
+            "6 + 6 (Parallel)",
+            "1.5-ton inverter AC + 1 fridge + 1/2 HP motor + 4 fans + 4 energy saver bulbs",
+            "1.5 ٹن انورٹر اے سی + 1 فریج + 1/2 ہارس پاور موٹر + 4 پنکھے + 4 انرجی سیور بلب"
+          ],
+          [
+            "14 Panels",
+            "7 + 7 (Parallel)",
+            "1.5-ton inverter AC + 1 fridge + 1 HP motor + 5 fans + 10 energy saver bulbs",
+            "1.5 ٹن انورٹر اے سی + 1 فریج + 1 ہارس پاور موٹر + 5 پنکھے + 10 انرجی سیور بلب"
+          ],
+          [
+            "16 Panels",
+            "8 + 8 (Parallel)",
+            "1.5-ton inverter AC + 2 fridges + 1 HP motor + 6 fans + 10 energy saver bulbs",
+            "1.5 ٹن انورٹر اے سی + 2 فریج + 1 ہارس پاور موٹر + 6 پنکھے + 10 انرجی سیور بلب"
+          ]
+        ],
+        "note": "Shared Flux Series chart (STK-PV9000 6KW & STK-PV14000 10KW). Always check panel VOC (especially in cold winter mornings) so total series VOC never exceeds 430 VDC."
+      },
+      {
+        "title": "Operating Modes & LED Status Indicators",
+        "open": true,
+        "columns": [
+          "Mode",
+          "How It Works"
+        ],
+        "rows": [
+          [
+            "Inverter Mode",
+            "Provides AC output power from solar (PV) energy only."
+          ],
+          [
+            "Grid Sharing Mode",
+            "When solar energy alone is not sufficient, blends solar (PV) and utility grid (WAPDA) in real time."
+          ],
+          [
+            "Line Mode",
+            "When solar energy is not available, supplies output power from the utility grid."
+          ],
+          [
+            "Bypass Mode",
+            "If solar energy is unavailable for more than 5 minutes, shifts automatically to utility bypass mode."
+          ]
+        ],
+        "items": [
+          "Green LED (Solar): Solid green when solar power is available.",
+          "Green LED (Output): Blinking green when the inverter is running.",
+          "Red LED (Warning / Alarm): Lights up on warning or fault condition.",
+          "Backlit LCD cycles live PV (V, A, kW, %), Grid (V, kW, %), and Output (V, A, kVA, kW, %) readings."
+        ]
+      },
+      {
+        "title": "User Settings Menu (Codes 00 – 08)",
+        "intro": "Press and hold the ENTER button for 3–4 seconds to open the settings menu. Use UP / DOWN to choose a parameter and ENTER to confirm.",
+        "columns": [
+          "Code",
+          "Setting",
+          "Range / Options"
+        ],
+        "rows": [
+          [
+            "00",
+            "AC Output Voltage",
+            "220V – 240V"
+          ],
+          [
+            "01",
+            "High PV Voltage Warning",
+            "400V – 440V"
+          ],
+          [
+            "02",
+            "Over Load Ampere",
+            "PV9000: 10A – 30A"
+          ],
+          [
+            "03",
+            "Buzzer Alarm Enable / Disable",
+            "00 = Disabled · 01 = Enabled"
+          ],
+          [
+            "04",
+            "Soft Start Speed",
+            "1 – 10 (1 = Slowest · 10 = Fastest)"
+          ],
+          [
+            "05",
+            "Low AC Voltage Warning",
+            "120V – 240V"
+          ],
+          [
+            "06",
+            "Low AC Voltage Warning On / Off",
+            "00 = Disabled · 01 = Enabled"
+          ],
+          [
+            "07",
+            "AC Out 2 (L2) Off Voltage",
+            "150V – 250V"
+          ],
+          [
+            "08",
+            "Save Setting",
+            "00 = Default Factory Setting · 01 = User Setting"
+          ]
+        ]
+      },
+      {
+        "title": "Warning & Fault Indicator Codes (00 – 08)",
+        "columns": [
+          "Code",
+          "Event",
+          "Inverter Behaviour"
+        ],
+        "rows": [
+          [
+            "00",
+            "Short Circuit",
+            "After 3 tries, inverter shuts down; manual restart required."
+          ],
+          [
+            "01",
+            "Inverter Over Heat",
+            "Shifts to bypass mode; restarts automatically once temperature normalizes."
+          ],
+          [
+            "02",
+            "Over Load",
+            "After 3 tries, inverter shuts down; manual restart required."
+          ],
+          [
+            "03",
+            "High Bus Voltage",
+            "Inverter stops; restarts automatically when voltage returns within range."
+          ],
+          [
+            "04",
+            "High PV1 Voltage",
+            "Inverter stops; restarts automatically when PV voltage returns within range."
+          ],
+          [
+            "05",
+            "High PV2 Voltage",
+            "Inverter stops; restarts automatically when PV voltage returns within range (dual-MPPT models)."
+          ],
+          [
+            "06",
+            "High PV1 Current",
+            "After 3 tries, inverter shuts down; manual restart required."
+          ],
+          [
+            "07",
+            "High PV2 Current",
+            "After 3 tries, inverter shuts down; manual restart required (dual-MPPT models)."
+          ],
+          [
+            "08",
+            "Low AC Output Voltage",
+            "After 3 tries, inverter shuts down; manual restart required."
+          ]
+        ]
+      },
+      {
+        "title": "Installation, Safety & Anti-Dust Kit Maintenance",
+        "items": [
+          "Mount vertically on a sturdy wall at eye level in a shaded, airy indoor location away from direct sunlight and flammable materials.",
+          "Install a separate DC circuit breaker between solar panels and the inverter, and use a PV junction box with surge protection (SPD) for lightning safety.",
+          "Recommended output AC breakers for PV9000: 10A for Smart Load (L1) and 16A for Heavy Load (L2), paired with voltage protectors as shown in the wiring diagram.",
+          "Double-check PV polarity (+ to +, − to −) and tighten all terminal screws firmly before powering on — reverse polarity or loose wires can damage the unit.",
+          "Do not connect PV panels with current leakage, and never remove the cover while the unit is running.",
+          "Anti-Dust Kit (clean once every month): loosen the top screw counterclockwise, lift out the dustproof case and air filter foam, clean dust off both, and reassemble."
+        ]
+      }
+    ],
     "images": [
       "images/products/simtek-flux-pv9000-1.webp",
       "images/products/simtek-flux-pv9000-2.webp",

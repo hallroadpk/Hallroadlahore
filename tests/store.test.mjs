@@ -66,7 +66,24 @@ const d = w.document;
 const cards = d.querySelectorAll('#productGrid .product-card');
 ok(`Catalog renders ${CATALOG.length} product card(s)`, cards.length === CATALOG.length, cards.length + ' cards');
 ok('No runtime errors on load', errs.length === 0, errs.join(' | ') || 'clean');
-ok('Product cards are real <button>s', cards.length > 0 && cards[0].tagName === 'BUTTON');
+ok('Product cards are real <a> links to dedicated product pages',
+   cards.length === CATALOG.length &&
+   [...cards].every(a => a.tagName === 'A' && /^\/products\/[a-z0-9-]+\.html$/.test(a.getAttribute('href') || '') &&
+     fs.existsSync(path.join(ROOT, (a.getAttribute('href') || '').slice(1)))),
+   cards[0] ? `${cards[0].tagName} -> ${cards[0].getAttribute('href')}` : 'none');
+
+{
+  const waBtn = cards[0].querySelector('.wa-quick');
+  let openedUrl = null;
+  const origOpen = w.open;
+  w.open = (u) => { openedUrl = u; return {}; };
+  const ev = new w.MouseEvent('click', { bubbles: true, cancelable: true });
+  waBtn.dispatchEvent(ev);
+  w.open = origOpen;
+  ok('WhatsApp quick-order on product cards prevents link navigation and opens wa.me',
+     ev.defaultPrevented && /^https:\/\/wa\.me\//.test(openedUrl || ''),
+     `prevented=${ev.defaultPrevented}`);
+}
 
 {
   const steel = CATALOG.find(x => /drain clip/i.test(x.title.en) && /stainless/i.test(x.title.en));
@@ -261,7 +278,7 @@ ok('Escape closes modal', !d.getElementById('pdpModal').classList.contains('open
 }
 ok('FAQ section on homepage (>=6 questions)', d.querySelectorAll('#faq details').length >= 6,
    d.querySelectorAll('#faq details').length + ' questions');
-ok('Cart shipping shows the flat nationwide fee (Rs. 449)', d.getElementById('cartShippingDisplay').textContent.indexOf('Rs. 449') !== -1,
+ok('Cart shipping shows the flat nationwide fee (Rs. 849)', d.getElementById('cartShippingDisplay').textContent.indexOf('Rs. 849') !== -1,
    d.getElementById('cartShippingDisplay').textContent);
 
 {
@@ -269,13 +286,51 @@ ok('Cart shipping shows the flat nationwide fee (Rs. 449)', d.getElementById('ca
   const rw = rf.w, rd = rw.document;
   rw.eval(`HRL.setCart([{id:${FIRST.id},variant:0,qty:1}]); HRL.saveCart(); HRL.updateCartUI(); HRL.openCheckoutModal();`);
   const regOpts = [...rd.querySelectorAll('#custRegion option')];
-  ok('Checkout has one flat nationwide delivery option at Rs. 449',
-     regOpts.length === 1 && regOpts[0].textContent.indexOf('Rs. 449') !== -1,
+  ok('Checkout has one flat nationwide delivery option at Rs. 849',
+     regOpts.length === 1 && regOpts[0].textContent.indexOf('Rs. 849') !== -1,
      regOpts.map(o => o.textContent).join(' | '));
   const sumText = rd.getElementById('orderSummary').textContent;
-  ok('Order summary adds Rs. 449 delivery to every order',
-     sumText.indexOf('Rs. 449') !== -1 && sumText.indexOf(money(FIRST.price + 449)) !== -1,
-     sumText.replace(/\\s+/g, ' ').slice(0, 160));
+  ok('Order summary adds Rs. 849 delivery and shows Rs. 500 partial COD advance (<10k)',
+     sumText.indexOf('Rs. 849') !== -1 &&
+     sumText.indexOf(money(FIRST.price + 849)) !== -1 &&
+     sumText.indexOf('Rs. 500') !== -1,
+     sumText.replace(/\s+/g, ' ').slice(0, 180));
+
+  /* Tiered COD partial advance & mandatory 100% advance checks */
+  const t1 = rw.HRL.computeOrderFinancials(4499, 849, 'cod_advance', [{ id: 1, qty: 1 }]);
+  const t2 = rw.HRL.computeOrderFinancials(11550, 849, 'cod_advance', [{ id: 6, qty: 1 }]);
+  const t3 = rw.HRL.computeOrderFinancials(32600, 849, 'cod_advance', [{ id: 32, qty: 1 }]);
+  const t4 = rw.HRL.computeOrderFinancials(52000, 849, 'cod_advance', [{ id: 6, qty: 5 }]);
+  const tInv = rw.HRL.computeOrderFinancials(36000, 849, 'cod_advance', [{ id: 36, qty: 1 }]);
+  const tMppt = rw.HRL.computeOrderFinancials(8000, 849, 'cod_advance', [{ id: 2, qty: 1 }]);
+  const tEco = rw.HRL.computeOrderFinancials(41000, 849, 'cod_advance', [{ id: 18, qty: 1 }]);
+  const tClips = rw.HRL.computeOrderFinancials(99, 849, 'cod_advance', [{ id: 16, qty: 1 }]);
+  const tDisc = rw.HRL.computeOrderFinancials(36000, 849, 'full_advance', [{ id: 36, qty: 1 }]);
+  ok('COD advance tiers: <10k=500, 10k-20k=1000, 20k-50k=3000, >=50k=full (no 30k-50k gap)',
+     t1.advanceDue === 500 && t1.codBalance === 4848 &&
+     t2.advanceDue === 1000 && t2.codBalance === 11399 &&
+     t3.advanceDue === 3000 && t3.codBalance === 30449 &&
+     t4.advanceDue === 52849 && t4.codBalance === 0 &&
+     tClips.advanceDue === 500 && tClips.requiresFullAdvance === false,
+     `500/${t1.advanceDue} 1000/${t2.advanceDue} 3000/${t3.advanceDue} full/${t4.advanceDue}`);
+  ok('100% full advance mandatory on Inverters, MPPTs & EcoFlow power stations (+ cargo flag)',
+     tInv.requiresFullAdvance && tInv.advanceDue === 36849 && tInv.hasHeavyCargo &&
+     tMppt.requiresFullAdvance && tMppt.advanceDue === 8849 &&
+     tEco.requiresFullAdvance && tEco.advanceDue === 41849 && tEco.hasHeavyCargo);
+  ok('Full Advance Transfer applies 4% OFF subtotal accurately',
+     tDisc.discountPct === 4 && tDisc.discountAmount === 1440 &&
+     tDisc.grandTotal === 36000 - 1440 + 849 && tDisc.advanceDue === tDisc.grandTotal && tDisc.codBalance === 0,
+     `disc=-${tDisc.discountAmount} total=${tDisc.grandTotal}`);
+
+  /* Interactive payment card toggle updates checkout to 4% OFF */
+  const fullCardBtn = rd.querySelector('.pay-card[data-pay-id="full_advance"] .pay-card-head');
+  if (fullCardBtn) fullCardBtn.click();
+  const discSum = rd.getElementById('orderSummary').textContent;
+  const expectedDisc = Math.round(FIRST.price * 0.04);
+  ok('Selecting Full Advance card updates Order Summary with 4% OFF discount',
+     rd.getElementById('paymentMethod').value === 'full_advance' &&
+     discSum.includes('4% OFF') && discSum.includes(money(expectedDisc)),
+     `discount=${money(expectedDisc)}`);
 }
 ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#productGrid .product-card .wa-quick').length === CATALOG.length);
 
@@ -294,6 +349,15 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   const dec4 = url4 ? decodeURIComponent(url4) : '';
   ok('Order notes reach the WhatsApp message', dec4.indexOf('*Notes:* Please call before delivery') !== -1,
      dec4.split('\n').filter(l => l.indexOf('Notes') !== -1).join(''));
+  ok('WhatsApp order message includes advance & COD balance lines',
+     dec4.indexOf('*Advance Required Now:*') !== -1 && dec4.indexOf('*Balance on Delivery (COD):*') !== -1);
+  const cfmText = d4.getElementById('confirmBody').textContent;
+  ok('Order confirmation shows Zaroori Payment Alert, 0313-8085023 & Fraud Warning (0339 6202062)',
+     cfmText.includes('ZAROORI PAYMENT ALERT') &&
+     cfmText.includes('0313-8085023') &&
+     cfmText.includes('Payment Fraud Warning') &&
+     cfmText.includes('0339 6202062') &&
+     !cfmText.includes('Alladin'));
 }
 {
   const pr2 = boot(read(`products/${FIRST.slug}.html`));
@@ -514,9 +578,39 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      !ecoCollection.querySelector('#productGrid'));
   const pg = new JSDOM(read(`products/${FIRST.slug}.html`)).window.document;
   ok('Product page shows delivery/warranty proof under the price',
-     !!pg.querySelector('.pdp-trust-strip') && pg.querySelector('.pdp-trust-strip').textContent.includes('Rs. 449'));
+     !!pg.querySelector('.pdp-trust-strip') && pg.querySelector('.pdp-trust-strip').textContent.includes('Rs. 849'));
   ok('Product page has a sticky mobile buy bar',
      !!pg.querySelector('.pdp-mobile-cta [data-action="add-from-page"]'));
+
+  /* Both desktop and sticky mobile WhatsApp buy-now triggers open checkout on dedicated PDPs */
+  const pdBuy = boot(read(`products/${FIRST.slug}.html`));
+  const buyBtns = [...pdBuy.w.document.querySelectorAll('[data-action="buy-now"]')];
+  let allBuyBtnsOpenCheckout = buyBtns.length >= 2;
+  for (const btn of buyBtns) {
+    pdBuy.w.document.getElementById('checkoutModal').classList.remove('open');
+    btn.dispatchEvent(new pdBuy.w.MouseEvent('click', { bubbles: true, cancelable: true }));
+    if (!pdBuy.w.document.getElementById('checkoutModal').classList.contains('open')) {
+      allBuyBtnsOpenCheckout = false;
+    }
+  }
+  ok('Both desktop and mobile sticky buy-now buttons open checkout on product pages',
+     allBuyBtnsOpenCheckout && pdBuy.errs.length === 0,
+     `${buyBtns.length} triggers`);
+
+  /* PV9000 official user manual PDF and structured manual guides */
+  const pv9000 = CATALOG.find(p => p.sku === 'HRL-INV-036');
+  const pvDoc = pv9000 ? new JSDOM(read(`products/${pv9000.slug}.html`)).window.document : null;
+  const manualHref = pvDoc?.querySelector('.pdp-manual-btn')?.getAttribute('href') || '';
+  ok('Simtek PV9000 page links to an existing official PDF manual and renders 5 guide sections',
+     !!pv9000 && manualHref === '/docs/simtek-flux-series-user-manual.pdf' &&
+     fs.existsSync(path.join(ROOT, 'docs/simtek-flux-series-user-manual.pdf')) &&
+     pvDoc.querySelectorAll('.pdp-guide').length === 5 &&
+     !!pvDoc.querySelector('.pdp-datasheet-pill') &&
+     !!pvDoc.querySelector('[data-action="share-product"]') &&
+     pvDoc.querySelector('.pdp-save')?.textContent.includes('Save Rs. 6,500') &&
+     pvDoc.querySelector('.pdp-trust-strip')?.textContent.includes('Full Advance Required') &&
+     pvDoc.querySelector('.pdp-trust-strip')?.textContent.includes('Cargo Service'),
+     `href=${manualHref} guides=${pvDoc ? pvDoc.querySelectorAll('.pdp-guide').length : 0}`);
 
   /* JSON-LD, canonical URLs, and consistent footer across static/blog/tool/product pages */
   const pagesToCheck = [
@@ -596,7 +690,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
       tw.localStorage.setItem('hallroad_orders', JSON.stringify([{
         id: 'HRL-261001-9999', at: oldDate,
         items: [{ title: '<img src=x onerror=alert(1)> Solar Inverter', qty: 1 }],
-        total: 10000, shippingFee: 449, grandTotal: 10449
+        total: 10000, shippingFee: 849, grandTotal: 10849
       }]));
     }
   });
@@ -624,12 +718,17 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     method: 'POST', body: JSON.stringify({ id: 'HRL-261110-1111', total: 5000 })
   }), mockEnv);
   const rOrders = await workerMod.default.fetch(new Request('https://w.example/orders', {
-    method: 'POST', body: JSON.stringify({ id: 'HRL-261110-2222', total: 6000 })
+    method: 'POST', body: JSON.stringify({ id: 'HRL-261110-2222', total: 6000, shippingFee: 849, grandTotal: 6849, advanceDue: 500, codBalance: 6349, discountPct: 0, discountAmount: 0 })
   }), mockEnv);
   const rList = await workerMod.default.fetch(new Request('https://w.example/?list=1&secret=sec123', { method: 'GET' }), mockEnv);
   const listed = await rList.json();
+  const rWhOk = await workerMod.default.fetch(new Request('https://w.example/whatsapp-webhook?hub.mode=subscribe&hub.verify_token=tok99&hub.challenge=12345'), { ...mockEnv, WA_VERIFY_TOKEN: 'tok99' });
+  const rWhBad = await workerMod.default.fetch(new Request('https://w.example/whatsapp-webhook?hub.mode=subscribe&hub.verify_token=wrong&hub.challenge=12345'), { ...mockEnv, WA_VERIFY_TOKEN: 'tok99' });
   ok('order-log-worker.js accepts both POST / and POST /orders and lists orders via ?list=1',
-     rRoot.status === 201 && rOrders.status === 201 && Array.isArray(listed) && listed.length === 2);
+     rRoot.status === 201 && rOrders.status === 201 && Array.isArray(listed) && listed.length === 2 &&
+     listed.some(x => x.id === 'HRL-261110-2222' && x.advanceDue === 500 && x.codBalance === 6349));
+  ok('order-log-worker.js verifies Meta WhatsApp webhook challenge token',
+     rWhOk.status === 200 && (await rWhOk.text()) === '12345' && rWhBad.status === 403);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');

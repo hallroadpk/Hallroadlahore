@@ -26,6 +26,8 @@ window.SITE_CONFIG = {
   contact: {
     whatsapp: "923396202062",
     phoneDisplay: "0339 6202062",
+    /* Only official numbers shown inside the Payment Fraud Warning box */
+    officialPhones: ["0339 6202062"],
     email: "gpower.pk1@gmail.com",
     tiktok: "https://www.tiktok.com/@gpower.pk",
     hours: {
@@ -37,22 +39,53 @@ window.SITE_CONFIG = {
   /* ---------- PAYMENTS ---------- */
   payment: {
     methods: [
-      { id: "cod",        en: "Cash on Delivery (COD)",            ur: "کیش آن ڈیلیوری" },
-      { id: "advance",    en: "JazzCash / EasyPaisa Advance",      ur: "جاز کیش / ایزی پیسا ایڈوانس" }
+      { id: "cod_advance",  en: "Cash on Delivery (COD) with Advance Partial Payment", ur: "کیش آن ڈیلیوری (جزوی ایڈوانس کے ساتھ)" },
+      { id: "full_advance", en: "Full Bank / Wallet Advance Transfer (4% OFF)",        ur: "مکمل بینک / والٹ ایڈوانس ٹرانسفر (%4 ڈسکاؤنٹ)" }
     ],
-    advanceAccount: { label: "JazzCash / EasyPaisa", number: "03138085023", title: "G Power & Electronics (Hall Road Lahore)" },
-    advanceRule: { en: "Send 30% advance to confirm the order; the rest is paid on delivery.",
-                   ur: "آرڈر کنفرم کرنے کے لیے 30% ایڈوانس بھیجیں، باقی ڈیلیوری پر۔" }
+    bankTransferDiscountPct: 4,
+    fullAdvanceThreshold: 50000,
+    codTiers: [
+      { maxExclusive: 10000, advance: 500,    en: "Orders below Rs. 10,000",          ur: "10,000 روپے سے کم آرڈرز" },
+      { maxExclusive: 20000, advance: 1000,   en: "Orders Rs. 10,000 – Rs. 19,999",   ur: "10,000 تا 19,999 روپے آرڈرز" },
+      { maxExclusive: 50000, advance: 3000,   en: "Orders Rs. 20,000 – Rs. 49,999",   ur: "20,000 تا 49,999 روپے آرڈرز" },
+      { maxExclusive: null,  advance: "full", en: "Orders Rs. 50,000 & above",        ur: "50,000 روپے اور زائد آرڈرز" }
+    ],
+    fullAdvanceNote: {
+      en: "100% full advance payment is required for MPPT Controllers, Inverters, EcoFlow Power Stations / Batteries, and orders Rs. 50,000 or above.",
+      ur: "MPPT کنٹرولرز، انورٹرز، EcoFlow پاور اسٹیشنز/بیٹریز اور 50,000 روپے یا زائد کے آرڈرز پر 100% مکمل ایڈوانس ادائیگی لازمی ہے۔"
+    },
+    advanceAccount: {
+      label: "JazzCash / EasyPaisa",
+      number: "0313-8085023",
+      title: "G Power & Electronics (Hall Road Lahore)"
+    },
+    /* Optional bank account slot — paste your real Bank Name, Account Number & IBAN
+       and switch enabled to true to display it automatically in checkout & confirmation. */
+    bankAccount: {
+      enabled: false,
+      bankName: "",
+      accountTitle: "G Power & Electronics",
+      accountNumber: "",
+      iban: ""
+    },
+    advanceRule: {
+      en: "Confirm product availability on WhatsApp first, then share your payment slip with Order ID.",
+      ur: "ادائیگی سے پہلے واٹس ایپ پر اسٹاک کی دستیابی کنفرم کریں اور آرڈر آئی ڈی کے ساتھ سلپ شیئر کریں۔"
+    }
   },
 
   /* ---------- SHIPPING ---------- */
   shipping: {
     freeShipping: false,
     rates: [
-      { id: "pakistan", en: "All Pakistan", ur: "پورے پاکستان", fee: 449 }
+      { id: "pakistan", en: "All Pakistan", ur: "پورے پاکستان", fee: 849 }
     ],
     processing: { en: "Dispatched within 24 hours (Mon-Sat)", ur: "24 گھنٹوں میں ڈسپیچ" },
-    delivery:   { en: "2-5 working days nationwide",          ur: "2-5 کاروباری دن" }
+    delivery:   { en: "3-5 working days nationwide",          ur: "3-5 کاروباری دن" },
+    cargoNote:  {
+      en: "Heavyweight parcels (large inverters & EcoFlow power stations/batteries) may be dispatched via Cargo Service; customer pays cargo charges on delivery.",
+      ur: "بھاری پارسل (بڑے انورٹرز اور EcoFlow پاور اسٹیشنز/بیٹریز) کارگو سروس کے ذریعے بھیجے جاتے ہیں؛ کارگو چارجز ڈیلیوری پر کسٹمر ادا کرے گا۔"
+    }
   },
 
   /* ---------- POLICIES ---------- */
@@ -94,21 +127,21 @@ window.SITE_CONFIG = {
       ur: "ہال روڈ ہول سیل سیل - انورٹرز، ایم پی پی ٹی کنٹرولرز اور بیٹری چارجرز پر %35 تک بچت"
     },
     ticker: {
-      en: ["G Power & Electronics — Shop No. 1, Sarwar Centre, Hall Road Lahore", "24-Hour order processing", "2-5 working days delivery", "Mon-Sat 9:00am to 5:00pm", "Cash on Delivery available", "WhatsApp support"],
-      ur: ["جی پاور اینڈ الیکٹرانکس — شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور", "24 گھنٹے میں آرڈر پروسیسنگ", "2-5 کاروباری دن ڈیلیوری", "پیر تا ہفتہ صبح 9 سے شام 5", "کیش آن ڈیلیوری دستیاب", "واٹس ایپ سپورٹ"]
+      en: ["G Power & Electronics — Shop No. 1, Sarwar Centre, Hall Road Lahore", "Exclusive 4% OFF on Full Bank / Wallet Advance Transfer", "24-Hour dispatch · 3-5 working days delivery (Rs. 849)", "Mon-Sat 9:00am to 5:00pm", "COD with partial advance · 100% advance on Inverters & MPPT", "Official WhatsApp: 0339 6202062"],
+      ur: ["جی پاور اینڈ الیکٹرانکس — شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور", "مکمل بینک / والٹ ایڈوانس پر %4 خصوصی ڈسکاؤنٹ", "24 گھنٹے میں ڈسپیچ · 3-5 کاروباری دن ڈیلیوری (Rs. 849)", "پیر تا ہفتہ صبح 9 سے شام 5", "جزوی ایڈوانس کے ساتھ COD · انورٹرز اور MPPT پر مکمل ایڈوانس", "آفیشل واٹس ایپ: 0339 6202062"]
     },
     trust: {
       en: [
-        { icon: "truck",   title: "Nationwide COD",      desc: "Pay cash on delivery anywhere in Pakistan." },
+        { icon: "truck",   title: "Rs. 849 Nationwide",  desc: "Courier delivery across Pakistan + Cargo for heavy units." },
         { icon: "shield",  title: "Real Hall Road Shop", desc: "G Power & Electronics, Shop No. 1, Sarwar Centre." },
-        { icon: "bolt",    title: "24h Bench-Tested",    desc: "Every unit tested before dispatch within 24 hours." },
-        { icon: "chat",    title: "WhatsApp Support",    desc: "Direct help & free solar sizing from our engineers." }
+        { icon: "bolt",    title: "4% OFF Full Advance", desc: "Save 4% when paying 100% via bank or wallet transfer." },
+        { icon: "chat",    title: "WhatsApp Support",    desc: "Verify stock & payment accounts on 0339 6202062." }
       ],
       ur: [
-        { icon: "truck",  title: "ملک بھر میں COD",     desc: "پاکستان میں کہیں بھی ڈیلیوری پر ادائیگی۔" },
-        { icon: "shield", title: "اصلی ہال روڈ شاپ",     desc: "جی پاور اینڈ الیکٹرانکس، شاپ نمبر 1، سرور سینٹر۔" },
-        { icon: "bolt",   title: "24 گھنٹے میں ڈسپیچ",  desc: "ہر یونٹ چیک کر کے 24 گھنٹوں میں روانہ۔" },
-        { icon: "chat",   title: "واٹس ایپ سپورٹ",      desc: "ہال روڈ ٹیم سے براہ راست مشورہ اور رابطہ۔" }
+        { icon: "truck",  title: "ملک بھر میں ڈیلیوری",  desc: "Rs. 849 کوریئر + بھاری آلات کے لیے کارگو سروس۔" },
+        { icon: "shield", title: "اصلی ہال روڈ شاپ",      desc: "جی پاور اینڈ الیکٹرانکس، شاپ نمبر 1، سرور سینٹر۔" },
+        { icon: "bolt",   title: "ایڈوانس پر %4 بچت",    desc: "مکمل بینک / والٹ ایڈوانس ادائیگی پر %4 ڈسکاؤنٹ۔" },
+        { icon: "chat",   title: "واٹس ایپ سپورٹ",       desc: "اسٹاک اور اکاؤنٹ کی تصدیق صرف 0339 6202062 پر کریں۔" }
       ]
     }
   },

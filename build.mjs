@@ -82,6 +82,13 @@ for (const p of products) {
   if (p.variantLabel !== undefined && !(p.variantLabel && typeof p.variantLabel.en === 'string' && p.variantLabel.en.trim())) {
     errors.push(`${p.slug}: "variantLabel" needs an "en" text, e.g. { "en": "Pack", "ur": "..." }`);
   }
+  if (p.manual !== undefined) {
+    if (!p.manual || typeof p.manual.url !== 'string' || !p.manual.url.trim()) {
+      errors.push(`${p.slug}: "manual" needs a non-empty "url"`);
+    } else if (!/^https?:/i.test(p.manual.url) && !fs.existsSync(path.join(ROOT, p.manual.url))) {
+      errors.push(`${p.slug}: manual file not found: ${p.manual.url}`);
+    }
+  }
   if (p.oldPrice && p.oldPrice <= p.price) warnings.push(`${p.slug}: oldPrice ${p.oldPrice} is not above price ${p.price}`);
   const maxDisc = Math.max(...p.variants.map(v => discount(p, v)));
   const minDisc = Math.min(...p.variants.map(v => discount(p, v)));
@@ -227,7 +234,25 @@ function brandMark(product) {
 }
 /* Keep generated product markup in sync with the single source of truth in site.config.js. */
 const siteConfigText = fs.readFileSync(path.join(ROOT, 'site.config.js'), 'utf8');
-const shippingFee = Number((siteConfigText.match(/shipping:[\s\S]*?fee:\s*(\d+)/) || [])[1] || 449);
+const shippingFee = Number((siteConfigText.match(/shipping:[\s\S]*?fee:\s*(\d+)/) || [])[1] || 849);
+const fullAdvanceThreshold = Number((siteConfigText.match(/fullAdvanceThreshold:\s*(\d+)/) || [])[1] || 50000);
+const bankDiscountPct = Number((siteConfigText.match(/bankTransferDiscountPct:\s*(\d+)/) || [])[1] || 4);
+
+function isFullAdvanceProduct(p) {
+  if (p.fullAdvance === true) return true;
+  if (p.fullAdvance === false) return false;
+  if (p.category === 'Inverters') return true;
+  if (p.category === 'Solar' && !/drain clip/i.test(p.title.en)) return true;
+  if (p.category === 'EcoFlow' && !/rapid\b.*power bank|gan charger/i.test(p.title.en)) return true;
+  return (p.price || 0) >= fullAdvanceThreshold;
+}
+function isHeavyCargoProduct(p) {
+  if (p.heavyCargo === true) return true;
+  if (p.heavyCargo === false) return false;
+  if (p.category === 'EcoFlow' && !/rapid\b.*power bank|gan charger/i.test(p.title.en)) return true;
+  if (p.category === 'Inverters' && /(pv9000|6kw|6000w|3\.2kw)/i.test(p.title.en + ' ' + p.slug)) return true;
+  return false;
+}
 const toAbsUrl = (x) => /^https?:/i.test(x) ? x : SITE + '/' + String(x).replace(/^\/+/, '');
 
 function escapeXml(s) {
@@ -451,23 +476,18 @@ ${siteHeader('shop')}
     <div class="pdp-page-info">
       <p class="pdp-brand">${escapeHtml(p.brand)} &middot; SKU ${escapeHtml(p.sku)}</p>
       <h1 class="pdp-title">${escapeHtml(p.title.en)}</h1>
+      ${p.manual ? `<div class="pdp-top-actions"><a class="pdp-datasheet-pill" href="${toSrc(p.manual.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> View User Manual / Datasheet (PDF)</a></div>` : ''}
       <p class="pdp-summary">${escapeHtml(p.summary.en)}</p>
 
       <div class="pdp-price-row">
         <span class="pdp-price-current" id="pdpPriceCurrent">Rs. ${p.price.toLocaleString('en-PK')}</span>
         ${p.oldPrice ? `<span class="pdp-price-old">Rs. ${p.oldPrice.toLocaleString('en-PK')}</span>` : ''}
-        ${baseDiscount(p) > 0 ? `<span class="pdp-save">Save ${baseDiscount(p)}%</span>` : ''}
+        ${p.oldPrice && p.oldPrice > p.price ? `<span class="pdp-save">Save Rs. ${(p.oldPrice - p.price).toLocaleString('en-PK')} (${baseDiscount(p)}%)</span>` : ''}
       </div>
 
       <div class="stock-line" data-stock="${p.stock}">
         ${p.stock > 0 ? `<span class="stock-dot in"></span> In stock - ${p.stock} available, dispatched within 24 hours`
                       : `<span class="stock-dot out"></span> Out of stock - message us on WhatsApp for availability`}
-      </div>
-
-      <div class="pdp-trust-strip">
-        <span>Rs. ${shippingFee.toLocaleString('en-PK')} delivery anywhere in Pakistan</span>
-        <span>24h dispatch</span>
-        <span>7-day replacement</span>
       </div>
 
       <div class="pdp-buybox">
@@ -487,17 +507,53 @@ ${siteHeader('shop')}
 
         <div class="pdp-qty-row">
           <span class="pdp-section-label" id="qtyLabel">Quantity</span>
-          <div class="qty-stepper" role="group" aria-labelledby="qtyLabel">
-            <button type="button" class="qty-btn" data-action="qty-dec" aria-label="Decrease quantity">&minus;</button>
-            <span class="qty-display" id="qtyDisplay" aria-live="polite">1</span>
-            <button type="button" class="qty-btn" data-action="qty-inc" aria-label="Increase quantity">+</button>
+          <div class="pdp-qty-controls">
+            <div class="qty-stepper" role="group" aria-labelledby="qtyLabel">
+              <button type="button" class="qty-btn" data-action="qty-dec" aria-label="Decrease quantity">&minus;</button>
+              <span class="qty-display" id="qtyDisplay" aria-live="polite">1</span>
+              <button type="button" class="qty-btn" data-action="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="pdp-share-btn" data-action="share-product" aria-label="Share product link" title="Share product link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>Share</span>
+            </button>
           </div>
         </div>
 
         ${p.stock > 0 ? `<button type="button" class="checkout-btn add-to-cart-btn" data-action="add-from-page">Add to Cart</button>` : ''}
         <a class="whatsapp-order-link${p.stock > 0 ? '' : ' primary'}" href="#" data-action="${p.stock > 0 ? 'buy-now' : 'ask-whatsapp'}" data-product-id="${p.id}" rel="nofollow">${p.stock > 0 ? 'Order directly on WhatsApp' : 'Ask on WhatsApp for availability'}</a>
-        <p class="buybox-note">Cash on Delivery available nationwide. Pay cash when the parcel reaches you.</p>
+        <p class="buybox-note">${isFullAdvanceProduct(p)
+          ? `100% advance payment required for order confirmation &middot; Save ${bankDiscountPct}% on full advance transfer.`
+          : `COD with partial advance (from Rs. 500) &middot; Save ${bankDiscountPct}% on full advance bank / wallet transfer.`}</p>
       </div>
+
+      <ul class="pdp-trust-strip pdp-policy-list" aria-label="Warranty, delivery and payment terms">
+        <li>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span><strong>Warranty:</strong> ${escapeHtml(p.warranty)}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span><strong>Estimated Shipping:</strong> 24h dispatch (Mon–Sat) &middot; 3–5 working days nationwide</span>
+        </li>
+        ${isFullAdvanceProduct(p) ? `<li class="policy-alert">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span><strong>Full Advance Required:</strong> 100% advance payment is required for MPPTs, Inverters &amp; Power Stations / Batteries.</span>
+        </li>` : `<li>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span><strong>Partial Advance for COD:</strong> Rs. 500 (&lt;10k), Rs. 1,000 (10k–20k), Rs. 3,000 (20k–50k); full advance Rs. 50,000+.</span>
+        </li>`}
+        <li class="policy-discount">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="2"/><circle cx="15" cy="15" r="2"/><line x1="16" y1="8" x2="8" y2="16"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+          <span><strong>Exclusive ${bankDiscountPct}% OFF:</strong> Choose Full Bank / Wallet Advance Transfer at checkout.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>${isHeavyCargoProduct(p)
+            ? `<strong>Rs. ${shippingFee.toLocaleString('en-PK')} standard courier &middot; Cargo Service for heavy parcels</strong><br><small>Heavyweight units may dispatch via Cargo Service (customer pays cargo charges on delivery).</small>`
+            : `<strong>Rs. ${shippingFee.toLocaleString('en-PK')} delivery anywhere in Pakistan</strong> (single fee per order).`}</span>
+        </li>
+      </ul>
 
       <dl class="spec-table">
         ${Object.entries(p.specs || {}).map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(String(v))}</dd></div>`).join('\n        ')}
@@ -509,7 +565,37 @@ ${siteHeader('shop')}
     <h2>Key features</h2>
     <ul class="feature-list">
       ${p.features.en.map(f => `<li>${escapeHtml(f)}</li>`).join('\n      ')}
-    </ul>
+    </ul>${p.manual ? `
+
+    <div class="pdp-manual-card">
+      <div class="pdp-manual-copy">
+        <span class="pdp-manual-icon" aria-hidden="true">PDF</span>
+        <div>
+          <h3>${escapeHtml(p.manual.title || 'User Manual')}</h3>
+          ${p.manual.subtitle ? `<p>${escapeHtml(p.manual.subtitle)}</p>` : ''}
+        </div>
+      </div>
+      <a class="pdp-manual-btn" href="${toSrc(p.manual.url)}" target="_blank" rel="noopener">${escapeHtml(p.manual.label || 'Download Manual (PDF)')}</a>
+    </div>` : ''}${Array.isArray(p.guides) && p.guides.length ? `
+
+    <div class="pdp-guides">
+      <h2>Technical manual &amp; setup guides</h2>
+      ${p.guides.map(g => `<details class="pdp-guide"${g.open ? ' open' : ''}>
+        <summary>${escapeHtml(g.title)}</summary>
+        <div class="pdp-guide-body">
+          ${g.intro ? `<p class="pdp-guide-intro">${escapeHtml(g.intro)}</p>` : ''}${Array.isArray(g.columns) && Array.isArray(g.rows) ? `<div class="pdp-guide-table-wrap"><table class="pdp-guide-table">
+            <thead><tr>${g.columns.map(col => `<th>${escapeHtml(col)}</th>`).join('')}</tr></thead>
+            <tbody>${g.rows.map(row => `<tr>${row.map(cell => {
+              const s = String(cell);
+              const isRtl = /[\u0600-\u06FF]/.test(s);
+              return `<td${isRtl ? ' dir="rtl" lang="ur" class="ur-cell"' : ''}>${escapeHtml(s)}</td>`;
+            }).join('')}</tr>`).join('')}</tbody>
+          </table></div>` : ''}${Array.isArray(g.items) && g.items.length ? `<ul class="pdp-guide-list">
+            ${g.items.map(it => `<li>${escapeHtml(it)}</li>`).join('\n            ')}
+          </ul>` : ''}${g.note ? `<p class="pdp-guide-note">${escapeHtml(g.note)}</p>` : ''}
+        </div>
+      </details>`).join('\n      ')}
+    </div>` : ''}
 
     <div class="detail-cards">
       <div class="detail-card">
@@ -519,13 +605,15 @@ ${siteHeader('shop')}
       </div>
       <div class="detail-card">
         <h3>Delivery</h3>
-        <p>Dispatched within 24 hours (Mon-Sat). 2-5 working days nationwide.</p>
-        <p><a href="/shipping.html">Shipping details</a></p>
+        <p>Rs. ${shippingFee.toLocaleString('en-PK')} nationwide courier (3–5 working days, dispatched in 24 hrs Mon–Sat).${isHeavyCargoProduct(p) ? ' Heavyweight parcels may dispatch via Cargo Service (charges payable on delivery).' : ''}</p>
+        <p><a href="/shipping.html">Shipping &amp; cargo details</a></p>
       </div>
       <div class="detail-card">
         <h3>Payment</h3>
-        <p>Cash on Delivery, or JazzCash / EasyPaisa advance.</p>
-        <p><a href="/terms.html">Terms of sale</a></p>
+        <p>${isFullAdvanceProduct(p)
+          ? `100% advance payment required for MPPTs, Inverters &amp; Power Stations. Save ${bankDiscountPct}% with full advance transfer.`
+          : `COD with partial advance (Rs. 500–3,000 by order total), or ${bankDiscountPct}% OFF on full advance bank / wallet transfer.`}</p>
+        <p><a href="/terms.html">Payment rules &amp; terms</a></p>
       </div>
     </div>
   </section>
@@ -564,7 +652,7 @@ const collectionDefs = [
     slug: 'ecoflow',
     category: 'EcoFlow',
     title: 'EcoFlow Power Stations & RAPID Power Banks',
-    description: 'Shop EcoFlow RIVER and DELTA portable power stations, extra batteries, RAPID magnetic power banks and GaN chargers in Pakistan. Flat Rs. 449 delivery, Cash on Delivery.',
+    description: `Shop EcoFlow RIVER and DELTA portable power stations, extra batteries, RAPID magnetic power banks and GaN chargers in Pakistan. Rs. ${shippingFee} courier or Cargo delivery, ${bankDiscountPct}% OFF full advance.`,
     intro: 'Portable power for Lahore, Karachi and every city in Pakistan. RIVER 2 series for phones and laptops; DELTA series for home backup and heavy appliances; RAPID magnetic power banks for everyday carry.'
   },
   {
