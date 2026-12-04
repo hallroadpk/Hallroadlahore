@@ -50,7 +50,9 @@ Everything the shop needs to know lives in `site.config.js`, and every place you
 
 - `contact.whatsapp` / `phoneDisplay` — where orders and enquiries go
 - `payment.advanceAccount` — the JazzCash/EasyPaisa account (shown only after an order is confirmed, never publicly)
-- `shipping.freeShipping` / `rates` — currently one flat `Rs. 449` delivery fee for all Pakistan (`freeShipping: false`).
+- `shipping.freeShipping` / `rates` — currently flat `Rs. 849` courier delivery for all Pakistan (`freeShipping: false`) plus Cargo Service note on heavyweight parcels.
+- `payment` — tiered COD partial advance (`Rs. 500` / `Rs. 1,000` / `Rs. 3,000` / full `Rs. 50,000+`), mandatory 100% advance on Inverters, MPPT controllers & EcoFlow power stations/batteries, `4%` full-advance bank/wallet transfer discount, JazzCash/EasyPaisa (`0313-8085023`), and optional `bankAccount` slot (`enabled: false` until you paste your Bank Name, Account Number & IBAN).
+- WhatsApp quick-reply templates & Meta Cloud API auto-messaging guide: see [`docs/WHATSAPP-TEMPLATES.md`](docs/WHATSAPP-TEMPLATES.md).
 - `policy.*` — warranty default, return window, who pays return shipping
 - `orderEndpoint` — paste your Cloudflare Worker URL (see below) so orders are also logged server-side
 - `analytics.*` — paste GA4 / Meta / TikTok IDs to switch tracking on (off by default)
