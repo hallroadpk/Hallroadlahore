@@ -39,10 +39,10 @@ window.SITE_CONFIG = {
   /* ---------- PAYMENTS ---------- */
   payment: {
     methods: [
-      { id: "cod_advance",  en: "Cash on Delivery (COD) with Advance Partial Payment", ur: "کیش آن ڈیلیوری (جزوی ایڈوانس کے ساتھ)" },
-      { id: "full_advance", en: "Full Bank / Wallet Advance Transfer (4% OFF)",        ur: "مکمل بینک / والٹ ایڈوانس ٹرانسفر (%4 ڈسکاؤنٹ)" }
+      { id: "cod_advance",  en: "Cash on Delivery (with EasyPaisa / JazzCash Advance)", ur: "کیش آن ڈیلیوری (ایزی پیسا / جاز کیش ایڈوانس)" },
+      { id: "full_advance", en: "Full Advance — EasyPaisa / JazzCash (4% OFF)",          ur: "مکمل ایڈوانس — ایزی پیسا / جاز کیش (%4 بچت)" }
     ],
-    bankTransferDiscountPct: 4,
+    advanceDiscountPct: 4,
     fullAdvanceThreshold: 50000,
     codTiers: [
       { maxExclusive: 10000, advance: 500,    en: "Orders below Rs. 10,000",          ur: "10,000 روپے سے کم آرڈرز" },
@@ -51,26 +51,27 @@ window.SITE_CONFIG = {
       { maxExclusive: null,  advance: "full", en: "Orders Rs. 50,000 & above",        ur: "50,000 روپے اور زائد آرڈرز" }
     ],
     fullAdvanceNote: {
-      en: "100% full advance payment is required for MPPT Controllers, Inverters, EcoFlow Power Stations / Batteries, and orders Rs. 50,000 or above.",
-      ur: "MPPT کنٹرولرز، انورٹرز، EcoFlow پاور اسٹیشنز/بیٹریز اور 50,000 روپے یا زائد کے آرڈرز پر 100% مکمل ایڈوانس ادائیگی لازمی ہے۔"
+      en: "100% advance via EasyPaisa / JazzCash is required for MPPT Controllers, Inverters, EcoFlow Power Stations / Batteries, and orders Rs. 50,000+.",
+      ur: "MPPT کنٹرولرز، انورٹرز، EcoFlow پاور اسٹیشنز/بیٹریز اور 50,000 روپے یا زائد آرڈرز پر ایزی پیسا / جاز کیش سے 100% مکمل ایڈوانس لازمی ہے۔"
     },
     advanceAccount: {
-      label: "JazzCash / EasyPaisa",
+      label: "EasyPaisa / JazzCash",
       number: "0313-8085023",
-      title: "G Power & Electronics (Hall Road Lahore)"
-    },
-    /* Optional bank account slot — paste your real Bank Name, Account Number & IBAN
-       and switch enabled to true to display it automatically in checkout & confirmation. */
-    bankAccount: {
-      enabled: false,
-      bankName: "",
-      accountTitle: "G Power & Electronics",
-      accountNumber: "",
-      iban: ""
+      title: "G Power & Electronics"
     },
     advanceRule: {
-      en: "Confirm product availability on WhatsApp first, then share your payment slip with Order ID.",
-      ur: "ادائیگی سے پہلے واٹس ایپ پر اسٹاک کی دستیابی کنفرم کریں اور آرڈر آئی ڈی کے ساتھ سلپ شیئر کریں۔"
+      en: "Confirm availability on WhatsApp first, then share your payment screenshot with Order ID.",
+      ur: "ادائیگی سے پہلے واٹس ایپ پر اسٹاک کنفرم کریں اور آرڈر آئی ڈی کے ساتھ اسکرین شاٹ شیئر کریں۔"
+    }
+  },
+
+  /* ---------- TAX ---------- */
+  tax: {
+    ratePct: 4,
+    label: { en: "Estimated tax (4%)", ur: "متوقع ٹیکس (%4)" },
+    note: {
+      en: "The final tax and total will be confirmed on WhatsApp after you place your order.",
+      ur: "حتمی ٹیکس اور کل رقم آرڈر دینے کے بعد واٹس ایپ پر کنفرم کی جائے گی۔"
     }
   },
 
@@ -78,13 +79,13 @@ window.SITE_CONFIG = {
   shipping: {
     freeShipping: false,
     rates: [
-      { id: "pakistan", en: "All Pakistan", ur: "پورے پاکستان", fee: 849 }
+      { id: "pakistan", en: "All Pakistan", ur: "پورے پاکستان", fee: 499 }
     ],
     processing: { en: "Dispatched within 24 hours (Mon-Sat)", ur: "24 گھنٹوں میں ڈسپیچ" },
-    delivery:   { en: "3-5 working days nationwide",          ur: "3-5 کاروباری دن" },
+    delivery:   { en: "3-5 business days nationwide",         ur: "3-5 کاروباری دن" },
     cargoNote:  {
-      en: "Heavyweight parcels (large inverters & EcoFlow power stations/batteries) may be dispatched via Cargo Service; customer pays cargo charges on delivery.",
-      ur: "بھاری پارسل (بڑے انورٹرز اور EcoFlow پاور اسٹیشنز/بیٹریز) کارگو سروس کے ذریعے بھیجے جاتے ہیں؛ کارگو چارجز ڈیلیوری پر کسٹمر ادا کرے گا۔"
+      en: "Heavy parcels (large inverters & EcoFlow power stations/batteries) may ship via Cargo Service — cargo fee payable on delivery.",
+      ur: "بھاری پارسل (بڑے انورٹرز اور EcoFlow پاور اسٹیشنز/بیٹریز) کارگو سروس سے بھیجے جاتے ہیں — کارگو چارجز ڈیلیوری پر ادا ہوں گے۔"
     }
   },
 
@@ -97,8 +98,8 @@ window.SITE_CONFIG = {
       changeOfMind: { en: "Customer pays return shipping for change of mind. Item must be unused and in original packaging.",
                       ur: "پسند نہ آنے کی صورت میں واپسی کی ڈیلیوری کسٹمر ادا کرے گا۔ آئٹم استعمال شدہ نہ ہو۔" }
     },
-    refundMethod: { en: "Refunds are sent via JazzCash / EasyPaisa or bank transfer within 7 working days of receiving the returned item.",
-                    ur: "رقم واپسی آئٹم موصول ہونے کے 7 کاروباری دنوں میں جاز کیش / ایزی پیسا یا بینک ٹرانسفر سے کی جاتی ہے۔" }
+    refundMethod: { en: "Refunds are sent via EasyPaisa or JazzCash within 7 working days of receiving the returned item.",
+                    ur: "رقم واپسی آئٹم موصول ہونے کے 7 کاروباری دنوں میں ایزی پیسا یا جاز کیش سے کی جاتی ہے۔" }
   },
 
   /* ---------- ORDER PIPELINE ----------
@@ -127,21 +128,21 @@ window.SITE_CONFIG = {
       ur: "ہال روڈ ہول سیل سیل - انورٹرز، ایم پی پی ٹی کنٹرولرز اور بیٹری چارجرز پر %35 تک بچت"
     },
     ticker: {
-      en: ["G Power & Electronics — Shop No. 1, Sarwar Centre, Hall Road Lahore", "Exclusive 4% OFF on Full Bank / Wallet Advance Transfer", "24-Hour dispatch · 3-5 working days delivery (Rs. 849)", "Mon-Sat 9:00am to 5:00pm", "COD with partial advance · 100% advance on Inverters & MPPT", "Official WhatsApp: 0339 6202062"],
-      ur: ["جی پاور اینڈ الیکٹرانکس — شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور", "مکمل بینک / والٹ ایڈوانس پر %4 خصوصی ڈسکاؤنٹ", "24 گھنٹے میں ڈسپیچ · 3-5 کاروباری دن ڈیلیوری (Rs. 849)", "پیر تا ہفتہ صبح 9 سے شام 5", "جزوی ایڈوانس کے ساتھ COD · انورٹرز اور MPPT پر مکمل ایڈوانس", "آفیشل واٹس ایپ: 0339 6202062"]
+      en: ["G Power & Electronics — Shop No. 1, Sarwar Centre, Hall Road Lahore", "4% OFF on Full Advance via EasyPaisa / JazzCash", "24-Hour dispatch · 3-5 working days delivery (Rs. 499)", "Mon-Sat 9:00am to 5:00pm", "Easy COD + partial advance · 100% advance on Inverters & MPPT", "Official WhatsApp: 0339 6202062"],
+      ur: ["جی پاور اینڈ الیکٹرانکس — شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور", "ایزی پیسا / جاز کیش مکمل ایڈوانس پر %4 ڈسکاؤنٹ", "24 گھنٹے میں ڈسپیچ · 3-5 کاروباری دن ڈیلیوری (Rs. 499)", "پیر تا ہفتہ صبح 9 سے شام 5", "جزوی ایڈوانس کے ساتھ COD · انورٹرز اور MPPT پر مکمل ایڈوانس", "آفیشل واٹس ایپ: 0339 6202062"]
     },
     trust: {
       en: [
-        { icon: "truck",   title: "Rs. 849 Nationwide",  desc: "Courier delivery across Pakistan + Cargo for heavy units." },
+        { icon: "truck",   title: "Rs. 499 Nationwide",  desc: "Flat courier fee across Pakistan + Cargo for heavy units." },
         { icon: "shield",  title: "Real Hall Road Shop", desc: "G Power & Electronics, Shop No. 1, Sarwar Centre." },
-        { icon: "bolt",    title: "4% OFF Full Advance", desc: "Save 4% when paying 100% via bank or wallet transfer." },
-        { icon: "chat",    title: "WhatsApp Support",    desc: "Verify stock & payment accounts on 0339 6202062." }
+        { icon: "bolt",    title: "4% OFF Full Advance", desc: "Save 4% when paying 100% via EasyPaisa or JazzCash." },
+        { icon: "chat",    title: "WhatsApp Support",    desc: "Verify stock & payment on 0339 6202062 before paying." }
       ],
       ur: [
-        { icon: "truck",  title: "ملک بھر میں ڈیلیوری",  desc: "Rs. 849 کوریئر + بھاری آلات کے لیے کارگو سروس۔" },
+        { icon: "truck",  title: "Rs. 499 ملک بھر میں", desc: "پورے پاکستان میں کوریئر + بھاری آلات کے لیے کارگو سروس۔" },
         { icon: "shield", title: "اصلی ہال روڈ شاپ",      desc: "جی پاور اینڈ الیکٹرانکس، شاپ نمبر 1، سرور سینٹر۔" },
-        { icon: "bolt",   title: "ایڈوانس پر %4 بچت",    desc: "مکمل بینک / والٹ ایڈوانس ادائیگی پر %4 ڈسکاؤنٹ۔" },
-        { icon: "chat",   title: "واٹس ایپ سپورٹ",       desc: "اسٹاک اور اکاؤنٹ کی تصدیق صرف 0339 6202062 پر کریں۔" }
+        { icon: "bolt",   title: "ایڈوانس پر %4 بچت",    desc: "ایزی پیسا یا جاز کیش سے مکمل ایڈوانس پر %4 ڈسکاؤنٹ۔" },
+        { icon: "chat",   title: "واٹس ایپ سپورٹ",       desc: "اسٹاک اور ادائیگی کی تصدیق صرف 0339 6202062 پر کریں۔" }
       ]
     }
   },

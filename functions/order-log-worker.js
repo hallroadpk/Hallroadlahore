@@ -20,7 +20,6 @@
  *   WA_VERIFY_TOKEN     — (optional) Webhook verify token for GET /whatsapp-webhook
  *   WA_SHOP_PHONE       — (optional) e.g. "923396202062" to receive new-order alerts
  *   WA_ORDER_TEMPLATE   — (optional) Approved Meta utility template name
- *   WA_BANK_TEXT        — (optional) Extra bank account lines for Account Details reply
  * ========================================================================== */
 
 const SHOP_PHONE_DISPLAY = '0339 6202062';
@@ -106,6 +105,8 @@ export default {
         shippingRegion: order.shippingRegion || '',
         shippingFee: order.shippingFee || 0,
         total: order.total,
+        taxPct: order.taxPct || 0,
+        taxAmount: order.taxAmount || 0,
         discountPct: order.discountPct || 0,
         discountAmount: order.discountAmount || 0,
         grandTotal: order.grandTotal || order.total,
@@ -188,8 +189,9 @@ async function notifyOrderViaWhatsapp(order, env) {
       '',
       '*Order Details:*',
       `Total Quantity: ${qtyTotal}`,
-      `Total Amount: ${fmtRs(order.grandTotal)}`,
+      order.taxAmount ? `Estimated Tax (${order.taxPct || 4}%): ${fmtRs(order.taxAmount)}` : '',
       order.discountAmount ? `Full Advance Discount (${order.discountPct}% OFF): -${fmtRs(order.discountAmount)}` : '',
+      `Total Amount: ${fmtRs(order.grandTotal)}`,
       `Advance Required: ${fmtRs(order.advanceDue)}${order.codBalance > 0 ? ` · COD Balance: ${fmtRs(order.codBalance)}` : ' (100% Full Advance)'}`,
       `Shipping Address: ${order.address}, ${order.city}`,
       '',
@@ -291,7 +293,6 @@ async function handleWhatsappWebhook(body, env) {
             }
           });
         } else if (replyId === 'account_details' || textLower === 'account details') {
-          const bankExtra = env.WA_BANK_TEXT ? `\n\n${env.WA_BANK_TEXT}` : '';
           await waSend(env, {
             to: from,
             type: 'text',
@@ -299,8 +300,8 @@ async function handleWhatsappWebhook(body, env) {
               body: [
                 `*Official Payment Account — ${SHOP_TITLE}*`,
                 '',
-                `JazzCash / EasyPaisa: *${SHOP_WALLET_NUMBER}*`,
-                `Account Title: ${SHOP_TITLE}${bankExtra}`,
+                `EasyPaisa / JazzCash: *${SHOP_WALLET_NUMBER}*`,
+                `Account Title: ${SHOP_TITLE}`,
                 '',
                 `📌 Payment slip screenshot isi WhatsApp (*${SHOP_PHONE_DISPLAY}*) par Order ID ke sath share karein.`
               ].join('\n')

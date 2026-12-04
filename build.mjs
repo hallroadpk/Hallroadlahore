@@ -234,9 +234,10 @@ function brandMark(product) {
 }
 /* Keep generated product markup in sync with the single source of truth in site.config.js. */
 const siteConfigText = fs.readFileSync(path.join(ROOT, 'site.config.js'), 'utf8');
-const shippingFee = Number((siteConfigText.match(/shipping:[\s\S]*?fee:\s*(\d+)/) || [])[1] || 849);
+const shippingFee = Number((siteConfigText.match(/shipping:[\s\S]*?fee:\s*(\d+)/) || [])[1] || 499);
 const fullAdvanceThreshold = Number((siteConfigText.match(/fullAdvanceThreshold:\s*(\d+)/) || [])[1] || 50000);
-const bankDiscountPct = Number((siteConfigText.match(/bankTransferDiscountPct:\s*(\d+)/) || [])[1] || 4);
+const advanceDiscountPct = Number((siteConfigText.match(/advanceDiscountPct:\s*(\d+)/) || [])[1] || 4);
+const taxRatePct = Number((siteConfigText.match(/tax:[\s\S]*?ratePct:\s*(\d+)/) || [])[1] || 4);
 
 function isFullAdvanceProduct(p) {
   if (p.fullAdvance === true) return true;
@@ -523,8 +524,8 @@ ${siteHeader('shop')}
         ${p.stock > 0 ? `<button type="button" class="checkout-btn add-to-cart-btn" data-action="add-from-page">Add to Cart</button>` : ''}
         <a class="whatsapp-order-link${p.stock > 0 ? '' : ' primary'}" href="#" data-action="${p.stock > 0 ? 'buy-now' : 'ask-whatsapp'}" data-product-id="${p.id}" rel="nofollow">${p.stock > 0 ? 'Order directly on WhatsApp' : 'Ask on WhatsApp for availability'}</a>
         <p class="buybox-note">${isFullAdvanceProduct(p)
-          ? `100% advance payment required for order confirmation &middot; Save ${bankDiscountPct}% on full advance transfer.`
-          : `COD with partial advance (from Rs. 500) &middot; Save ${bankDiscountPct}% on full advance bank / wallet transfer.`}</p>
+          ? `100% advance via EasyPaisa / JazzCash &middot; Save ${advanceDiscountPct}% on full advance.`
+          : `COD with small EasyPaisa / JazzCash advance (from Rs. 500) &middot; Save ${advanceDiscountPct}% on full advance.`}</p>
       </div>
 
       <ul class="pdp-trust-strip pdp-policy-list" aria-label="Warranty, delivery and payment terms">
@@ -534,25 +535,23 @@ ${siteHeader('shop')}
         </li>
         <li>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span><strong>Estimated Shipping:</strong> 24h dispatch (Mon–Sat) &middot; 3–5 working days nationwide</span>
+          <span><strong>Delivery:</strong> Rs. ${shippingFee.toLocaleString('en-PK')} nationwide &middot; 3–5 business days (24h dispatch Mon–Sat)</span>
         </li>
         ${isFullAdvanceProduct(p) ? `<li class="policy-alert">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span><strong>Full Advance Required:</strong> 100% advance payment is required for MPPTs, Inverters &amp; Power Stations / Batteries.</span>
+          <span><strong>Full Advance Required:</strong> 100% advance via EasyPaisa / JazzCash for MPPTs, Inverters &amp; Power Stations.</span>
         </li>` : `<li>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span><strong>Partial Advance for COD:</strong> Rs. 500 (&lt;10k), Rs. 1,000 (10k–20k), Rs. 3,000 (20k–50k); full advance Rs. 50,000+.</span>
+          <span><strong>Easy COD Advance:</strong> Rs. 500 (&lt;10k), Rs. 1,000 (10k–20k), Rs. 3,000 (20k–50k) via EasyPaisa / JazzCash.</span>
         </li>`}
         <li class="policy-discount">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="2"/><circle cx="15" cy="15" r="2"/><line x1="16" y1="8" x2="8" y2="16"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
-          <span><strong>Exclusive ${bankDiscountPct}% OFF:</strong> Choose Full Bank / Wallet Advance Transfer at checkout.</span>
+          <span><strong>Save ${advanceDiscountPct}% OFF:</strong> Pay 100% in advance via EasyPaisa / JazzCash at checkout (offsets ${taxRatePct}% est. tax).</span>
         </li>
-        <li>
+        ${isHeavyCargoProduct(p) ? `<li>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          <span>${isHeavyCargoProduct(p)
-            ? `<strong>Rs. ${shippingFee.toLocaleString('en-PK')} standard courier &middot; Cargo Service for heavy parcels</strong><br><small>Heavyweight units may dispatch via Cargo Service (customer pays cargo charges on delivery).</small>`
-            : `<strong>Rs. ${shippingFee.toLocaleString('en-PK')} delivery anywhere in Pakistan</strong> (single fee per order).`}</span>
-        </li>
+          <span><strong>Heavy Parcel — Cargo Service</strong><br><small>Heavy units may dispatch via Cargo Service (customer pays cargo fee on delivery).</small></span>
+        </li>` : ''}
       </ul>
 
       <dl class="spec-table">
@@ -611,8 +610,8 @@ ${siteHeader('shop')}
       <div class="detail-card">
         <h3>Payment</h3>
         <p>${isFullAdvanceProduct(p)
-          ? `100% advance payment required for MPPTs, Inverters &amp; Power Stations. Save ${bankDiscountPct}% with full advance transfer.`
-          : `COD with partial advance (Rs. 500–3,000 by order total), or ${bankDiscountPct}% OFF on full advance bank / wallet transfer.`}</p>
+          ? `100% advance via EasyPaisa / JazzCash required for MPPTs, Inverters &amp; Power Stations. Save ${advanceDiscountPct}% on full advance.`
+          : `COD with partial EasyPaisa / JazzCash advance (Rs. 500–3,000), or ${advanceDiscountPct}% OFF on full advance.`}</p>
         <p><a href="/terms.html">Payment rules &amp; terms</a></p>
       </div>
     </div>
@@ -652,7 +651,7 @@ const collectionDefs = [
     slug: 'ecoflow',
     category: 'EcoFlow',
     title: 'EcoFlow Power Stations & RAPID Power Banks',
-    description: `Shop EcoFlow RIVER and DELTA portable power stations, extra batteries, RAPID magnetic power banks and GaN chargers in Pakistan. Rs. ${shippingFee} courier or Cargo delivery, ${bankDiscountPct}% OFF full advance.`,
+    description: `Shop EcoFlow RIVER and DELTA portable power stations, extra batteries, RAPID magnetic power banks and GaN chargers in Pakistan. Rs. ${shippingFee} courier or Cargo delivery, ${advanceDiscountPct}% OFF full advance.`,
     intro: 'Portable power for Lahore, Karachi and every city in Pakistan. RIVER 2 series for phones and laptops; DELTA series for home backup and heavy appliances; RAPID magnetic power banks for everyday carry.'
   },
   {

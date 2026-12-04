@@ -278,7 +278,7 @@ ok('Escape closes modal', !d.getElementById('pdpModal').classList.contains('open
 }
 ok('FAQ section on homepage (>=6 questions)', d.querySelectorAll('#faq details').length >= 6,
    d.querySelectorAll('#faq details').length + ' questions');
-ok('Cart shipping shows the flat nationwide fee (Rs. 849)', d.getElementById('cartShippingDisplay').textContent.indexOf('Rs. 849') !== -1,
+ok('Cart shipping shows the flat nationwide fee (Rs. 499)', d.getElementById('cartShippingDisplay').textContent.indexOf('Rs. 499') !== -1,
    d.getElementById('cartShippingDisplay').textContent);
 
 {
@@ -286,51 +286,77 @@ ok('Cart shipping shows the flat nationwide fee (Rs. 849)', d.getElementById('ca
   const rw = rf.w, rd = rw.document;
   rw.eval(`HRL.setCart([{id:${FIRST.id},variant:0,qty:1}]); HRL.saveCart(); HRL.updateCartUI(); HRL.openCheckoutModal();`);
   const regOpts = [...rd.querySelectorAll('#custRegion option')];
-  ok('Checkout has one flat nationwide delivery option at Rs. 849',
-     regOpts.length === 1 && regOpts[0].textContent.indexOf('Rs. 849') !== -1,
+  ok('Checkout has one flat nationwide delivery option at Rs. 499',
+     regOpts.length === 1 && regOpts[0].textContent.indexOf('Rs. 499') !== -1,
      regOpts.map(o => o.textContent).join(' | '));
+  const firstTax = Math.round(FIRST.price * 0.04);
+  const firstTotal = FIRST.price + firstTax + 499;
   const sumText = rd.getElementById('orderSummary').textContent;
-  ok('Order summary adds Rs. 849 delivery and shows Rs. 500 partial COD advance (<10k)',
-     sumText.indexOf('Rs. 849') !== -1 &&
-     sumText.indexOf(money(FIRST.price + 849)) !== -1 &&
-     sumText.indexOf('Rs. 500') !== -1,
-     sumText.replace(/\s+/g, ' ').slice(0, 180));
+  ok('Order summary adds Rs. 499 shipping, 4% estimated tax, thumbnail & Rs. 500 advance (<10k)',
+     sumText.indexOf('Rs. 499') !== -1 &&
+     sumText.indexOf('Estimated tax (4%)') !== -1 &&
+     sumText.indexOf(money(firstTax)) !== -1 &&
+     sumText.indexOf(money(firstTotal)) !== -1 &&
+     sumText.indexOf('Rs. 500') !== -1 &&
+     !!rd.querySelector('.chk-item-thumb img') &&
+     rd.querySelector('.chk-item-qty')?.textContent === '1' &&
+     rd.getElementById('checkoutSubmitTotal')?.textContent === money(firstTotal),
+     `tax=${firstTax} total=${firstTotal}`);
 
-  /* Tiered COD partial advance & mandatory 100% advance checks */
-  const t1 = rw.HRL.computeOrderFinancials(4499, 849, 'cod_advance', [{ id: 1, qty: 1 }]);
-  const t2 = rw.HRL.computeOrderFinancials(11550, 849, 'cod_advance', [{ id: 6, qty: 1 }]);
-  const t3 = rw.HRL.computeOrderFinancials(32600, 849, 'cod_advance', [{ id: 32, qty: 1 }]);
-  const t4 = rw.HRL.computeOrderFinancials(52000, 849, 'cod_advance', [{ id: 6, qty: 5 }]);
-  const tInv = rw.HRL.computeOrderFinancials(36000, 849, 'cod_advance', [{ id: 36, qty: 1 }]);
-  const tMppt = rw.HRL.computeOrderFinancials(8000, 849, 'cod_advance', [{ id: 2, qty: 1 }]);
-  const tEco = rw.HRL.computeOrderFinancials(41000, 849, 'cod_advance', [{ id: 18, qty: 1 }]);
-  const tClips = rw.HRL.computeOrderFinancials(99, 849, 'cod_advance', [{ id: 16, qty: 1 }]);
-  const tDisc = rw.HRL.computeOrderFinancials(36000, 849, 'full_advance', [{ id: 36, qty: 1 }]);
-  ok('COD advance tiers: <10k=500, 10k-20k=1000, 20k-50k=3000, >=50k=full (no 30k-50k gap)',
-     t1.advanceDue === 500 && t1.codBalance === 4848 &&
-     t2.advanceDue === 1000 && t2.codBalance === 11399 &&
-     t3.advanceDue === 3000 && t3.codBalance === 30449 &&
-     t4.advanceDue === 52849 && t4.codBalance === 0 &&
-     tClips.advanceDue === 500 && tClips.requiresFullAdvance === false,
+  /* Tappable (?) tax tooltip opens and closes cleanly */
+  const tipBtn = rd.querySelector('.chk-info-dot');
+  const tipEl = rd.getElementById('taxTooltip');
+  const tipStartHidden = !!tipEl && tipEl.hidden === true;
+  if (tipBtn) tipBtn.click();
+  const tipOpened = !!tipEl && tipEl.hidden === false;
+  rd.body.click();
+  const tipClosed = !!tipEl && tipEl.hidden === true;
+  ok('Estimated tax (?) tooltip toggles open and closes on outside click',
+     tipStartHidden && tipOpened && tipClosed);
+
+  /* Checkout shows EasyPaisa & JazzCash ONLY (zero bank / IBAN text) */
+  const chkText = rd.getElementById('checkoutModal').textContent;
+  ok('Checkout shows EasyPaisa & JazzCash (0313-8085023) with zero bank/IBAN text',
+     chkText.includes('EasyPaisa') && chkText.includes('JazzCash') && chkText.includes('0313-8085023') &&
+     !/\bbank\b|iban/i.test(chkText));
+
+  /* Tiered COD partial advance & mandatory 100% advance checks (with 4% tax + Rs. 499 shipping) */
+  const t1 = rw.HRL.computeOrderFinancials(4499, 499, 'cod_advance', [{ id: 1, qty: 1 }]);
+  const t2 = rw.HRL.computeOrderFinancials(11550, 499, 'cod_advance', [{ id: 6, qty: 1 }]);
+  const t3 = rw.HRL.computeOrderFinancials(32600, 499, 'cod_advance', [{ id: 32, qty: 1 }]);
+  const t4 = rw.HRL.computeOrderFinancials(52000, 499, 'cod_advance', [{ id: 6, qty: 5 }]);
+  const tInv = rw.HRL.computeOrderFinancials(36000, 499, 'cod_advance', [{ id: 36, qty: 1 }]);
+  const tMppt = rw.HRL.computeOrderFinancials(8000, 499, 'cod_advance', [{ id: 2, qty: 1 }]);
+  const tEco = rw.HRL.computeOrderFinancials(41000, 499, 'cod_advance', [{ id: 18, qty: 1 }]);
+  const tClips = rw.HRL.computeOrderFinancials(99, 499, 'cod_advance', [{ id: 16, qty: 1 }]);
+  const tDisc = rw.HRL.computeOrderFinancials(36000, 499, 'full_advance', [{ id: 36, qty: 1 }]);
+  ok('COD advance tiers + 4% tax: <10k=500, 10k-20k=1000, 20k-50k=3000, >=50k=full',
+     t1.taxAmount === 180 && t1.grandTotal === 5178 && t1.advanceDue === 500 && t1.codBalance === 4678 &&
+     t2.taxAmount === 462 && t2.grandTotal === 12511 && t2.advanceDue === 1000 && t2.codBalance === 11511 &&
+     t3.taxAmount === 1304 && t3.grandTotal === 34403 && t3.advanceDue === 3000 && t3.codBalance === 31403 &&
+     t4.taxAmount === 2080 && t4.grandTotal === 54579 && t4.advanceDue === 54579 && t4.codBalance === 0 &&
+     tClips.taxAmount === 4 && tClips.grandTotal === 602 && tClips.advanceDue === 500 && tClips.requiresFullAdvance === false,
      `500/${t1.advanceDue} 1000/${t2.advanceDue} 3000/${t3.advanceDue} full/${t4.advanceDue}`);
   ok('100% full advance mandatory on Inverters, MPPTs & EcoFlow power stations (+ cargo flag)',
-     tInv.requiresFullAdvance && tInv.advanceDue === 36849 && tInv.hasHeavyCargo &&
-     tMppt.requiresFullAdvance && tMppt.advanceDue === 8849 &&
-     tEco.requiresFullAdvance && tEco.advanceDue === 41849 && tEco.hasHeavyCargo);
-  ok('Full Advance Transfer applies 4% OFF subtotal accurately',
-     tDisc.discountPct === 4 && tDisc.discountAmount === 1440 &&
-     tDisc.grandTotal === 36000 - 1440 + 849 && tDisc.advanceDue === tDisc.grandTotal && tDisc.codBalance === 0,
-     `disc=-${tDisc.discountAmount} total=${tDisc.grandTotal}`);
+     tInv.requiresFullAdvance && tInv.grandTotal === 37939 && tInv.advanceDue === 37939 && tInv.hasHeavyCargo &&
+     tMppt.requiresFullAdvance && tMppt.grandTotal === 8819 && tMppt.advanceDue === 8819 &&
+     tEco.requiresFullAdvance && tEco.grandTotal === 43139 && tEco.advanceDue === 43139 && tEco.hasHeavyCargo);
+  ok('Full Advance applies 4% OFF subtotal (cleanly offsetting 4% estimated tax)',
+     tDisc.taxAmount === 1440 && tDisc.discountPct === 4 && tDisc.discountAmount === 1440 &&
+     tDisc.grandTotal === 36499 && tDisc.advanceDue === 36499 && tDisc.codBalance === 0,
+     `tax=+${tDisc.taxAmount} disc=-${tDisc.discountAmount} total=${tDisc.grandTotal}`);
 
-  /* Interactive payment card toggle updates checkout to 4% OFF */
+  /* Interactive payment card toggle updates checkout & sticky button to 4% OFF */
   const fullCardBtn = rd.querySelector('.pay-card[data-pay-id="full_advance"] .pay-card-head');
   if (fullCardBtn) fullCardBtn.click();
   const discSum = rd.getElementById('orderSummary').textContent;
   const expectedDisc = Math.round(FIRST.price * 0.04);
-  ok('Selecting Full Advance card updates Order Summary with 4% OFF discount',
+  const expectedNetTotal = FIRST.price + firstTax - expectedDisc + 499;
+  ok('Selecting Full Advance card updates Order Summary & Complete Order CTA with 4% OFF',
      rd.getElementById('paymentMethod').value === 'full_advance' &&
-     discSum.includes('4% OFF') && discSum.includes(money(expectedDisc)),
-     `discount=${money(expectedDisc)}`);
+     discSum.includes('4% OFF') && discSum.includes(money(expectedDisc)) &&
+     rd.getElementById('checkoutSubmitTotal')?.textContent === money(expectedNetTotal),
+     `discount=${money(expectedDisc)} cta=${rd.getElementById('checkoutSubmitTotal')?.textContent}`);
 }
 ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#productGrid .product-card .wa-quick').length === CATALOG.length);
 
@@ -349,14 +375,17 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   const dec4 = url4 ? decodeURIComponent(url4) : '';
   ok('Order notes reach the WhatsApp message', dec4.indexOf('*Notes:* Please call before delivery') !== -1,
      dec4.split('\n').filter(l => l.indexOf('Notes') !== -1).join(''));
-  ok('WhatsApp order message includes advance & COD balance lines',
-     dec4.indexOf('*Advance Required Now:*') !== -1 && dec4.indexOf('*Balance on Delivery (COD):*') !== -1);
+  ok('WhatsApp order message includes estimated tax, advance & COD balance lines',
+     dec4.indexOf('*Estimated Tax (4%):*') !== -1 &&
+     dec4.indexOf('*Advance Required Now:*') !== -1 &&
+     dec4.indexOf('*Balance on Delivery (COD):*') !== -1);
   const cfmText = d4.getElementById('confirmBody').textContent;
-  ok('Order confirmation shows Zaroori Payment Alert, 0313-8085023 & Fraud Warning (0339 6202062)',
+  ok('Order confirmation shows Zaroori Payment Alert, 0313-8085023, Fraud Warning & zero bank text',
      cfmText.includes('ZAROORI PAYMENT ALERT') &&
      cfmText.includes('0313-8085023') &&
      cfmText.includes('Payment Fraud Warning') &&
      cfmText.includes('0339 6202062') &&
+     !/\bbank\b|iban/i.test(cfmText) &&
      !cfmText.includes('Alladin'));
 }
 {
@@ -578,7 +607,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      !ecoCollection.querySelector('#productGrid'));
   const pg = new JSDOM(read(`products/${FIRST.slug}.html`)).window.document;
   ok('Product page shows delivery/warranty proof under the price',
-     !!pg.querySelector('.pdp-trust-strip') && pg.querySelector('.pdp-trust-strip').textContent.includes('Rs. 849'));
+     !!pg.querySelector('.pdp-trust-strip') && pg.querySelector('.pdp-trust-strip').textContent.includes('Rs. 499'));
   ok('Product page has a sticky mobile buy bar',
      !!pg.querySelector('.pdp-mobile-cta [data-action="add-from-page"]'));
 
@@ -690,7 +719,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
       tw.localStorage.setItem('hallroad_orders', JSON.stringify([{
         id: 'HRL-261001-9999', at: oldDate,
         items: [{ title: '<img src=x onerror=alert(1)> Solar Inverter', qty: 1 }],
-        total: 10000, shippingFee: 849, grandTotal: 10849
+        total: 10000, shippingFee: 499, grandTotal: 10499
       }]));
     }
   });
@@ -718,7 +747,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     method: 'POST', body: JSON.stringify({ id: 'HRL-261110-1111', total: 5000 })
   }), mockEnv);
   const rOrders = await workerMod.default.fetch(new Request('https://w.example/orders', {
-    method: 'POST', body: JSON.stringify({ id: 'HRL-261110-2222', total: 6000, shippingFee: 849, grandTotal: 6849, advanceDue: 500, codBalance: 6349, discountPct: 0, discountAmount: 0 })
+    method: 'POST', body: JSON.stringify({ id: 'HRL-261110-2222', total: 6000, taxPct: 4, taxAmount: 240, shippingFee: 499, grandTotal: 6739, advanceDue: 500, codBalance: 6239, discountPct: 0, discountAmount: 0 })
   }), mockEnv);
   const rList = await workerMod.default.fetch(new Request('https://w.example/?list=1&secret=sec123', { method: 'GET' }), mockEnv);
   const listed = await rList.json();
@@ -726,7 +755,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   const rWhBad = await workerMod.default.fetch(new Request('https://w.example/whatsapp-webhook?hub.mode=subscribe&hub.verify_token=wrong&hub.challenge=12345'), { ...mockEnv, WA_VERIFY_TOKEN: 'tok99' });
   ok('order-log-worker.js accepts both POST / and POST /orders and lists orders via ?list=1',
      rRoot.status === 201 && rOrders.status === 201 && Array.isArray(listed) && listed.length === 2 &&
-     listed.some(x => x.id === 'HRL-261110-2222' && x.advanceDue === 500 && x.codBalance === 6349));
+     listed.some(x => x.id === 'HRL-261110-2222' && x.taxAmount === 240 && x.advanceDue === 500 && x.codBalance === 6239));
   ok('order-log-worker.js verifies Meta WhatsApp webhook challenge token',
      rWhOk.status === 200 && (await rWhOk.text()) === '12345' && rWhBad.status === 403);
 }
