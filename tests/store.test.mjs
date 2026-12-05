@@ -700,6 +700,24 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      p40AllFilesExist,
      `thumbs=${p40d?.querySelectorAll('.pdp-thumb').length} hd=${p40HdSrc}`);
 
+  /* Simtek DC King 70A MPPT 8-photo gallery & HD zoom asset check */
+  const p70Ref = CATALOG.find(p => p.sku === 'HRL-SOL-003');
+  const p70Dom = p70Ref ? boot(read(`products/${p70Ref.slug}.html`)) : null;
+  const p70d = p70Dom?.w.document;
+  const p70AllFilesExist = [1, 2, 3, 4, 5, 6, 7, 8].every(n =>
+    ['', '-400', '-hd'].every(s => fs.existsSync(path.join(ROOT, `images/products/simtek-dc-king-70a-${n}${s}.webp`)))
+  );
+  if (p70d) p70d.getElementById('pdpMainImg').click();
+  const p70HdSrc = p70d?.getElementById('imgZoomImg')?.getAttribute('src') || '';
+  ok('Simtek DC King 70A MPPT renders all 8 photos (1 / 8 counter) with 400/800/HD WebP assets',
+     p70Ref?.images?.length === 8 &&
+     p70d?.querySelectorAll('.pdp-thumb').length === 8 &&
+     p70d?.querySelectorAll('.pdp-dot').length === 8 &&
+     p70d?.getElementById('pdpImgCount')?.textContent === '1 / 8' &&
+     p70HdSrc === '/images/products/simtek-dc-king-70a-1-hd.webp' &&
+     p70AllFilesExist,
+     `thumbs=${p70d?.querySelectorAll('.pdp-thumb').length} hd=${p70HdSrc}`);
+
   /* PV9000 official user manual PDF and structured manual guides */
   const pv9000 = CATALOG.find(p => p.sku === 'HRL-INV-036');
   const pvDoc = pv9000 ? new JSDOM(read(`products/${pv9000.slug}.html`)).window.document : null;
