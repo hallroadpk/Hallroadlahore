@@ -2312,7 +2312,6 @@ function $(sel, root) { return (root || document).querySelector(sel); }
                 '<div class="sidebar-contact-row"><span class="k">Shop Name</span><span class="v">G Power &amp; Electronics</span></div>' +
                 '<div class="sidebar-contact-row"><span class="k">WhatsApp / Phone</span><a class="v" href="tel:03396202062">0339 6202062</a></div>' +
                 '<div class="sidebar-contact-row"><span class="k">Email</span><a class="v" href="mailto:gpower.pk1@gmail.com">gpower.pk1@gmail.com</a></div>' +
-                '<div class="sidebar-contact-row"><span class="k">TikTok</span><a class="v" href="https://www.tiktok.com/@gpower.pk" target="_blank" rel="noopener">@gpower.pk</a></div>' +
                 '<div class="sidebar-contact-row"><span class="k">Working Hours</span><span class="v">Mon–Sat, 9am–5pm</span></div>' +
                 '<div class="sidebar-contact-row"><span class="k">Location</span><span class="v">Shop No. 1, Sarwar Centre, Hall Road, Lahore</span></div>' +
                 '<a class="sidebar-wa-cta" href="https://wa.me/923396202062?text=Assalam%20o%20Alaikum!%20I%20have%20a%20question%20about%20hallroadlahore.com." target="_blank" rel="noopener">Chat on WhatsApp Now</a>' +
