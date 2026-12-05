@@ -34,66 +34,6 @@
   ],
   "products": [
     {
-      "id": 1,
-      "slug": "instant-electric-water-heater-tap-digital-display",
-      "sku": "HRL-WH-001",
-      "brand": "G Power",
-      "category": "WaterHeaters",
-      "stock": 12,
-      "warranty": "12 months manufacturer replacement warranty.",
-      "title": {
-        "en": "Instant Electric Water Heater Tap - Digital Display",
-        "ur": "انسٹنٹ الیکٹرک واٹر ہیٹر ٹیپ - ڈیجیٹل ڈسپلے"
-      },
-      "price": 4499,
-      "oldPrice": 5600,
-      "summary": {
-        "en": "Instant hot water within 3 seconds for kitchens and bathrooms. 3000W heating element with a digital LED temperature display. Available with or without a handheld shower set.",
-        "ur": "رسوئی اور باتھ روم کے لیے 3 سیکنڈ میں گرم پانی۔ 3000W ہیٹنگ ایلیمینٹ اور ڈیجیٹل LED ٹمپریچر ڈسپلے۔ شاور سیٹ کے ساتھ یا بغیر دستیاب۔"
-      },
-      "features": {
-        "en": [
-          "3000W high-power instant heating",
-          "Digital LED temperature display",
-          "360 degree rotating nozzle head",
-          "Waterproof and shockproof design",
-          "Fits standard kitchen and bathroom tap fittings",
-          "Optional shower set: hand shower, steel hose and diverter valve"
-        ],
-        "ur": [
-          "3000W تیز ہیٹنگ",
-          "ڈیجیٹل LED ٹمپریچر ڈسپلے",
-          "360 ڈگری گھومنے والا نوزل",
-          "واٹر پروف اور شاک پروف ڈیزائن",
-          "معیاری کچن اور باتھ روم ٹیپ فٹنگ کے مطابق",
-          "اختیاری شاور سیٹ: ہینڈ شاور، اسٹیل پائپ اور ڈائیورٹر والو"
-        ]
-      },
-      "specs": {
-        "Power": "3000W",
-        "Voltage": "220V AC 50Hz",
-        "Display": "Digital LED",
-        "Material": "ABS + Stainless steel",
-        "Options": "Without shower (Rs. 4,499) / With shower set (Rs. 5,499)"
-      },
-      "images": [
-        "images/products/instant-electric-water-heater-tap-1.webp",
-        "images/products/instant-electric-water-heater-tap-2.webp",
-        "images/products/instant-electric-water-heater-tap-3.webp",
-        "images/products/instant-electric-water-heater-tap-4.webp"
-      ],
-      "variants": [
-        {
-          "name": "Without Shower",
-          "extraCost": 0
-        },
-        {
-          "name": "With Shower Set",
-          "extraCost": 1000
-        }
-      ]
-    },
-    {
       "id": 36,
       "slug": "simtek-flux-series-pv9000-6kw-grid-sharing-solar-inverter",
       "sku": "HRL-INV-036",
@@ -181,31 +121,106 @@
           "title": "Recommended Solar Panel & Load Guide (Series / Parallel)",
           "open": true,
           "intro": "From page 6 of the official Simtek Flux Series manual. For STK-PV9000, keep total open-circuit voltage (VOC) within 90–430 VDC (400 VDC recommended), PV current at or below 27 A, and continuous AC load within 6000 W.",
-          "columns": ["Panels", "Wiring", "Typical Load (English)", "لوڈ (اردو)"],
+          "columns": [
+            "Panels",
+            "Wiring",
+            "Typical Load (English)",
+            "لوڈ (اردو)"
+          ],
           "rows": [
-            ["2 Panels", "2 (Series)", "2 fans + 4 energy saver bulbs", "2 پنکھے + 4 انرجی سیور بلب"],
-            ["3 Panels", "3 (Series)", "1 fridge + 2 fans + 4 energy saver bulbs", "1 فریج + 2 پنکھے + 4 انرجی سیور بلب"],
-            ["4 Panels", "4 (Series)", "1 fridge + 2 fans + 4 energy saver bulbs + 1/2 HP motor", "1 فریج + 2 پنکھے + 4 انرجی سیور بلب + 1/2 ہارس پاور موٹر"],
-            ["5 Panels", "5 (Series)", "1 Toka machine + 2 fans + 4 energy saver bulbs", "1 ٹوکا مشین + 2 پنکھے + 4 انرجی سیور بلب"],
-            ["6 Panels", "6 (Series)", "1-ton inverter AC + 2 fans + 4 energy saver bulbs", "1 ٹن انورٹر اے سی + 2 پنکھے + 4 انرجی سیور بلب"],
-            ["7 Panels", "7 (Series)", "1-ton inverter AC + 4 fans + 5 energy saver bulbs", "1 ٹن انورٹر اے سی + 4 پنکھے + 5 انرجی سیور بلب"],
-            ["8 Panels", "8 (Series)", "1.5-ton inverter AC + 1 fridge + 4 fans + 4 energy saver bulbs", "1.5 ٹن انورٹر اے سی + 1 فریج + 4 پنکھے + 4 انرجی سیور بلب"],
-            ["10 Panels", "5 + 5 (Parallel)", "2-ton inverter AC + 1 fridge + 6 fans + 6 energy saver bulbs", "2 ٹن انورٹر اے سی + 1 فریج + 6 پنکھے + 6 انرجی سیور بلب"],
-            ["12 Panels", "6 + 6 (Parallel)", "1.5-ton inverter AC + 1 fridge + 1/2 HP motor + 4 fans + 4 energy saver bulbs", "1.5 ٹن انورٹر اے سی + 1 فریج + 1/2 ہارس پاور موٹر + 4 پنکھے + 4 انرجی سیور بلب"],
-            ["14 Panels", "7 + 7 (Parallel)", "1.5-ton inverter AC + 1 fridge + 1 HP motor + 5 fans + 10 energy saver bulbs", "1.5 ٹن انورٹر اے سی + 1 فریج + 1 ہارس پاور موٹر + 5 پنکھے + 10 انرجی سیور بلب"],
-            ["16 Panels", "8 + 8 (Parallel)", "1.5-ton inverter AC + 2 fridges + 1 HP motor + 6 fans + 10 energy saver bulbs", "1.5 ٹن انورٹر اے سی + 2 فریج + 1 ہارس پاور موٹر + 6 پنکھے + 10 انرجی سیور بلب"]
+            [
+              "2 Panels",
+              "2 (Series)",
+              "2 fans + 4 energy saver bulbs",
+              "2 پنکھے + 4 انرجی سیور بلب"
+            ],
+            [
+              "3 Panels",
+              "3 (Series)",
+              "1 fridge + 2 fans + 4 energy saver bulbs",
+              "1 فریج + 2 پنکھے + 4 انرجی سیور بلب"
+            ],
+            [
+              "4 Panels",
+              "4 (Series)",
+              "1 fridge + 2 fans + 4 energy saver bulbs + 1/2 HP motor",
+              "1 فریج + 2 پنکھے + 4 انرجی سیور بلب + 1/2 ہارس پاور موٹر"
+            ],
+            [
+              "5 Panels",
+              "5 (Series)",
+              "1 Toka machine + 2 fans + 4 energy saver bulbs",
+              "1 ٹوکا مشین + 2 پنکھے + 4 انرجی سیور بلب"
+            ],
+            [
+              "6 Panels",
+              "6 (Series)",
+              "1-ton inverter AC + 2 fans + 4 energy saver bulbs",
+              "1 ٹن انورٹر اے سی + 2 پنکھے + 4 انرجی سیور بلب"
+            ],
+            [
+              "7 Panels",
+              "7 (Series)",
+              "1-ton inverter AC + 4 fans + 5 energy saver bulbs",
+              "1 ٹن انورٹر اے سی + 4 پنکھے + 5 انرجی سیور بلب"
+            ],
+            [
+              "8 Panels",
+              "8 (Series)",
+              "1.5-ton inverter AC + 1 fridge + 4 fans + 4 energy saver bulbs",
+              "1.5 ٹن انورٹر اے سی + 1 فریج + 4 پنکھے + 4 انرجی سیور بلب"
+            ],
+            [
+              "10 Panels",
+              "5 + 5 (Parallel)",
+              "2-ton inverter AC + 1 fridge + 6 fans + 6 energy saver bulbs",
+              "2 ٹن انورٹر اے سی + 1 فریج + 6 پنکھے + 6 انرجی سیور بلب"
+            ],
+            [
+              "12 Panels",
+              "6 + 6 (Parallel)",
+              "1.5-ton inverter AC + 1 fridge + 1/2 HP motor + 4 fans + 4 energy saver bulbs",
+              "1.5 ٹن انورٹر اے سی + 1 فریج + 1/2 ہارس پاور موٹر + 4 پنکھے + 4 انرجی سیور بلب"
+            ],
+            [
+              "14 Panels",
+              "7 + 7 (Parallel)",
+              "1.5-ton inverter AC + 1 fridge + 1 HP motor + 5 fans + 10 energy saver bulbs",
+              "1.5 ٹن انورٹر اے سی + 1 فریج + 1 ہارس پاور موٹر + 5 پنکھے + 10 انرجی سیور بلب"
+            ],
+            [
+              "16 Panels",
+              "8 + 8 (Parallel)",
+              "1.5-ton inverter AC + 2 fridges + 1 HP motor + 6 fans + 10 energy saver bulbs",
+              "1.5 ٹن انورٹر اے سی + 2 فریج + 1 ہارس پاور موٹر + 6 پنکھے + 10 انرجی سیور بلب"
+            ]
           ],
           "note": "Shared Flux Series chart (STK-PV9000 6KW & STK-PV14000 10KW). Always check panel VOC (especially in cold winter mornings) so total series VOC never exceeds 430 VDC."
         },
         {
           "title": "Operating Modes & LED Status Indicators",
           "open": true,
-          "columns": ["Mode", "How It Works"],
+          "columns": [
+            "Mode",
+            "How It Works"
+          ],
           "rows": [
-            ["Inverter Mode", "Provides AC output power from solar (PV) energy only."],
-            ["Grid Sharing Mode", "When solar energy alone is not sufficient, blends solar (PV) and utility grid (WAPDA) in real time."],
-            ["Line Mode", "When solar energy is not available, supplies output power from the utility grid."],
-            ["Bypass Mode", "If solar energy is unavailable for more than 5 minutes, shifts automatically to utility bypass mode."]
+            [
+              "Inverter Mode",
+              "Provides AC output power from solar (PV) energy only."
+            ],
+            [
+              "Grid Sharing Mode",
+              "When solar energy alone is not sufficient, blends solar (PV) and utility grid (WAPDA) in real time."
+            ],
+            [
+              "Line Mode",
+              "When solar energy is not available, supplies output power from the utility grid."
+            ],
+            [
+              "Bypass Mode",
+              "If solar energy is unavailable for more than 5 minutes, shifts automatically to utility bypass mode."
+            ]
           ],
           "items": [
             "Green LED (Solar): Solid green when solar power is available.",
@@ -217,32 +232,112 @@
         {
           "title": "User Settings Menu (Codes 00 – 08)",
           "intro": "Press and hold the ENTER button for 3–4 seconds to open the settings menu. Use UP / DOWN to choose a parameter and ENTER to confirm.",
-          "columns": ["Code", "Setting", "Range / Options"],
+          "columns": [
+            "Code",
+            "Setting",
+            "Range / Options"
+          ],
           "rows": [
-            ["00", "AC Output Voltage", "220V – 240V"],
-            ["01", "High PV Voltage Warning", "400V – 440V"],
-            ["02", "Over Load Ampere", "PV9000: 10A – 30A"],
-            ["03", "Buzzer Alarm Enable / Disable", "00 = Disabled · 01 = Enabled"],
-            ["04", "Soft Start Speed", "1 – 10 (1 = Slowest · 10 = Fastest)"],
-            ["05", "Low AC Voltage Warning", "120V – 240V"],
-            ["06", "Low AC Voltage Warning On / Off", "00 = Disabled · 01 = Enabled"],
-            ["07", "AC Out 2 (L2) Off Voltage", "150V – 250V"],
-            ["08", "Save Setting", "00 = Default Factory Setting · 01 = User Setting"]
+            [
+              "00",
+              "AC Output Voltage",
+              "220V – 240V"
+            ],
+            [
+              "01",
+              "High PV Voltage Warning",
+              "400V – 440V"
+            ],
+            [
+              "02",
+              "Over Load Ampere",
+              "PV9000: 10A – 30A"
+            ],
+            [
+              "03",
+              "Buzzer Alarm Enable / Disable",
+              "00 = Disabled · 01 = Enabled"
+            ],
+            [
+              "04",
+              "Soft Start Speed",
+              "1 – 10 (1 = Slowest · 10 = Fastest)"
+            ],
+            [
+              "05",
+              "Low AC Voltage Warning",
+              "120V – 240V"
+            ],
+            [
+              "06",
+              "Low AC Voltage Warning On / Off",
+              "00 = Disabled · 01 = Enabled"
+            ],
+            [
+              "07",
+              "AC Out 2 (L2) Off Voltage",
+              "150V – 250V"
+            ],
+            [
+              "08",
+              "Save Setting",
+              "00 = Default Factory Setting · 01 = User Setting"
+            ]
           ]
         },
         {
           "title": "Warning & Fault Indicator Codes (00 – 08)",
-          "columns": ["Code", "Event", "Inverter Behaviour"],
+          "columns": [
+            "Code",
+            "Event",
+            "Inverter Behaviour"
+          ],
           "rows": [
-            ["00", "Short Circuit", "After 3 tries, inverter shuts down; manual restart required."],
-            ["01", "Inverter Over Heat", "Shifts to bypass mode; restarts automatically once temperature normalizes."],
-            ["02", "Over Load", "After 3 tries, inverter shuts down; manual restart required."],
-            ["03", "High Bus Voltage", "Inverter stops; restarts automatically when voltage returns within range."],
-            ["04", "High PV1 Voltage", "Inverter stops; restarts automatically when PV voltage returns within range."],
-            ["05", "High PV2 Voltage", "Inverter stops; restarts automatically when PV voltage returns within range (dual-MPPT models)."],
-            ["06", "High PV1 Current", "After 3 tries, inverter shuts down; manual restart required."],
-            ["07", "High PV2 Current", "After 3 tries, inverter shuts down; manual restart required (dual-MPPT models)."],
-            ["08", "Low AC Output Voltage", "After 3 tries, inverter shuts down; manual restart required."]
+            [
+              "00",
+              "Short Circuit",
+              "After 3 tries, inverter shuts down; manual restart required."
+            ],
+            [
+              "01",
+              "Inverter Over Heat",
+              "Shifts to bypass mode; restarts automatically once temperature normalizes."
+            ],
+            [
+              "02",
+              "Over Load",
+              "After 3 tries, inverter shuts down; manual restart required."
+            ],
+            [
+              "03",
+              "High Bus Voltage",
+              "Inverter stops; restarts automatically when voltage returns within range."
+            ],
+            [
+              "04",
+              "High PV1 Voltage",
+              "Inverter stops; restarts automatically when PV voltage returns within range."
+            ],
+            [
+              "05",
+              "High PV2 Voltage",
+              "Inverter stops; restarts automatically when PV voltage returns within range (dual-MPPT models)."
+            ],
+            [
+              "06",
+              "High PV1 Current",
+              "After 3 tries, inverter shuts down; manual restart required."
+            ],
+            [
+              "07",
+              "High PV2 Current",
+              "After 3 tries, inverter shuts down; manual restart required (dual-MPPT models)."
+            ],
+            [
+              "08",
+              "Low AC Output Voltage",
+              "After 3 tries, inverter shuts down; manual restart required."
+            ]
           ]
         },
         {
@@ -275,74 +370,143 @@
       ]
     },
     {
-      "id": 2,
-      "slug": "simtek-planet40-40a-mppt-solar-charge-controller",
-      "sku": "HRL-SOL-002",
+      "id": 7,
+      "slug": "simtek-mppt-plus-hybrid-120a-solar-charge-controller",
+      "sku": "HRL-SOL-007",
       "brand": "Simtek",
       "category": "Solar",
-      "stock": 10,
-      "warranty": "3 months official Simtek warranty.",
+      "stock": 7,
+      "warranty": "12 months official Simtek warranty.",
       "title": {
-        "en": "Simtek Planet40 40A MPPT Solar Charge Controller (70 VOC)",
-        "ur": "سمٹیک Planet40 40A MPPT سولر چارج کنٹرولر (70 VOC)"
+        "en": "Simtek MPPT Plus Hybrid 120A Solar Charge Controller (170 VOC)",
+        "ur": "سیمٹیک MPPT پلس ہائبرڈ 120A سولر چارج کنٹرولر (170 VOC)"
       },
-      "price": 8000,
-      "oldPrice": 10000,
+      "price": 23300,
+      "oldPrice": 29100,
       "summary": {
-        "en": "Economical high-efficiency MPPT solar charge controller, 40A output, 70V VOC, for 12V battery systems. Can run DC loads up to 20A without a battery.",
-        "ur": "کفایتی اور موثر MPPT سولر چارج کنٹرولر، 40A آؤٹ پٹ، 70V VOC، 12V بیٹری سسٹم کے لیے۔ بیٹری کے بغیر 20A تک DC لوڈ چلا سکتا ہے۔"
+        "en": "Simtek's most powerful MPPT Plus Hybrid: 170 VOC, 120A output, automatic 12V/24V detection and dual LCD & LED display for large solar arrays.",
+        "ur": "سیمٹیک کا سب سے طاقتور MPPT پلس ہائبرڈ: 170 VOC، 120A آؤٹ پٹ، خودکار 12V/24V ڈیٹیکشن اور ڈوئل LCD و LED ڈسپلے۔"
       },
       "features": {
         "en": [
-          "Advanced MPPT technology - faster, more efficient charging",
-          "70 VOC, 40A output for high-voltage solar arrays",
-          "For 12V battery systems",
-          "Direct DC load support up to 20A - can run without a battery",
-          "DC load cutoff on low battery to prevent deep discharge",
-          "Fully automatic operation",
-          "Low-voltage and overheat protection",
-          "Works with all battery types"
+          "Highest capacity: 170 VOC, 120A output for big solar arrays",
+          "Automatic 12V/24V detection - no manual setup",
+          "Hybrid design: solar input, battery charging and DC load in one unit",
+          "Dual LCD & LED display for real-time monitoring",
+          "Runs DC loads with or without a battery",
+          "Overload and reverse polarity protection",
+          "12 months official Simtek warranty"
         ],
         "ur": [
-          "جدید MPPT ٹیکنالوجی - تیز اور موثر چارجنگ",
-          "70 VOC، 40A آؤٹ پٹ",
-          "12V بیٹری سسٹم کے لیے",
-          "20A تک براہ راست DC لوڈ - بیٹری کے بغیر بھی چلتا ہے",
-          "لو بیٹری پر DC لوڈ کٹ آف",
-          "مکمل خودکار آپریشن",
-          "لو وولٹیج اور اوور ہیٹ پروٹیکشن",
-          "ہر قسم کی بیٹری کے ساتھ چلتا ہے"
+          "سب سے زیادہ صلاحیت: 170 VOC، 120A آؤٹ پٹ",
+          "خودکار 12V/24V ڈیٹیکشن",
+          "ہائبرڈ ڈیزائن: سولر، بیٹری چارجنگ اور DC لوڈ ایک یونٹ میں",
+          "ڈوئل LCD اور LED ڈسپلے",
+          "بیٹری کے ساتھ یا بغیر DC لوڈ",
+          "اوور لوڈ اور ریورس پولیرٹی پروٹیکشن",
+          "12 ماہ آفیشل سیمٹیک وارنٹی"
         ]
       },
       "specs": {
-        "Model": "Planet40 (ECO Series)",
-        "Type": "MPPT (non-hybrid)",
-        "Max charge current": "40A",
-        "Max PV input (VOC)": "70V",
-        "Battery system": "12V",
-        "DC load": "up to 20A (battery-free)"
+        "Model": "MPPT Plus Hybrid 120A",
+        "Type": "MPPT hybrid",
+        "Max charge current": "120A",
+        "Max PV input (VOC)": "170V",
+        "Battery system": "12V / 24V (auto detect)",
+        "Display": "Dual LCD + LED"
       },
       "images": [
-        "images/products/simtek-planet40-1.webp",
-        "images/products/simtek-planet40-2.webp",
-        "images/products/simtek-planet40-3.webp",
-        "images/products/simtek-planet40-4.webp",
-        "images/products/simtek-planet40-5.webp",
-        "images/products/simtek-planet40-6.webp",
-        "images/products/simtek-planet40-7.webp"
+        "images/products/simtek-mppt-plus-120a-1.webp",
+        "images/products/simtek-mppt-plus-120a-2.webp",
+        "images/products/simtek-mppt-plus-120a-3.webp",
+        "images/products/simtek-mppt-plus-120a-4.webp",
+        "images/products/simtek-mppt-plus-120a-5.webp",
+        "images/products/simtek-mppt-plus-120a-6.webp",
+        "images/products/simtek-mppt-plus-120a-7.webp"
       ],
       "zoomImages": [
-        "images/products/simtek-planet40-1-hd.webp",
-        "images/products/simtek-planet40-2-hd.webp",
-        "images/products/simtek-planet40-3-hd.webp",
-        "images/products/simtek-planet40-4-hd.webp",
-        "images/products/simtek-planet40-5-hd.webp",
-        "images/products/simtek-planet40-6-hd.webp",
-        "images/products/simtek-planet40-7-hd.webp"
+        "images/products/simtek-mppt-plus-120a-1-hd.webp",
+        "images/products/simtek-mppt-plus-120a-2-hd.webp",
+        "images/products/simtek-mppt-plus-120a-3-hd.webp",
+        "images/products/simtek-mppt-plus-120a-4-hd.webp",
+        "images/products/simtek-mppt-plus-120a-5-hd.webp",
+        "images/products/simtek-mppt-plus-120a-6-hd.webp",
+        "images/products/simtek-mppt-plus-120a-7-hd.webp"
       ],
       "variants": [
         {
-          "name": "Default (40A)",
+          "name": "Default",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "simtek-mppt-plus-hybrid-85a-solar-charge-controller",
+      "sku": "HRL-SOL-004",
+      "brand": "Simtek",
+      "category": "Solar",
+      "stock": 6,
+      "warranty": "12 months official Simtek warranty.",
+      "title": {
+        "en": "Simtek MPPT Plus Hybrid 85A Solar Charge Controller (150 VOC)",
+        "ur": "سیمٹیک MPPT پلس ہائبرڈ 85A سولر چارج کنٹرولر (150 VOC)"
+      },
+      "price": 16800,
+      "oldPrice": 21000,
+      "summary": {
+        "en": "Simtek's MPPT Plus Hybrid flagship: 150 VOC, 85A output, automatic 12V/24V detection and a dual LCD & LED display for larger solar setups.",
+        "ur": "سیمٹیک کا فلیگ شپ MPPT پلس ہائبرڈ: 150 VOC، 85A آؤٹ پٹ، خودکار 12V/24V ڈیٹیکشن اور ڈوئل LCD و LED ڈسپلے۔"
+      },
+      "features": {
+        "en": [
+          "High-efficiency MPPT Plus hybrid technology",
+          "150 VOC, 85A output for large solar arrays",
+          "Automatic 12V/24V detection - no manual setup",
+          "Hybrid design: solar input, battery charging and DC load in one unit",
+          "Dual LCD & LED display for real-time monitoring",
+          "Runs DC loads with or without a battery",
+          "Overload and reverse polarity protection",
+          "12 months official Simtek warranty"
+        ],
+        "ur": [
+          "اعلیٰ کارکردگی والی MPPT پلس ہائبرڈ ٹیکنالوجی",
+          "150 VOC، 85A آؤٹ پٹ",
+          "خودکار 12V/24V ڈیٹیکشن - کسی سیٹنگ کی ضرورت نہیں",
+          "ہائبرڈ ڈیزائن: سولر، بیٹری چارجنگ اور DC لوڈ ایک ہی یونٹ میں",
+          "ڈوئل LCD اور LED ڈسپلے",
+          "بیٹری کے ساتھ یا بغیر DC لوڈ چلائیں",
+          "اوور لوڈ اور ریورس پولیرٹی پروٹیکشن",
+          "12 ماہ آفیشل سیمٹیک وارنٹی"
+        ]
+      },
+      "specs": {
+        "Model": "MPPT Plus Hybrid 85A",
+        "Type": "MPPT hybrid",
+        "Max charge current": "85A",
+        "Max PV input (VOC)": "150V",
+        "Battery system": "12V / 24V (auto detect)",
+        "Display": "Dual LCD + LED"
+      },
+      "images": [
+        "images/products/simtek-mppt-plus-85a-1.webp",
+        "images/products/simtek-mppt-plus-85a-2.webp",
+        "images/products/simtek-mppt-plus-85a-3.webp",
+        "images/products/simtek-mppt-plus-85a-4.webp",
+        "images/products/simtek-mppt-plus-85a-5.webp",
+        "images/products/simtek-mppt-plus-85a-6.webp"
+      ],
+      "zoomImages": [
+        "images/products/simtek-mppt-plus-85a-1-hd.webp",
+        "images/products/simtek-mppt-plus-85a-2-hd.webp",
+        "images/products/simtek-mppt-plus-85a-3-hd.webp",
+        "images/products/simtek-mppt-plus-85a-4-hd.webp",
+        "images/products/simtek-mppt-plus-85a-5-hd.webp",
+        "images/products/simtek-mppt-plus-85a-6-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Default (85A)",
           "extraCost": 0
         }
       ]
@@ -424,142 +588,74 @@
       ]
     },
     {
-      "id": 4,
-      "slug": "simtek-mppt-plus-hybrid-85a-solar-charge-controller",
-      "sku": "HRL-SOL-004",
+      "id": 2,
+      "slug": "simtek-planet40-40a-mppt-solar-charge-controller",
+      "sku": "HRL-SOL-002",
       "brand": "Simtek",
       "category": "Solar",
-      "stock": 6,
-      "warranty": "12 months official Simtek warranty.",
-      "title": {
-        "en": "Simtek MPPT Plus Hybrid 85A Solar Charge Controller (150 VOC)",
-        "ur": "سیمٹیک MPPT پلس ہائبرڈ 85A سولر چارج کنٹرولر (150 VOC)"
-      },
-      "price": 16800,
-      "oldPrice": 21000,
-      "summary": {
-        "en": "Simtek's MPPT Plus Hybrid flagship: 150 VOC, 85A output, automatic 12V/24V detection and a dual LCD & LED display for larger solar setups.",
-        "ur": "سیمٹیک کا فلیگ شپ MPPT پلس ہائبرڈ: 150 VOC، 85A آؤٹ پٹ، خودکار 12V/24V ڈیٹیکشن اور ڈوئل LCD و LED ڈسپلے۔"
-      },
-      "features": {
-        "en": [
-          "High-efficiency MPPT Plus hybrid technology",
-          "150 VOC, 85A output for large solar arrays",
-          "Automatic 12V/24V detection - no manual setup",
-          "Hybrid design: solar input, battery charging and DC load in one unit",
-          "Dual LCD & LED display for real-time monitoring",
-          "Runs DC loads with or without a battery",
-          "Overload and reverse polarity protection",
-          "12 months official Simtek warranty"
-        ],
-        "ur": [
-          "اعلیٰ کارکردگی والی MPPT پلس ہائبرڈ ٹیکنالوجی",
-          "150 VOC، 85A آؤٹ پٹ",
-          "خودکار 12V/24V ڈیٹیکشن - کسی سیٹنگ کی ضرورت نہیں",
-          "ہائبرڈ ڈیزائن: سولر، بیٹری چارجنگ اور DC لوڈ ایک ہی یونٹ میں",
-          "ڈوئل LCD اور LED ڈسپلے",
-          "بیٹری کے ساتھ یا بغیر DC لوڈ چلائیں",
-          "اوور لوڈ اور ریورس پولیرٹی پروٹیکشن",
-          "12 ماہ آفیشل سیمٹیک وارنٹی"
-        ]
-      },
-      "specs": {
-        "Model": "MPPT Plus Hybrid 85A",
-        "Type": "MPPT hybrid",
-        "Max charge current": "85A",
-        "Max PV input (VOC)": "150V",
-        "Battery system": "12V / 24V (auto detect)",
-        "Display": "Dual LCD + LED"
-      },
-      "images": [
-        "images/products/simtek-mppt-plus-85a-1.webp",
-        "images/products/simtek-mppt-plus-85a-2.webp",
-        "images/products/simtek-mppt-plus-85a-3.webp",
-        "images/products/simtek-mppt-plus-85a-4.webp",
-        "images/products/simtek-mppt-plus-85a-5.webp",
-        "images/products/simtek-mppt-plus-85a-6.webp"
-      ],
-      "zoomImages": [
-        "images/products/simtek-mppt-plus-85a-1-hd.webp",
-        "images/products/simtek-mppt-plus-85a-2-hd.webp",
-        "images/products/simtek-mppt-plus-85a-3-hd.webp",
-        "images/products/simtek-mppt-plus-85a-4-hd.webp",
-        "images/products/simtek-mppt-plus-85a-5-hd.webp",
-        "images/products/simtek-mppt-plus-85a-6-hd.webp"
-      ],
-      "variants": [
-        {
-          "name": "Default (85A)",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "slug": "simtek-digital-battery-charger-12v-20a",
-      "sku": "HRL-CHG-005",
-      "brand": "Simtek",
-      "category": "Chargers",
       "stock": 10,
       "warranty": "3 months official Simtek warranty.",
       "title": {
-        "en": "Simtek Digital Fully Automatic Battery Charger 12V 20A with Digital Meter",
-        "ur": "سیمٹیک ڈیجیٹل بیٹری چارجر 12V 20A (ڈیجیٹل میٹر کے ساتھ)"
+        "en": "Simtek Planet40 40A MPPT Solar Charge Controller (70 VOC)",
+        "ur": "سمٹیک Planet40 40A MPPT سولر چارج کنٹرولر (70 VOC)"
       },
-      "price": 7990,
+      "price": 8000,
+      "oldPrice": 10000,
       "summary": {
-        "en": "Fully automatic 12V 20A switch-mode charger with a digital meter showing live voltage, current and charging status. Wide 80V-245V AC input for unstable areas.",
-        "ur": "مکمل خودکار 12V 20A چارجر، ڈیجیٹل میٹر پر وولٹیج، کرنٹ اور چارجنگ اسٹیٹس نظر آتی ہے۔ 80V-245V AC ان پٹ۔"
+        "en": "Economical high-efficiency MPPT solar charge controller, 40A output, 70V VOC, for 12V battery systems. Can run DC loads up to 20A without a battery.",
+        "ur": "کفایتی اور موثر MPPT سولر چارج کنٹرولر، 40A آؤٹ پٹ، 70V VOC، 12V بیٹری سسٹم کے لیے۔ بیٹری کے بغیر 20A تک DC لوڈ چلا سکتا ہے۔"
       },
       "features": {
         "en": [
-          "Fully automatic smart charging for all 12V lead-acid batteries",
-          "Digital meter: live voltage, current and charging status",
-          "Wide input range 80V-245V AC - handles unstable voltage",
-          "Power factor 85% or higher - energy efficient",
-          "Reverse polarity, overcharge, overcurrent and overheat protection",
-          "LED charging status indicators",
-          "Can be used as a direct 12V DC power supply",
-          "Charges dry, wet and maintenance-free batteries"
+          "Advanced MPPT technology - faster, more efficient charging",
+          "70 VOC, 40A output for high-voltage solar arrays",
+          "For 12V battery systems",
+          "Direct DC load support up to 20A - can run without a battery",
+          "DC load cutoff on low battery to prevent deep discharge",
+          "Fully automatic operation",
+          "Low-voltage and overheat protection",
+          "Works with all battery types"
         ],
         "ur": [
-          "تمام 12V لیڈ ایسڈ بیٹریز کے لیے مکمل خودکار چارجنگ",
-          "ڈیجیٹل میٹر: وولٹیج، کرنٹ اور چارجنگ اسٹیٹس",
-          "80V-245V AC ان پٹ - غیر مستحکم وولٹیج پر بھی کام کرتا ہے",
-          "پاور فیکٹر 85% یا زیادہ",
-          "ریورس پولیرٹی، اوور چارج، اوور کرنٹ اور اوور ہیٹ پروٹیکشن",
-          "LED چارجنگ انڈیکیٹرز",
-          "براہ راست 12V DC پاور سپلائی کے طور پر بھی استعمال ہوتا ہے",
-          "ڈرائی، وٹ اور مینٹیننس فری بیٹریز کے لیے"
+          "جدید MPPT ٹیکنالوجی - تیز اور موثر چارجنگ",
+          "70 VOC، 40A آؤٹ پٹ",
+          "12V بیٹری سسٹم کے لیے",
+          "20A تک براہ راست DC لوڈ - بیٹری کے بغیر بھی چلتا ہے",
+          "لو بیٹری پر DC لوڈ کٹ آف",
+          "مکمل خودکار آپریشن",
+          "لو وولٹیج اور اوور ہیٹ پروٹیکشن",
+          "ہر قسم کی بیٹری کے ساتھ چلتا ہے"
         ]
       },
       "specs": {
-        "Model": "Digital Battery Charger 12V 20A",
-        "Type": "Switch-mode fully automatic",
-        "Output": "12V 20A",
-        "Input": "80V-245V AC",
-        "Power factor": "85% or higher",
-        "Display": "Digital meter + LED indicators"
+        "Model": "Planet40 (ECO Series)",
+        "Type": "MPPT (non-hybrid)",
+        "Max charge current": "40A",
+        "Max PV input (VOC)": "70V",
+        "Battery system": "12V",
+        "DC load": "up to 20A (battery-free)"
       },
       "images": [
-        "images/products/simtek-digital-charger-12v-20a-1.webp",
-        "images/products/simtek-digital-charger-12v-20a-2.webp",
-        "images/products/simtek-digital-charger-12v-20a-3.webp",
-        "images/products/simtek-digital-charger-12v-20a-4.webp",
-        "images/products/simtek-digital-charger-12v-20a-5.webp",
-        "images/products/simtek-digital-charger-12v-20a-6.webp"
+        "images/products/simtek-planet40-1.webp",
+        "images/products/simtek-planet40-2.webp",
+        "images/products/simtek-planet40-3.webp",
+        "images/products/simtek-planet40-4.webp",
+        "images/products/simtek-planet40-5.webp",
+        "images/products/simtek-planet40-6.webp",
+        "images/products/simtek-planet40-7.webp"
       ],
       "zoomImages": [
-        "images/products/simtek-digital-charger-12v-20a-1-hd.webp",
-        "images/products/simtek-digital-charger-12v-20a-2-hd.webp",
-        "images/products/simtek-digital-charger-12v-20a-3-hd.webp",
-        "images/products/simtek-digital-charger-12v-20a-4-hd.webp",
-        "images/products/simtek-digital-charger-12v-20a-5-hd.webp",
-        "images/products/simtek-digital-charger-12v-20a-6-hd.webp"
+        "images/products/simtek-planet40-1-hd.webp",
+        "images/products/simtek-planet40-2-hd.webp",
+        "images/products/simtek-planet40-3-hd.webp",
+        "images/products/simtek-planet40-4-hd.webp",
+        "images/products/simtek-planet40-5-hd.webp",
+        "images/products/simtek-planet40-6-hd.webp",
+        "images/products/simtek-planet40-7-hd.webp"
       ],
       "variants": [
         {
-          "name": "Default (12V 20A)",
+          "name": "Default (40A)",
           "extraCost": 0
         }
       ]
@@ -635,72 +731,71 @@
       ]
     },
     {
-      "id": 7,
-      "slug": "simtek-mppt-plus-hybrid-120a-solar-charge-controller",
-      "sku": "HRL-SOL-007",
+      "id": 5,
+      "slug": "simtek-digital-battery-charger-12v-20a",
+      "sku": "HRL-CHG-005",
       "brand": "Simtek",
-      "category": "Solar",
-      "stock": 7,
-      "warranty": "12 months official Simtek warranty.",
+      "category": "Chargers",
+      "stock": 10,
+      "warranty": "3 months official Simtek warranty.",
       "title": {
-        "en": "Simtek MPPT Plus Hybrid 120A Solar Charge Controller (170 VOC)",
-        "ur": "سیمٹیک MPPT پلس ہائبرڈ 120A سولر چارج کنٹرولر (170 VOC)"
+        "en": "Simtek Digital Fully Automatic Battery Charger 12V 20A with Digital Meter",
+        "ur": "سیمٹیک ڈیجیٹل بیٹری چارجر 12V 20A (ڈیجیٹل میٹر کے ساتھ)"
       },
-      "price": 23300,
-      "oldPrice": 29100,
+      "price": 7990,
       "summary": {
-        "en": "Simtek's most powerful MPPT Plus Hybrid: 170 VOC, 120A output, automatic 12V/24V detection and dual LCD & LED display for large solar arrays.",
-        "ur": "سیمٹیک کا سب سے طاقتور MPPT پلس ہائبرڈ: 170 VOC، 120A آؤٹ پٹ، خودکار 12V/24V ڈیٹیکشن اور ڈوئل LCD و LED ڈسپلے۔"
+        "en": "Fully automatic 12V 20A switch-mode charger with a digital meter showing live voltage, current and charging status. Wide 80V-245V AC input for unstable areas.",
+        "ur": "مکمل خودکار 12V 20A چارجر، ڈیجیٹل میٹر پر وولٹیج، کرنٹ اور چارجنگ اسٹیٹس نظر آتی ہے۔ 80V-245V AC ان پٹ۔"
       },
       "features": {
         "en": [
-          "Highest capacity: 170 VOC, 120A output for big solar arrays",
-          "Automatic 12V/24V detection - no manual setup",
-          "Hybrid design: solar input, battery charging and DC load in one unit",
-          "Dual LCD & LED display for real-time monitoring",
-          "Runs DC loads with or without a battery",
-          "Overload and reverse polarity protection",
-          "12 months official Simtek warranty"
+          "Fully automatic smart charging for all 12V lead-acid batteries",
+          "Digital meter: live voltage, current and charging status",
+          "Wide input range 80V-245V AC - handles unstable voltage",
+          "Power factor 85% or higher - energy efficient",
+          "Reverse polarity, overcharge, overcurrent and overheat protection",
+          "LED charging status indicators",
+          "Can be used as a direct 12V DC power supply",
+          "Charges dry, wet and maintenance-free batteries"
         ],
         "ur": [
-          "سب سے زیادہ صلاحیت: 170 VOC، 120A آؤٹ پٹ",
-          "خودکار 12V/24V ڈیٹیکشن",
-          "ہائبرڈ ڈیزائن: سولر، بیٹری چارجنگ اور DC لوڈ ایک یونٹ میں",
-          "ڈوئل LCD اور LED ڈسپلے",
-          "بیٹری کے ساتھ یا بغیر DC لوڈ",
-          "اوور لوڈ اور ریورس پولیرٹی پروٹیکشن",
-          "12 ماہ آفیشل سیمٹیک وارنٹی"
+          "تمام 12V لیڈ ایسڈ بیٹریز کے لیے مکمل خودکار چارجنگ",
+          "ڈیجیٹل میٹر: وولٹیج، کرنٹ اور چارجنگ اسٹیٹس",
+          "80V-245V AC ان پٹ - غیر مستحکم وولٹیج پر بھی کام کرتا ہے",
+          "پاور فیکٹر 85% یا زیادہ",
+          "ریورس پولیرٹی، اوور چارج، اوور کرنٹ اور اوور ہیٹ پروٹیکشن",
+          "LED چارجنگ انڈیکیٹرز",
+          "براہ راست 12V DC پاور سپلائی کے طور پر بھی استعمال ہوتا ہے",
+          "ڈرائی، وٹ اور مینٹیننس فری بیٹریز کے لیے"
         ]
       },
       "specs": {
-        "Model": "MPPT Plus Hybrid 120A",
-        "Type": "MPPT hybrid",
-        "Max charge current": "120A",
-        "Max PV input (VOC)": "170V",
-        "Battery system": "12V / 24V (auto detect)",
-        "Display": "Dual LCD + LED"
+        "Model": "Digital Battery Charger 12V 20A",
+        "Type": "Switch-mode fully automatic",
+        "Output": "12V 20A",
+        "Input": "80V-245V AC",
+        "Power factor": "85% or higher",
+        "Display": "Digital meter + LED indicators"
       },
       "images": [
-        "images/products/simtek-mppt-plus-120a-1.webp",
-        "images/products/simtek-mppt-plus-120a-2.webp",
-        "images/products/simtek-mppt-plus-120a-3.webp",
-        "images/products/simtek-mppt-plus-120a-4.webp",
-        "images/products/simtek-mppt-plus-120a-5.webp",
-        "images/products/simtek-mppt-plus-120a-6.webp",
-        "images/products/simtek-mppt-plus-120a-7.webp"
+        "images/products/simtek-digital-charger-12v-20a-1.webp",
+        "images/products/simtek-digital-charger-12v-20a-2.webp",
+        "images/products/simtek-digital-charger-12v-20a-3.webp",
+        "images/products/simtek-digital-charger-12v-20a-4.webp",
+        "images/products/simtek-digital-charger-12v-20a-5.webp",
+        "images/products/simtek-digital-charger-12v-20a-6.webp"
       ],
       "zoomImages": [
-        "images/products/simtek-mppt-plus-120a-1-hd.webp",
-        "images/products/simtek-mppt-plus-120a-2-hd.webp",
-        "images/products/simtek-mppt-plus-120a-3-hd.webp",
-        "images/products/simtek-mppt-plus-120a-4-hd.webp",
-        "images/products/simtek-mppt-plus-120a-5-hd.webp",
-        "images/products/simtek-mppt-plus-120a-6-hd.webp",
-        "images/products/simtek-mppt-plus-120a-7-hd.webp"
+        "images/products/simtek-digital-charger-12v-20a-1-hd.webp",
+        "images/products/simtek-digital-charger-12v-20a-2-hd.webp",
+        "images/products/simtek-digital-charger-12v-20a-3-hd.webp",
+        "images/products/simtek-digital-charger-12v-20a-4-hd.webp",
+        "images/products/simtek-digital-charger-12v-20a-5-hd.webp",
+        "images/products/simtek-digital-charger-12v-20a-6-hd.webp"
       ],
       "variants": [
         {
-          "name": "Default",
+          "name": "Default (12V 20A)",
           "extraCost": 0
         }
       ]
@@ -768,233 +863,63 @@
       ]
     },
     {
-      "id": 9,
-      "slug": "alkaram-power-inverter-2000w-12v",
-      "sku": "HRL-INV-009",
-      "brand": "Alkaram",
-      "category": "Inverters",
-      "stock": 15,
-      "warranty": "6 months shop replacement warranty.",
-      "title": {
-        "en": "Alkaram Power Inverter 2000W - 12V DC to 220V AC with Display",
-        "ur": "الکرم پاور انورٹر 2000W - 12V ڈی سی سے 220V اے سی"
-      },
-      "price": 4999,
-      "oldPrice": 5900,
-      "summary": {
-        "en": "Compact Alkaram 2000W modified sine wave inverter, 12V DC to 220V AC with digital display and dual USB - ideal for fans, lights, TV and charging.",
-        "ur": "کمپیکٹ الکرم 2000W انورٹر، 12V ڈی سی سے 220V اے سی، ڈیجیٹل ڈسپلے اور ڈوئل USB - پنکھے، لائٹس، ٹی وی کے لیے۔"
-      },
-      "features": {
-        "en": [
-          "2000W output - runs fans, lights, TV and charger loads",
-          "12V DC to 220V AC conversion",
-          "Digital display for battery and load status",
-          "Dual USB charging ports (DC 5V/1A)",
-          "Low battery alarm with auto shutdown protects your battery",
-          "Overload and over-temperature protection",
-          "Lightweight aluminium body"
-        ],
-        "ur": [
-          "2000W آؤٹ پٹ - پنکھے، لائٹس، ٹی وی چلائیں",
-          "12V ڈی سی سے 220V اے سی",
-          "بیٹری اور لوڈ اسٹیٹس کے لیے ڈیجیٹل ڈسپلے",
-          "ڈوئل USB چارجنگ پورٹس",
-          "لو بیٹری الارم اور آٹو شٹ ڈاؤن",
-          "اوور لوڈ اور اوور ٹمپریچر پروٹیکشن",
-          "ہلکا ایلومینیم باڈی"
-        ]
-      },
-      "specs": {
-        "Model": "PI-2000W",
-        "Type": "Modified sine wave",
-        "Rated power": "2000W",
-        "Input": "12V DC (10.5-15V)",
-        "Output": "220V AC 50Hz",
-        "USB": "DC 5V/1A dual"
-      },
-      "images": [
-        "images/products/alkaram-2000w-1.webp",
-        "images/products/alkaram-2000w-2.webp"
-      ],
-      "variants": [
-        {
-          "name": "Default",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "slug": "alkaram-power-inverter-3000w-12v",
-      "sku": "HRL-INV-010",
-      "brand": "Alkaram",
-      "category": "Inverters",
-      "stock": 10,
-      "warranty": "6 months shop replacement warranty.",
-      "title": {
-        "en": "Alkaram Power Inverter 3000W PI-3000W - 12V DC to 220V AC with Display",
-        "ur": "الکرم پاور انورٹر 3000W PI-3000W"
-      },
-      "price": 9999,
-      "oldPrice": 12500,
-      "summary": {
-        "en": "Alkaram 3000W modified sine wave inverter with digital display and USB - runs fans, lights, TVs, laptops, routers and hand tools from a 12V battery or solar setup. (Use pure sine wave for inverter fridges or ACs.)",
-        "ur": "الکرم 3000W انورٹر، ڈیجیٹل ڈسپلے اور USB کے ساتھ - 12V بیٹری سے پنکھے، لائٹس، ٹی وی، لیپ ٹاپ، راؤٹر اور ٹولز چلائیں۔ (انورٹر فریج یا اے سی کے لیے پیور سائن ویو استعمال کریں۔)"
-      },
-      "features": {
-        "en": [
-          "3000W peak output - fans, lights, LED TV, laptops, routers and drill",
-          "12V DC to 220V AC conversion, efficiency over 90%",
-          "Digital display: battery input, frequency, output, waveform",
-          "USB charging port (DC 5V/1A)",
-          "Smart soft start and intelligent temperature-control fan",
-          "Low battery alarm with auto shutdown",
-          "Overload and short circuit protection"
-        ],
-        "ur": [
-          "3000W پاور آؤٹ پٹ - پنکھے، لائٹس، ٹی وی، لیپ ٹاپ، راؤٹر اور ڈرل",
-          "12V ڈی سی سے 220V اے سی، 90% سے زیادہ کارکردگی",
-          "ڈیجیٹل ڈسپلے",
-          "USB چارجنگ پورٹ",
-          "اسمارٹ سافٹ اسٹارٹ اور ٹمپریچر کنٹرول فین",
-          "لو بیٹری الارم اور آٹو شٹ ڈاؤن",
-          "اوور لوڈ اور شارٹ سرکٹ پروٹیکشن"
-        ]
-      },
-      "specs": {
-        "Model": "PI-3000W",
-        "Type": "Modified sine wave",
-        "Rated power": "3000W",
-        "Input": "12V DC (10.5-15V)",
-        "Output": "230V AC 50Hz +/-2Hz",
-        "Efficiency": "> 90%",
-        "USB": "DC 5V/1A"
-      },
-      "images": [
-        "images/products/alkaram-3000w-1.webp",
-        "images/products/alkaram-3000w-2.webp",
-        "images/products/alkaram-3000w-3.webp"
-      ],
-      "variants": [
-        {
-          "name": "Default",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "slug": "alkaram-power-inverter-4000w-12v",
-      "sku": "HRL-INV-011",
-      "brand": "Alkaram",
+      "id": 15,
+      "slug": "simko-3-2kw-pv-inverter-black-panther",
+      "sku": "HRL-INV-015",
+      "brand": "Simko",
       "category": "Inverters",
       "stock": 8,
-      "warranty": "6 months shop replacement warranty.",
+      "warranty": "7 days shop replacement warranty. Locally repairable.",
       "title": {
-        "en": "Alkaram Power Inverter 4000W PI-4000W - 12V DC to 220V AC with Display",
-        "ur": "الکرم پاور انورٹر 4000W PI-4000W"
+        "en": "Simko 3.2KW PV Inverter Black Panther - Direct Solar (2-4 Panels)",
+        "ur": "سمکو 3.2KW پی وی انورٹر بلیک پینتھر - ڈائریکٹ سولر"
       },
-      "price": 13999,
-      "oldPrice": 15600,
+      "price": 17000,
+      "oldPrice": 21200,
       "summary": {
-        "en": "Alkaram 4000W inverter with display screen, USB and Type-C - heavy-duty 12V to 220V conversion for bigger home backup setups.",
-        "ur": "الکرم 4000W انورٹر، ڈسپلے اسکرین، USB اور ٹائپ-سی کے ساتھ - بڑے گھریلو بیک اپ کے لیے۔"
+        "en": "Powerful 3.2KW direct solar inverter for 2-4 x 585W panels. 80-210V DC input, 230V 8.5A AC output, max PV 2000W. Dual thermally-controlled fans, overload/short-circuit protection and real-time display. Runs fans, lights, fridge, TV, washing machine without battery.",
+        "ur": "طاقتور 3.2KW ڈائریکٹ سولر انورٹر، 2-4 x 585W پینل، 80-210V DC ان پٹ، 230V آؤٹ پٹ۔ پنکھے، لائٹس، فریج، ٹی وی بغیر بیٹری چلائے۔"
       },
       "features": {
         "en": [
-          "4000W output for heavy home backup",
-          "12V DC to 220V AC, efficiency over 90%",
-          "Display screen for live battery and load info",
-          "USB plus USB Type-C charging ports",
-          "Universal socket fits all plug types",
-          "Smart soft start, quiet temperature-control cooling",
-          "Overload, over-temperature and short circuit protection"
+          "3.2KW direct solar - no battery needed for daytime use",
+          "Supports 2-4 solar panels (585W each, max 2000W)",
+          "DC Input 80V-210V, AC Output 230V 8.5A",
+          "Overheat, overload, overcurrent & reverse polarity protection",
+          "Built-in booster for performance optimization",
+          "Dual high-speed thermally controlled fans",
+          "User-friendly digital display",
+          "Sleek Black Panther design"
         ],
         "ur": [
-          "4000W آؤٹ پٹ بھاری گھریلو بیک اپ کے لیے",
-          "12V ڈی سی سے 220V اے سی، 90% سے زیادہ کارکردگی",
-          "ڈسپلے اسکرین",
-          "USB اور USB ٹائپ-سی پورٹس",
-          "یونیورسل ساکٹ",
-          "اسمارٹ سافٹ اسٹارٹ اور ٹمپریچر کنٹرول کولنگ",
-          "اوور لوڈ، اوور ٹمپریچر اور شارٹ سرکٹ پروٹیکشن"
+          "3.2KW ڈائریکٹ سولر - دن کے وقت بغیر بیٹری استعمال",
+          "2-4 پینل سپورٹ (585W، زیادہ سے زیادہ 2000W)",
+          "80V-210V DC ان پٹ، 230V آؤٹ پٹ",
+          "اوور ہیٹ، اوور لوڈ اور ریورس پولیرٹی پروٹیکشن",
+          "بہتر کارکردگی کے لیے بلٹ اِن بوسٹر",
+          "ڈبل ہائی اسپیڈ تھرمل فین",
+          "آسان ڈیجیٹل ڈسپلے",
+          "دلکش بلیک پینتھر ڈیزائن"
         ]
       },
       "specs": {
-        "Model": "PI-4000W",
-        "Type": "Modified sine wave",
-        "Rated power": "4000W",
-        "Input": "12V DC (10.5-15V)",
-        "Output": "230V AC 50Hz +/-2Hz",
-        "Efficiency": "> 90%",
-        "Ports": "USB + Type-C"
+        "Model": "Simko 3.2KW Black Panther",
+        "Type": "Direct Solar PV Inverter",
+        "Capacity": "3.2KW",
+        "DC Input": "80V-210V",
+        "AC Output": "230V - 8.5A",
+        "Max PV Input": "2000W",
+        "Panels": "2-4 x 585W",
+        "Cooling": "Dual thermally controlled fans"
       },
       "images": [
-        "images/products/alkaram-4000w-1.webp",
-        "images/products/alkaram-4000w-2.webp",
-        "images/products/alkaram-4000w-3.webp"
+        "images/products/simko-3-2kw-pv-inverter-1.webp",
+        "images/products/simko-3-2kw-pv-inverter-2.webp",
+        "images/products/simko-3-2kw-pv-inverter-3.webp"
       ],
       "variants": [
         {
-          "name": "Default",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 12,
-      "slug": "alkaram-power-inverter-6000w-12v",
-      "sku": "HRL-INV-012",
-      "brand": "Alkaram",
-      "category": "Inverters",
-      "stock": 5,
-      "warranty": "6 months shop replacement warranty.",
-      "title": {
-        "en": "Alkaram Power Inverter 6000W - 12V DC to 220V AC with Display Screen",
-        "ur": "الکرم پاور انورٹر 6000W - ڈسپلے اسکرین کے ساتھ"
-      },
-      "price": 22999,
-      "summary": {
-        "en": "The flagship Alkaram 6000W: high-capacity 12V DC to 220V AC modified sine wave power for multiple fans, lights, TVs, laptops and resistive appliances, with a digital screen for live status. (Use pure sine wave for inverter ACs/fridges.)",
-        "ur": "فلیگ شپ الکرم 6000W: پنکھوں، لائٹس، ٹی وی اور گھریلو/دفتری بیک اپ کے لیے طاقتور 12V سے 220V تبدیلی، ڈیجیٹل اسکرین کے ساتھ۔ (انورٹر اے سی یا فریج کے لیے پیور سائن ویو لیں۔)"
-      },
-      "features": {
-        "en": [
-          "6000W peak power output - multiple fans, lights, TVs, chargers and tools",
-          "12V DC to 220V AC conversion",
-          "Digital screen shows real-time voltage and load",
-          "Type-C port and big power switch",
-          "Overload and short circuit protection",
-          "Durable design for long-term use",
-          "Best for budget solar backup of lighting, fans and electronics"
-        ],
-        "ur": [
-          "6000W ہائی پاور آؤٹ پٹ - پنکھے، لائٹس، ٹی وی اور ٹولز",
-          "12V ڈی سی سے 220V اے سی",
-          "ڈیجیٹل اسکرین پر وولٹیج اور لوڈ",
-          "ٹائپ-سی پورٹ اور بڑا پاور سوئچ",
-          "اوور لوڈ اور شارٹ سرکٹ پروٹیکشن",
-          "پائیدار ڈیزائن",
-          "لائٹس، پنکھوں اور الیکٹرانکس کے سولر بیک اپ کے لیے بہترین"
-        ]
-      },
-      "specs": {
-        "Model": "PI-6000W",
-        "Type": "Modified sine wave",
-        "Rated power": "6000W",
-        "Input": "12V DC",
-        "Output": "220V AC 50Hz",
-        "Display": "Digital screen",
-        "Ports": "USB Type-C"
-      },
-      "images": [
-        "images/products/alkaram-6000w-1.webp",
-        "images/products/alkaram-6000w-2.webp"
-      ],
-      "variants": [
-        {
-          "name": "Default",
+          "name": "Standard",
           "extraCost": 0
         }
       ]
@@ -1121,215 +1046,234 @@
       ]
     },
     {
-      "id": 15,
-      "slug": "simko-3-2kw-pv-inverter-black-panther",
-      "sku": "HRL-INV-015",
-      "brand": "Simko",
+      "id": 12,
+      "slug": "alkaram-power-inverter-6000w-12v",
+      "sku": "HRL-INV-012",
+      "brand": "Alkaram",
+      "category": "Inverters",
+      "stock": 5,
+      "warranty": "6 months shop replacement warranty.",
+      "title": {
+        "en": "Alkaram Power Inverter 6000W - 12V DC to 220V AC with Display Screen",
+        "ur": "الکرم پاور انورٹر 6000W - ڈسپلے اسکرین کے ساتھ"
+      },
+      "price": 22999,
+      "summary": {
+        "en": "The flagship Alkaram 6000W: high-capacity 12V DC to 220V AC modified sine wave power for multiple fans, lights, TVs, laptops and resistive appliances, with a digital screen for live status. (Use pure sine wave for inverter ACs/fridges.)",
+        "ur": "فلیگ شپ الکرم 6000W: پنکھوں، لائٹس، ٹی وی اور گھریلو/دفتری بیک اپ کے لیے طاقتور 12V سے 220V تبدیلی، ڈیجیٹل اسکرین کے ساتھ۔ (انورٹر اے سی یا فریج کے لیے پیور سائن ویو لیں۔)"
+      },
+      "features": {
+        "en": [
+          "6000W peak power output - multiple fans, lights, TVs, chargers and tools",
+          "12V DC to 220V AC conversion",
+          "Digital screen shows real-time voltage and load",
+          "Type-C port and big power switch",
+          "Overload and short circuit protection",
+          "Durable design for long-term use",
+          "Best for budget solar backup of lighting, fans and electronics"
+        ],
+        "ur": [
+          "6000W ہائی پاور آؤٹ پٹ - پنکھے، لائٹس، ٹی وی اور ٹولز",
+          "12V ڈی سی سے 220V اے سی",
+          "ڈیجیٹل اسکرین پر وولٹیج اور لوڈ",
+          "ٹائپ-سی پورٹ اور بڑا پاور سوئچ",
+          "اوور لوڈ اور شارٹ سرکٹ پروٹیکشن",
+          "پائیدار ڈیزائن",
+          "لائٹس، پنکھوں اور الیکٹرانکس کے سولر بیک اپ کے لیے بہترین"
+        ]
+      },
+      "specs": {
+        "Model": "PI-6000W",
+        "Type": "Modified sine wave",
+        "Rated power": "6000W",
+        "Input": "12V DC",
+        "Output": "220V AC 50Hz",
+        "Display": "Digital screen",
+        "Ports": "USB Type-C"
+      },
+      "images": [
+        "images/products/alkaram-6000w-1.webp",
+        "images/products/alkaram-6000w-2.webp"
+      ],
+      "variants": [
+        {
+          "name": "Default",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "alkaram-power-inverter-4000w-12v",
+      "sku": "HRL-INV-011",
+      "brand": "Alkaram",
       "category": "Inverters",
       "stock": 8,
-      "warranty": "7 days shop replacement warranty. Locally repairable.",
+      "warranty": "6 months shop replacement warranty.",
       "title": {
-        "en": "Simko 3.2KW PV Inverter Black Panther - Direct Solar (2-4 Panels)",
-        "ur": "سمکو 3.2KW پی وی انورٹر بلیک پینتھر - ڈائریکٹ سولر"
+        "en": "Alkaram Power Inverter 4000W PI-4000W - 12V DC to 220V AC with Display",
+        "ur": "الکرم پاور انورٹر 4000W PI-4000W"
       },
-      "price": 17000,
-      "oldPrice": 21200,
+      "price": 13999,
+      "oldPrice": 15600,
       "summary": {
-        "en": "Powerful 3.2KW direct solar inverter for 2-4 x 585W panels. 80-210V DC input, 230V 8.5A AC output, max PV 2000W. Dual thermally-controlled fans, overload/short-circuit protection and real-time display. Runs fans, lights, fridge, TV, washing machine without battery.",
-        "ur": "طاقتور 3.2KW ڈائریکٹ سولر انورٹر، 2-4 x 585W پینل، 80-210V DC ان پٹ، 230V آؤٹ پٹ۔ پنکھے، لائٹس، فریج، ٹی وی بغیر بیٹری چلائے۔"
+        "en": "Alkaram 4000W inverter with display screen, USB and Type-C - heavy-duty 12V to 220V conversion for bigger home backup setups.",
+        "ur": "الکرم 4000W انورٹر، ڈسپلے اسکرین، USB اور ٹائپ-سی کے ساتھ - بڑے گھریلو بیک اپ کے لیے۔"
       },
       "features": {
         "en": [
-          "3.2KW direct solar - no battery needed for daytime use",
-          "Supports 2-4 solar panels (585W each, max 2000W)",
-          "DC Input 80V-210V, AC Output 230V 8.5A",
-          "Overheat, overload, overcurrent & reverse polarity protection",
-          "Built-in booster for performance optimization",
-          "Dual high-speed thermally controlled fans",
-          "User-friendly digital display",
-          "Sleek Black Panther design"
+          "4000W output for heavy home backup",
+          "12V DC to 220V AC, efficiency over 90%",
+          "Display screen for live battery and load info",
+          "USB plus USB Type-C charging ports",
+          "Universal socket fits all plug types",
+          "Smart soft start, quiet temperature-control cooling",
+          "Overload, over-temperature and short circuit protection"
         ],
         "ur": [
-          "3.2KW ڈائریکٹ سولر - دن کے وقت بغیر بیٹری استعمال",
-          "2-4 پینل سپورٹ (585W، زیادہ سے زیادہ 2000W)",
-          "80V-210V DC ان پٹ، 230V آؤٹ پٹ",
-          "اوور ہیٹ، اوور لوڈ اور ریورس پولیرٹی پروٹیکشن",
-          "بہتر کارکردگی کے لیے بلٹ اِن بوسٹر",
-          "ڈبل ہائی اسپیڈ تھرمل فین",
-          "آسان ڈیجیٹل ڈسپلے",
-          "دلکش بلیک پینتھر ڈیزائن"
+          "4000W آؤٹ پٹ بھاری گھریلو بیک اپ کے لیے",
+          "12V ڈی سی سے 220V اے سی، 90% سے زیادہ کارکردگی",
+          "ڈسپلے اسکرین",
+          "USB اور USB ٹائپ-سی پورٹس",
+          "یونیورسل ساکٹ",
+          "اسمارٹ سافٹ اسٹارٹ اور ٹمپریچر کنٹرول کولنگ",
+          "اوور لوڈ، اوور ٹمپریچر اور شارٹ سرکٹ پروٹیکشن"
         ]
       },
       "specs": {
-        "Model": "Simko 3.2KW Black Panther",
-        "Type": "Direct Solar PV Inverter",
-        "Capacity": "3.2KW",
-        "DC Input": "80V-210V",
-        "AC Output": "230V - 8.5A",
-        "Max PV Input": "2000W",
-        "Panels": "2-4 x 585W",
-        "Cooling": "Dual thermally controlled fans"
+        "Model": "PI-4000W",
+        "Type": "Modified sine wave",
+        "Rated power": "4000W",
+        "Input": "12V DC (10.5-15V)",
+        "Output": "230V AC 50Hz +/-2Hz",
+        "Efficiency": "> 90%",
+        "Ports": "USB + Type-C"
       },
       "images": [
-        "images/products/simko-3-2kw-pv-inverter-1.webp",
-        "images/products/simko-3-2kw-pv-inverter-2.webp",
-        "images/products/simko-3-2kw-pv-inverter-3.webp"
+        "images/products/alkaram-4000w-1.webp",
+        "images/products/alkaram-4000w-2.webp",
+        "images/products/alkaram-4000w-3.webp"
       ],
       "variants": [
         {
-          "name": "Standard",
+          "name": "Default",
           "extraCost": 0
         }
       ]
     },
     {
-      "id": 16,
-      "slug": "solar-panel-water-drain-clip-stainless-steel-10pcs",
-      "sku": "HRL-SOL-016",
-      "brand": "G Power",
-      "category": "Solar",
-      "stock": 50,
-      "warranty": "7 days replacement if manufacturing defect.",
+      "id": 10,
+      "slug": "alkaram-power-inverter-3000w-12v",
+      "sku": "HRL-INV-010",
+      "brand": "Alkaram",
+      "category": "Inverters",
+      "stock": 10,
+      "warranty": "6 months shop replacement warranty.",
       "title": {
-        "en": "Solar Panel Water Drain Clips - Stainless Steel",
-        "ur": "سولر پینل واٹر ڈرین کلپ - اسٹینلیس اسٹیل"
+        "en": "Alkaram Power Inverter 3000W PI-3000W - 12V DC to 220V AC with Display",
+        "ur": "الکرم پاور انورٹر 3000W PI-3000W"
       },
-      "price": 99,
-      "oldPrice": 124,
+      "price": 9999,
+      "oldPrice": 12500,
       "summary": {
-        "en": "Stainless steel water drain clips that prevent mud and water accumulation at the bottom edge of solar panels. Improves self-cleaning during rain, prevents hot-spot and increases panel life. Fits framed panels 30-35mm, no tools needed.",
-        "ur": "اسٹینلیس اسٹیل ڈرین کلپ جو پانی اور مٹی کو پینل کے نیچے جمع ہونے سے روکتا ہے۔ بارش میں خودکار صفائی، پینل کی زندگی بڑھائے۔"
+        "en": "Alkaram 3000W modified sine wave inverter with digital display and USB - runs fans, lights, TVs, laptops, routers and hand tools from a 12V battery or solar setup. (Use pure sine wave for inverter fridges or ACs.)",
+        "ur": "الکرم 3000W انورٹر، ڈیجیٹل ڈسپلے اور USB کے ساتھ - 12V بیٹری سے پنکھے، لائٹس، ٹی وی، لیپ ٹاپ، راؤٹر اور ٹولز چلائیں۔ (انورٹر فریج یا اے سی کے لیے پیور سائن ویو استعمال کریں۔)"
       },
       "features": {
         "en": [
-          "Premium stainless steel - rust proof for years",
-          "Prevents water & dust mud at panel frame edge",
-          "Helps rain self-clean the panel, reduces manual cleaning",
-          "Prevents hot-spot, improves long-term efficiency",
-          "Fits 30-35mm framed panels, snap-on in seconds",
-          "Available in packs of 1, 10 or 20 clips"
+          "3000W peak output - fans, lights, LED TV, laptops, routers and drill",
+          "12V DC to 220V AC conversion, efficiency over 90%",
+          "Digital display: battery input, frequency, output, waveform",
+          "USB charging port (DC 5V/1A)",
+          "Smart soft start and intelligent temperature-control fan",
+          "Low battery alarm with auto shutdown",
+          "Overload and short circuit protection"
         ],
         "ur": [
-          "اسٹینلیس اسٹیل - زنگ سے محفوظ",
-          "پانی اور مٹی جمع ہونے سے بچاتا ہے",
-          "بارش میں خودکار صفائی",
-          "ہاٹ اسپاٹ سے بچاؤ، پینل کی کارکردگی بہتر",
-          "30-35mm فریم والے پینلز پر آسانی سے فٹ",
-          "1، 10 یا 20 عدد کے پیک میں دستیاب"
+          "3000W پاور آؤٹ پٹ - پنکھے، لائٹس، ٹی وی، لیپ ٹاپ، راؤٹر اور ڈرل",
+          "12V ڈی سی سے 220V اے سی، 90% سے زیادہ کارکردگی",
+          "ڈیجیٹل ڈسپلے",
+          "USB چارجنگ پورٹ",
+          "اسمارٹ سافٹ اسٹارٹ اور ٹمپریچر کنٹرول فین",
+          "لو بیٹری الارم اور آٹو شٹ ڈاؤن",
+          "اوور لوڈ اور شارٹ سرکٹ پروٹیکشن"
         ]
       },
       "specs": {
-        "Material": "Stainless Steel 304",
-        "Compatibility": "30-35mm framed PV panels",
-        "Function": "Water drain / mud prevention",
-        "Pack": "1 / 10 / 20 Pcs",
-        "Installation": "Clip-on, no tools",
-        "Warranty": "7 days"
+        "Model": "PI-3000W",
+        "Type": "Modified sine wave",
+        "Rated power": "3000W",
+        "Input": "12V DC (10.5-15V)",
+        "Output": "230V AC 50Hz +/-2Hz",
+        "Efficiency": "> 90%",
+        "USB": "DC 5V/1A"
       },
       "images": [
-        "images/products/solar-drain-clip-steel-3.webp",
-        "images/products/solar-drain-clip-steel-1.webp",
-        "images/products/solar-drain-clip-steel-2.webp"
+        "images/products/alkaram-3000w-1.webp",
+        "images/products/alkaram-3000w-2.webp",
+        "images/products/alkaram-3000w-3.webp"
       ],
-      "sizes": [
-        {
-          "name": "30mm"
-        },
-        {
-          "name": "35mm"
-        }
-      ],
-      "variantLabel": {
-        "en": "Pack",
-        "ur": "پیک"
-      },
       "variants": [
         {
-          "name": "1 Pcs",
+          "name": "Default",
           "extraCost": 0
-        },
-        {
-          "name": "10 Pcs",
-          "extraCost": 800
-        },
-        {
-          "name": "20 Pcs",
-          "extraCost": 1600
         }
       ]
     },
     {
-      "id": 17,
-      "slug": "solar-panel-water-drain-clip-plastic-10pcs",
-      "sku": "HRL-SOL-017",
-      "brand": "G Power",
-      "category": "Solar",
-      "stock": 70,
-      "warranty": "7 days replacement if manufacturing defect.",
+      "id": 9,
+      "slug": "alkaram-power-inverter-2000w-12v",
+      "sku": "HRL-INV-009",
+      "brand": "Alkaram",
+      "category": "Inverters",
+      "stock": 15,
+      "warranty": "6 months shop replacement warranty.",
       "title": {
-        "en": "Solar Panel Water Drain Clips - Plastic",
-        "ur": "سولر پینل واٹر ڈرین کلپ - پلاسٹک"
+        "en": "Alkaram Power Inverter 2000W - 12V DC to 220V AC with Display",
+        "ur": "الکرم پاور انورٹر 2000W - 12V ڈی سی سے 220V اے سی"
       },
-      "price": 99,
-      "oldPrice": 124,
+      "price": 4999,
+      "oldPrice": 5900,
       "summary": {
-        "en": "Economical plastic water drain clips for solar panels. Same drain function as stainless steel at a lower price - snaps onto 30-35mm frames and guides trapped water off the panel edge.",
-        "ur": "سستی پلاسٹک ڈرین کلپ، اسی طرح پانی نکالتی ہے، کم قیمت میں۔"
+        "en": "Compact Alkaram 2000W modified sine wave inverter, 12V DC to 220V AC with digital display and dual USB - ideal for fans, lights, TV and charging.",
+        "ur": "کمپیکٹ الکرم 2000W انورٹر، 12V ڈی سی سے 220V اے سی، ڈیجیٹل ڈسپلے اور ڈوئل USB - پنکھے، لائٹس، ٹی وی کے لیے۔"
       },
       "features": {
         "en": [
-          "Lightweight high-strength plastic",
-          "Same drain & anti-mud function as steel version",
-          "Fits 30-35mm framed panels",
-          "Guides trapped water to drain off, no pooling",
-          "Tool-free installation - clip on in seconds",
-          "Available in packs of 1, 10 or 20 clips - economical choice"
+          "2000W output - runs fans, lights, TV and charger loads",
+          "12V DC to 220V AC conversion",
+          "Digital display for battery and load status",
+          "Dual USB charging ports (DC 5V/1A)",
+          "Low battery alarm with auto shutdown protects your battery",
+          "Overload and over-temperature protection",
+          "Lightweight aluminium body"
         ],
         "ur": [
-          "ہلکی مگر مضبوط پلاسٹک",
-          "پانی اور مٹی نکالنے کا وہی کام",
-          "30-35mm فریم والے پینلز کے لیے موزوں",
-          "کھڑے پانی کو نکالتا ہے، جمع نہیں ہونے دیتا",
-          "بغیر اوزار آسان انسٹالیشن - سیکنڈوں میں لگائیں",
-          "1، 10 یا 20 عدد کے پیک میں دستیاب - کم قیمت انتخاب"
+          "2000W آؤٹ پٹ - پنکھے، لائٹس، ٹی وی چلائیں",
+          "12V ڈی سی سے 220V اے سی",
+          "بیٹری اور لوڈ اسٹیٹس کے لیے ڈیجیٹل ڈسپلے",
+          "ڈوئل USB چارجنگ پورٹس",
+          "لو بیٹری الارم اور آٹو شٹ ڈاؤن",
+          "اوور لوڈ اور اوور ٹمپریچر پروٹیکشن",
+          "ہلکا ایلومینیم باڈی"
         ]
       },
       "specs": {
-        "Material": "High-strength Plastic",
-        "Compatibility": "30-35mm framed PV panels",
-        "Function": "Water drain / mud prevention",
-        "Pack": "1 / 10 / 20 Pcs",
-        "Installation": "Clip-on, no tools"
+        "Model": "PI-2000W",
+        "Type": "Modified sine wave",
+        "Rated power": "2000W",
+        "Input": "12V DC (10.5-15V)",
+        "Output": "220V AC 50Hz",
+        "USB": "DC 5V/1A dual"
       },
       "images": [
-        "images/products/solar-drain-clip-plastic-1.webp",
-        "images/products/solar-drain-clip-plastic-2.webp",
-        "images/products/solar-drain-clip-plastic-3.webp"
+        "images/products/alkaram-2000w-1.webp",
+        "images/products/alkaram-2000w-2.webp"
       ],
-      "sizes": [
-        {
-          "name": "30mm"
-        },
-        {
-          "name": "35mm"
-        }
-      ],
-      "variantLabel": {
-        "en": "Pack",
-        "ur": "پیک"
-      },
       "variants": [
         {
-          "name": "1 Pcs",
+          "name": "Default",
           "extraCost": 0
-        },
-        {
-          "name": "10 Pcs",
-          "extraCost": 800
-        },
-        {
-          "name": "20 Pcs",
-          "extraCost": 1600
         }
       ]
     },
@@ -2238,6 +2182,217 @@
         {
           "name": "Standard",
           "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "solar-panel-water-drain-clip-stainless-steel-10pcs",
+      "sku": "HRL-SOL-016",
+      "brand": "G Power",
+      "category": "Solar",
+      "stock": 50,
+      "warranty": "7 days replacement if manufacturing defect.",
+      "title": {
+        "en": "Solar Panel Water Drain Clips - Stainless Steel",
+        "ur": "سولر پینل واٹر ڈرین کلپ - اسٹینلیس اسٹیل"
+      },
+      "price": 99,
+      "oldPrice": 124,
+      "summary": {
+        "en": "Stainless steel water drain clips that prevent mud and water accumulation at the bottom edge of solar panels. Improves self-cleaning during rain, prevents hot-spot and increases panel life. Fits framed panels 30-35mm, no tools needed.",
+        "ur": "اسٹینلیس اسٹیل ڈرین کلپ جو پانی اور مٹی کو پینل کے نیچے جمع ہونے سے روکتا ہے۔ بارش میں خودکار صفائی، پینل کی زندگی بڑھائے۔"
+      },
+      "features": {
+        "en": [
+          "Premium stainless steel - rust proof for years",
+          "Prevents water & dust mud at panel frame edge",
+          "Helps rain self-clean the panel, reduces manual cleaning",
+          "Prevents hot-spot, improves long-term efficiency",
+          "Fits 30-35mm framed panels, snap-on in seconds",
+          "Available in packs of 1, 10 or 20 clips"
+        ],
+        "ur": [
+          "اسٹینلیس اسٹیل - زنگ سے محفوظ",
+          "پانی اور مٹی جمع ہونے سے بچاتا ہے",
+          "بارش میں خودکار صفائی",
+          "ہاٹ اسپاٹ سے بچاؤ، پینل کی کارکردگی بہتر",
+          "30-35mm فریم والے پینلز پر آسانی سے فٹ",
+          "1، 10 یا 20 عدد کے پیک میں دستیاب"
+        ]
+      },
+      "specs": {
+        "Material": "Stainless Steel 304",
+        "Compatibility": "30-35mm framed PV panels",
+        "Function": "Water drain / mud prevention",
+        "Pack": "1 / 10 / 20 Pcs",
+        "Installation": "Clip-on, no tools",
+        "Warranty": "7 days"
+      },
+      "images": [
+        "images/products/solar-drain-clip-steel-3.webp",
+        "images/products/solar-drain-clip-steel-1.webp",
+        "images/products/solar-drain-clip-steel-2.webp"
+      ],
+      "sizes": [
+        {
+          "name": "30mm"
+        },
+        {
+          "name": "35mm"
+        }
+      ],
+      "variantLabel": {
+        "en": "Pack",
+        "ur": "پیک"
+      },
+      "variants": [
+        {
+          "name": "1 Pcs",
+          "extraCost": 0
+        },
+        {
+          "name": "10 Pcs",
+          "extraCost": 800
+        },
+        {
+          "name": "20 Pcs",
+          "extraCost": 1600
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "solar-panel-water-drain-clip-plastic-10pcs",
+      "sku": "HRL-SOL-017",
+      "brand": "G Power",
+      "category": "Solar",
+      "stock": 70,
+      "warranty": "7 days replacement if manufacturing defect.",
+      "title": {
+        "en": "Solar Panel Water Drain Clips - Plastic",
+        "ur": "سولر پینل واٹر ڈرین کلپ - پلاسٹک"
+      },
+      "price": 99,
+      "oldPrice": 124,
+      "summary": {
+        "en": "Economical plastic water drain clips for solar panels. Same drain function as stainless steel at a lower price - snaps onto 30-35mm frames and guides trapped water off the panel edge.",
+        "ur": "سستی پلاسٹک ڈرین کلپ، اسی طرح پانی نکالتی ہے، کم قیمت میں۔"
+      },
+      "features": {
+        "en": [
+          "Lightweight high-strength plastic",
+          "Same drain & anti-mud function as steel version",
+          "Fits 30-35mm framed panels",
+          "Guides trapped water to drain off, no pooling",
+          "Tool-free installation - clip on in seconds",
+          "Available in packs of 1, 10 or 20 clips - economical choice"
+        ],
+        "ur": [
+          "ہلکی مگر مضبوط پلاسٹک",
+          "پانی اور مٹی نکالنے کا وہی کام",
+          "30-35mm فریم والے پینلز کے لیے موزوں",
+          "کھڑے پانی کو نکالتا ہے، جمع نہیں ہونے دیتا",
+          "بغیر اوزار آسان انسٹالیشن - سیکنڈوں میں لگائیں",
+          "1، 10 یا 20 عدد کے پیک میں دستیاب - کم قیمت انتخاب"
+        ]
+      },
+      "specs": {
+        "Material": "High-strength Plastic",
+        "Compatibility": "30-35mm framed PV panels",
+        "Function": "Water drain / mud prevention",
+        "Pack": "1 / 10 / 20 Pcs",
+        "Installation": "Clip-on, no tools"
+      },
+      "images": [
+        "images/products/solar-drain-clip-plastic-1.webp",
+        "images/products/solar-drain-clip-plastic-2.webp",
+        "images/products/solar-drain-clip-plastic-3.webp"
+      ],
+      "sizes": [
+        {
+          "name": "30mm"
+        },
+        {
+          "name": "35mm"
+        }
+      ],
+      "variantLabel": {
+        "en": "Pack",
+        "ur": "پیک"
+      },
+      "variants": [
+        {
+          "name": "1 Pcs",
+          "extraCost": 0
+        },
+        {
+          "name": "10 Pcs",
+          "extraCost": 800
+        },
+        {
+          "name": "20 Pcs",
+          "extraCost": 1600
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "slug": "instant-electric-water-heater-tap-digital-display",
+      "sku": "HRL-WH-001",
+      "brand": "G Power",
+      "category": "WaterHeaters",
+      "stock": 12,
+      "warranty": "12 months manufacturer replacement warranty.",
+      "title": {
+        "en": "Instant Electric Water Heater Tap - Digital Display",
+        "ur": "انسٹنٹ الیکٹرک واٹر ہیٹر ٹیپ - ڈیجیٹل ڈسپلے"
+      },
+      "price": 4499,
+      "oldPrice": 5600,
+      "summary": {
+        "en": "Instant hot water within 3 seconds for kitchens and bathrooms. 3000W heating element with a digital LED temperature display. Available with or without a handheld shower set.",
+        "ur": "رسوئی اور باتھ روم کے لیے 3 سیکنڈ میں گرم پانی۔ 3000W ہیٹنگ ایلیمینٹ اور ڈیجیٹل LED ٹمپریچر ڈسپلے۔ شاور سیٹ کے ساتھ یا بغیر دستیاب۔"
+      },
+      "features": {
+        "en": [
+          "3000W high-power instant heating",
+          "Digital LED temperature display",
+          "360 degree rotating nozzle head",
+          "Waterproof and shockproof design",
+          "Fits standard kitchen and bathroom tap fittings",
+          "Optional shower set: hand shower, steel hose and diverter valve"
+        ],
+        "ur": [
+          "3000W تیز ہیٹنگ",
+          "ڈیجیٹل LED ٹمپریچر ڈسپلے",
+          "360 ڈگری گھومنے والا نوزل",
+          "واٹر پروف اور شاک پروف ڈیزائن",
+          "معیاری کچن اور باتھ روم ٹیپ فٹنگ کے مطابق",
+          "اختیاری شاور سیٹ: ہینڈ شاور، اسٹیل پائپ اور ڈائیورٹر والو"
+        ]
+      },
+      "specs": {
+        "Power": "3000W",
+        "Voltage": "220V AC 50Hz",
+        "Display": "Digital LED",
+        "Material": "ABS + Stainless steel",
+        "Options": "Without shower (Rs. 4,499) / With shower set (Rs. 5,499)"
+      },
+      "images": [
+        "images/products/instant-electric-water-heater-tap-1.webp",
+        "images/products/instant-electric-water-heater-tap-2.webp",
+        "images/products/instant-electric-water-heater-tap-3.webp",
+        "images/products/instant-electric-water-heater-tap-4.webp"
+      ],
+      "variants": [
+        {
+          "name": "Without Shower",
+          "extraCost": 0
+        },
+        {
+          "name": "With Shower Set",
+          "extraCost": 1000
         }
       ]
     }

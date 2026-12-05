@@ -29,7 +29,7 @@ window.SITE_CONFIG = {
     /* Only official numbers shown inside the Payment Fraud Warning box */
     officialPhones: ["0339 6202062"],
     email: "gpower.pk1@gmail.com",
-    tiktok: "https://www.tiktok.com/@gpower.pk",
+    tiktok: "",
     hours: {
       en: "Mon-Sat, 9:00am to 5:00pm",
       ur: "پیر تا ہفتہ، صبح 9:00 سے شام 5:00"
