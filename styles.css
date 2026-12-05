@@ -847,9 +847,36 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
   gap: 48px; max-width: 1160px; margin: 0 auto; padding: 28px 20px 72px;
 }
-.pdp-page-media { align-self: start; }
+.pdp-page-media { align-self: start; min-width: 0; }
 .pdp-img-stage {
   position: relative; background: #fff; border: 0; overflow: hidden;
+}
+.pdp-img-track {
+  display: flex; width: 100%;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+  background: #fff;
+  outline: none;
+}
+.pdp-img-track::-webkit-scrollbar { display: none; }
+.pdp-img-track:focus-visible { box-shadow: inset 0 0 0 2px #0f172a; }
+.pdp-img-track.is-dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  cursor: grabbing;
+}
+.pdp-img-track.is-dragging .pdp-main-img { cursor: grabbing; pointer-events: none; }
+.pdp-img-slide {
+  flex: 0 0 100%; width: 100%; min-width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
 }
 .pdp-main-img,
 .pdp-page-media .pdp-main-img {
@@ -858,6 +885,28 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   cursor: zoom-in;
   touch-action: pan-y; user-select: none; -webkit-user-drag: none;
 }
+.pdp-img-slide .pdp-main-img { touch-action: pan-x pan-y; }
+#pdpModal .pdp-main-img {
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), opacity .18s ease-out;
+  will-change: transform, opacity;
+}
+#pdpModal .pdp-main-img.is-dragging { transition: none; }
+.pdp-slide-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 38px; height: 38px; border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  background: rgba(255, 255, 255, .92); color: #0f172a;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .08);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  opacity: .9;
+  transition: opacity .18s ease, transform .18s ease, background .15s ease;
+}
+.pdp-slide-nav.prev { left: 10px; }
+.pdp-slide-nav.next { right: 10px; }
+.pdp-slide-nav:hover:not(:disabled) { opacity: 1; background: #fff; transform: translateY(-50%) scale(1.06); }
+.pdp-slide-nav:disabled { opacity: 0; pointer-events: none; }
 .pdp-zoom-trigger {
   position: absolute; right: 10px; bottom: 10px; z-index: 3;
   display: inline-flex; align-items: center; gap: 5px;
@@ -876,25 +925,32 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
-/* Swipe position dots: one dot per product photo, active dot is dark. */
-.pdp-dots { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 0 0; }
+/* Swipe position dots: one dot per product photo, active dot expands cleanly. */
+.pdp-dots { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 0 0; }
 .pdp-dots:empty { display: none; }
 .pdp-dot {
-  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%;
-  background: #d2d2d7; cursor: pointer; transition: background .18s ease, transform .18s ease;
+  width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px;
+  background: #d2d2d7; cursor: pointer;
+  transition: width .24s cubic-bezier(.22, 1, .36, 1), background .2s ease;
 }
-.pdp-dot.active { background: #1d1d1f; transform: scale(1.25); }
-.pdp-dot:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 3px; }
-.pdp-thumbs { background: transparent; border: 0; padding: 14px 4px 2px; gap: 10px; justify-content: flex-start; scrollbar-width: none; }
+.pdp-dot.active { width: 20px; background: #0f172a; }
+.pdp-dot:focus-visible { outline: 2px solid #0f172a; outline-offset: 3px; }
+.pdp-thumbs {
+  background: transparent; border: 0; padding: 14px 4px 2px; gap: 10px;
+  justify-content: flex-start; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+}
 .pdp-thumbs::-webkit-scrollbar { display: none; }
 .pdp-thumbs > :first-child { margin-left: auto; }
 .pdp-thumbs > :last-child { margin-right: auto; }
 .pdp-thumb {
   width: 68px; height: 68px; border-radius: 12px; background: #f8fafc;
-  border: 0; padding: 4px; box-shadow: none;
-  transition: box-shadow .15s ease, background .15s ease;
+  border: 0; padding: 4px; box-shadow: none; opacity: .78;
+  transition: box-shadow .18s ease, background .18s ease, opacity .18s ease, transform .18s ease;
 }
-.pdp-thumb.active { background: #fff; box-shadow: inset 0 0 0 2px #0f172a; }
+.pdp-thumb:hover { opacity: 1; }
+.pdp-thumb.active { background: #fff; opacity: 1; box-shadow: inset 0 0 0 2px #0f172a; }
 .pdp-page-info { padding-top: 12px; }
 .pdp-brand { font-size: 12px; letter-spacing: .06em; color: #6e6e73; }
 .pdp-title {
@@ -946,10 +1002,12 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   .product-grid, .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
   .product-image { padding: 4px; border-radius: 12px; border: 0; }
   .product-title { font-size: 14px; }
-  .pdp-page-grid { grid-template-columns: 1fr; padding: 8px 0 44px; gap: 20px; }
+  .pdp-page-grid { grid-template-columns: minmax(0, 1fr); padding: 8px 0 44px; gap: 20px; }
+  .pdp-page-media { position: static; min-width: 0; }
   .pdp-img-stage { margin: 0 -16px; }
   .pdp-main-img,
   .pdp-page-media .pdp-main-img { padding: 0; border-radius: 0; border: 0; }
+  .pdp-slide-nav { display: none; }
   .pdp-zoom-trigger { right: 14px; bottom: 12px; }
   .pdp-img-count { left: 14px; bottom: 12px; }
   .breadcrumbs { padding: 10px 0 4px; font-size: 12px; }
@@ -1528,8 +1586,8 @@ body.page-product { overflow-x: clip; }
   max-width: 96%; max-height: 92%; width: auto; height: auto;
   object-fit: contain;
   transform-origin: center center;
-  transition: transform .16s ease-out;
-  will-change: transform;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), opacity .18s ease-out;
+  will-change: transform, opacity;
   -webkit-user-drag: none; user-select: none; pointer-events: none;
 }
 .img-zoom-viewport.is-dragging .img-zoom-img,

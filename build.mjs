@@ -14,6 +14,7 @@
  * ========================================================================== */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -285,7 +286,14 @@ fs.writeFileSync(
 );
 
 /* --------------------------------------------------------- shared page shell */
-const PAGE_CSS = '<link rel="stylesheet" href="/styles.css">';
+function assetVer(rel) {
+  return crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
+}
+const CSS_V = assetVer('styles.css');
+const CFG_V = assetVer('site.config.js');
+const PROD_V = assetVer('products.js');
+const APP_V = assetVer('app.js');
+const PAGE_CSS = `<link rel="stylesheet" href="/styles.css?v=${CSS_V}">`;
 const FONT = ''; /* brand font is self-hosted in styles.css */
 
 function head({ title, description, canonical, image, jsonLd, lang = 'en' }) {
@@ -383,9 +391,9 @@ const FOOTER = `<footer class="site-footer">
   </div>
   <p class="footer-legal">&copy; ${SITE_YEAR} hallroadlahore.com. Prices in PKR and subject to change. Warranty terms are listed on each product page.</p>
 </footer>
-<script src="/site.config.js"></script>
-<script src="/products.js"></script>
-<script src="/app.js" defer></script>`;
+<script src="/site.config.js?v=${CFG_V}"></script>
+<script src="/products.js?v=${PROD_V}"></script>
+<script src="/app.js?v=${APP_V}" defer></script>`;
 
 /* --------------------------------------------------------- product pages */
 fs.rmSync(productsDir, { recursive: true, force: true });
@@ -466,8 +474,15 @@ ${siteHeader('shop')}
   <div class="pdp-page-grid">
     <div class="pdp-page-media">
       <div class="pdp-img-stage">
-        <img id="pdpMainImg" class="pdp-main-img" src="${toSrc(p.images[0])}" srcset="${toSrc(thumbSrc(p.images[0]))} 400w, ${toSrc(p.images[0])} 800w" sizes="(max-width: 760px) 100vw, 620px" alt="${escapeHtml(p.title.en)}" width="800" height="800" fetchpriority="high">
-        ${p.images.length > 1 ? `<span class="pdp-img-count" id="pdpImgCount" aria-live="polite">1 / ${p.images.length}</span>` : ''}
+        <div class="pdp-img-track" id="pdpImgTrack" role="region" aria-label="Product photos" tabindex="0">${p.images.map((im, i) => {
+          const zSrc = (Array.isArray(p.zoomImages) && p.zoomImages[i]) ? p.zoomImages[i] : im;
+          const altTxt = p.images.length > 1 ? `${p.title.en} — photo ${i + 1} of ${p.images.length}` : p.title.en;
+          const loadAttr = i === 0 ? ' fetchpriority="high"' : ` decoding="async" loading="${i <= 1 ? 'eager' : 'lazy'}"`;
+          return `<div class="pdp-img-slide" data-slide-index="${i}"><img ${i === 0 ? 'id="pdpMainImg" ' : ''}class="pdp-main-img" src="${toSrc(im)}" srcset="${toSrc(thumbSrc(im))} 400w, ${toSrc(im)} 800w" sizes="(max-width: 760px) 100vw, 620px" data-zoom-src="${toSrc(zSrc)}" alt="${escapeHtml(altTxt)}" width="800" height="800" draggable="false"${loadAttr}></div>`;
+        }).join('')}</div>
+        ${p.images.length > 1 ? `<button type="button" class="pdp-slide-nav prev" id="pdpSlidePrev" aria-label="Previous photo" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button type="button" class="pdp-slide-nav next" id="pdpSlideNext" aria-label="Next photo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <span class="pdp-img-count" id="pdpImgCount" aria-live="polite">1 / ${p.images.length}</span>` : ''}
         <button type="button" class="pdp-zoom-trigger" data-action="open-zoom" aria-label="Zoom product image">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
           <span>Zoom</span>
