@@ -474,7 +474,18 @@
       "images": [
         "images/products/simtek-mppt-plus-85a-1.webp",
         "images/products/simtek-mppt-plus-85a-2.webp",
-        "images/products/simtek-mppt-plus-85a-3.webp"
+        "images/products/simtek-mppt-plus-85a-3.webp",
+        "images/products/simtek-mppt-plus-85a-4.webp",
+        "images/products/simtek-mppt-plus-85a-5.webp",
+        "images/products/simtek-mppt-plus-85a-6.webp"
+      ],
+      "zoomImages": [
+        "images/products/simtek-mppt-plus-85a-1-hd.webp",
+        "images/products/simtek-mppt-plus-85a-2-hd.webp",
+        "images/products/simtek-mppt-plus-85a-3-hd.webp",
+        "images/products/simtek-mppt-plus-85a-4-hd.webp",
+        "images/products/simtek-mppt-plus-85a-5-hd.webp",
+        "images/products/simtek-mppt-plus-85a-6-hd.webp"
       ],
       "variants": [
         {
