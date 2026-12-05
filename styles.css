@@ -885,7 +885,10 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
 }
 .pdp-dot.active { background: #1d1d1f; transform: scale(1.25); }
 .pdp-dot:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 3px; }
-.pdp-thumbs { background: transparent; border: 0; padding: 14px 0 0; gap: 10px; justify-content: center; }
+.pdp-thumbs { background: transparent; border: 0; padding: 14px 4px 2px; gap: 10px; justify-content: flex-start; scrollbar-width: none; }
+.pdp-thumbs::-webkit-scrollbar { display: none; }
+.pdp-thumbs > :first-child { margin-left: auto; }
+.pdp-thumbs > :last-child { margin-right: auto; }
 .pdp-thumb {
   width: 68px; height: 68px; border-radius: 12px; background: #f8fafc;
   border: 0; padding: 4px; box-shadow: none;
