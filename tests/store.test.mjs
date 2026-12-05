@@ -682,6 +682,24 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      fs.existsSync(path.join(ROOT, 'images/products/simtek-flux-pv9000-1-hd.webp')),
      hdZoomSrc);
 
+  /* Simtek Planet40 40A MPPT 7-photo gallery & HD zoom asset check */
+  const p40Ref = CATALOG.find(p => p.sku === 'HRL-SOL-002');
+  const p40Dom = p40Ref ? boot(read(`products/${p40Ref.slug}.html`)) : null;
+  const p40d = p40Dom?.w.document;
+  const p40AllFilesExist = [1, 2, 3, 4, 5, 6, 7].every(n =>
+    ['', '-400', '-hd'].every(s => fs.existsSync(path.join(ROOT, `images/products/simtek-planet40-${n}${s}.webp`)))
+  );
+  if (p40d) p40d.getElementById('pdpMainImg').click();
+  const p40HdSrc = p40d?.getElementById('imgZoomImg')?.getAttribute('src') || '';
+  ok('Simtek Planet40 40A MPPT renders all 7 photos (1 / 7 counter) with 400/800/HD WebP assets',
+     p40Ref?.images?.length === 7 &&
+     p40d?.querySelectorAll('.pdp-thumb').length === 7 &&
+     p40d?.querySelectorAll('.pdp-dot').length === 7 &&
+     p40d?.getElementById('pdpImgCount')?.textContent === '1 / 7' &&
+     p40HdSrc === '/images/products/simtek-planet40-1-hd.webp' &&
+     p40AllFilesExist,
+     `thumbs=${p40d?.querySelectorAll('.pdp-thumb').length} hd=${p40HdSrc}`);
+
   /* PV9000 official user manual PDF and structured manual guides */
   const pv9000 = CATALOG.find(p => p.sku === 'HRL-INV-036');
   const pvDoc = pv9000 ? new JSDOM(read(`products/${pv9000.slug}.html`)).window.document : null;
