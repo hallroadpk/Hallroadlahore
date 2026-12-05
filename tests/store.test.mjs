@@ -821,6 +821,25 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      c30FilesOk,
      `slides=${c30d?.querySelectorAll('#pdpImgTrack .pdp-img-slide').length} hd=${c30HdSrc}`);
 
+  /* Simtek MPPT Plus Hybrid 120A 7-photo gallery & HD zoom asset check */
+  const m120Ref = CATALOG.find(p => p.sku === 'HRL-SOL-007');
+  const m120Dom = m120Ref ? boot(read(`products/${m120Ref.slug}.html`)) : null;
+  const m120d = m120Dom?.w.document;
+  const m120FilesOk = [1, 2, 3, 4, 5, 6, 7].every(n =>
+    ['', '-400', '-hd'].every(s => fs.existsSync(path.join(ROOT, `images/products/simtek-mppt-plus-120a-${n}${s}.webp`)))
+  );
+  if (m120d) m120d.getElementById('pdpMainImg').click();
+  const m120HdSrc = m120d?.getElementById('imgZoomImg')?.getAttribute('src') || '';
+  ok('Simtek MPPT Plus Hybrid 120A renders all 7 scroll-snap slides (1 / 7 counter) with 400/800/HD WebP assets',
+     m120Ref?.images?.length === 7 &&
+     m120d?.querySelectorAll('#pdpImgTrack .pdp-img-slide').length === 7 &&
+     m120d?.querySelectorAll('.pdp-thumb').length === 7 &&
+     m120d?.querySelectorAll('.pdp-dot').length === 7 &&
+     m120d?.getElementById('pdpImgCount')?.textContent === '1 / 7' &&
+     m120HdSrc === '/images/products/simtek-mppt-plus-120a-1-hd.webp' &&
+     m120FilesOk,
+     `slides=${m120d?.querySelectorAll('#pdpImgTrack .pdp-img-slide').length} hd=${m120HdSrc}`);
+
   /* PV9000 official user manual PDF and structured manual guides */
   const pv9000 = CATALOG.find(p => p.sku === 'HRL-INV-036');
   const pvDoc = pv9000 ? new JSDOM(read(`products/${pv9000.slug}.html`)).window.document : null;
