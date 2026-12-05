@@ -521,7 +521,22 @@ window.PRODUCTS = [
     "images": [
       "images/products/simtek-dc-king-70a-1.webp",
       "images/products/simtek-dc-king-70a-2.webp",
-      "images/products/simtek-dc-king-70a-3.webp"
+      "images/products/simtek-dc-king-70a-3.webp",
+      "images/products/simtek-dc-king-70a-4.webp",
+      "images/products/simtek-dc-king-70a-5.webp",
+      "images/products/simtek-dc-king-70a-6.webp",
+      "images/products/simtek-dc-king-70a-7.webp",
+      "images/products/simtek-dc-king-70a-8.webp"
+    ],
+    "zoomImages": [
+      "images/products/simtek-dc-king-70a-1-hd.webp",
+      "images/products/simtek-dc-king-70a-2-hd.webp",
+      "images/products/simtek-dc-king-70a-3-hd.webp",
+      "images/products/simtek-dc-king-70a-4-hd.webp",
+      "images/products/simtek-dc-king-70a-5-hd.webp",
+      "images/products/simtek-dc-king-70a-6-hd.webp",
+      "images/products/simtek-dc-king-70a-7-hd.webp",
+      "images/products/simtek-dc-king-70a-8-hd.webp"
     ],
     "variants": [
       {
