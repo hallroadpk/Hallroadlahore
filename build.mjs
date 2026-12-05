@@ -384,7 +384,6 @@ const FOOTER = `<footer class="site-footer">
       <ul>
         <li><a href="tel:03396202062">0339 6202062</a></li>
         <li><a href="mailto:gpower.pk1@gmail.com">gpower.pk1@gmail.com</a></li>
-        <li><a href="https://www.tiktok.com/@gpower.pk" rel="noopener" target="_blank">TikTok @gpower.pk</a></li>
         <li>Mon-Sat, 9:00am to 5:00pm</li>
       </ul>
     </div>
