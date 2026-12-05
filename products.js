@@ -666,12 +666,18 @@ window.PRODUCTS = [
     "images": [
       "images/products/simtek-digital-charger-12v-20a-1.webp",
       "images/products/simtek-digital-charger-12v-20a-2.webp",
-      "images/products/simtek-digital-charger-12v-20a-3.webp"
+      "images/products/simtek-digital-charger-12v-20a-3.webp",
+      "images/products/simtek-digital-charger-12v-20a-4.webp",
+      "images/products/simtek-digital-charger-12v-20a-5.webp",
+      "images/products/simtek-digital-charger-12v-20a-6.webp"
     ],
     "zoomImages": [
       "images/products/simtek-digital-charger-12v-20a-1-hd.webp",
       "images/products/simtek-digital-charger-12v-20a-2-hd.webp",
-      "images/products/simtek-digital-charger-12v-20a-3-hd.webp"
+      "images/products/simtek-digital-charger-12v-20a-3-hd.webp",
+      "images/products/simtek-digital-charger-12v-20a-4-hd.webp",
+      "images/products/simtek-digital-charger-12v-20a-5-hd.webp",
+      "images/products/simtek-digital-charger-12v-20a-6-hd.webp"
     ],
     "variants": [
       {
@@ -799,7 +805,20 @@ window.PRODUCTS = [
     "images": [
       "images/products/simtek-mppt-plus-120a-1.webp",
       "images/products/simtek-mppt-plus-120a-2.webp",
-      "images/products/simtek-mppt-plus-120a-3.webp"
+      "images/products/simtek-mppt-plus-120a-3.webp",
+      "images/products/simtek-mppt-plus-120a-4.webp",
+      "images/products/simtek-mppt-plus-120a-5.webp",
+      "images/products/simtek-mppt-plus-120a-6.webp",
+      "images/products/simtek-mppt-plus-120a-7.webp"
+    ],
+    "zoomImages": [
+      "images/products/simtek-mppt-plus-120a-1-hd.webp",
+      "images/products/simtek-mppt-plus-120a-2-hd.webp",
+      "images/products/simtek-mppt-plus-120a-3-hd.webp",
+      "images/products/simtek-mppt-plus-120a-4-hd.webp",
+      "images/products/simtek-mppt-plus-120a-5-hd.webp",
+      "images/products/simtek-mppt-plus-120a-6-hd.webp",
+      "images/products/simtek-mppt-plus-120a-7-hd.webp"
     ],
     "variants": [
       {

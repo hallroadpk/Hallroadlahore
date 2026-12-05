@@ -778,23 +778,29 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      p85AllFilesExist,
      `slides=${p85d?.querySelectorAll('#pdpImgTrack .pdp-img-slide').length} hd=${p85HdSrc}`);
 
-  /* Simtek 12V 20A Digital (3 slides) & LED-Indicator (4 slides) charger WebP + HD zoom checks */
+  /* Simtek 12V 20A Digital (6 slides) & LED-Indicator (4 slides) charger WebP + HD zoom checks */
   const c20dRef = CATALOG.find(p => p.sku === 'HRL-CHG-005');
   const c20bRef = CATALOG.find(p => p.sku === 'HRL-CHG-008');
   const c20dDom = c20dRef ? boot(read(`products/${c20dRef.slug}.html`)) : null;
   const c20bDom = c20bRef ? boot(read(`products/${c20bRef.slug}.html`)) : null;
+  const c20dDoc = c20dDom?.w.document;
+  if (c20dDoc) c20dDoc.getElementById('pdpMainImg').click();
+  const c20dHdSrc = c20dDoc?.getElementById('imgZoomImg')?.getAttribute('src') || '';
   const c20FilesOk =
-    [1, 2, 3].every(n => ['', '-400', '-hd'].every(s => fs.existsSync(path.join(ROOT, `images/products/simtek-digital-charger-12v-20a-${n}${s}.webp`)))) &&
+    [1, 2, 3, 4, 5, 6].every(n => ['', '-400', '-hd'].every(s => fs.existsSync(path.join(ROOT, `images/products/simtek-digital-charger-12v-20a-${n}${s}.webp`)))) &&
     [1, 2, 3, 4].every(n => ['', '-400', '-hd'].every(s => fs.existsSync(path.join(ROOT, `images/products/simtek-charger-12v-20a-basic-${n}${s}.webp`))));
-  ok('Simtek 12V 20A Digital (3 slides) & LED-Indicator (4 slides) chargers render scroll-snap galleries with HD WebPs',
-     c20dRef?.images?.length === 3 &&
+  ok('Simtek 12V 20A Digital (6 slides) & LED-Indicator (4 slides) chargers render scroll-snap galleries with HD WebPs',
+     c20dRef?.images?.length === 6 &&
      c20bRef?.images?.length === 4 &&
-     c20dDom?.w.document.getElementById('pdpImgCount')?.textContent === '1 / 3' &&
+     c20dDoc?.getElementById('pdpImgCount')?.textContent === '1 / 6' &&
      c20bDom?.w.document.getElementById('pdpImgCount')?.textContent === '1 / 4' &&
-     c20dDom?.w.document.querySelectorAll('#pdpImgTrack .pdp-img-slide').length === 3 &&
+     c20dDoc?.querySelectorAll('#pdpImgTrack .pdp-img-slide').length === 6 &&
+     c20dDoc?.querySelectorAll('.pdp-thumb').length === 6 &&
+     c20dDoc?.querySelectorAll('.pdp-dot').length === 6 &&
+     c20dHdSrc === '/images/products/simtek-digital-charger-12v-20a-1-hd.webp' &&
      c20bDom?.w.document.querySelectorAll('#pdpImgTrack .pdp-img-slide').length === 4 &&
      c20FilesOk,
-     `digital=${c20dRef?.images?.length} led=${c20bRef?.images?.length}`);
+     `digital=${c20dRef?.images?.length} led=${c20bRef?.images?.length} hd=${c20dHdSrc}`);
 
   /* Simtek 12V 30A 6-photo gallery & HD zoom asset check */
   const c30Ref = CATALOG.find(p => p.sku === 'HRL-CHG-006');
@@ -814,6 +820,25 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      c30HdSrc === '/images/products/simtek-charger-12v-30a-1-hd.webp' &&
      c30FilesOk,
      `slides=${c30d?.querySelectorAll('#pdpImgTrack .pdp-img-slide').length} hd=${c30HdSrc}`);
+
+  /* Simtek MPPT Plus Hybrid 120A 7-photo gallery & HD zoom asset check */
+  const m120Ref = CATALOG.find(p => p.sku === 'HRL-SOL-007');
+  const m120Dom = m120Ref ? boot(read(`products/${m120Ref.slug}.html`)) : null;
+  const m120d = m120Dom?.w.document;
+  const m120FilesOk = [1, 2, 3, 4, 5, 6, 7].every(n =>
+    ['', '-400', '-hd'].every(s => fs.existsSync(path.join(ROOT, `images/products/simtek-mppt-plus-120a-${n}${s}.webp`)))
+  );
+  if (m120d) m120d.getElementById('pdpMainImg').click();
+  const m120HdSrc = m120d?.getElementById('imgZoomImg')?.getAttribute('src') || '';
+  ok('Simtek MPPT Plus Hybrid 120A renders all 7 scroll-snap slides (1 / 7 counter) with 400/800/HD WebP assets',
+     m120Ref?.images?.length === 7 &&
+     m120d?.querySelectorAll('#pdpImgTrack .pdp-img-slide').length === 7 &&
+     m120d?.querySelectorAll('.pdp-thumb').length === 7 &&
+     m120d?.querySelectorAll('.pdp-dot').length === 7 &&
+     m120d?.getElementById('pdpImgCount')?.textContent === '1 / 7' &&
+     m120HdSrc === '/images/products/simtek-mppt-plus-120a-1-hd.webp' &&
+     m120FilesOk,
+     `slides=${m120d?.querySelectorAll('#pdpImgTrack .pdp-img-slide').length} hd=${m120HdSrc}`);
 
   /* PV9000 official user manual PDF and structured manual guides */
   const pv9000 = CATALOG.find(p => p.sku === 'HRL-INV-036');
