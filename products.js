@@ -668,6 +668,11 @@ window.PRODUCTS = [
       "images/products/simtek-digital-charger-12v-20a-2.webp",
       "images/products/simtek-digital-charger-12v-20a-3.webp"
     ],
+    "zoomImages": [
+      "images/products/simtek-digital-charger-12v-20a-1-hd.webp",
+      "images/products/simtek-digital-charger-12v-20a-2-hd.webp",
+      "images/products/simtek-digital-charger-12v-20a-3-hd.webp"
+    ],
     "variants": [
       {
         "name": "Default (12V 20A)",
@@ -836,7 +841,16 @@ window.PRODUCTS = [
       "Display": "LED indicators"
     },
     "images": [
-      "images/products/simtek-charger-12v-20a-basic-1.webp"
+      "images/products/simtek-charger-12v-20a-basic-1.webp",
+      "images/products/simtek-charger-12v-20a-basic-2.webp",
+      "images/products/simtek-charger-12v-20a-basic-3.webp",
+      "images/products/simtek-charger-12v-20a-basic-4.webp"
+    ],
+    "zoomImages": [
+      "images/products/simtek-charger-12v-20a-basic-1-hd.webp",
+      "images/products/simtek-charger-12v-20a-basic-2-hd.webp",
+      "images/products/simtek-charger-12v-20a-basic-3-hd.webp",
+      "images/products/simtek-charger-12v-20a-basic-4-hd.webp"
     ],
     "variants": [
       {
