@@ -921,6 +921,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   width: 38px; height: 38px; border-radius: 999px;
   border: 1px solid rgba(15, 23, 42, .08);
   background: rgba(255, 255, 255, .92); color: #0f172a;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   box-shadow: 0 4px 14px rgba(15, 23, 42, .08);
   display: inline-flex; align-items: center; justify-content: center;
@@ -937,6 +938,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   display: inline-flex; align-items: center; gap: 5px;
   padding: 6px 11px; border-radius: 999px; border: 0;
   background: rgba(15, 23, 42, .07); color: #334155;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   font: inherit; font-size: 11.5px; font-weight: 600;
   cursor: pointer; transition: background .15s ease, color .15s ease;
@@ -946,6 +948,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   position: absolute; left: 10px; bottom: 10px; z-index: 3;
   padding: 5px 10px; border-radius: 999px;
   background: rgba(15, 23, 42, .07); color: #334155;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums;
   pointer-events: none;
@@ -1096,36 +1099,76 @@ body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Seg
   body.page-product .whatsapp-float-btn { display: none !important; }
 }
 
-/* Quiet transparent mark on product photos — blends into the photo, no pill.
-   Top-left is the professional spot; small size keeps it a watermark, not a badge. */
+/* Clean brand logo / discount mark strip ABOVE every product photo —
+   never overlaps the product picture; fixed slot keeps every row top-aligned. */
 .product-card { position: relative; }
 .product-brand-mark {
-  position: absolute; top: 8px; left: 8px; z-index: 2;
-  pointer-events: none; display: inline-flex; align-items: center;
-  font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
-  color: #1d1d1f; opacity: .85;
-  background: transparent; border: 0; border-radius: 0; padding: 0;
-  text-shadow: 0 1px 2px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.95);
+  position: static;
+  align-self: flex-start;
+  flex-shrink: 0;
+  height: 24px;
+  margin: 0 0 6px 2px;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #334155;
+  opacity: .92;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  text-shadow: none;
 }
-.product-brand-mark.eco { background: transparent; border: 0; padding: 0; opacity: .8; }
+.product-brand-mark.eco { background: transparent; border: 0; padding: 0; opacity: .88; }
 .product-brand-mark.eco img {
-  width: 36px; height: auto; display: block;
+  width: 36px; height: auto; max-height: 20px; display: block; object-fit: contain;
   filter: brightness(0);
 }
-.product-brand-mark.simtek { background: transparent; border: 0; padding: 0; opacity: .88; }
+.product-brand-mark.simtek { background: transparent; border: 0; padding: 0; opacity: .94; }
 .product-brand-mark.simtek img {
-  width: 52px; height: auto; display: block;
+  width: 56px; height: auto; max-height: 20px; display: block; object-fit: contain;
 }
-/* Unbranded photos (water tap, drain clips): discount text in the same spot. */
+/* Unbranded photos (water tap, drain clips): crisp discount label in the exact same slot above photo. */
 .product-discount-mark {
-  position: absolute; top: 8px; left: 8px; z-index: 2;
-  pointer-events: none; display: inline-flex; align-items: center;
-  font-size: 11px; font-weight: 800; letter-spacing: .04em; color: #c9342c;
-  background: transparent; border: 0; padding: 0;
-  text-shadow: 0 1px 2px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.95);
+  position: static;
+  align-self: flex-start;
+  flex-shrink: 0;
+  height: 24px;
+  margin: 0 0 6px 2px;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1;
+  color: #c9342c;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-shadow: none;
 }
+/* Cards intentionally rendered without a mark (e.g. Energy MPPT 80A) reserve the exact
+   same vertical height so all product photos in a row align straight across. */
+.product-card > .product-image:first-child { margin-top: 30px; }
 html[dir="rtl"] .product-brand-mark,
-html[dir="rtl"] .product-discount-mark { left: auto; right: 8px; }
+html[dir="rtl"] .product-discount-mark { margin: 0 2px 6px 0; }
+@media (max-width: 760px) {
+  .product-brand-mark,
+  .product-discount-mark { height: 20px; margin: 0 0 5px 1px; }
+  .product-brand-mark { font-size: 9.5px; }
+  .product-discount-mark { font-size: 10px; }
+  .product-brand-mark.eco img { width: 32px; max-height: 17px; }
+  .product-brand-mark.simtek img { width: 48px; max-height: 17px; }
+  .product-card > .product-image:first-child { margin-top: 25px; }
+  html[dir="rtl"] .product-brand-mark,
+  html[dir="rtl"] .product-discount-mark { margin: 0 1px 5px 0; }
+}
 
 /* Product detail page: downloadable manual banner & collapsible technical guides */
 .pdp-manual-card {
@@ -2448,8 +2491,12 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
 .toast { animation: toastIn .26s var(--glass-ease) both; }
 .toast.leaving { animation: toastOut .2s ease-in forwards; }
 
-/* Smooth category/sort filter entrance (never blocks first load) */
-.product-card.is-entering { animation: cardSwapIn .24s var(--glass-ease) both; }
+/* Smooth category/sort filter entrance (never overrides 3D rolling drum transform) */
+@keyframes cardFadeIn {
+  0%   { opacity: .28; }
+  100% { opacity: 1; }
+}
+.product-card.is-entering { animation: cardFadeIn .22s ease-out; }
 
 /* Smooth accordion body reveal for FAQ & technical guides */
 .pdp-guide[open] > .pdp-guide-body,
@@ -2545,6 +2592,293 @@ footer.site-footer,
     background: rgba(15, 23, 42, .72) !important;
   }
 }
+
+/* ============================================================================
+ * 26. Pure Seamless #FFFFFF Zero-Blur 3D Rolling Drum, Rounded CTAs & Sound UI
+ * - 100% seamless pure #ffffff canvas — zero card boxes, borders, fog, or blur.
+ * - Every product row remains razor-sharp at opacity: 1 & filter: none.
+ * - Smooth rAF cylindrical scroll animation + gentle center glint + subtle
+ *   touch ripple + Add-to-Cart pill bounce + compact header sound toggle.
+ * ============================================================================ */
+:root {
+  --drum-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+html,
+body,
+.pdp-page,
+.trust-section,
+.reviews-section,
+.catalog-intro {
+  background-color: #ffffff;
+  background-image: none;
+}
+body { overflow-x: clip; }
+
+header,
+header.site-header,
+.site-header {
+  background: rgba(255, 255, 255, .93);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(15, 23, 42, .06);
+  box-shadow: none;
+}
+header.is-scrolled,
+header.site-header.is-scrolled,
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, .97);
+  border-bottom-color: rgba(15, 23, 42, .09);
+  box-shadow: 0 6px 20px -10px rgba(15, 23, 42, .10);
+}
+
+/* Thin silky scroll progress hairline under sticky header */
+.scroll-progress-bar {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #0f172a 0%, #0284c7 55%, #16a34a 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .24s ease;
+  will-change: transform;
+}
+html[dir="rtl"] .scroll-progress-bar { transform-origin: right center; }
+header.is-scrolled .scroll-progress-bar,
+.site-header.is-scrolled .scroll-progress-bar { opacity: .9; }
+
+/* Compact header scroll-sound toggle (pairs beside Urdu & Cart) */
+.sound-toggle {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid var(--line-2);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .14s var(--drum-ease), box-shadow .18s ease;
+}
+.sound-toggle:hover { border-color: var(--green); }
+.sound-toggle:active { transform: scale(.92); }
+.sound-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.sound-toggle.is-muted { color: #94a3b8; border-color: var(--line); }
+.sound-toggle.is-ticking {
+  border-color: rgba(22, 163, 74, .55);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, .14);
+}
+.sound-toggle svg { width: 16px; height: 16px; display: block; }
+
+@media (max-width: 760px) {
+  .sound-toggle { width: 34px; height: 34px; min-width: 34px; }
+  .sound-toggle svg { width: 15px; height: 15px; }
+}
+@media (max-width: 420px) {
+  .header-actions { gap: 5px; }
+  .sound-toggle { width: 32px; height: 32px; min-width: 32px; }
+  .lang-toggle { height: 32px; min-width: 38px; padding: 0 9px; font-size: 12px; }
+  .cart-btn-head { height: 32px; padding: 0 10px; font-size: 12px; gap: 5px; }
+}
+
+/* Seamless flat pure-white product grid — ZERO boxes, ZERO borders, ZERO blur/fade */
+.product-grid {
+  padding-top: 10px;
+  padding-bottom: 24px;
+  gap: 34px 22px;
+  background: #ffffff;
+}
+.product-card,
+.related-card {
+  position: relative;
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.product-card > div { flex: 1; display: flex; flex-direction: column; }
+.page-static main.catalog-container .product-card .price-box { margin-bottom: 12px; }
+
+.product-image,
+.related-card img,
+.pdp-img-stage,
+.pdp-img-track,
+.pdp-main-img {
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  opacity: 1;
+}
+.product-image {
+  transition: transform .34s var(--drum-ease);
+  transform-origin: center center;
+}
+.product-card.drum-active,
+.related-card.drum-active,
+.drum-item.drum-active {
+  will-change: transform;
+}
+
+/* Centered row sits crisply forward; always native-sharp */
+.product-card.drum-center,
+.related-card.drum-center { z-index: 4; }
+.product-card.drum-center .btn-add-cart {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .34),
+    0 10px 22px -8px rgba(15, 23, 42, .30);
+}
+
+/* Hover / finger focus gently lifts the product image without snapping */
+.product-card.drum-focus { z-index: 8; }
+.product-card.drum-focus .product-image { transform: scale(1.03); }
+.product-card.drum-pressed .product-image { transform: scale(.97); }
+
+/* Clean 14px rounded glossy "View Details" & WhatsApp pills */
+.btn-add-cart {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  margin-top: auto;
+  background: linear-gradient(180deg, #273244 0%, #111827 55%, #090d16 100%);
+  border: 1px solid rgba(255, 255, 255, .2);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 4px 12px -4px rgba(15, 23, 42, .20);
+  transition: transform .18s var(--drum-ease), box-shadow .24s ease, filter .18s ease;
+}
+.product-card > div + .btn-add-cart { margin-top: 12px; }
+.product-card:hover .btn-add-cart,
+.btn-add-cart:hover {
+  background: linear-gradient(180deg, #334155 0%, #182235 55%, #0c1220 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 8px 18px -6px rgba(15, 23, 42, .28);
+}
+.btn-add-cart:active { transform: scale(.975); }
+.btn-add-cart::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -20%; width: 55%;
+  background: linear-gradient(108deg, transparent 15%, rgba(255, 255, 255, .28) 50%, transparent 85%);
+  transform: translate3d(-150%, 0, 0);
+  transition: transform .62s var(--drum-ease);
+  pointer-events: none;
+}
+.product-card:hover .btn-add-cart::after,
+.product-card.drum-center-flash .btn-add-cart::after {
+  transform: translate3d(320%, 0, 0);
+}
+
+.product-card .wa-quick {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .14);
+  color: #0f172a;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .16s var(--drum-ease);
+}
+.product-card .wa-quick:hover {
+  background: #25d366;
+  border-color: #1fb858;
+  color: #052e16;
+}
+.product-card .wa-quick:active { transform: scale(.975); }
+
+/* Harmonious 14px radius on secondary interactive controls */
+.cat-btn,
+.qc-pill,
+.sort-select,
+.checkout-btn,
+.whatsapp-order-link,
+.pdp-manual-btn,
+.pdp-shop-btn,
+.variant-pill,
+.pdp-share-btn,
+.pdp-datasheet-pill {
+  border-radius: 14px;
+}
+
+/* Rolling secondary sections stay 100% crisp with zero fade or blur */
+.drum-item {
+  opacity: 1;
+  filter: none;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Touch / click ripple inside pills */
+@keyframes drumRipple {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: .42; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+.drum-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9;
+  background: radial-gradient(circle, rgba(255, 255, 255, .62) 0%, rgba(56, 189, 248, .26) 55%, transparent 80%);
+  animation: drumRipple .48s var(--drum-ease) forwards;
+}
+
+/* Cart button spring bounce & subtle fly-to-cart orb */
+@keyframes cartPillBounce {
+  0%   { transform: scale(1); }
+  32%  { transform: scale(1.09, .95); }
+  62%  { transform: scale(.97, 1.04); }
+  100% { transform: scale(1); }
+}
+.cart-btn-head.cart-pulse {
+  animation: cartPillBounce .44s var(--drum-ease);
+}
+.fly-cart-orb {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #86efac 0%, #25d366 60%, #15803d 100%);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, .45);
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform .52s var(--drum-ease), opacity .52s ease;
+}
+
+/* Subtle live pulse on in-stock indicators */
+@keyframes stockLivePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .42); }
+  60%      { box-shadow: 0 0 0 5px rgba(22, 163, 74, 0); }
+}
+.stock-dot.in { animation: stockLivePulse 2.6s ease-out infinite; }
+
+@media (max-width: 760px) {
+  .product-grid { gap: 24px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card, .related-card, .drum-item { transform: none !important; opacity: 1 !important; will-change: auto !important; }
+  .drum-ripple, .scroll-progress-bar, .fly-cart-orb { display: none !important; }
+  .stock-dot.in, .cart-btn-head.cart-pulse { animation: none !important; }
+  .btn-add-cart::after { display: none !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .sound-toggle { background: #ffffff !important; }
+}
+
 
 
 

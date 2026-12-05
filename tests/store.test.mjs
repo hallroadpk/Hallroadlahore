@@ -1081,6 +1081,57 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      /^\/styles\.css\?v=[0-9a-f]{8}$/.test(idxCssHref) &&
      !aboutTxt.includes('Pay cash on delivery.'),
      `#1=${CATALOG[0].sku} chgRows=3 css=${idxCssHref}`);
+
+  /* Seamless zero-blur rolling drum, above-photo brand marks, scroll sound toggle & cart bounce */
+  const { w: mw, errs: mErrs } = boot(HTML);
+  const md = mw.document;
+  const hasProgressBar = !!md.querySelector('header .scroll-progress-bar');
+  const noPreviewBar = !md.querySelector('#drumPreviewBar');
+  const soundBtn = md.querySelector('#soundToggle');
+  const soundInitOn = !!soundBtn && mw.HRL.isSoundEnabled() === true && !soundBtn.classList.contains('is-muted');
+  if (soundBtn) soundBtn.click();
+  const soundMutedOk = !!soundBtn && mw.HRL.isSoundEnabled() === false && soundBtn.classList.contains('is-muted') && mw.localStorage.getItem('hrl_sound') === '0';
+  if (soundBtn) soundBtn.click();
+  const soundUnmutedOk = !!soundBtn && mw.HRL.isSoundEnabled() === true && !soundBtn.classList.contains('is-muted') && mw.localStorage.getItem('hrl_sound') === '1';
+
+  const mCard = md.querySelector('#productGrid .product-card');
+  const mBtn = mCard.querySelector('.btn-add-cart');
+  mBtn.getBoundingClientRect = () => ({ left: 0, top: 280, width: 240, height: 42, right: 240, bottom: 322 });
+  const tStart = new mw.Event('touchstart', { bubbles: true, cancelable: true });
+  tStart.touches = [{ clientX: 120, clientY: 300 }];
+  mBtn.dispatchEvent(tStart);
+  const cardPressed = mCard.classList.contains('drum-pressed');
+  const btnRipple = !!mBtn.querySelector('.drum-ripple');
+  const tMove = new mw.Event('touchmove', { bubbles: true, cancelable: true });
+  tMove.touches = [{ clientX: 120, clientY: 335 }];
+  mBtn.dispatchEvent(tMove);
+  const scrollReleasedPress = !mCard.classList.contains('drum-pressed');
+  mw.eval(`HRL.addToCart(${CATALOG[0].id}, 0, 1)`);
+  const cartPulsed = !!md.querySelector('.cart-btn-head.cart-pulse') && !!md.querySelector('#cartBadge.pop');
+  const hasSeamlessCss = cssPerf.includes('@keyframes drumRipple') &&
+    cssPerf.includes('@keyframes cartPillBounce') &&
+    cssPerf.includes('@keyframes stockLivePulse') &&
+    cssPerf.includes('.product-card > .product-image:first-child') &&
+    /\.product-brand-mark\s*\{[^}]*position:\s*static;/.test(cssPerf) &&
+    /\.product-discount-mark\s*\{[^}]*position:\s*static;/.test(cssPerf);
+  ok('Seamless zero-blur rolling drum, Web Audio toggle, touch press/ripple & cart bounce',
+     mErrs.length === 0 && hasProgressBar && noPreviewBar && soundInitOn && soundMutedOk && soundUnmutedOk &&
+     cardPressed && btnRipple && scrollReleasedPress && cartPulsed && hasSeamlessCss,
+     `errs=${mErrs.length} bar=${hasProgressBar} noPrev=${noPreviewBar} snd=${soundInitOn}/${soundMutedOk}/${soundUnmutedOk} press=${cardPressed} rip=${btnRipple} rel=${scrollReleasedPress} pulse=${cartPulsed} css=${hasSeamlessCss}`);
+
+  /* Every brand logo / discount mark sits directly BEFORE .product-image (never overlapping photo) */
+  const jsMarks = [...md.querySelectorAll('#productGrid .product-brand-mark, #productGrid .product-discount-mark')];
+  const ssrMarks = [...idxDoc.querySelectorAll('#productGrid .product-brand-mark, #productGrid .product-discount-mark')];
+  const marksBeforeImg = jsMarks.length > 0 && ssrMarks.length > 0 &&
+    jsMarks.every(m => m.nextElementSibling && m.nextElementSibling.classList.contains('product-image')) &&
+    ssrMarks.every(m => m.nextElementSibling && m.nextElementSibling.classList.contains('product-image'));
+  const brandMarkNotAbs = !/\.product-brand-mark\s*\{[^}]*position:\s*absolute/.test(cssPerf) &&
+    !/\.product-discount-mark\s*\{[^}]*position:\s*absolute/.test(cssPerf);
+  const energyImgOk = fs.existsSync(path.join(ROOT, 'images/products/energy-1-5kw-pv-inverter-1.webp')) &&
+    fs.existsSync(path.join(ROOT, 'images/products/energy-1-5kw-pv-inverter-1-400.webp'));
+  ok('Brand logos positioned above product images (zero overlap) + Energy 1.5KW cleaned assets exist',
+     marksBeforeImg && brandMarkNotAbs && energyImgOk,
+     `jsMarks=${jsMarks.length} ssrMarks=${ssrMarks.length} beforeImg=${marksBeforeImg} notAbs=${brandMarkNotAbs} energyImg=${energyImgOk}`);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');

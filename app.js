@@ -1359,6 +1359,8 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       void cartBadge.offsetWidth;
       cartBadge.classList.add('pop');
     }
+    pulseCartButton();
+    playCartChord();
     trackEvent('add_to_cart', {
       currency: 'PKR', value: cartTotal(),
       items: cart.map(function (c) { var l = cartLine(c); return { item_id: l.product.sku, item_name: l.title, quantity: c.qty, price: l.unit }; })
@@ -1420,10 +1422,19 @@ function $(sel, root) { return (root || document).querySelector(sel); }
           }
         })
       ]);
-      if (animate && idx < 12) card.style.animationDelay = Math.min(idx * 22, 180) + 'ms';
+      if (animate && idx < 12) card.style.animationDelay = Math.min(idx * 18, 140) + 'ms';
       frag.appendChild(card);
     });
     grid.appendChild(frag);
+    if (animate) {
+      setTimeout(function () {
+        var entering = grid.querySelectorAll('.product-card.is-entering');
+        for (var eIdx = 0; eIdx < entering.length; eIdx++) {
+          entering[eIdx].classList.remove('is-entering');
+          entering[eIdx].style.animationDelay = '';
+        }
+      }, 380);
+    }
   }
 
   function filterCategory(cat, btn) {
@@ -3006,30 +3017,728 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }
   }
 
-  function initScrollReveal() {
-    if (typeof window.IntersectionObserver !== 'function') return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var targets = $$('.trust-card, .review-card, .pdp-review-card, .pdp-shop-card, .pdp-manual-card, .mppt-compare-section, .related-card');
-    if (!targets.length) return;
-    var vh = window.innerHeight || 800;
-    var pending = [];
-    targets.forEach(function (elNode) {
-      var r = elNode.getBoundingClientRect();
-      if (r.top > vh * 0.96) {
-        elNode.classList.add('reveal-ready');
-        pending.push(elNode);
-      }
-    });
-    if (!pending.length) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
+  /* =========================================================================
+   * SEAMLESS 3D ROLLING DRUM SCROLL, CART FEEDBACK & WEB AUDIO SOUND ENGINE
+   * - Zero blur, zero opacity fade: every product stays razor-sharp (opacity 1).
+   * - Frame-rate-independent exponential smoothing (60/90/120Hz silky glide).
+   * - Per-card interpolated hover straightening (never snaps on mouseover/out).
+   * - Built-in Web Audio "iOS Wheel" detent + tap pop + Add-to-Cart chime with
+   *   a clean header mute button (auto-unlocks on first user gesture).
+   * ========================================================================= */
+  var SOUND_KEY = 'hrl_sound';
+  var soundEnabled = true;
+  try {
+    var savedSound = localStorage.getItem(SOUND_KEY);
+    if (savedSound === '0') soundEnabled = false;
+  } catch (e) {}
+
+  var audioCtx = null;
+  var noiseBuf = null;
+  var audioUnlocked = false;
+  var lastTickAt = 0;
+  var soundBtnEl = null;
+  var soundTickTimer = null;
+  var cartPulseTimer = null;
+  var lastPointerXY = null;
+
+  var SVG_SOUND_ON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  var SVG_SOUND_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+  function nowMs() {
+    return (typeof window.performance !== 'undefined' && typeof window.performance.now === 'function')
+      ? window.performance.now()
+      : Date.now();
+  }
+
+  function isReducedMotion() {
+    try {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (e) { return false; }
+  }
+
+  function syncSoundButton() {
+    if (!soundBtnEl) return;
+    soundBtnEl.classList.toggle('is-muted', !soundEnabled);
+    soundBtnEl.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+    soundBtnEl.setAttribute('aria-label', soundEnabled ? 'Mute scroll sound' : 'Enable scroll sound');
+    soundBtnEl.setAttribute('title', soundEnabled ? 'Scroll sound: On (click to mute)' : 'Scroll sound: Off (click to enable)');
+    soundBtnEl.innerHTML = soundEnabled ? SVG_SOUND_ON : SVG_SOUND_OFF;
+  }
+
+  function flashSoundButton() {
+    if (!soundBtnEl || !soundEnabled) return;
+    soundBtnEl.classList.add('is-ticking');
+    if (soundTickTimer) clearTimeout(soundTickTimer);
+    soundTickTimer = setTimeout(function () {
+      if (soundBtnEl) soundBtnEl.classList.remove('is-ticking');
+    }, 120);
+  }
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        audioCtx = new AC();
+        var len = Math.floor(audioCtx.sampleRate * 0.03);
+        noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        var data = noiseBuf.getChannelData(0);
+        for (var i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
         }
-      });
-    }, { rootMargin: '0px 0px -24px 0px', threshold: 0.05 });
-    pending.forEach(function (elNode) { io.observe(elNode); });
+      } catch (e) {
+        audioCtx = null;
+        return null;
+      }
+    }
+    if (audioCtx.state === 'suspended') {
+      try { audioCtx.resume(); } catch (e) {}
+    }
+    if (audioCtx.state === 'running') audioUnlocked = true;
+    return audioCtx;
+  }
+
+  function unlockAudio(playConfirm) {
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+      try {
+        var p = ctx.resume();
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            audioUnlocked = true;
+            if (playConfirm && soundEnabled) playWheelDetent(1, 0.72, true);
+          }, function () {});
+        }
+      } catch (e) {}
+    } else if (ctx.state === 'running') {
+      audioUnlocked = true;
+      if (playConfirm && soundEnabled) playWheelDetent(1, 0.72, true);
+    }
+  }
+
+  function playWheelDetent(dir, velocityNorm, force) {
+    if (!soundEnabled) return;
+    var ts = nowMs();
+    if (!force && ts - lastTickAt < 58) return;
+    var ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    lastTickAt = ts;
+    flashSoundButton();
+
+    try {
+      var t = ctx.currentTime;
+      var v = Math.max(0.42, Math.min(1.08, velocityNorm || 0.72));
+      var isUp = dir < 0;
+
+      if (noiseBuf) {
+        var src = ctx.createBufferSource();
+        src.buffer = noiseBuf;
+        var bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(isUp ? 2950 : 2350, t);
+        bp.Q.setValueAtTime(3.4, t);
+        var ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, t);
+        ng.gain.linearRampToValueAtTime(0.16 * v, t + 0.0014);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.017);
+        src.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+        src.start(t); src.stop(t + 0.022);
+      }
+
+      var osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(isUp ? 420 : 340, t);
+      osc.frequency.exponentialRampToValueAtTime(isUp ? 175 : 138, t + 0.022);
+      var og = ctx.createGain();
+      og.gain.setValueAtTime(0.0001, t);
+      og.gain.linearRampToValueAtTime(0.12 * v, t + 0.0018);
+      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+      osc.connect(og); og.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.03);
+    } catch (e) {}
+  }
+
+  function playTapPop() {
+    if (!soundEnabled || !audioUnlocked) return;
+    var ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    try {
+      var t = ctx.currentTime;
+      var o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(680, t);
+      o.frequency.exponentialRampToValueAtTime(980, t + 0.026);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.065, t + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.042);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.048);
+    } catch (e) {}
+  }
+
+  function playCartChord() {
+    if (!soundEnabled || !audioUnlocked) return;
+    var ctx = ensureAudio();
+    if (!ctx || ctx.state !== 'running') return;
+    try {
+      var notes = [659.25, 987.77];
+      for (var i = 0; i < notes.length; i++) {
+        var t = ctx.currentTime + i * 0.055;
+        var o = ctx.createOscillator();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(notes[i], t);
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.08, t + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.2);
+      }
+    } catch (e) {}
+  }
+
+  function toggleSound(forceState) {
+    soundEnabled = (typeof forceState === 'boolean') ? forceState : !soundEnabled;
+    try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (e) {}
+    syncSoundButton();
+    if (soundEnabled) unlockAudio(true);
+    return soundEnabled;
+  }
+
+  function pulseCartButton() {
+    var cartBtn = $('.cart-btn-head');
+    if (!cartBtn) return;
+    cartBtn.classList.remove('cart-pulse');
+    void cartBtn.offsetWidth;
+    cartBtn.classList.add('cart-pulse');
+    if (cartPulseTimer) clearTimeout(cartPulseTimer);
+    cartPulseTimer = setTimeout(function () {
+      if (cartBtn) cartBtn.classList.remove('cart-pulse');
+    }, 480);
+
+    if (lastPointerXY && !isReducedMotion() && typeof window.requestAnimationFrame === 'function') {
+      try {
+        var rect = cartBtn.getBoundingClientRect();
+        if (rect && rect.width > 0) {
+          var sx = lastPointerXY.x;
+          var sy = lastPointerXY.y;
+          var tx = rect.left + rect.width * 0.5;
+          var ty = rect.top + rect.height * 0.5;
+          if (Math.abs(tx - sx) + Math.abs(ty - sy) > 40) {
+            var orb = document.createElement('span');
+            orb.className = 'fly-cart-orb';
+            orb.setAttribute('aria-hidden', 'true');
+            orb.style.left = sx + 'px';
+            orb.style.top = sy + 'px';
+            orb.style.transform = 'translate3d(0,0,0) scale(1)';
+            orb.style.opacity = '0.95';
+            document.body.appendChild(orb);
+            window.requestAnimationFrame(function () {
+              orb.style.transform = 'translate3d(' + (tx - sx).toFixed(1) + 'px,' + (ty - sy).toFixed(1) + 'px,0) scale(0.35)';
+              orb.style.opacity = '0';
+            });
+            setTimeout(function () {
+              if (orb.parentNode) orb.parentNode.removeChild(orb);
+            }, 560);
+          }
+        }
+      } catch (e) {}
+    }
+  }
+
+  function spawnDrumRipple(host, cx, cy) {
+    if (!host || isReducedMotion()) return;
+    var r = host.getBoundingClientRect();
+    if (!r || r.width < 12) return;
+    var size = Math.max(r.width, r.height) * 1.4;
+    var dot = document.createElement('span');
+    dot.className = 'drum-ripple';
+    dot.setAttribute('aria-hidden', 'true');
+    dot.style.width = size + 'px';
+    dot.style.height = size + 'px';
+    dot.style.left = (cx - r.left) + 'px';
+    dot.style.top = (cy - r.top) + 'px';
+    host.appendChild(dot);
+    setTimeout(function () {
+      if (dot.parentNode) dot.parentNode.removeChild(dot);
+    }, 520);
+  }
+
+  function initSeamlessRollingDrum() {
+    var hdr = $('header.site-header') || $('header');
+    var progressEl = null;
+    if (hdr) {
+      progressEl = hdr.querySelector('.scroll-progress-bar');
+      if (!progressEl) {
+        progressEl = document.createElement('div');
+        progressEl.className = 'scroll-progress-bar';
+        progressEl.setAttribute('aria-hidden', 'true');
+        hdr.appendChild(progressEl);
+      }
+      var actions = hdr.querySelector('.header-actions');
+      if (actions && !$('#soundToggle')) {
+        soundBtnEl = document.createElement('button');
+        soundBtnEl.id = 'soundToggle';
+        soundBtnEl.type = 'button';
+        soundBtnEl.className = 'sound-toggle';
+        syncSoundButton();
+        soundBtnEl.addEventListener('click', function () {
+          toggleSound();
+        });
+        var langToggle = actions.querySelector('#langToggle');
+        if (langToggle) actions.insertBefore(soundBtnEl, langToggle);
+        else actions.insertBefore(soundBtnEl, actions.firstChild);
+      }
+    }
+
+    /* Unlock Web Audio quietly on the shopper's first gesture */
+    var onFirstGesture = function () {
+      if (soundEnabled && !audioUnlocked) unlockAudio(false);
+    };
+    window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+    window.addEventListener('touchstart', onFirstGesture, { passive: true });
+    window.addEventListener('keydown', onFirstGesture, { passive: true });
+
+    /* Track pointer coordinates for fly-to-cart orb + subtle tap sound/ripple */
+    document.addEventListener('click', function (ev) {
+      if (typeof ev.clientX === 'number' && typeof ev.clientY === 'number' && (ev.clientX || ev.clientY)) {
+        lastPointerXY = { x: ev.clientX, y: ev.clientY };
+      }
+      var target = ev.target;
+      if (!target || !target.closest) return;
+      if (target.closest('#soundToggle')) return;
+      var addBtn = target.closest('[data-action="add-from-page"], [data-action="add-from-modal"]');
+      if (addBtn) return; /* addToCart plays the chord + pulse */
+      var pill = target.closest('.cat-btn, .qc-pill, .variant-pill, .btn-add-cart, .wa-quick');
+      if (pill) {
+        if (typeof ev.clientX === 'number') spawnDrumRipple(pill, ev.clientX, ev.clientY);
+        playTapPop();
+      }
+    }, { passive: true });
+
+    /* Crisp touch squeeze that yields cleanly when the user scrolls */
+    var pressedCard = null;
+    var touchOriginY = 0;
+    document.addEventListener('touchstart', function (ev) {
+      if (!ev.touches || ev.touches.length !== 1) return;
+      var pt = ev.touches[0];
+      touchOriginY = pt.clientY;
+      lastPointerXY = { x: pt.clientX, y: pt.clientY };
+      var card = ev.target && ev.target.closest ? ev.target.closest('.product-card, .related-card') : null;
+      if (card) {
+        pressedCard = card;
+        card.classList.add('drum-pressed');
+        var btn = ev.target.closest('.btn-add-cart, .wa-quick');
+        if (btn) spawnDrumRipple(btn, pt.clientX, pt.clientY);
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (ev) {
+      if (!pressedCard || !ev.touches || !ev.touches.length) return;
+      if (Math.abs(ev.touches[0].clientY - touchOriginY) > 10) {
+        pressedCard.classList.remove('drum-pressed');
+        pressedCard = null;
+      }
+    }, { passive: true });
+
+    var clearPress = function () {
+      if (pressedCard) {
+        pressedCard.classList.remove('drum-pressed');
+        pressedCard = null;
+      }
+    };
+    document.addEventListener('touchend', clearPress, { passive: true });
+    document.addEventListener('touchcancel', clearPress, { passive: true });
+
+    if (isReducedMotion()) return;
+
+    var PERSP = 1350;
+    var CENTER_SCALE = 1.015;
+    var MIN_SCALE = 0.84;
+    var MAX_DEG = 8.5;
+    var TUCK_PX = 24;
+    var LIFT_Y = -7;
+
+    var rows = [];
+    var focusedEl = null;
+    var activeCenterRowIdx = -1;
+    var lastScrollY = window.scrollY || window.pageYOffset || 0;
+    var curProg = 0;
+    var scrollVel = 0;
+    var lastFrameTime = nowMs();
+    var rafId = 0;
+    var idleTimer = null;
+    var layerActive = false;
+
+    function getDocTop(node) {
+      var top = 0;
+      var cur = node;
+      while (cur && cur !== document.body && cur !== document.documentElement) {
+        top += cur.offsetTop || 0;
+        cur = cur.offsetParent;
+      }
+      return top;
+    }
+
+    function setLayersActive(on) {
+      if (layerActive === on) return;
+      layerActive = on;
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var shouldPromote = on && row.inView;
+        for (var k = 0; k < row.items.length; k++) {
+          row.items[k].el.classList.toggle('drum-active', shouldPromote);
+        }
+      }
+    }
+
+    function computeRowTargets(row, rowIdx, totalRows, vpCenter, radius, maxDeg, tuck, topBias, botBias) {
+      var distPx = row.centerY - vpCenter;
+      var rawT = Math.max(-1.12, Math.min(1.12, distPx / radius));
+      var damp = 1;
+      if (rowIdx === 0 && topBias > 0 && row.isProduct) damp = 1 - topBias * 0.68;
+      if (rowIdx === totalRows - 1 && botBias > 0) damp = 1 - botBias * 0.68;
+
+      var t = rawT * damp;
+      var a = Math.min(1, Math.abs(t));
+      var arc = Math.pow(Math.sin(a * Math.PI * 0.5), 1.3);
+      var sign = t < 0 ? -1 : 1;
+
+      var mult = row.isProduct ? 1 : 0.64;
+      var cScale = row.isProduct ? CENTER_SCALE : 1.0;
+      var mScale = 1 - (1 - MIN_SCALE) * mult;
+      return {
+        distPx: distPx,
+        a: a,
+        cScale: cScale,
+        s: cScale - (cScale - mScale) * arc,
+        rx: -sign * maxDeg * mult * Math.pow(a, 1.15),
+        ty: (row.isProduct ? LIFT_Y * (1 - arc) : 0) + (-sign * tuck * mult * arc * a)
+      };
+    }
+
+    function applyCardTransform(el, ty, rx, s) {
+      el.style.transform = 'perspective(' + PERSP + 'px) translate3d(0,' +
+        ty.toFixed(2) + 'px,0) rotateX(' + rx.toFixed(3) + 'deg) scale3d(' +
+        s.toFixed(4) + ',' + s.toFixed(4) + ',1)';
+    }
+
+    function rebuildRows(snap) {
+      var prevMap = [];
+      for (var p = 0; p < rows.length; p++) {
+        for (var q = 0; q < rows[p].items.length; q++) {
+          prevMap.push({
+            el: rows[p].items[q].el,
+            curS: rows[p].curS,
+            curRx: rows[p].curRx,
+            curTy: rows[p].curTy,
+            curFocus: rows[p].items[q].curFocus
+          });
+        }
+      }
+
+      var findPrev = function (node) {
+        for (var idx = 0; idx < prevMap.length; idx++) {
+          if (prevMap[idx].el === node) return prevMap[idx];
+        }
+        return null;
+      };
+
+      var nextRows = [];
+      var allNodes = [];
+      var pushGroup = function (selector, isProduct) {
+        var list = document.querySelectorAll(selector);
+        for (var i = 0; i < list.length; i++) {
+          var node = list[i];
+          if (!node.offsetHeight || node.offsetParent === null) continue;
+          if (!isProduct) node.classList.add('drum-item');
+          allNodes.push({
+            el: node,
+            top: getDocTop(node),
+            h: node.offsetHeight,
+            isProduct: isProduct
+          });
+        }
+      };
+
+      pushGroup('.product-card', true);
+      pushGroup('.related-card', true);
+      pushGroup('.review-card, .pdp-review-card, .trust-grid > div', false);
+      pushGroup('.pdp-shop-card, .pdp-manual-card, .mppt-compare-section, .pdp-guide, .faq-list details', false);
+
+      allNodes.sort(function (a, b) { return a.top - b.top; });
+
+      for (var i = 0; i < allNodes.length; i++) {
+        var item = allNodes[i];
+        var prev = findPrev(item.el);
+        var entry = { el: item.el, curFocus: prev ? prev.curFocus : 0 };
+        var last = nextRows[nextRows.length - 1];
+        if (last && last.isProduct === item.isProduct && Math.abs(last.top - item.top) <= 26) {
+          last.items.push(entry);
+          last.maxH = Math.max(last.maxH, item.h);
+          last.centerY = last.top + last.maxH * 0.5;
+        } else {
+          nextRows.push({
+            top: item.top,
+            maxH: item.h,
+            centerY: item.top + item.h * 0.5,
+            isProduct: item.isProduct,
+            items: [entry],
+            inView: false,
+            seeded: !!prev && !snap,
+            curS: prev && !snap ? prev.curS : 1,
+            curRx: prev && !snap ? prev.curRx : 0,
+            curTy: prev && !snap ? prev.curTy : 0
+          });
+        }
+      }
+      rows = nextRows;
+
+      if (snap) {
+        var y = window.scrollY || window.pageYOffset || 0;
+        var vh = window.innerHeight || 800;
+        var docH = Math.max(document.documentElement.scrollHeight || 0, document.body.scrollHeight || 0);
+        var maxScroll = Math.max(1, docH - vh);
+        var isMobile = (window.innerWidth || 1024) <= 760;
+        var maxDeg = isMobile ? MAX_DEG * 0.82 : MAX_DEG;
+        var tuck = isMobile ? TUCK_PX * 0.80 : TUCK_PX;
+        var vpCenter = y + vh * 0.50;
+        var radius = vh * (isMobile ? 0.52 : 0.56);
+        var topBias = Math.max(0, 1 - y / 140);
+        var botBias = Math.max(0, 1 - (maxScroll - y) / 140);
+        curProg = Math.max(0, Math.min(1, y / maxScroll));
+        if (progressEl) progressEl.style.transform = 'scaleX(' + curProg.toFixed(4) + ')';
+
+        for (var r = 0; r < rows.length; r++) {
+          var rw = rows[r];
+          var tg = computeRowTargets(rw, r, rows.length, vpCenter, radius, maxDeg, tuck, topBias, botBias);
+          rw.curS = tg.s;
+          rw.curRx = tg.rx;
+          rw.curTy = tg.ty;
+          rw.seeded = true;
+          rw.inView = Math.abs(tg.distPx) <= vh * 1.45;
+          if (rw.inView) {
+            for (var c = 0; c < rw.items.length; c++) {
+              applyCardTransform(rw.items[c].el, rw.curTy, rw.curRx, rw.curS);
+              if (rw.isProduct) rw.items[c].el.classList.toggle('drum-center', tg.a < 0.28);
+            }
+          }
+        }
+      }
+      scheduleTick();
+    }
+
+    function updateDrumFrame(ts) {
+      rafId = 0;
+      var dtSec = Math.max(0.004, Math.min(0.045, (ts - lastFrameTime) / 1000));
+      lastFrameTime = ts;
+
+      /* Smooth frame-rate-independent exponential damping (identical feel on 60/90/120/144Hz) */
+      var rowLerp = 1 - Math.exp(-11.5 * dtSec);
+      var focusLerp = 1 - Math.exp(-14.0 * dtSec);
+      var progLerp = 1 - Math.exp(-16.0 * dtSec);
+
+      var y = window.scrollY || window.pageYOffset || 0;
+      var vh = window.innerHeight || 800;
+      var docH = Math.max(document.documentElement.scrollHeight || 0, document.body.scrollHeight || 0);
+      var maxScroll = Math.max(1, docH - vh);
+
+      var targetProg = Math.max(0, Math.min(1, y / maxScroll));
+      curProg += (targetProg - curProg) * progLerp;
+      var needsMore = Math.abs(targetProg - curProg) > 0.0005;
+      if (progressEl) {
+        progressEl.style.transform = 'scaleX(' + curProg.toFixed(4) + ')';
+      }
+
+      var dy = y - lastScrollY;
+      var dir = dy === 0 ? 0 : (dy > 0 ? 1 : -1);
+      scrollVel = scrollVel * 0.74 + Math.abs(dy) * 0.26;
+      lastScrollY = y;
+
+      var isMobile = (window.innerWidth || 1024) <= 760;
+      var maxDeg = isMobile ? MAX_DEG * 0.82 : MAX_DEG;
+      var tuck = isMobile ? TUCK_PX * 0.80 : TUCK_PX;
+      var vpCenter = y + vh * 0.50;
+      var radius = vh * (isMobile ? 0.52 : 0.56);
+      var topBias = Math.max(0, 1 - y / 140);
+      var botBias = Math.max(0, 1 - (maxScroll - y) / 140);
+
+      var bestIdx = -1;
+      var bestDist = Infinity;
+
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var distPx = row.centerY - vpCenter;
+        var absDist = Math.abs(distPx);
+        var inView = absDist <= vh * 1.45;
+
+        if (!inView) {
+          if (row.inView) {
+            row.inView = false;
+            var edgeTg = computeRowTargets(row, i, rows.length, vpCenter, radius, maxDeg, tuck, topBias, botBias);
+            row.curS = edgeTg.s;
+            row.curRx = edgeTg.rx;
+            row.curTy = edgeTg.ty;
+            for (var off = 0; off < row.items.length; off++) {
+              row.items[off].curFocus = 0;
+              row.items[off].el.classList.remove('drum-active', 'drum-center');
+              applyCardTransform(row.items[off].el, row.curTy, row.curRx, row.curS);
+            }
+          }
+          continue;
+        }
+
+        if (!row.inView) {
+          row.inView = true;
+          if (!row.seeded) {
+            var seedTg = computeRowTargets(row, i, rows.length, vpCenter, radius, maxDeg, tuck, topBias, botBias);
+            row.curS = seedTg.s;
+            row.curRx = seedTg.rx;
+            row.curTy = seedTg.ty;
+            row.seeded = true;
+          }
+        }
+
+        if (absDist < bestDist && absDist < vh * 0.42) {
+          bestDist = absDist;
+          bestIdx = i;
+        }
+
+        var tg = computeRowTargets(row, i, rows.length, vpCenter, radius, maxDeg, tuck, topBias, botBias);
+        row.curS += (tg.s - row.curS) * rowLerp;
+        row.curRx += (tg.rx - row.curRx) * rowLerp;
+        row.curTy += (tg.ty - row.curTy) * rowLerp;
+
+        if (Math.abs(tg.s - row.curS) > 0.0004 ||
+            Math.abs(tg.rx - row.curRx) > 0.025 ||
+            Math.abs(tg.ty - row.curTy) > 0.04) {
+          needsMore = true;
+        }
+
+        var isCenterRow = tg.a < 0.28;
+        var focusTy = LIFT_Y - 3;
+        var focusS = tg.cScale + 0.014;
+
+        for (var k = 0; k < row.items.length; k++) {
+          var item = row.items[k];
+          var elNode = item.el;
+          if (layerActive) elNode.classList.add('drum-active');
+          var targetFocus = (elNode === focusedEl) ? 1 : 0;
+          if (Math.abs(targetFocus - item.curFocus) > 0.002) {
+            item.curFocus += (targetFocus - item.curFocus) * focusLerp;
+            needsMore = true;
+          } else {
+            item.curFocus = targetFocus;
+          }
+
+          var f = item.curFocus;
+          var outTy = f > 0 ? row.curTy + (focusTy - row.curTy) * f : row.curTy;
+          var outRx = f > 0 ? row.curRx * (1 - f) : row.curRx;
+          var outS = f > 0 ? row.curS + (focusS - row.curS) * f : row.curS;
+          applyCardTransform(elNode, outTy, outRx, outS);
+
+          if (row.isProduct) {
+            elNode.classList.toggle('drum-center', isCenterRow);
+          }
+        }
+      }
+
+      if (bestIdx !== -1 && bestIdx !== activeCenterRowIdx) {
+        var prevIdx = activeCenterRowIdx;
+        activeCenterRowIdx = bestIdx;
+        if (prevIdx !== -1 && dir !== 0) {
+          var stepDir = bestIdx > prevIdx ? 1 : -1;
+          var velNorm = 0.52 + Math.min(0.56, scrollVel / 65);
+          playWheelDetent(stepDir, velNorm, false);
+          var cRow = rows[bestIdx];
+          if (cRow && cRow.isProduct) {
+            for (var j = 0; j < cRow.items.length; j++) {
+              (function (cardEl) {
+                if (cardEl.classList.contains('drum-center-flash')) return;
+                cardEl.classList.add('drum-center-flash');
+                setTimeout(function () { cardEl.classList.remove('drum-center-flash'); }, 680);
+              })(cRow.items[j].el);
+            }
+          }
+        }
+      }
+
+      if (needsMore && typeof window.requestAnimationFrame === 'function') {
+        rafId = window.requestAnimationFrame(updateDrumFrame);
+      } else {
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(function () { setLayersActive(false); }, 300);
+      }
+    }
+
+    function scheduleTick() {
+      if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+      setLayersActive(true);
+      if (!rafId && typeof window.requestAnimationFrame === 'function') {
+        lastFrameTime = nowMs();
+        rafId = window.requestAnimationFrame(updateDrumFrame);
+      }
+    }
+
+    window.addEventListener('scroll', scheduleTick, { passive: true });
+
+    var resizeTimer = null;
+    var scheduleRebuild = function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { rebuildRows(false); }, 140);
+    };
+    window.addEventListener('resize', scheduleRebuild, { passive: true });
+
+    if (typeof window.ResizeObserver === 'function' && document.body) {
+      var lastBodyH = document.body.scrollHeight || 0;
+      try {
+        new window.ResizeObserver(function () {
+          var curH = document.body.scrollHeight || 0;
+          if (Math.abs(curH - lastBodyH) > 24) {
+            lastBodyH = curH;
+            scheduleRebuild();
+          }
+        }).observe(document.body);
+      } catch (e) {}
+    }
+
+    var grid = $('#productGrid');
+    if (grid && typeof window.MutationObserver === 'function') {
+      new window.MutationObserver(function () {
+        activeCenterRowIdx = -1;
+        setTimeout(function () { rebuildRows(true); }, 25);
+      }).observe(grid, { childList: true });
+    }
+
+    document.addEventListener('mouseover', function (ev) {
+      var card = ev.target && ev.target.closest ? ev.target.closest('.product-card, .related-card') : null;
+      if (card && card !== focusedEl) {
+        if (focusedEl) focusedEl.classList.remove('drum-focus');
+        focusedEl = card;
+        focusedEl.classList.add('drum-focus');
+        scheduleTick();
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseout', function (ev) {
+      var card = ev.target && ev.target.closest ? ev.target.closest('.product-card, .related-card') : null;
+      if (card && card === focusedEl && (!ev.relatedTarget || !card.contains(ev.relatedTarget))) {
+        focusedEl.classList.remove('drum-focus');
+        focusedEl = null;
+        scheduleTick();
+      }
+    }, { passive: true });
+
+    rebuildRows(true);
+    setTimeout(function () { rebuildRows(false); }, 220);
+    window.addEventListener('load', function () { rebuildRows(false); }, { once: true });
+    window.addEventListener('pageshow', function (ev) {
+      clearPress();
+      if (focusedEl) { focusedEl.classList.remove('drum-focus'); focusedEl = null; }
+      if (ev && ev.persisted) rebuildRows(true);
+    }, { passive: true });
   }
 
   function init() {
@@ -3060,7 +3769,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     initStaticPage();
     /* Single unified render pass (avoids rebuilding all 36 cards & 8 sections twice on boot). */
     applyLanguage(lang);
-    initScrollReveal();
+    initSeamlessRollingDrum();
     flushOrderQueue();
     initAnalytics();
   }
@@ -3075,6 +3784,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     openCheckoutModal: openCheckoutModal, closeCheckoutModal: closeCheckoutModal,
     openImageZoom: openImageZoom, setImageZoom: setImageZoom,
     getImageZoomState: function () { return { index: zoomState.index, scale: zoomState.scale, min: ZOOM_MIN, max: ZOOM_MAX }; },
+    toggleSound: toggleSound, isSoundEnabled: function () { return soundEnabled; },
     toggleCartDrawer: toggleCartDrawer, toggleSidebar: toggleSidebar, saveCart: saveCart, updateCartUI: updateCartUI,
     getCart: function () { return cart; }, setCart: function (c) { cart = c; },
     money: money, normalizePhone: normalizePhone, isValidPhone: isValidPhone,
