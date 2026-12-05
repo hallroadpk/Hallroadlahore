@@ -921,6 +921,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   width: 38px; height: 38px; border-radius: 999px;
   border: 1px solid rgba(15, 23, 42, .08);
   background: rgba(255, 255, 255, .92); color: #0f172a;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   box-shadow: 0 4px 14px rgba(15, 23, 42, .08);
   display: inline-flex; align-items: center; justify-content: center;
@@ -937,6 +938,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   display: inline-flex; align-items: center; gap: 5px;
   padding: 6px 11px; border-radius: 999px; border: 0;
   background: rgba(15, 23, 42, .07); color: #334155;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   font: inherit; font-size: 11.5px; font-weight: 600;
   cursor: pointer; transition: background .15s ease, color .15s ease;
@@ -946,6 +948,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   position: absolute; left: 10px; bottom: 10px; z-index: 3;
   padding: 5px 10px; border-radius: 999px;
   background: rgba(15, 23, 42, .07); color: #334155;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums;
   pointer-events: none;
@@ -1096,36 +1099,76 @@ body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Seg
   body.page-product .whatsapp-float-btn { display: none !important; }
 }
 
-/* Quiet transparent mark on product photos — blends into the photo, no pill.
-   Top-left is the professional spot; small size keeps it a watermark, not a badge. */
+/* Clean brand logo / discount mark strip ABOVE every product photo —
+   never overlaps the product picture; fixed slot keeps every row top-aligned. */
 .product-card { position: relative; }
 .product-brand-mark {
-  position: absolute; top: 8px; left: 8px; z-index: 2;
-  pointer-events: none; display: inline-flex; align-items: center;
-  font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
-  color: #1d1d1f; opacity: .85;
-  background: transparent; border: 0; border-radius: 0; padding: 0;
-  text-shadow: 0 1px 2px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.95);
+  position: static;
+  align-self: flex-start;
+  flex-shrink: 0;
+  height: 24px;
+  margin: 0 0 6px 2px;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #334155;
+  opacity: .92;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  text-shadow: none;
 }
-.product-brand-mark.eco { background: transparent; border: 0; padding: 0; opacity: .8; }
+.product-brand-mark.eco { background: transparent; border: 0; padding: 0; opacity: .88; }
 .product-brand-mark.eco img {
-  width: 36px; height: auto; display: block;
+  width: 36px; height: auto; max-height: 20px; display: block; object-fit: contain;
   filter: brightness(0);
 }
-.product-brand-mark.simtek { background: transparent; border: 0; padding: 0; opacity: .88; }
+.product-brand-mark.simtek { background: transparent; border: 0; padding: 0; opacity: .94; }
 .product-brand-mark.simtek img {
-  width: 52px; height: auto; display: block;
+  width: 56px; height: auto; max-height: 20px; display: block; object-fit: contain;
 }
-/* Unbranded photos (water tap, drain clips): discount text in the same spot. */
+/* Unbranded photos (water tap, drain clips): crisp discount label in the exact same slot above photo. */
 .product-discount-mark {
-  position: absolute; top: 8px; left: 8px; z-index: 2;
-  pointer-events: none; display: inline-flex; align-items: center;
-  font-size: 11px; font-weight: 800; letter-spacing: .04em; color: #c9342c;
-  background: transparent; border: 0; padding: 0;
-  text-shadow: 0 1px 2px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.95);
+  position: static;
+  align-self: flex-start;
+  flex-shrink: 0;
+  height: 24px;
+  margin: 0 0 6px 2px;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1;
+  color: #c9342c;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-shadow: none;
 }
+/* Cards intentionally rendered without a mark (e.g. Energy MPPT 80A) reserve the exact
+   same vertical height so all product photos in a row align straight across. */
+.product-card > .product-image:first-child { margin-top: 30px; }
 html[dir="rtl"] .product-brand-mark,
-html[dir="rtl"] .product-discount-mark { left: auto; right: 8px; }
+html[dir="rtl"] .product-discount-mark { margin: 0 2px 6px 0; }
+@media (max-width: 760px) {
+  .product-brand-mark,
+  .product-discount-mark { height: 20px; margin: 0 0 5px 1px; }
+  .product-brand-mark { font-size: 9.5px; }
+  .product-discount-mark { font-size: 10px; }
+  .product-brand-mark.eco img { width: 32px; max-height: 17px; }
+  .product-brand-mark.simtek img { width: 48px; max-height: 17px; }
+  .product-card > .product-image:first-child { margin-top: 25px; }
+  html[dir="rtl"] .product-brand-mark,
+  html[dir="rtl"] .product-discount-mark { margin: 0 1px 5px 0; }
+}
 
 /* Product detail page: downloadable manual banner & collapsible technical guides */
 .pdp-manual-card {
@@ -1732,133 +1775,87 @@ body.page-product { overflow-x: clip; }
 }
 
 /* ============================================================
-   25. Tactile Liquid Glass Theme — Rounded Squircle Surfaces,
-       Etched Glass Micro-Grain Texture & Optical Refraction
-   (Balanced softly-rounded boxes & "View Details" glass pills,
-   inline SVG etched micro-grain texture, dual-edge prismatic
-   specular bevels, glossy curved meniscus dark glass CTAs,
-   interactive specular glint sweeps, paired -webkit-backdrop-filter,
-   RTL symmetry, and pure #ffffff borderless product photo wells.)
+   25. Tasteful iOS-inspired Liquid Glass Accents & UI Fixes
+   (Restrained translucent chrome, crisp specular highlights,
+   paired -webkit-backdrop-filter for iOS WebViews, RTL fixes,
+   and pure #ffffff product stages untouched.)
    ============================================================ */
 :root {
-  --glass-bg: rgba(255, 255, 255, .62);
+  --glass-bg: rgba(255, 255, 255, .72);
   --glass-bg-strong: rgba(255, 255, 255, .86);
-  --glass-tint: rgba(234, 242, 251, .68);
-  --glass-dark: rgba(15, 23, 42, .8);
+  --glass-tint: rgba(244, 246, 250, .74);
+  --glass-dark: rgba(15, 23, 42, .78);
   --glass-dark-solid: rgba(15, 23, 42, .92);
-  --glass-stroke: rgba(255, 255, 255, .88);
-  --glass-stroke-strong: rgba(15, 23, 42, .12);
-  --glass-r-xs: 10px;
-  --glass-r-sm: 14px;
-  --glass-r-md: 16px;
-  --glass-r-lg: 20px;
-  /* Zero-request fine frosted-glass micro-grain texture (120px SVG fractalNoise tile) */
-  --glass-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.042'/%3E%3C/svg%3E");
-  /* Translucent prismatic frosted-glass surface sheen */
-  --glass-surface: linear-gradient(142deg, rgba(255, 255, 255, .82) 0%, rgba(244, 249, 255, .52) 48%, rgba(226, 241, 255, .60) 78%, rgba(236, 253, 245, .66) 100%);
-  --glass-surface-chip: linear-gradient(180deg, rgba(255, 255, 255, .90) 0%, rgba(236, 244, 253, .62) 55%, rgba(226, 239, 252, .72) 100%);
-  /* Glossy dark Liquid Glass fill with curved top meniscus highlight */
-  --glass-dark-btn: linear-gradient(180deg, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, .07) 46%, rgba(0, 0, 0, 0) 49%, rgba(56, 189, 248, .12) 100%), linear-gradient(180deg, #2d3d57 0%, #121b2d 52%, #080d1a 100%);
-  /* Dual-edge optical glass bevels (bright top-left catch-light + cool sky bottom-right refraction) */
-  --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, .98), inset 1px 0 0 rgba(255, 255, 255, .76), inset 0 -1.5px 0 rgba(14, 165, 233, .11), inset -1px 0 0 rgba(148, 163, 184, .14);
-  --glass-rim-dark: inset 0 1.5px 0 rgba(255, 255, 255, .52), inset 1px 0 0 rgba(255, 255, 255, .18), inset 0 -1.5px 2px rgba(125, 211, 252, .22);
-  --glass-shadow-sm: 0 4px 12px -4px rgba(15, 23, 42, .09), 0 0 0 1px rgba(15, 23, 42, .05);
-  --glass-shadow: 0 12px 30px -10px rgba(15, 23, 42, .14), 0 2px 6px -1px rgba(15, 23, 42, .05), 0 0 0 1px rgba(15, 23, 42, .055);
-  --glass-shadow-hover: 0 20px 42px -12px rgba(14, 165, 233, .19), 0 10px 24px -10px rgba(15, 23, 42, .14), 0 0 0 1px rgba(14, 165, 233, .16);
-  --glass-shadow-float: 0 16px 38px -6px rgba(15, 23, 42, .18), 0 3px 8px rgba(15, 23, 42, .06);
-  --glass-blur: blur(18px) saturate(215%);
-  --glass-blur-sm: blur(14px) saturate(195%);
-  --glass-blur-lg: blur(26px) saturate(225%) contrast(1.03);
+  --glass-stroke: rgba(15, 23, 42, .085);
+  --glass-stroke-strong: rgba(15, 23, 42, .14);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(15, 23, 42, .04);
+  --glass-rim-dark: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 -1px 0 rgba(0, 0, 0, .22);
+  --glass-shadow-sm: 0 2px 10px rgba(15, 23, 42, .05), 0 1px 2px rgba(15, 23, 42, .03);
+  --glass-shadow: 0 8px 26px rgba(15, 23, 42, .08), 0 1.5px 4px rgba(15, 23, 42, .04);
+  --glass-shadow-float: 0 14px 36px rgba(15, 23, 42, .14), 0 3px 8px rgba(15, 23, 42, .06);
+  --glass-blur: blur(16px) saturate(180%);
+  --glass-blur-sm: blur(10px) saturate(165%);
+  --glass-blur-lg: blur(20px) saturate(185%);
   --glass-ease: cubic-bezier(.22, 1, .36, 1);
-  --glass-spring: cubic-bezier(.2, .96, .3, 1.03);
-  --gx: 50%;
-  --gy: 28%;
-  --rx: 0deg;
-  --ry: 0deg;
-  --px: 0px;
-  --py: 0px;
-  --banner-py: 0px;
 }
 @media (max-width: 760px) {
   :root {
-    --glass-blur: blur(14px) saturate(200%);
-    --glass-blur-sm: blur(10px) saturate(180%);
-    --glass-blur-lg: blur(20px) saturate(210%);
+    --glass-blur: blur(12px) saturate(165%);
+    --glass-blur-sm: blur(8px) saturate(150%);
+    --glass-blur-lg: blur(14px) saturate(175%);
   }
 }
 
-/* Bright airy pearl canvas with soft ambient cyan, emerald & iris light washes
-   so every frosted Liquid Glass box down the page refracts real depth & color. */
+/* Whisper-light ambient gradient ONLY in the very top band (header + strip),
+   fading to 100% exact #ffffff so borderless product cutouts stay seamless. */
 body {
-  background-color: #f3f7fc;
+  background-color: #ffffff;
   background-image:
-    var(--glass-grain),
-    radial-gradient(860px 420px at 8% 0%, rgba(56, 189, 248, .24), transparent 64%),
-    radial-gradient(820px 420px at 92% 2%, rgba(34, 197, 94, .19), transparent 64%),
-    radial-gradient(700px 360px at 50% 10%, rgba(129, 140, 248, .13), transparent 68%),
-    radial-gradient(840px 520px at 14% 40%, rgba(45, 212, 191, .14), transparent 64%),
-    radial-gradient(820px 520px at 88% 58%, rgba(56, 189, 248, .16), transparent 64%),
-    radial-gradient(860px 480px at 30% 86%, rgba(34, 197, 94, .14), transparent 64%),
-    linear-gradient(180deg, #e3eef9 0%, #f1f6fc 260px, #f6fafe 58%, #ebf3fb 100%);
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    radial-gradient(640px 210px at 14% 0%, rgba(14, 165, 233, .065), transparent 72%),
+    radial-gradient(620px 210px at 86% 0%, rgba(37, 211, 102, .06), transparent 72%),
+    linear-gradient(180deg, rgba(241, 245, 249, .55) 0%, #ffffff 230px);
+  background-repeat: no-repeat;
 }
-.pdp-page { background: transparent; }
 
-/* Crisp obsidian glass ticker & promo ribbons */
-.top-ticker-wrapper {
-  background: var(--glass-grain), linear-gradient(90deg, rgba(9, 14, 28, .92) 0%, rgba(16, 30, 54, .9) 50%, rgba(9, 14, 28, .92) 100%);
-  border-bottom: 1px solid rgba(56, 189, 248, .35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
-}
+/* Promo strip: sleek dark frosted ribbon with subtle specular highlight */
 .promo-flash {
-  background: var(--glass-grain), linear-gradient(90deg, rgba(11, 18, 34, .89) 0%, rgba(12, 45, 58, .86) 50%, rgba(11, 18, 34, .89) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, .2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -1px 0 rgba(37, 211, 102, .38);
+  background: linear-gradient(90deg, #0b1120 0%, #151e31 50%, #0b1120 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  box-shadow: inset 0 -1px 0 rgba(37, 211, 102, .24);
 }
 
-/* High-refraction Liquid Glass Sticky Header (0 nested backdrop-filter passes for 60fps scroll) */
+/* Sticky Liquid Glass Header (with dynamic .is-scrolled depth) */
 header,
 header.site-header,
 .site-header {
-  background:
-    var(--glass-grain),
-    linear-gradient(180deg, rgba(255, 255, 255, .66) 0%, rgba(244, 249, 255, .36) 52%, rgba(226, 240, 255, .50) 100%);
+  background: var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur-lg);
   backdrop-filter: var(--glass-blur-lg);
-  border-bottom: 1px solid rgba(255, 255, 255, .86);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, .98),
-    inset 0 -1px 0 rgba(14, 165, 233, .12),
-    0 12px 32px -10px rgba(15, 23, 42, .13);
+  border-bottom: 1px solid rgba(15, 23, 42, .07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 1px 0 rgba(255, 255, 255, .45);
   transition: background .24s var(--glass-ease), box-shadow .24s var(--glass-ease), border-color .24s var(--glass-ease);
 }
 header.is-scrolled,
 header.site-header.is-scrolled,
 .site-header.is-scrolled {
-  background:
-    var(--glass-grain),
-    linear-gradient(180deg, rgba(255, 255, 255, .74) 0%, rgba(242, 248, 255, .44) 52%, rgba(222, 238, 254, .58) 100%);
-  border-bottom-color: rgba(255, 255, 255, .92);
-  box-shadow:
-    inset 0 1.5px 0 #ffffff,
-    inset 0 -1px 0 rgba(14, 165, 233, .16),
-    0 18px 42px -10px rgba(15, 23, 42, .19);
+  background: rgba(255, 255, 255, .78);
+  border-bottom-color: rgba(15, 23, 42, .1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 10px 30px rgba(15, 23, 42, .07);
 }
 
-/* Specular Liquid Glass header capsules (crisp bevels, no nested backdrop-filter for 60fps) */
+/* Header pill controls: specular capsules (no nested backdrop-filter inside frosted header for 60fps scroll) */
 .menu-btn-head,
 .lang-toggle {
-  border-radius: var(--glass-r-sm);
-  background: var(--glass-grain), var(--glass-surface-chip);
-  border: 1px solid rgba(255, 255, 255, .94);
-  box-shadow: var(--glass-rim), 0 4px 14px -3px rgba(15, 23, 42, .12), 0 0 0 1px rgba(15, 23, 42, .05);
+  background: rgba(255, 255, 255, .74);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: var(--glass-rim), var(--glass-shadow-sm);
   transition: transform .18s var(--glass-ease), background .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 .menu-btn-head:hover,
 .lang-toggle:hover {
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .98) 0%, rgba(238, 246, 255, .82) 100%);
-  border-color: #ffffff;
-  box-shadow: var(--glass-rim), 0 7px 18px -3px rgba(14, 165, 233, .16), 0 0 0 1px rgba(15, 23, 42, .07);
+  background: rgba(255, 255, 255, .94);
+  border-color: var(--glass-stroke-strong);
+  box-shadow: var(--glass-rim), 0 4px 14px rgba(15, 23, 42, .08);
   transform: translateY(-1px);
   color: #0f172a;
 }
@@ -1866,629 +1863,298 @@ header.site-header.is-scrolled,
 .lang-toggle:active { transform: scale(.96); }
 
 .cart-btn-head {
-  border-radius: var(--glass-r-sm);
-  background: var(--glass-dark-btn);
-  border: 1px solid rgba(255, 255, 255, .34);
-  color: #ffffff;
-  box-shadow: var(--glass-rim-dark), 0 8px 20px -5px rgba(15, 23, 42, .30);
+  background: linear-gradient(180deg, rgba(30, 41, 59, .92) 0%, rgba(15, 23, 42, .96) 100%);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: var(--glass-rim-dark), 0 4px 14px rgba(15, 23, 42, .16);
   transition: transform .18s var(--glass-ease), box-shadow .18s ease, filter .18s ease;
 }
 .cart-btn-head:hover {
-  filter: brightness(1.09);
-  box-shadow: var(--glass-rim-dark), 0 10px 26px -5px rgba(14, 165, 233, .26), 0 6px 16px rgba(15, 23, 42, .28);
+  background: linear-gradient(180deg, rgba(39, 51, 71, .96) 0%, rgba(15, 23, 42, .98) 100%);
+  box-shadow: var(--glass-rim-dark), 0 6px 20px rgba(15, 23, 42, .22);
   transform: translateY(-1px);
 }
 .cart-btn-head:active { transform: scale(.96); }
 
 .search-bar {
-  border-radius: var(--glass-r-sm);
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .86) 0%, rgba(233, 242, 252, .56) 100%);
-  border: 1px solid rgba(255, 255, 255, .95);
-  box-shadow: inset 0 1.5px 1px #ffffff, inset 0 -1.5px 2px rgba(14, 165, 233, .08), 0 4px 14px -4px rgba(15, 23, 42, .10), 0 0 0 1px rgba(15, 23, 42, .048);
+  background: rgba(241, 245, 249, .78);
+  border: 1px solid rgba(15, 23, 42, .075);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, .04), 0 1px 0 rgba(255, 255, 255, .85);
   transition: background .2s var(--glass-ease), border-color .2s var(--glass-ease), box-shadow .2s var(--glass-ease);
 }
-.search-bar:hover {
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, rgba(238, 246, 254, .72) 100%);
-  border-color: #ffffff;
-}
+.search-bar:hover { background: rgba(241, 245, 249, .86); border-color: rgba(15, 23, 42, .12); }
 .search-bar:focus-within {
-  background: rgba(255, 255, 255, .96);
-  border-color: rgba(14, 165, 233, .5);
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, .18), inset 0 1px 0 #ffffff;
+  background: rgba(255, 255, 255, .95);
+  border-color: rgba(15, 23, 42, .26);
+  box-shadow: 0 0 0 4px rgba(15, 23, 42, .06), var(--glass-shadow-sm);
 }
 
-/* Brand Banners: sleek softly-rounded glass frame & high-refraction frosted logo capsule */
+/* Brand Banners: sleek glass edge + dark frosted logo capsule */
 .brand-banner {
-  border-radius: var(--glass-r-md);
-  border: 1.5px solid rgba(255, 255, 255, .86);
-  box-shadow: 0 16px 40px -12px rgba(15, 23, 42, .24), inset 0 1.5px 0 rgba(255, 255, 255, .58), 0 0 0 1px rgba(15, 23, 42, .06);
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .09), inset 0 1px 0 rgba(255, 255, 255, .2);
   transition: transform .32s var(--glass-ease), box-shadow .32s var(--glass-ease);
 }
 .brand-banner > img:first-child { transition: transform .55s var(--glass-ease); }
-.brand-banner:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 22px 48px -12px rgba(14, 165, 233, .22), 0 12px 28px -10px rgba(15, 23, 42, .26), inset 0 1.5px 0 rgba(255, 255, 255, .7);
-}
+.brand-banner:hover { box-shadow: 0 16px 38px rgba(15, 23, 42, .14); }
 .brand-banner:hover > img:first-child { transform: scale(1.025); }
 .brand-banner-caption {
-  border-radius: var(--glass-r-sm);
-  background:
-    var(--glass-grain),
-    linear-gradient(145deg, rgba(255, 255, 255, .28) 0%, rgba(12, 18, 28, .32) 55%, rgba(12, 18, 28, .50) 100%);
-  border: 1px solid rgba(255, 255, 255, .48);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .64), inset 0 -1px 0 rgba(0, 0, 0, .28), 0 14px 30px rgba(0, 0, 0, .28);
-  -webkit-backdrop-filter: blur(22px) saturate(220%);
-  backdrop-filter: blur(22px) saturate(220%);
+  border-radius: 14px;
+  background: rgba(12, 18, 28, .44);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 8px 22px rgba(0, 0, 0, .24);
+  -webkit-backdrop-filter: blur(16px) saturate(185%);
+  backdrop-filter: blur(16px) saturate(185%);
 }
 @media (max-width: 700px) {
   .brand-banner { border-radius: 14px; }
-  .brand-banner-caption { border-radius: 12px; }
+  .brand-banner-caption { border-radius: 11px; }
 }
 
-/* Frosted etched Liquid Glass catalogue intro strip */
-.catalog-intro {
-  background: var(--glass-grain), var(--glass-surface);
-  -webkit-backdrop-filter: var(--glass-blur-sm);
-  backdrop-filter: var(--glass-blur-sm);
-  border: 1px solid var(--glass-stroke);
-  border-radius: var(--glass-r-md);
-  padding: 20px 22px;
-  margin: 18px 0 22px;
-  box-shadow: var(--glass-rim), var(--glass-shadow);
-}
-@media (max-width: 700px) {
-  .catalog-intro { padding: 15px 16px; margin: 14px 0 18px; border-radius: 14px; }
-}
-
-/* Category Pills & Sort Select: softly rounded frosted Liquid Glass chips */
+/* Category Pills & Sort Select: tactile Liquid Glass chips */
 .cat-btn {
-  background: var(--glass-grain), var(--glass-surface-chip);
-  -webkit-backdrop-filter: var(--glass-blur-sm);
-  backdrop-filter: var(--glass-blur-sm);
-  border: 1px solid rgba(255, 255, 255, .92);
-  border-radius: var(--glass-r-sm);
-  color: #1e293b;
-  box-shadow: var(--glass-rim), var(--glass-shadow-sm);
+  background: var(--glass-tint);
+  border: 1px solid rgba(15, 23, 42, .065);
+  box-shadow: var(--glass-rim), 0 1px 3px rgba(15, 23, 42, .03);
   transition: transform .18s var(--glass-ease), background .18s ease, box-shadow .18s ease, color .18s ease, border-color .18s ease;
 }
 .cat-btn:hover {
-  background: var(--glass-grain), linear-gradient(180deg, #ffffff 0%, rgba(235, 245, 255, .92) 100%);
-  border-color: #ffffff;
-  color: #0f172a;
-  box-shadow: var(--glass-rim), 0 8px 18px -5px rgba(14, 165, 233, .18), 0 0 0 1px rgba(14, 165, 233, .14);
+  background: rgba(255, 255, 255, .95);
+  border-color: rgba(15, 23, 42, .13);
+  box-shadow: var(--glass-rim), 0 4px 12px rgba(15, 23, 42, .06);
   transform: translateY(-1px);
 }
 .cat-btn:active { transform: scale(.96); }
 .cat-btn.active,
 .cat-btn[aria-pressed="true"] {
-  background: var(--glass-dark-btn);
-  border: 1px solid rgba(255, 255, 255, .34);
-  border-radius: var(--glass-r-sm);
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border-color: rgba(255, 255, 255, .14);
   color: #ffffff;
-  box-shadow: var(--glass-rim-dark), 0 10px 22px -6px rgba(15, 23, 42, .32);
+  box-shadow: var(--glass-rim-dark), 0 6px 16px rgba(15, 23, 42, .18);
 }
 
 .sort-select {
-  background-color: rgba(242, 248, 255, .82);
-  border: 1px solid rgba(255, 255, 255, .92);
-  border-radius: var(--glass-r-sm);
-  box-shadow: var(--glass-rim), var(--glass-shadow-sm);
+  background-color: var(--glass-tint);
+  border: 1px solid rgba(15, 23, 42, .08);
+  box-shadow: var(--glass-rim), 0 1px 3px rgba(15, 23, 42, .03);
   transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 .sort-select:hover {
   background-color: #ffffff;
-  border-color: rgba(14, 165, 233, .28);
-  box-shadow: var(--glass-rim), 0 6px 16px -4px rgba(14, 165, 233, .14);
+  border-color: rgba(15, 23, 42, .16);
+  box-shadow: var(--glass-rim), 0 4px 12px rgba(15, 23, 42, .06);
 }
 
-/* Product Grid & Cards: softly rounded Liquid Glass boxes with etched texture & pure #ffffff borderless photo wells */
-.product-grid { gap: 22px 18px; }
-.product-card,
-.related-card {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  padding: 11px;
-  border-radius: var(--glass-r-md);
-  background:
-    var(--glass-grain),
-    linear-gradient(170deg, rgba(255, 255, 255, .96) 0%, rgba(255, 255, 255, .92) 56%, rgba(232, 243, 255, .74) 84%, rgba(236, 253, 245, .78) 100%);
-  border: 1px solid rgba(255, 255, 255, .92);
-  box-shadow: var(--glass-rim), var(--glass-shadow);
-  transition: transform .26s var(--glass-ease), box-shadow .26s var(--glass-ease), border-color .22s ease;
-}
-@media (min-width: 761px) {
-  .product-card,
-  .related-card {
-    -webkit-backdrop-filter: blur(12px) saturate(190%);
-    backdrop-filter: blur(12px) saturate(190%);
-  }
-}
-.product-card > div { flex: 1; display: flex; flex-direction: column; }
-.product-card:hover,
-.related-card:hover {
-  transform: translateY(-3px);
-  border-color: #ffffff;
-  box-shadow: var(--glass-rim), var(--glass-shadow-hover);
-  background:
-    var(--glass-grain),
-    linear-gradient(170deg, rgba(255, 255, 255, .98) 0%, rgba(255, 255, 255, .95) 54%, rgba(226, 241, 255, .84) 84%, rgba(232, 252, 242, .86) 100%);
-}
-.product-brand-mark,
-.product-discount-mark { top: 15px; left: 16px; }
-html[dir="rtl"] .product-brand-mark,
-html[dir="rtl"] .product-discount-mark { left: auto; right: 16px; }
-.discount-badge {
-  top: 16px; left: 16px;
-  background: linear-gradient(180deg, rgba(255, 241, 240, .92) 0%, rgba(254, 226, 226, .82) 100%);
-  border: 1px solid rgba(255, 255, 255, .9);
-  box-shadow: inset 0 1px 0 #ffffff, 0 3px 10px rgba(201, 52, 44, .12);
-  color: #b91c1c;
-}
-html[dir="rtl"] .discount-badge { left: auto; right: 16px; }
-.pdp-save {
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .85);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 8px rgba(15, 23, 42, .06);
-}
-/* Product images remain 100% pure #ffffff, unblurred, with ZERO outer border line */
-.product-image,
-.related-card img {
+/* Product Cards: keep images 100% pure #ffffff, unblurred & borderless;
+   add smooth spring zoom + glossy dark pill CTA + fixed contrast WA button */
+.product-image {
   background: #ffffff;
-  border: 0;
-  border-radius: 11px;
-  box-shadow: none;
   transition: transform .36s var(--glass-ease);
 }
-.pdp-img-stage {
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, .92);
-  border-radius: var(--glass-r-md);
-  box-shadow: var(--glass-shadow);
-}
-.pdp-img-track,
-.pdp-main-img {
-  background: #ffffff;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-.product-card:hover .product-image,
-.related-card:hover img { transform: scale(1.035); }
-.product-title { margin-top: 11px; padding: 0 2px; }
-.price-box, .stock-chip { padding-left: 2px; padding-right: 2px; }
-@media (max-width: 760px) {
-  .product-grid, .related-grid { gap: 14px 10px; }
-  .product-card, .related-card { padding: 8px; border-radius: 14px; }
-  .product-image, .related-card img { border-radius: 10px; }
-  .product-brand-mark, .product-discount-mark { top: 12px; left: 13px; }
-  html[dir="rtl"] .product-brand-mark,
-  html[dir="rtl"] .product-discount-mark { left: auto; right: 13px; }
-}
-
-/* "View Details" & quick-action rounded Liquid Glass pills with curved meniscus sheen */
+.product-card:hover .product-image { transform: scale(1.035); }
 .btn-add-cart {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--glass-r-sm);
-  margin-top: 12px;
-  background: var(--glass-dark-btn);
-  border: 1px solid rgba(255, 255, 255, .34);
-  color: #ffffff;
-  letter-spacing: .01em;
-  box-shadow: var(--glass-rim-dark), 0 8px 20px -6px rgba(15, 23, 42, .32);
-  transition: transform .18s var(--glass-ease), box-shadow .22s ease, filter .18s ease, border-color .18s ease;
+  background: linear-gradient(180deg, #27272a 0%, #141416 100%);
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: var(--glass-rim-dark), 0 3px 10px rgba(15, 23, 42, .12);
+  transition: transform .18s var(--glass-ease), box-shadow .18s ease, background .18s ease;
 }
 .product-card:hover .btn-add-cart,
 .btn-add-cart:hover {
-  filter: brightness(1.1);
-  border-color: rgba(186, 230, 253, .55);
-  box-shadow: var(--glass-rim-dark), 0 12px 26px -6px rgba(14, 165, 233, .28), 0 6px 16px -4px rgba(15, 23, 42, .34);
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  box-shadow: var(--glass-rim-dark), 0 6px 16px rgba(15, 23, 42, .18);
 }
-.product-card:active .btn-add-cart,
-.btn-add-cart:active { transform: scale(.97); }
+.product-card:active .btn-add-cart { transform: scale(.98); }
 
-/* WCAG-safe frosted glass WhatsApp quick button (#052e16 on #25d366 = 10.4:1) */
+/* WCAG-safe WhatsApp quick button contrast (#052e16 on #25d366 = 10.4:1) */
 .product-card .wa-quick {
-  border-radius: var(--glass-r-sm);
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(232, 250, 240, .74) 100%);
-  border: 1px solid rgba(34, 197, 94, .28);
-  color: #064e3b;
-  box-shadow: var(--glass-rim), 0 3px 10px -3px rgba(15, 23, 42, .07);
-  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s var(--glass-ease);
+  background: rgba(255, 255, 255, .82);
+  border: 1px solid var(--glass-stroke-strong);
+  box-shadow: var(--glass-rim);
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s var(--glass-ease);
 }
 .product-card .wa-quick:hover {
-  background: linear-gradient(180deg, #42ec82 0%, #24cc63 52%, #19b553 100%);
-  border-color: rgba(255, 255, 255, .58);
+  background: #25d366;
+  border-color: #1fb858;
   color: #052e16;
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .65), 0 8px 18px -4px rgba(34, 197, 94, .38);
 }
 
-/* PDP Floating Gallery Controls — crystal-clear curved Liquid Glass lenses */
+/* PDP Floating Gallery Controls — genuine Liquid Glass lenses */
 .pdp-slide-nav {
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .82) 0%, rgba(226, 239, 253, .52) 100%);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(255, 255, 255, .95);
-  box-shadow: var(--glass-rim), 0 10px 26px -4px rgba(15, 23, 42, .17), 0 0 0 1px rgba(15, 23, 42, .06);
+  background: rgba(255, 255, 255, .74);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  backdrop-filter: blur(16px) saturate(190%);
+  border: 1px solid rgba(15, 23, 42, .08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 6px 20px rgba(15, 23, 42, .1);
   transition: opacity .2s ease, transform .22s var(--glass-ease), background .18s ease, box-shadow .18s ease;
 }
 .pdp-slide-nav:hover:not(:disabled) {
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, rgba(235, 245, 255, .84) 100%);
-  box-shadow: var(--glass-rim), 0 12px 30px -4px rgba(14, 165, 233, .22), 0 0 0 1px rgba(15, 23, 42, .08);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 26px rgba(15, 23, 42, .15);
   transform: translateY(-50%) scale(1.07);
 }
 .pdp-slide-nav:active:not(:disabled) { transform: translateY(-50%) scale(.96); }
 
 .pdp-img-count,
 .pdp-zoom-trigger {
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .82) 0%, rgba(226, 239, 253, .54) 100%);
+  background: rgba(255, 255, 255, .72);
   color: #0f172a;
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(255, 255, 255, .95);
-  box-shadow: var(--glass-rim), 0 8px 24px -4px rgba(15, 23, 42, .16), 0 0 0 1px rgba(15, 23, 42, .06);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
+  backdrop-filter: blur(14px) saturate(185%);
+  border: 1px solid rgba(15, 23, 42, .09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 4px 14px rgba(15, 23, 42, .09);
 }
 .pdp-zoom-trigger {
   transition: transform .18s var(--glass-ease), background .18s ease, box-shadow .18s ease;
 }
 .pdp-zoom-trigger:hover {
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, rgba(235, 245, 255, .84) 100%);
+  background: rgba(255, 255, 255, .95);
   color: #0f172a;
-  box-shadow: var(--glass-rim), 0 10px 26px -4px rgba(14, 165, 233, .22), 0 0 0 1px rgba(15, 23, 42, .08);
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 18px rgba(15, 23, 42, .14);
   transform: translateY(-1px);
 }
 .pdp-zoom-trigger:active { transform: scale(.96); }
 
-/* Frosted pill track behind swipe dots */
+/* Subtle frosted pill track behind swipe dots */
 .pdp-dots {
   width: fit-content;
   margin: 12px auto 0;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 999px;
-  background: var(--glass-grain), var(--glass-surface-chip);
-  -webkit-backdrop-filter: var(--glass-blur-sm);
-  backdrop-filter: var(--glass-blur-sm);
-  border: 1px solid rgba(255, 255, 255, .92);
-  box-shadow: var(--glass-rim), 0 4px 12px -3px rgba(15, 23, 42, .08);
+  background: rgba(241, 245, 249, .92);
+  border: 1px solid rgba(15, 23, 42, .06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 1px 4px rgba(15, 23, 42, .04);
 }
-#pdpModal .pdp-dots { padding: 6px 12px; margin: 10px auto 0; }
+#pdpModal .pdp-dots { padding: 6px 11px; margin: 10px auto 0; }
 .pdp-dot { background: rgba(15, 23, 42, .22); }
 .pdp-dot.active { background: #0f172a; }
 
 .pdp-thumb {
-  border-radius: 12px;
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(236, 244, 253, .72) 100%);
-  border: 1px solid rgba(255, 255, 255, .92);
-  box-shadow: var(--glass-rim), 0 3px 8px -2px rgba(15, 23, 42, .08);
+  background: rgba(248, 250, 252, .85);
+  border: 1px solid rgba(15, 23, 42, .06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85);
 }
-.pdp-thumb:hover { transform: translateY(-1px); border-color: rgba(14, 165, 233, .38); }
+.pdp-thumb:hover { transform: translateY(-1px); border-color: rgba(15, 23, 42, .15); }
 .pdp-thumb.active {
   background: #ffffff;
   border-color: #0f172a;
-  box-shadow: inset 0 0 0 1px #0f172a, 0 6px 16px -4px rgba(15, 23, 42, .16);
+  box-shadow: inset 0 0 0 1px #0f172a, 0 4px 12px rgba(15, 23, 42, .09);
 }
 
-/* Primary & Secondary Buttons — softly rounded glossy Liquid Glass with specular meniscus */
-.checkout-btn,
+/* Primary & Secondary PDP Buttons */
 .checkout-btn.add-to-cart-btn,
 .checkout-btn.chk-submit-btn,
 .pdp-manual-btn,
 .pdp-shop-btn.primary,
-.track-btn,
 .cfm-primary-btn {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--glass-r-sm);
-  background: var(--glass-dark-btn);
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, .34);
-  box-shadow: var(--glass-rim-dark), 0 10px 24px -6px rgba(15, 23, 42, .32);
-  transition: transform .18s var(--glass-ease), box-shadow .2s ease, filter .18s ease, border-color .18s ease;
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: var(--glass-rim-dark), 0 6px 18px rgba(15, 23, 42, .16);
+  transition: transform .18s var(--glass-ease), box-shadow .18s ease, filter .18s ease;
 }
-.checkout-btn:hover,
 .checkout-btn.add-to-cart-btn:hover,
 .checkout-btn.chk-submit-btn:hover,
 .pdp-manual-btn:hover,
 .pdp-shop-btn.primary:hover,
-.track-btn:hover,
 .cfm-primary-btn:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.08);
   color: #ffffff;
-  border-color: rgba(186, 230, 253, .55);
-  box-shadow: var(--glass-rim-dark), 0 14px 30px -6px rgba(14, 165, 233, .28), 0 6px 16px rgba(15, 23, 42, .30);
+  box-shadow: var(--glass-rim-dark), 0 9px 24px rgba(15, 23, 42, .22);
   transform: translateY(-1px);
 }
-.checkout-btn:active,
 .checkout-btn.add-to-cart-btn:active,
 .checkout-btn.chk-submit-btn:active,
 .pdp-manual-btn:active,
 .pdp-shop-btn.primary:active,
-.track-btn:active,
-.cfm-primary-btn:active { transform: scale(.975); }
-.checkout-btn:disabled,
-.checkout-btn:disabled:hover {
-  background: rgba(203, 213, 225, .82);
-  color: #64748b;
-  border-color: rgba(15, 23, 42, .08);
-  box-shadow: none;
-  filter: none;
-  transform: none;
-  cursor: not-allowed;
-}
-.checkout-btn:disabled::after { display: none; }
+.cfm-primary-btn:active { transform: scale(.98); }
 
-/* Frosted emerald Liquid Glass WhatsApp CTA buttons (both outline PDP & filled primary) */
-.whatsapp-order-link {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--glass-r-sm);
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .86) 0%, rgba(220, 252, 231, .68) 100%);
-  border: 1px solid rgba(34, 197, 94, .36);
-  color: #064e3b;
-  box-shadow: var(--glass-rim), 0 6px 18px -6px rgba(34, 197, 94, .22);
-  transition: transform .18s var(--glass-ease), box-shadow .2s ease, background .18s ease, color .18s ease, border-color .18s ease;
-}
-.whatsapp-order-link:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .36) 0%, rgba(255, 255, 255, .06) 46%, rgba(0, 0, 0, 0) 50%), linear-gradient(180deg, #42ec82 0%, #24cc63 54%, #18b051 100%);
-  border-color: rgba(255, 255, 255, .6);
-  color: #052e16;
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .72), 0 10px 24px -4px rgba(34, 197, 94, .42);
-  transform: translateY(-1px);
-}
 .whatsapp-order-link.primary {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .06) 46%, rgba(0, 0, 0, 0) 50%), linear-gradient(180deg, #42ec82 0%, #24cc63 54%, #19b553 100%);
-  border: 1px solid rgba(255, 255, 255, .56);
+  background: linear-gradient(180deg, #2ee070 0%, #20c55d 100%);
+  border: 1px solid rgba(5, 46, 22, .12);
   color: #052e16;
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .7), inset 0 -1.5px 2px rgba(6, 78, 59, .18), 0 10px 24px -5px rgba(34, 197, 94, .42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px rgba(37, 211, 102, .26);
   transition: transform .18s var(--glass-ease), box-shadow .18s ease, filter .18s ease;
 }
 .whatsapp-order-link.primary:hover {
-  filter: brightness(1.04);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .78), 0 12px 28px -4px rgba(34, 197, 94, .5);
+  filter: brightness(1.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .52), 0 9px 22px rgba(37, 211, 102, .34);
   transform: translateY(-1px);
 }
 
 .pdp-datasheet-pill,
 .pdp-share-btn,
 .pdp-shop-btn:not(.primary),
-.variant-pill:not(.selected),
-.btn-secondary,
-.qty-stepper {
-  border-radius: var(--glass-r-sm);
-  background: var(--glass-grain), var(--glass-surface-chip);
-  border: 1px solid rgba(255, 255, 255, .92);
-  box-shadow: var(--glass-rim), var(--glass-shadow-sm);
+.variant-pill:not(.selected) {
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid rgba(15, 23, 42, .11);
+  box-shadow: var(--glass-rim), 0 1px 3px rgba(15, 23, 42, .03);
   transition: transform .18s var(--glass-ease), background .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 .pdp-datasheet-pill:hover,
 .pdp-share-btn:hover,
 .pdp-shop-btn:not(.primary):hover,
-.variant-pill:not(.selected):hover,
-.btn-secondary:hover {
-  background: var(--glass-grain), linear-gradient(180deg, #ffffff 0%, rgba(235, 245, 255, .92) 100%);
-  border-color: #ffffff;
-  box-shadow: var(--glass-rim), 0 7px 16px -4px rgba(14, 165, 233, .16), 0 0 0 1px rgba(14, 165, 233, .14);
+.variant-pill:not(.selected):hover {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, .24);
+  box-shadow: var(--glass-rim), 0 4px 12px rgba(15, 23, 42, .06);
   transform: translateY(-1px);
 }
 .variant-pill.selected {
-  border-radius: var(--glass-r-sm);
-  background: var(--glass-dark-btn);
-  border: 1px solid rgba(255, 255, 255, .34);
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border-color: #0f172a;
   color: #ffffff;
-  box-shadow: var(--glass-rim-dark), 0 8px 20px -5px rgba(15, 23, 42, .3);
+  box-shadow: var(--glass-rim-dark), 0 4px 12px rgba(15, 23, 42, .15);
 }
 
-/* All Content, Info, Trust, Review, Guide, FAQ & Tool Boxes — unified frosted textured Liquid Glass */
+/* Soft elevated frosted cards (no heavy blur on scrolling text blocks for 60fps mobile) */
 .pdp-buybox,
 ul.pdp-trust-strip.pdp-policy-list,
 .pdp-shop-card,
 .pdp-manual-card,
 .pdp-review-card,
 .review-card,
-.trust-grid > div,
 .detail-card,
 .pdp-guide,
 .faq-list details,
 .contact-card,
-.calc-panel,
-.track-card,
-.track-help {
-  border-radius: var(--glass-r-md);
-  background: var(--glass-grain), var(--glass-surface);
-  -webkit-backdrop-filter: var(--glass-blur-sm);
-  backdrop-filter: var(--glass-blur-sm);
-  border: 1px solid var(--glass-stroke);
-  box-shadow: var(--glass-rim), var(--glass-shadow);
+.calc-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(248, 250, 252, .88) 100%);
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 18px rgba(15, 23, 42, .04);
 }
-.trust-grid > div {
-  padding: 20px 16px;
-  transition: transform .24s var(--glass-ease), box-shadow .24s var(--glass-ease), border-color .2s ease;
-}
-.trust-grid > div:hover {
-  transform: translateY(-3px);
-  border-color: #ffffff;
-  box-shadow: var(--glass-rim), var(--glass-shadow-hover);
-}
-.trust-grid > div svg {
-  display: inline-block;
-  box-sizing: border-box;
-  padding: 9px;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(224, 242, 254, .72) 100%);
-  border: 1px solid rgba(255, 255, 255, .96);
-  box-shadow: var(--glass-rim), 0 6px 14px -4px rgba(14, 165, 233, .22);
-  margin: 0 auto 10px;
-}
+.pdp-buybox { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), var(--glass-shadow); }
 .pdp-review-card,
 .review-card,
-.detail-card,
-.contact-card {
+.detail-card {
   transition: transform .24s var(--glass-ease), box-shadow .24s var(--glass-ease), border-color .2s ease;
 }
 .pdp-review-card:hover,
 .review-card:hover,
-.detail-card:hover,
-.contact-card:hover {
-  transform: translateY(-3px);
-  border-color: #ffffff;
-  box-shadow: var(--glass-rim), var(--glass-shadow-hover);
+.detail-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(15, 23, 42, .13);
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 26px rgba(15, 23, 42, .07);
 }
 .pdp-guide summary,
-.faq-list summary {
-  background: transparent;
-  transition: background .15s ease;
-}
+.faq-list summary { background: transparent; transition: background .15s ease; }
 .pdp-guide summary:hover,
-.faq-list summary:hover { background: rgba(255, 255, 255, .42); }
-.pdp-guide[open] summary { border-bottom: 1px solid rgba(15, 23, 42, .07); }
-.pdp-guide-table-wrap {
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .72);
-  border: 1px solid rgba(255, 255, 255, .92);
-  box-shadow: inset 0 1px 0 #ffffff, 0 2px 10px -4px rgba(15, 23, 42, .08);
-}
+.faq-list summary:hover { background: rgba(15, 23, 42, .025); }
 
-/* Spec table: rounded frosted Liquid Glass grid with translucent tinted zebra rows */
+/* Spec table: crisp rounded frosted hairline frame */
 .spec-table {
-  border-radius: var(--glass-r-md);
-  background: rgba(148, 163, 184, .18);
-  border: 1px solid var(--glass-stroke);
-  box-shadow: var(--glass-rim), var(--glass-shadow);
-  -webkit-backdrop-filter: var(--glass-blur-sm);
-  backdrop-filter: var(--glass-blur-sm);
-}
-.spec-table > div {
-  background: rgba(255, 255, 255, .78);
-}
-.spec-table > div:nth-child(even) {
-  background: rgba(238, 246, 255, .64);
+  border: 1px solid rgba(15, 23, 42, .08);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, .035);
 }
 
-/* Nested Sidebar & Checkout Glass Boxes + Recessed Frosted Form Inputs */
-.order-summary-box,
-.chk-ship-card,
-.pay-cards,
-.sidebar-info-card,
-.sidebar-contact-box {
-  border-radius: var(--glass-r-sm);
-  background: var(--glass-grain), linear-gradient(145deg, rgba(255, 255, 255, .84) 0%, rgba(235, 244, 253, .62) 100%);
-  border: 1px solid rgba(255, 255, 255, .92);
-  box-shadow: var(--glass-rim), var(--glass-shadow-sm);
-  overflow: hidden;
-}
-.pay-card + .pay-card { border-top: 1px solid rgba(15, 23, 42, .07); }
-.pay-card.selected {
-  background: linear-gradient(145deg, rgba(255, 255, 255, .96) 0%, rgba(224, 242, 254, .58) 100%);
-}
-.pay-card-head:hover { background: rgba(255, 255, 255, .52); }
-.sidebar-nav-link,
-.sidebar-cat-item {
-  border-radius: 12px;
-  background: var(--glass-grain), var(--glass-surface-chip);
-  border: 1px solid rgba(255, 255, 255, .9);
-  box-shadow: inset 0 1px 0 #ffffff, 0 2px 8px -3px rgba(15, 23, 42, .07);
-  transition: transform .16s var(--glass-ease), background .16s ease, border-color .16s ease, box-shadow .16s ease, color .16s ease;
-}
-.sidebar-nav-link:hover,
-.sidebar-cat-item:hover {
-  background: rgba(255, 255, 255, .95);
-  border-color: rgba(14, 165, 233, .32);
-  box-shadow: inset 0 1px 0 #ffffff, 0 5px 14px -4px rgba(14, 165, 233, .16);
-  transform: translateY(-1px);
-}
-.sidebar-cat-item.active,
-.sidebar-cat-item.active:hover {
-  background: var(--glass-dark-btn);
-  border-color: rgba(255, 255, 255, .34);
-  color: #ffffff;
-  box-shadow: var(--glass-rim-dark), 0 6px 16px -4px rgba(15, 23, 42, .28);
-}
-.sidebar-cat-item.active .sidebar-cat-count {
-  background: rgba(255, 255, 255, .18);
-  border-color: rgba(255, 255, 255, .3);
-  color: #ffffff;
-}
-/* Dark-header frosted glass quick pills inside .info-sidebar-header (high contrast #fff text) */
-.info-quick-btn {
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .14);
-  border: 1px solid rgba(255, 255, 255, .28);
-  color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34);
-  transition: transform .16s var(--glass-ease), background .16s ease, border-color .16s ease, color .16s ease;
-}
-.info-quick-btn:hover {
-  background: linear-gradient(180deg, #42ec82 0%, #24cc63 100%);
-  border-color: rgba(255, 255, 255, .58);
-  color: #052e16;
-  transform: translateY(-1px);
-}
-.info-callout {
-  border-radius: var(--glass-r-sm);
-  background: var(--glass-grain), var(--glass-surface);
-  -webkit-backdrop-filter: var(--glass-blur-sm);
-  backdrop-filter: var(--glass-blur-sm);
-  border: 1px solid var(--glass-stroke);
-  box-shadow: var(--glass-rim), var(--glass-shadow-sm);
-}
-#checkoutModal input[type="text"],
-#checkoutModal input[type="tel"],
-#checkoutModal input[type="email"],
-#checkoutModal select,
-#checkoutModal textarea,
-.track-form input,
-.calc-panel input,
-.calc-panel select {
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .82);
-  border: 1px solid rgba(15, 23, 42, .11);
-  box-shadow: inset 0 1.5px 2px rgba(15, 23, 42, .04), 0 1px 0 rgba(255, 255, 255, .92);
-  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
-}
-#checkoutModal input:focus,
-#checkoutModal select:focus,
-#checkoutModal textarea:focus,
-.track-form input:focus,
-.calc-panel input:focus,
-.calc-panel select:focus {
-  background: #ffffff;
-  border-color: rgba(14, 165, 233, .55);
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, .18), inset 0 1px 0 #ffffff;
-  outline: none;
-}
-
-/* Soft translucent trust band & prismatic obsidian glass footer */
-.trust-section {
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .36) 0%, rgba(232, 243, 255, .44) 100%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  backdrop-filter: blur(12px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, .85);
-  border-bottom: 1px solid rgba(255, 255, 255, .85);
-}
-.site-footer {
-  background:
-    var(--glass-grain),
-    radial-gradient(580px 240px at 14% 0%, rgba(56, 189, 248, .22), transparent 65%),
-    radial-gradient(580px 240px at 86% 0%, rgba(34, 197, 94, .18), transparent 65%),
-    linear-gradient(180deg, #0f172a 0%, #070b15 100%);
-  border-top: 1px solid rgba(255, 255, 255, .22);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .2);
-}
-
-/* Edge-to-edge frosted Liquid Glass sticky mobile buy bar (softly rounded top edge) */
+/* Sticky Mobile Buy Bar — Liquid Glass dock */
 @media (max-width: 760px) {
   .pdp-mobile-cta {
-    left: 0; right: 0; bottom: 0;
-    border-radius: 16px 16px 0 0;
-    background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .74) 0%, rgba(232, 244, 255, .64) 100%);
-    -webkit-backdrop-filter: blur(22px) saturate(215%);
-    backdrop-filter: blur(22px) saturate(215%);
-    border-top: 1px solid rgba(255, 255, 255, .95);
-    box-shadow: inset 0 1.5px 0 #ffffff, 0 -12px 32px -6px rgba(15, 23, 42, .16);
+    background: rgba(255, 255, 255, .78);
+    -webkit-backdrop-filter: var(--glass-blur-lg);
+    backdrop-filter: var(--glass-blur-lg);
+    border-top: 1px solid rgba(15, 23, 42, .09);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 -10px 30px rgba(15, 23, 42, .09);
   }
   .pdp-reviews-grid { scrollbar-width: none; }
   .pdp-reviews-grid::-webkit-scrollbar { display: none; }
@@ -2511,11 +2177,11 @@ ul.pdp-trust-strip.pdp-policy-list,
 }
 .img-zoom-close:hover { background: rgba(226, 232, 240, .95); transform: scale(1.06); }
 .img-zoom-nav {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(226, 238, 252, .5) 100%);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(255, 255, 255, .94);
-  box-shadow: inset 0 1.5px 0 #ffffff, 0 8px 24px -4px rgba(15, 23, 42, .16), 0 0 0 1px rgba(15, 23, 42, .07);
+  background: rgba(255, 255, 255, .74);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  backdrop-filter: blur(16px) saturate(190%);
+  border: 1px solid rgba(15, 23, 42, .09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 8px 24px rgba(15, 23, 42, .12);
   transition: transform .2s var(--glass-ease), background .15s ease;
 }
 .img-zoom-nav:hover { background: rgba(255, 255, 255, .96); transform: translateY(-50%) scale(1.06); }
@@ -2527,49 +2193,46 @@ ul.pdp-trust-strip.pdp-policy-list,
   box-shadow: var(--glass-rim-dark), 0 12px 32px rgba(15, 23, 42, .26);
 }
 
-/* Modals, Drawers & Overlays — refractive frosted backdrops & specular rims */
+/* Modals, Drawers & Overlays — frosted translucent backdrops & specular rims */
 .pdp-overlay,
 .modal-overlay,
 .cart-drawer-overlay,
 .info-sidebar-overlay {
-  background: rgba(15, 23, 42, .32);
-  -webkit-backdrop-filter: blur(14px) saturate(175%);
-  backdrop-filter: blur(14px) saturate(175%);
+  background: rgba(15, 23, 42, .44);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
 }
 .cart-drawer,
 .info-sidebar {
-  background: var(--glass-grain), linear-gradient(165deg, rgba(255, 255, 255, .78) 0%, rgba(234, 244, 255, .68) 100%);
-  -webkit-backdrop-filter: blur(26px) saturate(220%);
-  backdrop-filter: blur(26px) saturate(220%);
-  border-left: 1px solid rgba(255, 255, 255, .86);
-  box-shadow: inset 1px 0 0 rgba(255, 255, 255, .9), -18px 0 48px rgba(15, 23, 42, .22);
+  background: rgba(255, 255, 255, .88);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  backdrop-filter: var(--glass-blur-lg);
+  border-left: 1px solid rgba(255, 255, 255, .65);
+  box-shadow: -18px 0 48px rgba(15, 23, 42, .18);
 }
 .info-sidebar {
   border-left: 0;
-  border-right: 1px solid rgba(255, 255, 255, .86);
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .9), 18px 0 48px rgba(15, 23, 42, .22);
+  border-right: 1px solid rgba(255, 255, 255, .65);
+  box-shadow: 18px 0 48px rgba(15, 23, 42, .18);
 }
 .cart-drawer-header {
-  background: var(--glass-grain), linear-gradient(135deg, rgba(15, 23, 42, .94) 0%, rgba(26, 40, 64, .92) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, .16);
+  background: linear-gradient(135deg, rgba(15, 23, 42, .94) 0%, rgba(30, 41, 59, .92) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
 }
 .cart-drawer-footer,
 .sticky-cart-bar {
-  background: var(--glass-grain), linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(234, 244, 255, .72) 100%);
+  background: rgba(248, 250, 252, .84);
   -webkit-backdrop-filter: var(--glass-blur-sm);
   backdrop-filter: var(--glass-blur-sm);
-  border-top: 1px solid rgba(255, 255, 255, .9);
-  box-shadow: inset 0 1.5px 0 #ffffff;
+  border-top: 1px solid rgba(15, 23, 42, .08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85);
 }
 .pdp-card,
 #checkoutModal .modal-card,
 #confirmModal .modal-card {
-  border-radius: var(--glass-r-lg);
-  background: var(--glass-grain), linear-gradient(160deg, rgba(255, 255, 255, .88) 0%, rgba(236, 245, 255, .78) 100%);
-  -webkit-backdrop-filter: blur(26px) saturate(215%);
-  backdrop-filter: blur(26px) saturate(215%);
-  border: 1.5px solid rgba(255, 255, 255, .94);
-  box-shadow: var(--glass-rim), 0 28px 68px -14px rgba(15, 23, 42, .34);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, .72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 28px 64px -12px rgba(15, 23, 42, .32);
 }
 .chk-submit-wrap {
   background: rgba(255, 255, 255, .82);
@@ -2653,45 +2316,35 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
 /* Graceful fallback for browsers without backdrop-filter */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   header, header.site-header, .site-header, header.is-scrolled { background: rgba(255, 255, 255, .97); }
-  .pdp-slide-nav, .pdp-img-count, .pdp-zoom-trigger, .img-zoom-nav, .back-to-top, .catalog-intro,
-  .pdp-buybox, ul.pdp-trust-strip.pdp-policy-list, .pdp-shop-card, .pdp-manual-card,
-  .mppt-compare-section, .pdp-review-card, .review-card, .trust-grid > div, .detail-card,
-  .pdp-guide, .faq-list details, .contact-card, .calc-panel, .track-card, .track-help { background: rgba(255, 255, 255, .96); }
-  .cart-drawer, .info-sidebar, .pdp-mobile-cta, .chk-submit-wrap, .pdp-card, #checkoutModal .modal-card, #confirmModal .modal-card { background: #ffffff; }
-  .brand-banner-caption { background: rgba(12, 18, 28, .78); }
+  .pdp-slide-nav, .pdp-img-count, .pdp-zoom-trigger, .img-zoom-nav, .back-to-top { background: rgba(255, 255, 255, .96); }
+  .cart-drawer, .info-sidebar, .pdp-mobile-cta, .chk-submit-wrap { background: #ffffff; }
   .img-zoom-pill, .toast, .chk-tax-tip { background: #0f172a; }
 }
 
-/* Softly rounded Liquid Glass quick-browse collection strip on product & collection pages */
+/* Minimal seamless quick-browse collection strip on product & collection pages */
 .quick-collection-bar {
-  display: flex; align-items: center; gap: 7px;
+  display: flex; align-items: center; gap: 6px;
   overflow-x: auto; white-space: nowrap; scrollbar-width: none;
-  padding: 10px 0 4px; margin: 0 0 4px;
+  padding: 10px 0 4px; margin: 0 0 2px;
 }
 .quick-collection-bar::-webkit-scrollbar { display: none; }
 .qc-pill {
   display: inline-flex; align-items: center; flex-shrink: 0;
-  padding: 6px 13px; border-radius: 12px;
+  padding: 6px 12px; border-radius: 999px;
   font-size: 12.5px; font-weight: 600; text-decoration: none !important;
-  color: #1e293b !important;
-  background: var(--glass-grain), var(--glass-surface-chip);
-  -webkit-backdrop-filter: var(--glass-blur-sm);
-  backdrop-filter: var(--glass-blur-sm);
-  border: 1px solid rgba(255, 255, 255, .92);
-  box-shadow: var(--glass-rim), var(--glass-shadow-sm);
-  transition: transform .16s var(--glass-ease), background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  color: #334155 !important;
+  background: #f4f6fa;
+  border: 1px solid rgba(15, 23, 42, .07);
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 .qc-pill:hover {
-  background: var(--glass-grain), linear-gradient(180deg, #ffffff 0%, rgba(235, 245, 255, .94) 100%);
+  background: #ffffff;
   color: #0f172a !important;
-  border-color: #ffffff;
-  box-shadow: var(--glass-rim), 0 6px 16px -4px rgba(14, 165, 233, .18), 0 0 0 1px rgba(14, 165, 233, .14);
-  transform: translateY(-1px);
+  border-color: rgba(15, 23, 42, .16);
 }
 .qc-pill.active {
-  background: var(--glass-dark-btn);
-  border: 1px solid rgba(255, 255, 255, .34);
-  box-shadow: var(--glass-rim-dark), 0 8px 20px -5px rgba(15, 23, 42, .3);
+  background: #0f172a;
+  border-color: #0f172a;
   color: #ffffff !important;
 }
 
@@ -2706,12 +2359,10 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
 .mppt-compare-section {
   margin-top: 48px;
   padding: 24px;
-  border-radius: var(--glass-r-md);
-  background: var(--glass-grain), var(--glass-surface);
-  -webkit-backdrop-filter: var(--glass-blur-sm);
-  backdrop-filter: var(--glass-blur-sm);
-  border: 1px solid var(--glass-stroke);
-  box-shadow: var(--glass-rim), var(--glass-shadow);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(248, 250, 252, .88) 100%);
+  border: 1px solid rgba(15, 23, 42, .08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), var(--glass-shadow-sm);
 }
 .mppt-compare-head {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
@@ -2736,7 +2387,7 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
 .mppt-pdp-compare { margin: 20px 0 6px; }
 @media (max-width: 760px) {
   .page-static main.catalog-container { padding: 0 14px 44px; }
-  .mppt-compare-section { padding: 16px 14px; margin-top: 32px; border-radius: 14px; }
+  .mppt-compare-section { padding: 16px 14px; margin-top: 32px; border-radius: 16px; }
   .mppt-compare-head h2 { font-size: 17px; }
 }
 
@@ -2833,299 +2484,25 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
   transform: scale(.94);
 }
 
-/* Smooth below-the-fold scroll progress ribbon pinned to bottom of sticky header */
-.scroll-progress-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2.5px;
-  pointer-events: none;
-  z-index: 5;
-  transform-origin: left center;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, #38bdf8 0%, #2dd4bf 46%, #22c55e 78%, #818cf8 100%);
-  box-shadow: 0 0 10px rgba(56, 189, 248, .55), 0 0 4px rgba(34, 197, 94, .45);
-  opacity: 0;
-  transition: opacity .22s ease;
-  will-change: transform;
-}
-html[dir="rtl"] .scroll-progress-bar { transform-origin: right center; }
-header.is-scrolled .scroll-progress-bar,
-.site-header.is-scrolled .scroll-progress-bar { opacity: .95; }
-
-/* Subtle scroll depth parallax on hero brand banners */
-.brand-banner > img:first-child {
-  transform: translate3d(0, var(--banner-py), 0) scale(1.045);
-  transition: transform .45s var(--glass-ease);
-  will-change: transform;
-}
-.brand-banner:hover > img:first-child {
-  transform: translate3d(0, var(--banner-py), 0) scale(1.072);
-}
-
-/* Keyframes for crystal scroll-in shimmer, liquid ripple, cart pulse, live stock & WA float */
-@keyframes cardGlassSweep {
-  0%   { transform: translate3d(-135%, 0, 0) skewX(-18deg); opacity: 0; }
-  18%  { opacity: 1; }
-  82%  { opacity: 1; }
-  100% { transform: translate3d(245%, 0, 0) skewX(-18deg); opacity: 0; }
-}
-@keyframes lgRippleOut {
-  0%   { transform: translate(-50%, -50%) scale(0); opacity: .62; }
-  70%  { opacity: .24; }
-  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
-}
-@keyframes cartPillBounce {
-  0%   { transform: scale(1); box-shadow: var(--glass-rim-dark), 0 8px 20px -5px rgba(15, 23, 42, .30); }
-  35%  { transform: scale(1.11); box-shadow: var(--glass-rim-dark), 0 0 0 6px rgba(56, 189, 248, .28), 0 12px 28px rgba(34, 197, 94, .34); }
-  70%  { transform: scale(.96); }
-  100% { transform: scale(1); box-shadow: var(--glass-rim-dark), 0 8px 20px -5px rgba(15, 23, 42, .30); }
-}
-@keyframes liveDotPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .52); }
-  60%      { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
-}
-@keyframes waFloatBob {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50%      { transform: translate3d(0, -4px, 0); }
-}
-@keyframes filterWaveIn {
-  0%   { opacity: 0; transform: translate3d(0, 22px, 0) scale(.955); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-
-/* Smooth cart badge & header cart pill spring celebration when item is added */
-.cart-count.pop { animation: badgePop .38s var(--glass-spring); }
-.cart-btn-head.cart-pulse { animation: cartPillBounce .56s var(--glass-spring); }
-
-/* Fly-to-cart frosted glass miniature thumbnail orb */
-.lg-fly-orb {
-  position: fixed;
-  z-index: 10050;
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  object-fit: contain;
-  background: rgba(255, 255, 255, .94);
-  padding: 4px;
-  border: 1.5px solid rgba(255, 255, 255, .98);
-  box-shadow: 0 12px 28px rgba(14, 165, 233, .38), 0 0 0 3px rgba(56, 189, 248, .24);
-  pointer-events: none;
-  transform: translate3d(0, 0, 0) scale(1);
-  transition: transform .64s cubic-bezier(.22, .85, .26, 1), opacity .64s ease;
-  will-change: transform, opacity;
-}
-
-/* Live pulsing in-stock indicator on product pages */
-.stock-dot.in { animation: liveDotPulse 2.4s ease-out infinite; }
-
-/* Gentle floating idle bob on WhatsApp quick-chat orb (pauses on hover) */
-@media (hover: hover) {
-  .whatsapp-float-btn { animation: waFloatBob 3.8s ease-in-out infinite; }
-  .whatsapp-float-btn:hover { animation-play-state: paused; }
-}
-
-/* Interactive crystal touch / click ripple */
-.cat-btn,
-.qc-pill,
-.cart-btn-head,
-.variant-pill,
-.pdp-share-btn,
-.pdp-datasheet-pill,
-.pdp-shop-btn,
-.product-card .wa-quick {
-  position: relative;
-  overflow: hidden;
-}
-.lg-ripple {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 6;
-  background: radial-gradient(circle, rgba(255, 255, 255, .78) 0%, rgba(56, 189, 248, .34) 48%, rgba(34, 197, 94, .18) 76%, transparent 100%);
-  animation: lgRippleOut .6s var(--glass-ease) forwards;
-  will-change: transform, opacity;
-}
-.product-card > .lg-ripple,
-.related-card > .lg-ripple {
-  background: radial-gradient(circle, rgba(56, 189, 248, .28) 0%, rgba(34, 197, 94, .16) 48%, rgba(255, 255, 255, .42) 78%, transparent 100%);
-}
-
-/* Live pointer / fingertip refractive spotlight & sunlight glass sweep on cards */
-.product-card::before,
-.related-card::before,
-.review-card::before,
-.pdp-review-card::before,
-.trust-grid > div::before,
-.pdp-buybox::before,
-.pdp-shop-card::before,
-.pdp-manual-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 3;
-  opacity: 0;
-  background: radial-gradient(260px circle at var(--gx) var(--gy),
-    rgba(255, 255, 255, .64) 0%,
-    rgba(56, 189, 248, .17) 34%,
-    rgba(34, 197, 94, .10) 58%,
-    transparent 74%);
-  transition: opacity .28s ease;
-}
-.review-card,
-.pdp-review-card,
-.trust-grid > div,
-.pdp-buybox,
-.pdp-shop-card,
-.pdp-manual-card {
-  position: relative;
-  overflow: hidden;
-}
-.product-card.is-lit::before,
-.related-card.is-lit::before,
-.review-card.is-lit::before,
-.pdp-review-card.is-lit::before,
-.trust-grid > div.is-lit::before,
-.pdp-buybox.is-lit::before,
-.pdp-shop-card.is-lit::before,
-.pdp-manual-card.is-lit::before,
-.product-card.is-pressed::before,
-.related-card.is-pressed::before,
-.product-card.is-touched-glow::before,
-.related-card.is-touched-glow::before {
-  opacity: 1;
-}
-
-/* One-shot diagonal sunlight glint sweep across product cards as they enter view or get touched */
-.product-card::after,
-.related-card::after {
-  content: "";
-  position: absolute;
-  top: -10%;
-  bottom: -10%;
-  left: 0;
-  width: 48%;
-  pointer-events: none;
-  z-index: 4;
-  opacity: 0;
-  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, .08) 28%, rgba(255, 255, 255, .62) 50%, rgba(186, 230, 253, .28) 64%, transparent 100%);
-  transform: translate3d(-135%, 0, 0) skewX(-18deg);
-}
-.product-card.reveal-glint::after,
-.related-card.reveal-glint::after,
-.product-card.is-touched-glow::after,
-.related-card.is-touched-glow::after {
-  animation: cardGlassSweep .78s var(--glass-ease) forwards;
-}
-
-/* Tactile 3D micro-tilt + depth-parallax image lift on desktop pointer tracking */
-.product-card.is-tilting,
-.related-card.is-tilting {
-  transform: perspective(820px) translate3d(0, -5px, 0) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform .09s linear, box-shadow .24s ease, border-color .22s ease;
-  will-change: transform;
-}
-.product-card.is-tilting .product-image,
-.product-card.is-tilting .product-image-alt,
-.related-card.is-tilting img {
-  transform: translate3d(var(--px), var(--py), 0) scale(1.06);
-  transition: transform .12s linear, opacity .34s ease;
-}
-
-/* Responsive mobile & desktop finger-touch elastic press + wake glow */
-.product-card.is-pressed,
-.related-card.is-pressed {
-  transform: scale(.968) translate3d(0, 1px, 0) !important;
-  border-color: rgba(125, 211, 252, .92) !important;
-  box-shadow:
-    var(--glass-rim),
-    0 6px 18px -4px rgba(14, 165, 233, .28),
-    0 0 0 2px rgba(56, 189, 248, .28) !important;
-  transition: transform .12s var(--glass-ease), box-shadow .12s ease, border-color .12s ease !important;
-}
-.product-card.is-pressed .product-image,
-.related-card.is-pressed img {
-  transform: scale(1.045);
-}
-.product-card.is-pressed .btn-add-cart {
-  filter: brightness(1.16);
-  border-color: rgba(186, 230, 253, .72);
-  box-shadow: var(--glass-rim-dark), 0 4px 16px rgba(14, 165, 233, .38);
-}
-.product-card.is-touched-glow,
-.related-card.is-touched-glow {
-  border-color: rgba(186, 230, 253, .95);
-  box-shadow: var(--glass-rim), 0 14px 32px -10px rgba(14, 165, 233, .24), 0 0 0 1.5px rgba(56, 189, 248, .22);
-}
-
-/* Lazy-loaded 2nd-angle studio photo peek on desktop product card hover */
-.product-image-alt {
-  position: absolute;
-  top: 11px;
-  left: 11px;
-  width: calc(100% - 22px);
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  background: #ffffff;
-  border-radius: 11px;
-  padding: 8px;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 1;
-  transition: opacity .34s var(--glass-ease), transform .4s var(--glass-ease);
-}
-.product-card.has-alt-peek .product-image-alt { opacity: 1; }
-.product-peek-dots {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .82);
-  border: 1px solid rgba(15, 23, 42, .08);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, .09);
-  opacity: 0;
-  transform: translate3d(0, -3px, 0);
-  pointer-events: none;
-  transition: opacity .22s ease, transform .22s var(--glass-ease);
-}
-html[dir="rtl"] .product-peek-dots { right: auto; left: 16px; }
-.product-peek-dots i {
-  display: block;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, .24);
-  transition: width .22s var(--glass-ease), background-color .22s ease;
-}
-.product-peek-dots i:first-child { background: #0f172a; }
-.product-card.has-alt-peek .product-peek-dots { opacity: 1; transform: translate3d(0, 0, 0); }
-.product-card.has-alt-peek .product-peek-dots i:first-child { background: rgba(15, 23, 42, .24); width: 5px; }
-.product-card.has-alt-peek .product-peek-dots i:last-child { background: #0284c7; width: 12px; }
-@media (max-width: 760px) {
-  .product-image-alt, .product-peek-dots { display: none; }
-}
+/* Smooth cart badge spring pop when item is added */
+.cart-count.pop { animation: badgePop .36s var(--glass-ease); }
 
 /* Smooth toast enter & exit */
 .toast { animation: toastIn .26s var(--glass-ease) both; }
 .toast.leaving { animation: toastOut .2s ease-in forwards; }
 
-/* Smooth staggered spring wave on category/sort/search filtering */
-.product-card.is-entering { animation: filterWaveIn .44s var(--glass-spring) both; }
+/* Smooth category/sort filter entrance (never overrides 3D rolling drum transform) */
+@keyframes cardFadeIn {
+  0%   { opacity: .28; }
+  100% { opacity: 1; }
+}
+.product-card.is-entering { animation: cardFadeIn .22s ease-out; }
 
 /* Smooth accordion body reveal for FAQ & technical guides */
 .pdp-guide[open] > .pdp-guide-body,
 .faq-list details[open] > p,
 .faq-list details[open] > div {
-  animation: detailReveal .24s var(--glass-ease) both;
+  animation: detailReveal .22s var(--glass-ease) both;
 }
 
 /* Tax tooltip smooth pop */
@@ -3134,44 +2511,18 @@ html[dir="rtl"] .product-peek-dots { right: auto; left: 16px; }
   animation: tipPopIn .18s var(--glass-ease) both;
 }
 
-/* Liquid Glass specular glint sweep on hover across banners & glass CTA pills */
+/* Subtle Liquid Glass specular glint sweep on desktop hover */
 @media (hover: hover) {
   .brand-banner { position: relative; overflow: hidden; }
   .brand-banner::after {
     content: "";
     position: absolute; inset: 0;
-    background: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, .24) 50%, transparent 66%);
-    transform: translate3d(-115%, 0, 0);
+    background: linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, .18) 50%, transparent 64%);
+    transform: translate3d(-110%, 0, 0);
     transition: transform .72s var(--glass-ease);
     pointer-events: none;
   }
-  .brand-banner:hover::after { transform: translate3d(115%, 0, 0); }
-
-  .btn-add-cart::after,
-  .checkout-btn::after,
-  .whatsapp-order-link::after,
-  .pdp-manual-btn::after,
-  .pdp-shop-btn.primary::after,
-  .track-btn::after,
-  .cfm-primary-btn::after {
-    content: "";
-    position: absolute;
-    top: 0; bottom: 0; left: -20%; width: 55%;
-    background: linear-gradient(108deg, transparent 15%, rgba(255, 255, 255, .36) 50%, transparent 85%);
-    transform: translate3d(-150%, 0, 0);
-    transition: transform .58s var(--glass-ease);
-    pointer-events: none;
-  }
-  .product-card:hover .btn-add-cart::after,
-  .btn-add-cart:hover::after,
-  .checkout-btn:hover::after,
-  .whatsapp-order-link:hover::after,
-  .pdp-manual-btn:hover::after,
-  .pdp-shop-btn.primary:hover::after,
-  .track-btn:hover::after,
-  .cfm-primary-btn:hover::after {
-    transform: translate3d(320%, 0, 0);
-  }
+  .brand-banner:hover::after { transform: translate3d(110%, 0, 0); }
 }
 
 /* Top-ticker pauses gently on hover/focus for readability */
@@ -3184,20 +2535,15 @@ html[dir="rtl"] .product-peek-dots { right: auto; left: 16px; }
 .pdp-dot { transition: width .24s var(--glass-ease), background-color .2s ease, transform .2s var(--glass-ease); }
 .pdp-thumb { transition: transform .2s var(--glass-ease), border-color .18s ease, box-shadow .2s ease, background .18s ease; }
 
-/* Cascading top-to-bottom spring scroll-reveal (ONLY off-screen elements get .reveal-ready) */
+/* Subtle below-the-fold scroll reveal (JS marks only off-screen cards) */
 .reveal-ready {
   opacity: 0;
-  transform: translate3d(0, 30px, 0) scale(.962);
-  transition: opacity .52s var(--glass-ease), transform .62s var(--glass-spring);
-  will-change: transform, opacity;
-}
-.section-heading.reveal-ready {
-  transform: translate3d(0, 18px, 0);
-  transition: opacity .45s var(--glass-ease), transform .52s var(--glass-ease);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity .38s var(--glass-ease), transform .42s var(--glass-ease);
 }
 .reveal-ready.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
 /* Skip off-screen layout/paint for faster initial load & smoother scrolling */
@@ -3213,22 +2559,8 @@ footer.site-footer,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-progress-bar, .lg-ripple, .lg-fly-orb { display: none !important; }
   .reveal-ready { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .brand-banner > img:first-child { transform: none !important; }
-  .product-card.is-tilting, .related-card.is-tilting,
-  .product-card.is-pressed, .related-card.is-pressed { transform: none !important; }
-  .product-card::before, .related-card::before,
-  .product-card::after, .related-card::after,
-  .brand-banner::after,
-  .btn-add-cart::after,
-  .checkout-btn::after,
-  .whatsapp-order-link::after,
-  .pdp-manual-btn::after,
-  .pdp-shop-btn.primary::after,
-  .track-btn::after,
-  .cfm-primary-btn::after { display: none !important; }
-  .stock-dot.in, .whatsapp-float-btn, .cart-btn-head.cart-pulse,
+  .brand-banner::after { display: none !important; }
   .product-card.is-entering,
   .pdp-overlay.open, .modal-overlay.open, .cart-drawer-overlay.open, .info-sidebar-overlay.open, .img-zoom-overlay.open,
   .pdp-overlay.open .pdp-card, .modal-overlay.open .modal-card, .img-zoom-overlay.open .img-zoom-img,
@@ -3241,26 +2573,13 @@ footer.site-footer,
 /* Accessibility: respect iOS/macOS/Windows "Reduce Transparency" setting */
 @media (prefers-reduced-transparency: reduce) {
   header, header.site-header, .site-header, header.is-scrolled,
-  .menu-btn-head, .lang-toggle, .search-bar, .cat-btn:not(.active), .qc-pill:not(.active),
-  .catalog-intro, .product-card, .related-card, .pdp-buybox,
-  ul.pdp-trust-strip.pdp-policy-list, .pdp-shop-card, .pdp-manual-card,
-  .mppt-compare-section, .pdp-review-card, .review-card, .trust-grid > div,
-  .detail-card, .pdp-guide, .faq-list details, .contact-card, .calc-panel,
-  .track-card, .track-help, .spec-table, .spec-table > div,
-  .order-summary-box, .chk-ship-card, .pay-cards, .sidebar-info-card,
-  .sidebar-contact-box, .sidebar-nav-link, .sidebar-cat-item:not(.active), .info-callout,
+  .menu-btn-head, .lang-toggle, .search-bar, .cat-btn:not(.active),
   .pdp-slide-nav, .pdp-img-count, .pdp-zoom-trigger, .pdp-dots,
-  .pdp-mobile-cta, .cart-drawer, .info-sidebar, .cart-drawer-footer, .sticky-cart-bar,
-  .pdp-card, #checkoutModal .modal-card, #confirmModal .modal-card,
-  .img-zoom-top, .img-zoom-nav, .chk-submit-wrap, .back-to-top, .trust-section {
+  .pdp-mobile-cta, .cart-drawer, .info-sidebar, .img-zoom-top,
+  .img-zoom-nav, .chk-submit-wrap, .back-to-top {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     background: #ffffff !important;
-  }
-  .brand-banner-caption, .info-quick-btn {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    background: rgba(12, 18, 28, .88) !important;
   }
   .img-zoom-pill, .toast, .chk-tax-tip, .pdp-inline-zoom-pill {
     -webkit-backdrop-filter: none !important;
@@ -3273,6 +2592,293 @@ footer.site-footer,
     background: rgba(15, 23, 42, .72) !important;
   }
 }
+
+/* ============================================================================
+ * 26. Pure Seamless #FFFFFF Zero-Blur 3D Rolling Drum, Rounded CTAs & Sound UI
+ * - 100% seamless pure #ffffff canvas — zero card boxes, borders, fog, or blur.
+ * - Every product row remains razor-sharp at opacity: 1 & filter: none.
+ * - Smooth rAF cylindrical scroll animation + gentle center glint + subtle
+ *   touch ripple + Add-to-Cart pill bounce + compact header sound toggle.
+ * ============================================================================ */
+:root {
+  --drum-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+html,
+body,
+.pdp-page,
+.trust-section,
+.reviews-section,
+.catalog-intro {
+  background-color: #ffffff;
+  background-image: none;
+}
+body { overflow-x: clip; }
+
+header,
+header.site-header,
+.site-header {
+  background: rgba(255, 255, 255, .93);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(15, 23, 42, .06);
+  box-shadow: none;
+}
+header.is-scrolled,
+header.site-header.is-scrolled,
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, .97);
+  border-bottom-color: rgba(15, 23, 42, .09);
+  box-shadow: 0 6px 20px -10px rgba(15, 23, 42, .10);
+}
+
+/* Thin silky scroll progress hairline under sticky header */
+.scroll-progress-bar {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #0f172a 0%, #0284c7 55%, #16a34a 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .24s ease;
+  will-change: transform;
+}
+html[dir="rtl"] .scroll-progress-bar { transform-origin: right center; }
+header.is-scrolled .scroll-progress-bar,
+.site-header.is-scrolled .scroll-progress-bar { opacity: .9; }
+
+/* Compact header scroll-sound toggle (pairs beside Urdu & Cart) */
+.sound-toggle {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid var(--line-2);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .14s var(--drum-ease), box-shadow .18s ease;
+}
+.sound-toggle:hover { border-color: var(--green); }
+.sound-toggle:active { transform: scale(.92); }
+.sound-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.sound-toggle.is-muted { color: #94a3b8; border-color: var(--line); }
+.sound-toggle.is-ticking {
+  border-color: rgba(22, 163, 74, .55);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, .14);
+}
+.sound-toggle svg { width: 16px; height: 16px; display: block; }
+
+@media (max-width: 760px) {
+  .sound-toggle { width: 34px; height: 34px; min-width: 34px; }
+  .sound-toggle svg { width: 15px; height: 15px; }
+}
+@media (max-width: 420px) {
+  .header-actions { gap: 5px; }
+  .sound-toggle { width: 32px; height: 32px; min-width: 32px; }
+  .lang-toggle { height: 32px; min-width: 38px; padding: 0 9px; font-size: 12px; }
+  .cart-btn-head { height: 32px; padding: 0 10px; font-size: 12px; gap: 5px; }
+}
+
+/* Seamless flat pure-white product grid — ZERO boxes, ZERO borders, ZERO blur/fade */
+.product-grid {
+  padding-top: 10px;
+  padding-bottom: 24px;
+  gap: 34px 22px;
+  background: #ffffff;
+}
+.product-card,
+.related-card {
+  position: relative;
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.product-card > div { flex: 1; display: flex; flex-direction: column; }
+.page-static main.catalog-container .product-card .price-box { margin-bottom: 12px; }
+
+.product-image,
+.related-card img,
+.pdp-img-stage,
+.pdp-img-track,
+.pdp-main-img {
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  opacity: 1;
+}
+.product-image {
+  transition: transform .34s var(--drum-ease);
+  transform-origin: center center;
+}
+.product-card.drum-active,
+.related-card.drum-active,
+.drum-item.drum-active {
+  will-change: transform;
+}
+
+/* Centered row sits crisply forward; always native-sharp */
+.product-card.drum-center,
+.related-card.drum-center { z-index: 4; }
+.product-card.drum-center .btn-add-cart {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .34),
+    0 10px 22px -8px rgba(15, 23, 42, .30);
+}
+
+/* Hover / finger focus gently lifts the product image without snapping */
+.product-card.drum-focus { z-index: 8; }
+.product-card.drum-focus .product-image { transform: scale(1.03); }
+.product-card.drum-pressed .product-image { transform: scale(.97); }
+
+/* Clean 14px rounded glossy "View Details" & WhatsApp pills */
+.btn-add-cart {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  margin-top: auto;
+  background: linear-gradient(180deg, #273244 0%, #111827 55%, #090d16 100%);
+  border: 1px solid rgba(255, 255, 255, .2);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 4px 12px -4px rgba(15, 23, 42, .20);
+  transition: transform .18s var(--drum-ease), box-shadow .24s ease, filter .18s ease;
+}
+.product-card > div + .btn-add-cart { margin-top: 12px; }
+.product-card:hover .btn-add-cart,
+.btn-add-cart:hover {
+  background: linear-gradient(180deg, #334155 0%, #182235 55%, #0c1220 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 8px 18px -6px rgba(15, 23, 42, .28);
+}
+.btn-add-cart:active { transform: scale(.975); }
+.btn-add-cart::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -20%; width: 55%;
+  background: linear-gradient(108deg, transparent 15%, rgba(255, 255, 255, .28) 50%, transparent 85%);
+  transform: translate3d(-150%, 0, 0);
+  transition: transform .62s var(--drum-ease);
+  pointer-events: none;
+}
+.product-card:hover .btn-add-cart::after,
+.product-card.drum-center-flash .btn-add-cart::after {
+  transform: translate3d(320%, 0, 0);
+}
+
+.product-card .wa-quick {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .14);
+  color: #0f172a;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .16s var(--drum-ease);
+}
+.product-card .wa-quick:hover {
+  background: #25d366;
+  border-color: #1fb858;
+  color: #052e16;
+}
+.product-card .wa-quick:active { transform: scale(.975); }
+
+/* Harmonious 14px radius on secondary interactive controls */
+.cat-btn,
+.qc-pill,
+.sort-select,
+.checkout-btn,
+.whatsapp-order-link,
+.pdp-manual-btn,
+.pdp-shop-btn,
+.variant-pill,
+.pdp-share-btn,
+.pdp-datasheet-pill {
+  border-radius: 14px;
+}
+
+/* Rolling secondary sections stay 100% crisp with zero fade or blur */
+.drum-item {
+  opacity: 1;
+  filter: none;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Touch / click ripple inside pills */
+@keyframes drumRipple {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: .42; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+.drum-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9;
+  background: radial-gradient(circle, rgba(255, 255, 255, .62) 0%, rgba(56, 189, 248, .26) 55%, transparent 80%);
+  animation: drumRipple .48s var(--drum-ease) forwards;
+}
+
+/* Cart button spring bounce & subtle fly-to-cart orb */
+@keyframes cartPillBounce {
+  0%   { transform: scale(1); }
+  32%  { transform: scale(1.09, .95); }
+  62%  { transform: scale(.97, 1.04); }
+  100% { transform: scale(1); }
+}
+.cart-btn-head.cart-pulse {
+  animation: cartPillBounce .44s var(--drum-ease);
+}
+.fly-cart-orb {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #86efac 0%, #25d366 60%, #15803d 100%);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, .45);
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform .52s var(--drum-ease), opacity .52s ease;
+}
+
+/* Subtle live pulse on in-stock indicators */
+@keyframes stockLivePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .42); }
+  60%      { box-shadow: 0 0 0 5px rgba(22, 163, 74, 0); }
+}
+.stock-dot.in { animation: stockLivePulse 2.6s ease-out infinite; }
+
+@media (max-width: 760px) {
+  .product-grid { gap: 24px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card, .related-card, .drum-item { transform: none !important; opacity: 1 !important; will-change: auto !important; }
+  .drum-ripple, .scroll-progress-bar, .fly-cart-orb { display: none !important; }
+  .stock-dot.in, .cart-btn-head.cart-pulse { animation: none !important; }
+  .btn-add-cart::after { display: none !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .sound-toggle { background: #ffffff !important; }
+}
+
 
 
 
