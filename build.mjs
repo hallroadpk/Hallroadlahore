@@ -395,6 +395,56 @@ const FOOTER = `<footer class="site-footer">
 <script src="/products.js?v=${PROD_V}"></script>
 <script src="/app.js?v=${APP_V}" defer></script>`;
 
+/* Helper: dynamic MPPT comparison table built straight from products.json */
+const mpptRows = products
+  .filter(x => /\bmppt\b/i.test(x.title.en))
+  .map(x => {
+    const sp = x.specs || {};
+    const ampsStr = sp['Max charge current'] || sp['Charging Current'] || '';
+    const ampsNum = parseInt(ampsStr, 10) || 0;
+    const voc = sp['Max PV input (VOC)'] || sp['Max PV VOC'] || '—';
+    const sys = sp['Battery system'] || sp['System Voltage'] || '—';
+    const type = /hybrid/i.test(sp['Type'] || x.title.en) ? 'Hybrid MPPT' : 'MPPT';
+    const wShort = (x.warranty || '').replace(/\.$/, '').replace(/ official Simtek warranty/i, ' Simtek').replace(/ shop replacement warranty.*/i, ' shop');
+    return { p: x, ampsNum, amps: ampsStr || '—', voc, sys, type, wShort };
+  })
+  .sort((a, b) => a.ampsNum - b.ampsNum);
+
+function renderMpptCompareTable(currentSlug = '') {
+  if (!mpptRows.length) return '';
+  return `<div class="pdp-guide-table-wrap mppt-compare-wrap"><table class="pdp-guide-table mppt-compare-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Current</th>
+            <th>Max PV (VOC)</th>
+            <th>Battery</th>
+            <th>Type</th>
+            <th>Warranty</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${mpptRows.map(r => {
+            const active = r.p.slug === currentSlug;
+            const modelName = (r.p.specs && r.p.specs.Model) ? `${r.p.brand} ${r.p.specs.Model}` : r.p.title.en;
+            const label = active
+              ? `<strong>${escapeHtml(modelName)}</strong> <span class="mppt-here-pill">Viewing</span>`
+              : `<a href="/products/${r.p.slug}.html">${escapeHtml(modelName)}</a>`;
+            return `<tr${active ? ' class="is-current"' : ''}>
+            <td>${label}</td>
+            <td><strong>${escapeHtml(r.amps)}</strong></td>
+            <td>${escapeHtml(r.voc)}</td>
+            <td>${escapeHtml(r.sys)}</td>
+            <td>${escapeHtml(r.type)}</td>
+            <td>${escapeHtml(r.wShort)}</td>
+            <td class="mppt-price-cell"><strong>Rs. ${r.p.price.toLocaleString('en-PK')}</strong></td>
+          </tr>`;
+          }).join('\n          ')}
+        </tbody>
+      </table></div>`;
+}
+
 /* --------------------------------------------------------- product pages */
 fs.rmSync(productsDir, { recursive: true, force: true });
 fs.mkdirSync(productsDir, { recursive: true });
@@ -455,9 +505,12 @@ for (const p of products) {
     ]
   });
 
+  const payMeta = isFullAdvanceProduct(p)
+    ? `${advanceDiscountPct}% OFF on full advance via EasyPaisa/JazzCash`
+    : 'Cash on Delivery across Pakistan';
   const html = `${head({
     title: `${p.title.en} - Price in Pakistan | Hall Road Lahore`,
-    description: `${p.summary.en} Price Rs. ${p.price.toLocaleString('en-PK')} with Cash on Delivery. ${p.warranty}`,
+    description: `${p.summary.en} Price Rs. ${p.price.toLocaleString('en-PK')} (${payMeta}). ${p.warranty}`,
     canonical: url, image: ogImg, jsonLd
   })}
 <body class="page-product">
@@ -616,6 +669,16 @@ ${siteHeader('shop')}
           </ul>` : ''}${g.note ? `<p class="pdp-guide-note">${escapeHtml(g.note)}</p>` : ''}
         </div>
       </details>`).join('\n      ')}
+    </div>` : ''}${/\bmppt\b/i.test(p.title.en) ? `
+
+    <div class="pdp-guides mppt-pdp-compare">
+      <details class="pdp-guide">
+        <summary>Compare all MPPT controllers (40A – 120A)</summary>
+        <div class="pdp-guide-body">
+          <p class="pdp-guide-intro">Compare live prices, max solar panel input (VOC), and warranty across all ${mpptRows.length} MPPT controllers in stock. Need help sizing? Try our <a href="/tools/solar-calculator.html">Solar Calculator</a>.</p>
+          ${renderMpptCompareTable(p.slug)}
+        </div>
+      </details>
     </div>` : ''}
 
     <div class="detail-cards">
@@ -709,14 +772,14 @@ const collectionDefs = [
     slug: 'solar',
     category: 'Solar',
     title: 'Solar Accessories & MPPT Controllers',
-    description: 'Simtek MPPT solar charge controllers, solar panel water drain clips and other accessories from G Power & Electronics, Hall Road Lahore. Nationwide COD.',
-    intro: 'Bench-tested MPPT controllers and small solar accessories sourced directly from Hall Road. Not sure which controller fits your panels? Use our free solar calculator.'
+    description: `Original Simtek & Energy MPPT solar charge controllers (40A to 120A) and solar panel water drain clips from G Power & Electronics, Hall Road Lahore. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
+    intro: 'Bench-tested MPPT controllers and small solar accessories sourced directly from Hall Road. Not sure which controller fits your panels? Compare all 5 models below or use our free solar calculator.'
   },
   {
     slug: 'inverters',
     category: 'Inverters',
     title: 'Solar & Battery Inverters',
-    description: 'Simtek Flux grid-sharing solar inverter, Energy and Simko pure sine PV inverters plus Alkaram battery inverters from Hall Road Lahore. Compare sizes and order on COD.',
+    description: `Simtek Flux PV9000 grid-sharing solar inverter, Energy and Simko direct-solar PV inverters plus Alkaram battery inverters from Hall Road Lahore. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
     intro: 'From battery-free daytime and real-time grid-sharing solar inverters to 12V battery inverters for fans, lights and TVs. Every unit is tested before dispatch and backed by our returns policy.'
   }
 ];
@@ -738,9 +801,20 @@ for (const c of collectionDefs) {
         ${brandMark(x)}
         <img class="product-image" src="${toSrc(thumbSrc(x.images[0]))}" srcset="${toSrc(thumbSrc(x.images[0]))} 400w, ${toSrc(x.images[0])} 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="${escapeHtml(x.title.en)}" width="400" height="400" loading="lazy">
         <h3 class="product-title">${escapeHtml(x.title.en)}</h3>
-        <div class="price-box"><span class="current-price">Rs. ${x.price.toLocaleString('en-PK')}</span></div>
+        <div class="price-box"><span class="current-price">Rs. ${x.price.toLocaleString('en-PK')}</span>${x.oldPrice && x.oldPrice > x.price ? `<span class="old-price">Rs. ${x.oldPrice.toLocaleString('en-PK')}</span>` : ''}</div>
         <span class="btn-add-cart">View Details</span>
       </a>`).join('\n      ');
+  const extraSection = c.slug === 'solar' ? `
+  <section class="mppt-compare-section" aria-labelledby="mpptCompareHeading">
+    <div class="mppt-compare-head">
+      <div>
+        <h2 id="mpptCompareHeading">Compare MPPT Solar Charge Controllers</h2>
+        <p>Live specs and pricing across all ${mpptRows.length} controllers in stock. All MPPT controllers require 100% full advance via EasyPaisa / JazzCash (save ${advanceDiscountPct}% OFF subtotal).</p>
+      </div>
+      <a class="pdp-datasheet-pill" href="/tools/solar-calculator.html">Open Solar Calculator →</a>
+    </div>
+    ${renderMpptCompareTable()}
+  </section>` : '';
   const html = `${head({
     title: `${c.title} | Hall Road Lahore`,
     description: c.description,
@@ -757,7 +831,7 @@ ${siteHeader(c.slug)}
     <p class="catalog-seo-sub">${escapeHtml(c.intro)} <a href="/shipping.html">Flat Rs. ${shippingFee.toLocaleString('en-PK')} delivery nationwide →</a></p>
   </div>
   <div class="product-grid" id="collectionGrid">${cards}
-  </div>
+  </div>${extraSection}
 </main>
 ${FOOTER}
 </body>

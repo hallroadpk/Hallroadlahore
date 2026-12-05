@@ -1011,6 +1011,23 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   ok('Quick-view Buy Now label omits (COD) on Full-Advance items & header toggles .is-scrolled on scroll',
      advLabel === 'Buy Now' && codLabel === 'Buy Now (COD)' && hdrScrolled,
      `adv="${advLabel}" cod="${codLabel}" scrolled=${hdrScrolled}`);
+
+  /* Dynamic MPPT comparison table on /collections/solar.html & MPPT PDPs + accurate Full-Advance meta descriptions */
+  const solarColDoc = new JSDOM(read('collections/solar.html')).window.document;
+  const invColDoc = new JSDOM(read('collections/inverters.html')).window.document;
+  const mpptColRows = solarColDoc.querySelectorAll('.mppt-compare-table tbody tr');
+  const m120CompDoc = new JSDOM(read('products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html')).window.document;
+  const m120Meta = m120CompDoc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+  const invColMeta = invColDoc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+  const solarColHasOldPrice = !!solarColDoc.querySelector('#collectionGrid .old-price');
+  ok('Solar collection & MPPT PDPs render live 5-model MPPT comparison table with accurate meta descriptions',
+     mpptColRows.length === 5 &&
+     m120CompDoc.querySelectorAll('.mppt-compare-table tbody tr').length === 5 &&
+     m120CompDoc.querySelector('.mppt-compare-table tr.is-current')?.textContent.includes('120A') &&
+     !m120Meta.includes('Cash on Delivery') &&
+     !invColMeta.includes('order on COD') &&
+     solarColHasOldPrice,
+     `rows=${mpptColRows.length} oldPrice=${solarColHasOldPrice}`);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');

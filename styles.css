@@ -2251,6 +2251,49 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
   .img-zoom-pill, .toast, .chk-tax-tip { background: #0f172a; }
 }
 
+/* Full-width collection pages & dynamic MPPT comparison table */
+.page-static main.catalog-container {
+  max-width: var(--maxw);
+  padding: 0 20px 56px;
+}
+.page-static main.catalog-container .product-card { text-decoration: none; color: inherit; }
+.page-static main.catalog-container .product-card:hover { text-decoration: none; }
+.page-static main.catalog-container .btn-add-cart { color: #ffffff; }
+.mppt-compare-section {
+  margin-top: 48px;
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(248, 250, 252, .88) 100%);
+  border: 1px solid rgba(15, 23, 42, .08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), var(--glass-shadow-sm);
+}
+.mppt-compare-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 14px; margin-bottom: 16px;
+}
+.mppt-compare-head h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; color: #0f172a; }
+.mppt-compare-head p { margin: 0; font-size: 13px; color: #64748b; max-width: 66ch; }
+.mppt-compare-head .pdp-datasheet-pill { color: #0f172a; text-decoration: none; }
+.mppt-compare-table { width: 100%; border-collapse: collapse; margin: 0 !important; }
+.mppt-compare-table th { white-space: nowrap; }
+.mppt-compare-table td { white-space: nowrap; }
+.mppt-compare-table td:first-child { white-space: normal; min-width: 190px; }
+.mppt-compare-table td a { color: #0f172a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(15, 23, 42, .28); }
+.mppt-compare-table td a:hover { color: #065f46; text-decoration-color: #065f46; }
+.mppt-compare-table tr.is-current td { background: rgba(37, 211, 102, .1) !important; }
+.mppt-here-pill {
+  display: inline-flex; align-items: center; margin-left: 6px; padding: 2px 7px;
+  border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .03em;
+  text-transform: uppercase; background: #0f172a; color: #ffffff; vertical-align: middle;
+}
+.mppt-price-cell { font-variant-numeric: tabular-nums; color: #0f172a; }
+.mppt-pdp-compare { margin: 20px 0 6px; }
+@media (max-width: 760px) {
+  .page-static main.catalog-container { padding: 0 14px 44px; }
+  .mppt-compare-section { padding: 16px 14px; margin-top: 32px; border-radius: 16px; }
+  .mppt-compare-head h2 { font-size: 17px; }
+}
+
 /* Accessibility: respect iOS/macOS/Windows "Reduce Transparency" setting */
 @media (prefers-reduced-transparency: reduce) {
   header, header.site-header, .site-header, header.is-scrolled,
