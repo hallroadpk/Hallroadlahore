@@ -972,6 +972,45 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      listed.some(x => x.id === 'HRL-261110-2222' && x.taxAmount === 240 && x.advanceDue === 500 && x.codBalance === 6239));
   ok('order-log-worker.js verifies Meta WhatsApp webhook challenge token',
      rWhOk.status === 200 && (await rWhOk.text()) === '12345' && rWhBad.status === 403);
+
+  /* Bilingual feature count parity across all 36 catalog products */
+  const featMismatches = CATALOG
+    .filter(p => (p.features?.en?.length || 0) !== (p.features?.ur?.length || 0))
+    .map(p => `${p.sku}:${p.features?.en?.length}/${p.features?.ur?.length}`);
+  ok('Every product has matching English and Urdu feature bullet counts',
+     featMismatches.length === 0,
+     featMismatches.length ? featMismatches.join(', ') : `${CATALOG.length} products`);
+
+  /* CSS health: balanced braces, zero undefined CSS variables, high-contrast .cfm-primary-btn, Liquid Glass tokens & fallbacks */
+  const cssTxt = read('styles.css');
+  const cssOpens = (cssTxt.match(/\{/g) || []).length;
+  const cssCloses = (cssTxt.match(/\}/g) || []).length;
+  const cssDefs = new Set([...cssTxt.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map(m => m[1]));
+  const cssUses = new Set([...cssTxt.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)/g)].map(m => m[1]));
+  const undefVars = [...cssUses].filter(v => !cssDefs.has(v));
+  ok('styles.css has balanced braces, zero undefined vars, high-contrast .cfm-primary-btn & Liquid Glass fallbacks',
+     cssOpens === cssCloses &&
+     undefVars.length === 0 &&
+     /\.cfm-primary-btn\s*\{[^}]*color:\s*#ffffff/i.test(cssTxt) &&
+     cssTxt.includes('-webkit-backdrop-filter:') &&
+     cssTxt.includes('prefers-reduced-transparency: reduce'),
+     `braces=${cssOpens}/${cssCloses} undef=${undefVars.length}`);
+
+  /* Quick-view Buy Now button respects Full Advance policy & header toggles .is-scrolled */
+  const qvLive = boot(HTML);
+  const qw = qvLive.w, qd = qw.document;
+  const advItem = CATALOG.find(p => p.sku === 'HRL-SOL-007');
+  const codItem = CATALOG.find(p => p.sku === 'HRL-WH-001');
+  qw.eval(`HRL.openProductModal(${advItem.id})`);
+  const advLabel = qd.querySelector('#pdpModal [data-action="buy-from-modal"]')?.textContent || '';
+  qw.eval(`HRL.openProductModal(${codItem.id})`);
+  const codLabel = qd.querySelector('#pdpModal [data-action="buy-from-modal"]')?.textContent || '';
+  Object.defineProperty(qw, 'scrollY', { value: 60, configurable: true });
+  qw.dispatchEvent(new qw.Event('scroll'));
+  const hdrScrolled = !!qd.querySelector('header.is-scrolled');
+  ok('Quick-view Buy Now label omits (COD) on Full-Advance items & header toggles .is-scrolled on scroll',
+     advLabel === 'Buy Now' && codLabel === 'Buy Now (COD)' && hdrScrolled,
+     `adv="${advLabel}" cod="${codLabel}" scrolled=${hdrScrolled}`);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');

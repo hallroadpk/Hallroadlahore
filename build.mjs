@@ -846,7 +846,10 @@ ${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${lastmodFor(u)}</lastmod><c
    so removing a product from products.json cannot silently destroy an image. */
 const referenced = new Set();
 products.forEach(p => {
-  (p.images || []).forEach(i => referenced.add(path.join(ROOT, i)));
+  (p.images || []).forEach(i => {
+    referenced.add(path.join(ROOT, i));
+    referenced.add(path.join(ROOT, thumbSrc(i)));
+  });
   (p.zoomImages || []).forEach(i => referenced.add(path.join(ROOT, i)));
 });
 const artDir = path.join(ROOT, 'images', 'products');

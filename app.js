@@ -526,10 +526,13 @@ function $(sel, root) { return (root || document).querySelector(sel); }
           class: 'checkout-btn', type: 'button', 'data-action': 'add-from-modal',
           text: t('addToCart')
         }));
+        var needsAdv = isFullAdvanceProduct(p);
         stickyBar.appendChild(el('button', {
           class: 'checkout-btn', type: 'button', 'data-action': 'buy-from-modal',
           style: 'background:var(--ink);color:#fff;',
-          text: lang === 'ur' ? 'فوری آرڈر (COD)' : 'Buy Now (COD)'
+          text: needsAdv
+            ? (lang === 'ur' ? 'فوری آرڈر کریں' : 'Buy Now')
+            : (lang === 'ur' ? 'فوری آرڈر (COD)' : 'Buy Now (COD)')
         }));
       } else {
         stickyBar.style.gridTemplateColumns = '1fr';
@@ -2736,10 +2739,15 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     if (form) form.addEventListener('submit', submitOrder);
 
     var scrollBtn = $('#backToTop');
-    if (scrollBtn) {
-      window.addEventListener('scroll', function () {
-        scrollBtn.classList.toggle('visible', window.scrollY > 400);
-      }, { passive: true });
+    var siteHeader = $('header.site-header') || $('header');
+    if (scrollBtn || siteHeader) {
+      var onScroll = function () {
+        var y = window.scrollY || window.pageYOffset || 0;
+        if (scrollBtn) scrollBtn.classList.toggle('visible', y > 400);
+        if (siteHeader) siteHeader.classList.toggle('is-scrolled', y > 10);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
     }
   }
 
