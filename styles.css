@@ -1770,6 +1770,14 @@ body.page-product { overflow-x: clip; }
   --glass-blur-sm: blur(14px) saturate(195%);
   --glass-blur-lg: blur(26px) saturate(225%) contrast(1.03);
   --glass-ease: cubic-bezier(.22, 1, .36, 1);
+  --glass-spring: cubic-bezier(.2, .96, .3, 1.03);
+  --gx: 50%;
+  --gy: 28%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --px: 0px;
+  --py: 0px;
+  --banner-py: 0px;
 }
 @media (max-width: 760px) {
   :root {
@@ -2825,21 +2833,299 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
   transform: scale(.94);
 }
 
-/* Smooth cart badge spring pop when item is added */
-.cart-count.pop { animation: badgePop .36s var(--glass-ease); }
+/* Smooth below-the-fold scroll progress ribbon pinned to bottom of sticky header */
+.scroll-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  pointer-events: none;
+  z-index: 5;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #38bdf8 0%, #2dd4bf 46%, #22c55e 78%, #818cf8 100%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, .55), 0 0 4px rgba(34, 197, 94, .45);
+  opacity: 0;
+  transition: opacity .22s ease;
+  will-change: transform;
+}
+html[dir="rtl"] .scroll-progress-bar { transform-origin: right center; }
+header.is-scrolled .scroll-progress-bar,
+.site-header.is-scrolled .scroll-progress-bar { opacity: .95; }
+
+/* Subtle scroll depth parallax on hero brand banners */
+.brand-banner > img:first-child {
+  transform: translate3d(0, var(--banner-py), 0) scale(1.045);
+  transition: transform .45s var(--glass-ease);
+  will-change: transform;
+}
+.brand-banner:hover > img:first-child {
+  transform: translate3d(0, var(--banner-py), 0) scale(1.072);
+}
+
+/* Keyframes for crystal scroll-in shimmer, liquid ripple, cart pulse, live stock & WA float */
+@keyframes cardGlassSweep {
+  0%   { transform: translate3d(-135%, 0, 0) skewX(-18deg); opacity: 0; }
+  18%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { transform: translate3d(245%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+@keyframes lgRippleOut {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: .62; }
+  70%  { opacity: .24; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+@keyframes cartPillBounce {
+  0%   { transform: scale(1); box-shadow: var(--glass-rim-dark), 0 8px 20px -5px rgba(15, 23, 42, .30); }
+  35%  { transform: scale(1.11); box-shadow: var(--glass-rim-dark), 0 0 0 6px rgba(56, 189, 248, .28), 0 12px 28px rgba(34, 197, 94, .34); }
+  70%  { transform: scale(.96); }
+  100% { transform: scale(1); box-shadow: var(--glass-rim-dark), 0 8px 20px -5px rgba(15, 23, 42, .30); }
+}
+@keyframes liveDotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .52); }
+  60%      { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+}
+@keyframes waFloatBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -4px, 0); }
+}
+@keyframes filterWaveIn {
+  0%   { opacity: 0; transform: translate3d(0, 22px, 0) scale(.955); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Smooth cart badge & header cart pill spring celebration when item is added */
+.cart-count.pop { animation: badgePop .38s var(--glass-spring); }
+.cart-btn-head.cart-pulse { animation: cartPillBounce .56s var(--glass-spring); }
+
+/* Fly-to-cart frosted glass miniature thumbnail orb */
+.lg-fly-orb {
+  position: fixed;
+  z-index: 10050;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, .94);
+  padding: 4px;
+  border: 1.5px solid rgba(255, 255, 255, .98);
+  box-shadow: 0 12px 28px rgba(14, 165, 233, .38), 0 0 0 3px rgba(56, 189, 248, .24);
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform .64s cubic-bezier(.22, .85, .26, 1), opacity .64s ease;
+  will-change: transform, opacity;
+}
+
+/* Live pulsing in-stock indicator on product pages */
+.stock-dot.in { animation: liveDotPulse 2.4s ease-out infinite; }
+
+/* Gentle floating idle bob on WhatsApp quick-chat orb (pauses on hover) */
+@media (hover: hover) {
+  .whatsapp-float-btn { animation: waFloatBob 3.8s ease-in-out infinite; }
+  .whatsapp-float-btn:hover { animation-play-state: paused; }
+}
+
+/* Interactive crystal touch / click ripple */
+.cat-btn,
+.qc-pill,
+.cart-btn-head,
+.variant-pill,
+.pdp-share-btn,
+.pdp-datasheet-pill,
+.pdp-shop-btn,
+.product-card .wa-quick {
+  position: relative;
+  overflow: hidden;
+}
+.lg-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 6;
+  background: radial-gradient(circle, rgba(255, 255, 255, .78) 0%, rgba(56, 189, 248, .34) 48%, rgba(34, 197, 94, .18) 76%, transparent 100%);
+  animation: lgRippleOut .6s var(--glass-ease) forwards;
+  will-change: transform, opacity;
+}
+.product-card > .lg-ripple,
+.related-card > .lg-ripple {
+  background: radial-gradient(circle, rgba(56, 189, 248, .28) 0%, rgba(34, 197, 94, .16) 48%, rgba(255, 255, 255, .42) 78%, transparent 100%);
+}
+
+/* Live pointer / fingertip refractive spotlight & sunlight glass sweep on cards */
+.product-card::before,
+.related-card::before,
+.review-card::before,
+.pdp-review-card::before,
+.trust-grid > div::before,
+.pdp-buybox::before,
+.pdp-shop-card::before,
+.pdp-manual-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, .64) 0%,
+    rgba(56, 189, 248, .17) 34%,
+    rgba(34, 197, 94, .10) 58%,
+    transparent 74%);
+  transition: opacity .28s ease;
+}
+.review-card,
+.pdp-review-card,
+.trust-grid > div,
+.pdp-buybox,
+.pdp-shop-card,
+.pdp-manual-card {
+  position: relative;
+  overflow: hidden;
+}
+.product-card.is-lit::before,
+.related-card.is-lit::before,
+.review-card.is-lit::before,
+.pdp-review-card.is-lit::before,
+.trust-grid > div.is-lit::before,
+.pdp-buybox.is-lit::before,
+.pdp-shop-card.is-lit::before,
+.pdp-manual-card.is-lit::before,
+.product-card.is-pressed::before,
+.related-card.is-pressed::before,
+.product-card.is-touched-glow::before,
+.related-card.is-touched-glow::before {
+  opacity: 1;
+}
+
+/* One-shot diagonal sunlight glint sweep across product cards as they enter view or get touched */
+.product-card::after,
+.related-card::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 48%;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, .08) 28%, rgba(255, 255, 255, .62) 50%, rgba(186, 230, 253, .28) 64%, transparent 100%);
+  transform: translate3d(-135%, 0, 0) skewX(-18deg);
+}
+.product-card.reveal-glint::after,
+.related-card.reveal-glint::after,
+.product-card.is-touched-glow::after,
+.related-card.is-touched-glow::after {
+  animation: cardGlassSweep .78s var(--glass-ease) forwards;
+}
+
+/* Tactile 3D micro-tilt + depth-parallax image lift on desktop pointer tracking */
+.product-card.is-tilting,
+.related-card.is-tilting {
+  transform: perspective(820px) translate3d(0, -5px, 0) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .09s linear, box-shadow .24s ease, border-color .22s ease;
+  will-change: transform;
+}
+.product-card.is-tilting .product-image,
+.product-card.is-tilting .product-image-alt,
+.related-card.is-tilting img {
+  transform: translate3d(var(--px), var(--py), 0) scale(1.06);
+  transition: transform .12s linear, opacity .34s ease;
+}
+
+/* Responsive mobile & desktop finger-touch elastic press + wake glow */
+.product-card.is-pressed,
+.related-card.is-pressed {
+  transform: scale(.968) translate3d(0, 1px, 0) !important;
+  border-color: rgba(125, 211, 252, .92) !important;
+  box-shadow:
+    var(--glass-rim),
+    0 6px 18px -4px rgba(14, 165, 233, .28),
+    0 0 0 2px rgba(56, 189, 248, .28) !important;
+  transition: transform .12s var(--glass-ease), box-shadow .12s ease, border-color .12s ease !important;
+}
+.product-card.is-pressed .product-image,
+.related-card.is-pressed img {
+  transform: scale(1.045);
+}
+.product-card.is-pressed .btn-add-cart {
+  filter: brightness(1.16);
+  border-color: rgba(186, 230, 253, .72);
+  box-shadow: var(--glass-rim-dark), 0 4px 16px rgba(14, 165, 233, .38);
+}
+.product-card.is-touched-glow,
+.related-card.is-touched-glow {
+  border-color: rgba(186, 230, 253, .95);
+  box-shadow: var(--glass-rim), 0 14px 32px -10px rgba(14, 165, 233, .24), 0 0 0 1.5px rgba(56, 189, 248, .22);
+}
+
+/* Lazy-loaded 2nd-angle studio photo peek on desktop product card hover */
+.product-image-alt {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  width: calc(100% - 22px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 11px;
+  padding: 8px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity .34s var(--glass-ease), transform .4s var(--glass-ease);
+}
+.product-card.has-alt-peek .product-image-alt { opacity: 1; }
+.product-peek-dots {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  border: 1px solid rgba(15, 23, 42, .08);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .09);
+  opacity: 0;
+  transform: translate3d(0, -3px, 0);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s var(--glass-ease);
+}
+html[dir="rtl"] .product-peek-dots { right: auto; left: 16px; }
+.product-peek-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .24);
+  transition: width .22s var(--glass-ease), background-color .22s ease;
+}
+.product-peek-dots i:first-child { background: #0f172a; }
+.product-card.has-alt-peek .product-peek-dots { opacity: 1; transform: translate3d(0, 0, 0); }
+.product-card.has-alt-peek .product-peek-dots i:first-child { background: rgba(15, 23, 42, .24); width: 5px; }
+.product-card.has-alt-peek .product-peek-dots i:last-child { background: #0284c7; width: 12px; }
+@media (max-width: 760px) {
+  .product-image-alt, .product-peek-dots { display: none; }
+}
 
 /* Smooth toast enter & exit */
 .toast { animation: toastIn .26s var(--glass-ease) both; }
 .toast.leaving { animation: toastOut .2s ease-in forwards; }
 
-/* Smooth category/sort filter entrance (never blocks first load) */
-.product-card.is-entering { animation: cardSwapIn .24s var(--glass-ease) both; }
+/* Smooth staggered spring wave on category/sort/search filtering */
+.product-card.is-entering { animation: filterWaveIn .44s var(--glass-spring) both; }
 
 /* Smooth accordion body reveal for FAQ & technical guides */
 .pdp-guide[open] > .pdp-guide-body,
 .faq-list details[open] > p,
 .faq-list details[open] > div {
-  animation: detailReveal .22s var(--glass-ease) both;
+  animation: detailReveal .24s var(--glass-ease) both;
 }
 
 /* Tax tooltip smooth pop */
@@ -2871,7 +3157,7 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
     content: "";
     position: absolute;
     top: 0; bottom: 0; left: -20%; width: 55%;
-    background: linear-gradient(108deg, transparent 15%, rgba(255, 255, 255, .34) 50%, transparent 85%);
+    background: linear-gradient(108deg, transparent 15%, rgba(255, 255, 255, .36) 50%, transparent 85%);
     transform: translate3d(-150%, 0, 0);
     transition: transform .58s var(--glass-ease);
     pointer-events: none;
@@ -2898,15 +3184,20 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
 .pdp-dot { transition: width .24s var(--glass-ease), background-color .2s ease, transform .2s var(--glass-ease); }
 .pdp-thumb { transition: transform .2s var(--glass-ease), border-color .18s ease, box-shadow .2s ease, background .18s ease; }
 
-/* Subtle below-the-fold scroll reveal (JS marks only off-screen cards) */
+/* Cascading top-to-bottom spring scroll-reveal (ONLY off-screen elements get .reveal-ready) */
 .reveal-ready {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition: opacity .38s var(--glass-ease), transform .42s var(--glass-ease);
+  transform: translate3d(0, 30px, 0) scale(.962);
+  transition: opacity .52s var(--glass-ease), transform .62s var(--glass-spring);
+  will-change: transform, opacity;
+}
+.section-heading.reveal-ready {
+  transform: translate3d(0, 18px, 0);
+  transition: opacity .45s var(--glass-ease), transform .52s var(--glass-ease);
 }
 .reveal-ready.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* Skip off-screen layout/paint for faster initial load & smoother scrolling */
@@ -2922,7 +3213,13 @@ footer.site-footer,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar, .lg-ripple, .lg-fly-orb { display: none !important; }
   .reveal-ready { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .brand-banner > img:first-child { transform: none !important; }
+  .product-card.is-tilting, .related-card.is-tilting,
+  .product-card.is-pressed, .related-card.is-pressed { transform: none !important; }
+  .product-card::before, .related-card::before,
+  .product-card::after, .related-card::after,
   .brand-banner::after,
   .btn-add-cart::after,
   .checkout-btn::after,
@@ -2931,6 +3228,7 @@ footer.site-footer,
   .pdp-shop-btn.primary::after,
   .track-btn::after,
   .cfm-primary-btn::after { display: none !important; }
+  .stock-dot.in, .whatsapp-float-btn, .cart-btn-head.cart-pulse,
   .product-card.is-entering,
   .pdp-overlay.open, .modal-overlay.open, .cart-drawer-overlay.open, .info-sidebar-overlay.open, .img-zoom-overlay.open,
   .pdp-overlay.open .pdp-card, .modal-overlay.open .modal-card, .img-zoom-overlay.open .img-zoom-img,

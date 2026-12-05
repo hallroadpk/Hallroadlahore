@@ -1081,6 +1081,31 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      /^\/styles\.css\?v=[0-9a-f]{8}$/.test(idxCssHref) &&
      !aboutTxt.includes('Pay cash on delivery.'),
      `#1=${CATALOG[0].sku} chgRows=3 css=${idxCssHref}`);
+
+  /* Interactive Liquid Glass scroll progress bar, touch spotlight/press/ripple & add-to-cart pulse */
+  const { w: mw, errs: mErrs } = boot(HTML);
+  const md = mw.document;
+  const hasProgressBar = !!md.querySelector('header .scroll-progress-bar');
+  const mCard = md.querySelector('#productGrid .product-card');
+  mCard.getBoundingClientRect = () => ({ left: 0, top: 0, width: 240, height: 340, right: 240, bottom: 340 });
+  const tStart = new mw.Event('touchstart', { bubbles: true, cancelable: true });
+  tStart.touches = [{ clientX: 120, clientY: 170 }];
+  mCard.dispatchEvent(tStart);
+  const cardPressed = mCard.classList.contains('is-pressed') && mCard.style.getPropertyValue('--gx') === '50.0%';
+  const cardRipple = !!mCard.querySelector('.lg-ripple');
+  const tMove = new mw.Event('touchmove', { bubbles: true, cancelable: true });
+  tMove.touches = [{ clientX: 120, clientY: 205 }];
+  mCard.dispatchEvent(tMove);
+  const scrollReleasedPress = !mCard.classList.contains('is-pressed') && mCard.classList.contains('is-touched-glow');
+  mw.eval(`HRL.addToCart(${CATALOG[0].id}, 0, 1)`);
+  const cartPulsed = !!md.querySelector('.cart-btn-head.cart-pulse') && !!md.querySelector('#cartBadge.pop');
+  const hasMotionCss = cssPerf.includes('@keyframes cardGlassSweep') &&
+    cssPerf.includes('@keyframes lgRippleOut') &&
+    cssPerf.includes('@keyframes cartPillBounce') &&
+    cssPerf.includes('@keyframes filterWaveIn');
+  ok('Interactive Liquid Glass motion (scroll bar, touch press/spotlight/ripple, scroll-brush wake & cart pulse)',
+     mErrs.length === 0 && hasProgressBar && cardPressed && cardRipple && scrollReleasedPress && cartPulsed && hasMotionCss,
+     `errs=${mErrs.length} bar=${hasProgressBar} press=${cardPressed} ripple=${cardRipple} brush=${scrollReleasedPress} pulse=${cartPulsed}`);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');
