@@ -158,12 +158,12 @@
     }
     if (product.brand === 'EcoFlow') {
       return el('span', { class: 'product-brand-mark eco' }, [
-        el('img', { src: '/images/brand/ecoflow-logo-white.webp', alt: 'EcoFlow', width: 36, height: 21 })
+        el('img', { src: '/images/brand/ecoflow-logo-white.webp', alt: 'EcoFlow', width: 36, height: 21, loading: 'lazy', decoding: 'async' })
       ]);
     }
     if (product.brand === 'Simtek') {
       return el('span', { class: 'product-brand-mark simtek' }, [
-        el('img', { src: '/images/brand/simtek-logo.webp', alt: 'Simtek', width: 52, height: 19 })
+        el('img', { src: '/images/brand/simtek-logo.webp', alt: 'Simtek', width: 52, height: 19, loading: 'lazy', decoding: 'async' })
       ]);
     }
     return el('span', { class: 'product-brand-mark', text: product.brand });
@@ -176,7 +176,10 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var stack = $('.toast-stack') || document.body.appendChild(el('div', { class: 'toast-stack', 'aria-live': 'polite', role: 'status' }));
     var node = el('div', { class: 'toast' + (kind ? ' ' + kind : ''), text: msg });
     stack.appendChild(node);
-    setTimeout(function () { node.remove(); }, 4200);
+    setTimeout(function () {
+      node.classList.add('leaving');
+      setTimeout(function () { if (node.parentNode) node.remove(); }, 220);
+    }, 3980);
   }
 
   /* -------------------------------------------------------- product helpers */
@@ -243,7 +246,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     sel.addEventListener('change', function () {
       sortMode = sel.value;
       try { localStorage.setItem('hallroad_sort', sortMode); } catch (e) {}
-      renderProducts();
+      renderProducts(true);
     });
   }
 
@@ -1122,6 +1125,12 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       cart.push(line);
     }
     saveCart(); updateCartUI(); toast(t('added'), 'success');
+    var cartBadge = $('#cartBadge');
+    if (cartBadge) {
+      cartBadge.classList.remove('pop');
+      void cartBadge.offsetWidth;
+      cartBadge.classList.add('pop');
+    }
     trackEvent('add_to_cart', {
       currency: 'PKR', value: cartTotal(),
       items: cart.map(function (c) { var l = cartLine(c); return { item_id: l.product.sku, item_name: l.title, quantity: c.qty, price: l.unit }; })
@@ -1133,7 +1142,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
   var searchTerm = '';
   var searchTimer = null;
 
-  function renderProducts() {
+  function renderProducts(animate) {
     var grid = $('#productGrid');
     if (!grid) return;
     var list = applySort(PRODUCTS.filter(function (p) {
@@ -1148,16 +1157,17 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }));
     grid.textContent = '';
     if (!list.length) { grid.appendChild(el('p', { class: 'empty-state', text: t('noResults') })); return; }
+    var frag = document.createDocumentFragment();
     list.forEach(function (p, idx) {
       var st = stockLabel(p);
       var waMsg = (p.stock > 0 ? 'Assalam o Alaikum! I want to order: ' : 'Assalam o Alaikum! Is this available: ') +
                   (lang === 'ur' && p.title.ur ? p.title.ur : p.title.en) +
                   ' - ' + money(p.price) + ' (hallroadlahore.com)';
-      var cardImg = img(imgSrc(thumbSrc(p.images[0])), p.title.en, { class: 'product-image', w: 400, h: 400, eager: idx < 4 });
+      var cardImg = img(imgSrc(thumbSrc(p.images[0])), p.title.en, { class: 'product-image', w: 400, h: 400, eager: idx < 2 });
       cardImg.setAttribute('srcset', imgSrc(thumbSrc(p.images[0])) + ' 400w, ' + imgSrc(p.images[0]) + ' 800w');
       cardImg.setAttribute('sizes', '(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px');
       var card = el('a', {
-        class: 'product-card',
+        class: 'product-card' + (animate && idx < 12 ? ' is-entering' : ''),
         href: '/products/' + p.slug + '.html',
         'aria-label': p.title.en + ', ' + money(p.price)
       }, [
@@ -1182,8 +1192,10 @@ function $(sel, root) { return (root || document).querySelector(sel); }
           }
         })
       ]);
-      grid.appendChild(card);
+      if (animate && idx < 12) card.style.animationDelay = Math.min(idx * 22, 180) + 'ms';
+      frag.appendChild(card);
     });
+    grid.appendChild(frag);
   }
 
   function filterCategory(cat, btn) {
@@ -1201,7 +1213,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       var c = CATEGORIES.filter(function (x) { return x.id === cat; })[0];
       h.textContent = cat === 'All' ? (lang === 'ur' ? 'تمام پروڈکٹس' : 'All Products') : L(c);
     }
-    renderProducts();
+    renderProducts(true);
     try {
       if ($('#productGrid') && window.history && history.replaceState) {
         history.replaceState(null, '', cat === 'All' ? location.pathname + location.search : '#' + cat);
@@ -2641,7 +2653,6 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         }
       });
     }
-    renderPdpReviews(p);
     $$('[data-action="buy-now"]').forEach(function (buyNow) {
       buyNow.addEventListener('click', function (e) {
         e.preventDefault();
@@ -2740,28 +2751,58 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var scrollBtn = $('#backToTop');
     var siteHeader = $('header.site-header') || $('header');
     if (scrollBtn || siteHeader) {
+      var lastBtn = null, lastHdr = null;
       var onScroll = function () {
         var y = window.scrollY || window.pageYOffset || 0;
-        if (scrollBtn) scrollBtn.classList.toggle('visible', y > 400);
-        if (siteHeader) siteHeader.classList.toggle('is-scrolled', y > 10);
+        var showBtn = y > 400;
+        var isHdr = y > 10;
+        if (scrollBtn && showBtn !== lastBtn) { scrollBtn.classList.toggle('visible', showBtn); lastBtn = showBtn; }
+        if (siteHeader && isHdr !== lastHdr) { siteHeader.classList.toggle('is-scrolled', isHdr); lastHdr = isHdr; }
       };
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
     }
   }
 
+  function initScrollReveal() {
+    if (typeof window.IntersectionObserver !== 'function') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var targets = $$('.trust-card, .review-card, .pdp-review-card, .pdp-shop-card, .pdp-manual-card, .mppt-compare-section, .related-card');
+    if (!targets.length) return;
+    var vh = window.innerHeight || 800;
+    var pending = [];
+    targets.forEach(function (elNode) {
+      var r = elNode.getBoundingClientRect();
+      if (r.top > vh * 0.96) {
+        elNode.classList.add('reveal-ready');
+        pending.push(elNode);
+      }
+    });
+    if (!pending.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -24px 0px', threshold: 0.05 });
+    pending.forEach(function (elNode) { io.observe(elNode); });
+  }
+
   function init() {
-    document.documentElement.lang = lang === 'ur' ? 'ur' : 'en';
-    if (lang === 'ur') document.documentElement.dir = 'rtl';
+    /* Resolve deep-link category hash (e.g. /#Inverters) BEFORE the single initial render pass. */
+    var hash = (location.hash || '').replace('#', '');
+    if (hash && CATEGORIES.some(function (c) { return c.id === hash; })) currentCategory = hash;
+
     var langBtn = $('#langToggle');
-    if (langBtn) { langBtn.textContent = lang === 'ur' ? 'English' : 'اردو'; langBtn.hidden = !(CFG.ui && CFG.ui.enableLanguageToggle); }
+    if (langBtn) langBtn.hidden = !(CFG.ui && CFG.ui.enableLanguageToggle);
 
     ensureCartAndCheckout();
-    ensureSidebar(); renderSidebar();
-    renderTicker(); renderPromo(); renderReviews(); renderTrust();
-    renderPaymentOptions(); renderWhatsappLinks(); renderPhoneLinks();
-    renderCategoryTabs(); renderProducts(); updateCartUI();
+    ensureSidebar();
     initSort();
+    renderWhatsappLinks(); renderPhoneLinks();
+    updateCartUI();
     bindActions();
     if ($('#pdpModal')) {
       bindImageSwipe($('#pdpMainImg'), function () {
@@ -2772,13 +2813,11 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       });
     }
     initStaticPage();
+    /* Single unified render pass (avoids rebuilding all 36 cards & 8 sections twice on boot). */
+    applyLanguage(lang);
+    initScrollReveal();
     flushOrderQueue();
     initAnalytics();
-    applyLanguage(lang);
-
-    /* Support deep links like /#Inverters or /#WaterHeaters (footer + breadcrumbs). */
-    var hash = (location.hash || '').replace('#', '');
-    if (hash && CATEGORIES.some(function (c) { return c.id === hash; })) filterCategory(hash);
   }
 
   /* Expose a small, deliberate API. Used by the browser console for debugging

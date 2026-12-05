@@ -1028,6 +1028,20 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      !invColMeta.includes('order on COD') &&
      solarColHasOldPrice,
      `rows=${mpptColRows.length} oldPrice=${solarColHasOldPrice}`);
+
+  /* Performance, animations & TikTok removal invariants */
+  const idxHtml = read('index.html');
+  const idxDoc = new JSDOM(idxHtml).window.document;
+  const pjsBytes = fs.statSync(path.join(ROOT, 'products.js')).size;
+  const allScriptsDeferred = [...idxDoc.querySelectorAll('script[src]')].every(s => s.hasAttribute('defer'));
+  const hasHeroPreload = !!idxDoc.querySelector('link[rel="preload"][as="image"][href="/images/ecoflow-banner.webp"]');
+  const lazyBrandBadges = idxDoc.querySelectorAll('.product-brand-mark img[loading="lazy"][decoding="async"]').length;
+  const hasNoTiktokHtml = !/tiktok\.com/i.test(idxHtml) && !/tiktok\.com/i.test(read('about.html')) && !/tiktok\.com/i.test(read('products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html'));
+  const cssPerf = read('styles.css');
+  ok('Performance optimizations (compact products.js, deferred scripts, LCP preload, async/lazy imgs, GPU keyframes, no TikTok)',
+     pjsBytes < 76000 && allScriptsDeferred && hasHeroPreload && lazyBrandBadges > 0 && hasNoTiktokHtml &&
+     cssPerf.includes('content-visibility: auto') && cssPerf.includes('@keyframes modalSpringIn'),
+     `products.js=${(pjsBytes/1024).toFixed(1)}KB defer=${allScriptsDeferred} preload=${hasHeroPreload} lazyBadges=${lazyBrandBadges}`);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');
