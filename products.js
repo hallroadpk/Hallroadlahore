@@ -730,7 +730,18 @@ window.PRODUCTS = [
     "images": [
       "images/products/simtek-charger-12v-30a-1.webp",
       "images/products/simtek-charger-12v-30a-2.webp",
-      "images/products/simtek-charger-12v-30a-3.webp"
+      "images/products/simtek-charger-12v-30a-3.webp",
+      "images/products/simtek-charger-12v-30a-4.webp",
+      "images/products/simtek-charger-12v-30a-5.webp",
+      "images/products/simtek-charger-12v-30a-6.webp"
+    ],
+    "zoomImages": [
+      "images/products/simtek-charger-12v-30a-1-hd.webp",
+      "images/products/simtek-charger-12v-30a-2-hd.webp",
+      "images/products/simtek-charger-12v-30a-3-hd.webp",
+      "images/products/simtek-charger-12v-30a-4-hd.webp",
+      "images/products/simtek-charger-12v-30a-5-hd.webp",
+      "images/products/simtek-charger-12v-30a-6-hd.webp"
     ],
     "variants": [
       {

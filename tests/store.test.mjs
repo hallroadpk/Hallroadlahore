@@ -796,6 +796,25 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      c20FilesOk,
      `digital=${c20dRef?.images?.length} led=${c20bRef?.images?.length}`);
 
+  /* Simtek 12V 30A 6-photo gallery & HD zoom asset check */
+  const c30Ref = CATALOG.find(p => p.sku === 'HRL-CHG-006');
+  const c30Dom = c30Ref ? boot(read(`products/${c30Ref.slug}.html`)) : null;
+  const c30d = c30Dom?.w.document;
+  const c30FilesOk = [1, 2, 3, 4, 5, 6].every(n =>
+    ['', '-400', '-hd'].every(s => fs.existsSync(path.join(ROOT, `images/products/simtek-charger-12v-30a-${n}${s}.webp`)))
+  );
+  if (c30d) c30d.getElementById('pdpMainImg').click();
+  const c30HdSrc = c30d?.getElementById('imgZoomImg')?.getAttribute('src') || '';
+  ok('Simtek 12V 30A charger renders all 6 scroll-snap slides (1 / 6 counter) with 400/800/HD WebP assets',
+     c30Ref?.images?.length === 6 &&
+     c30d?.querySelectorAll('#pdpImgTrack .pdp-img-slide').length === 6 &&
+     c30d?.querySelectorAll('.pdp-thumb').length === 6 &&
+     c30d?.querySelectorAll('.pdp-dot').length === 6 &&
+     c30d?.getElementById('pdpImgCount')?.textContent === '1 / 6' &&
+     c30HdSrc === '/images/products/simtek-charger-12v-30a-1-hd.webp' &&
+     c30FilesOk,
+     `slides=${c30d?.querySelectorAll('#pdpImgTrack .pdp-img-slide').length} hd=${c30HdSrc}`);
+
   /* PV9000 official user manual PDF and structured manual guides */
   const pv9000 = CATALOG.find(p => p.sku === 'HRL-INV-036');
   const pvDoc = pv9000 ? new JSDOM(read(`products/${pv9000.slug}.html`)).window.document : null;
