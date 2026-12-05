@@ -718,6 +718,47 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      p70AllFilesExist,
      `thumbs=${p70d?.querySelectorAll('.pdp-thumb').length} hd=${p70HdSrc}`);
 
+  /* Native scroll-snap carousel sync, next/prev buttons, cache-busting & stale-cache resilience on Simtek 70A */
+  if (p70d && p70Ref) {
+    const p70Html = read(`products/${p70Ref.slug}.html`);
+    const p70Track = p70d.getElementById('pdpImgTrack');
+    const p70Slides = p70d.querySelectorAll('#pdpImgTrack .pdp-img-slide img');
+    p70d.dispatchEvent(new p70Dom.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    p70d.getElementById('pdpSlideNext').click(); // -> slide 1 (2 / 8)
+    const afterNextBtn = p70d.getElementById('pdpImgCount')?.textContent;
+    /* Simulate native browser horizontal scroll to slide 5 (6 / 8) */
+    Object.defineProperty(p70Track, 'clientWidth', { configurable: true, value: 400 });
+    Object.defineProperty(p70Track, 'scrollWidth', { configurable: true, value: 3200 });
+    p70Track.scrollLeft = 2000;
+    p70Track.dispatchEvent(new p70Dom.w.Event('scroll'));
+    await new Promise(r => setTimeout(r, 180));
+    const afterScrollCount = p70d.getElementById('pdpImgCount')?.textContent;
+    const afterScrollMain = p70d.getElementById('pdpMainImg')?.getAttribute('src') || '';
+    /* Simulate clicking thumbnail #8 even if PRODUCTS were stale-truncated to 3 images */
+    const p70Live = p70Dom.w.PRODUCTS.find(x => x.sku === 'HRL-SOL-003');
+    p70Live.images = p70Live.images.slice(0, 3);
+    p70d.querySelectorAll('.pdp-thumb')[7].click();
+    const countOn8 = p70d.getElementById('pdpImgCount')?.textContent;
+    const mainOn8 = p70d.getElementById('pdpMainImg')?.getAttribute('src') || '';
+    const nextDisabledOn8 = p70d.getElementById('pdpSlideNext')?.disabled === true;
+    p70d.querySelector('[data-action="open-zoom"]').click();
+    const zoomOn8 = p70d.getElementById('imgZoomImg')?.getAttribute('src') || '';
+    const hasVersionedAssets = /\/styles\.css\?v=[0-9a-f]{8}/.test(p70Html) &&
+      /\/products\.js\?v=[0-9a-f]{8}/.test(p70Html) &&
+      /\/app\.js\?v=[0-9a-f]{8}/.test(p70Html);
+    ok('Product scroll-snap carousel syncs smoothly across all 8 Simtek 70A slides (even with stale products.js) & emits ?v= cache hashes',
+       p70Slides.length === 8 &&
+       afterNextBtn === '2 / 8' &&
+       afterScrollCount === '6 / 8' &&
+       afterScrollMain === '/images/products/simtek-dc-king-70a-6.webp' &&
+       countOn8 === '8 / 8' &&
+       mainOn8 === '/images/products/simtek-dc-king-70a-8.webp' &&
+       nextDisabledOn8 &&
+       zoomOn8 === '/images/products/simtek-dc-king-70a-8-hd.webp' &&
+       hasVersionedAssets,
+       `next=${afterNextBtn} scroll=${afterScrollCount} on8=${countOn8} zoom=${zoomOn8}`);
+  }
+
   /* PV9000 official user manual PDF and structured manual guides */
   const pv9000 = CATALOG.find(p => p.sku === 'HRL-INV-036');
   const pvDoc = pv9000 ? new JSDOM(read(`products/${pv9000.slug}.html`)).window.document : null;
