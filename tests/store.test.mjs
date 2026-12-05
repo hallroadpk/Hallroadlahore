@@ -1042,6 +1042,32 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      pjsBytes < 76000 && allScriptsDeferred && hasHeroPreload && lazyBrandBadges > 0 && hasNoTiktokHtml &&
      cssPerf.includes('content-visibility: auto') && cssPerf.includes('@keyframes modalSpringIn'),
      `products.js=${(pjsBytes/1024).toFixed(1)}KB defer=${allScriptsDeferred} preload=${hasHeroPreload} lazyBadges=${lazyBrandBadges}`);
+
+  /* Two-finger inline pinch-to-zoom works directly on product photos (zoom in & out, capped at 2.5x) */
+  const pDom = new JSDOM(read('products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html'), {
+    url: 'https://hallroadlahore.com/products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html',
+    runScripts: 'outside-only'
+  });
+  pDom.window.scrollTo = () => {};
+  for (const f of ['site.config.js', 'products.js', 'app.js']) pDom.window.eval(read(f));
+  const slide0 = pDom.window.document.querySelector('#pdpImgTrack .pdp-main-img');
+  const trackEl = pDom.window.document.querySelector('#pdpImgTrack');
+  const fireTouch = (type, pts) => {
+    const ev = new pDom.window.Event(type, { bubbles: true, cancelable: true });
+    ev.touches = pts; ev.changedTouches = pts;
+    slide0.dispatchEvent(ev);
+  };
+  fireTouch('touchstart', [{ clientX: 100, clientY: 150 }, { clientX: 200, clientY: 150 }]);
+  fireTouch('touchmove',  [{ clientX: 50,  clientY: 150 }, { clientX: 250, clientY: 150 }]);
+  const zoomedIn = slide0.dataset.inlineZoomed === '1' && slide0.style.transform.includes('scale(2)') && trackEl.classList.contains('is-inline-zoomed');
+  const pillVisible = !pDom.window.document.querySelector('.pdp-inline-zoom-pill')?.hidden;
+  fireTouch('touchmove',  [{ clientX: 100, clientY: 150 }, { clientX: 195, clientY: 150 }]);
+  fireTouch('touchend', []);
+  const zoomedOut = slide0.dataset.inlineZoomed === '0' && !trackEl.classList.contains('is-inline-zoomed');
+  const allowsPinchCss = cssPerf.includes('touch-action: pan-x pan-y pinch-zoom');
+  ok('Two-finger inline pinch-to-zoom works in & out directly on all product photos (plus CSS pinch-zoom allowed)',
+     zoomedIn && pillVisible && zoomedOut && allowsPinchCss,
+     `in=${zoomedIn} pill=${pillVisible} out=${zoomedOut} cssPinch=${allowsPinchCss}`);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');
