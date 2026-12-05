@@ -250,7 +250,7 @@ ok('images loading=lazy', d.querySelectorAll('#productGrid img[loading="lazy"]')
 ok('pinch-zoom allowed', !d.querySelector('meta[name=viewport]').content.includes('user-scalable=no'));
 ok('dialogs labelled', d.querySelectorAll('[role=dialog][aria-modal="true"]').length >= 2);
 ok('logo accessible', d.querySelector('.brand-logo-img').getAttribute('alt') !== null);
-ok('styles.css linked', !!d.querySelector('link[rel="stylesheet"][href="/styles.css"]'));
+ok('styles.css linked', !!d.querySelector('link[rel="stylesheet"][href^="/styles.css"]'));
 w.eval(`HRL.openProductModal(${FIRST.id});`);
 ok('modal opens', d.getElementById('pdpModal').classList.contains('open'));
 d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
@@ -284,13 +284,14 @@ ok('Cart shipping shows the flat nationwide fee (Rs. 499)', d.getElementById('ca
 {
   const rf = boot(HTML);
   const rw = rf.w, rd = rw.document;
-  rw.eval(`HRL.setCart([{id:${FIRST.id},variant:0,qty:1}]); HRL.saveCart(); HRL.updateCartUI(); HRL.openCheckoutModal();`);
+  const COD_FIRST = CATALOG.find(p => p.id === 1) || FIRST;
+  rw.eval(`HRL.setCart([{id:${COD_FIRST.id},variant:0,qty:1}]); HRL.saveCart(); HRL.updateCartUI(); HRL.openCheckoutModal();`);
   const regOpts = [...rd.querySelectorAll('#custRegion option')];
   ok('Checkout has one flat nationwide delivery option at Rs. 499',
      regOpts.length === 1 && regOpts[0].textContent.indexOf('Rs. 499') !== -1,
      regOpts.map(o => o.textContent).join(' | '));
-  const firstTax = Math.round(FIRST.price * 0.04);
-  const firstTotal = FIRST.price + firstTax + 499;
+  const firstTax = Math.round(COD_FIRST.price * 0.04);
+  const firstTotal = COD_FIRST.price + firstTax + 499;
   const sumText = rd.getElementById('orderSummary').textContent;
   ok('Order summary adds Rs. 499 shipping, 4% estimated tax, thumbnail & Rs. 500 advance (<10k)',
      sumText.indexOf('Rs. 499') !== -1 &&
@@ -350,8 +351,8 @@ ok('Cart shipping shows the flat nationwide fee (Rs. 499)', d.getElementById('ca
   const fullCardBtn = rd.querySelector('.pay-card[data-pay-id="full_advance"] .pay-card-head');
   if (fullCardBtn) fullCardBtn.click();
   const discSum = rd.getElementById('orderSummary').textContent;
-  const expectedDisc = Math.round(FIRST.price * 0.04);
-  const expectedNetTotal = FIRST.price + firstTax - expectedDisc + 499;
+  const expectedDisc = Math.round(COD_FIRST.price * 0.04);
+  const expectedNetTotal = COD_FIRST.price + firstTax - expectedDisc + 499;
   ok('Selecting Full Advance card updates Order Summary & Complete Order CTA with 4% OFF',
      rd.getElementById('paymentMethod').value === 'full_advance' &&
      discSum.includes('4% OFF') && discSum.includes(money(expectedDisc)) &&
@@ -573,7 +574,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
                 '.lang-toggle', '.cart-btn-head', '.cart-count', '.search-bar', '.search-icon'];
   const missing = need.filter(sel => selectors.indexOf(sel) === -1);
   ok('Inline critical <style> defines all 11 header components', !!styleEl && missing.length === 0, missing.length ? 'missing: ' + missing.join(', ') : need.length + '/' + need.length);
-  const cssLink = src.querySelector('link[rel="stylesheet"][href="/styles.css"]');
+  const cssLink = src.querySelector('link[rel="stylesheet"][href^="/styles.css"]');
   ok('Critical <style> is placed BEFORE /styles.css, so the full stylesheet still wins',
      !!styleEl && !!cssLink && (styleEl.compareDocumentPosition(cssLink) & 4) !== 0);   // 4 = DOCUMENT_POSITION_FOLLOWING
 
@@ -859,7 +860,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   const pagesToCheck = [
     'index.html', 'about.html', 'track.html', 'shipping.html', 'returns.html',
     'privacy.html', 'terms.html', 'tools/solar-calculator.html',
-    'collections/ecoflow.html', 'collections/inverters.html', 'collections/solar.html',
+    'collections/ecoflow.html', 'collections/inverters.html', 'collections/solar.html', 'collections/chargers.html',
     'blog/index.html', 'blog/how-to-choose-a-solar-inverter-in-pakistan.html',
     'blog/pure-sine-wave-vs-modified-sine-wave.html', `products/${FIRST.slug}.html`
   ];
@@ -894,7 +895,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     const rel = u.replace('https://hallroadlahore.com/', '') || 'index.html';
     return fs.existsSync(path.join(ROOT, rel.endsWith('/') ? rel + 'index.html' : rel));
   });
-  ok('sitemap.xml has every product, collection and core page', locs.length === CATALOG.length + 14 && allExistOnDisk, `${locs.length} URLs`);
+  ok('sitemap.xml has every product, collection and core page', locs.length === CATALOG.length + 15 && allExistOnDisk, `${locs.length} URLs`);
 
   /* Escape closes #confirmModal */
   const cfmLive = boot(HTML);
@@ -1034,7 +1035,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   const idxDoc = new JSDOM(idxHtml).window.document;
   const pjsBytes = fs.statSync(path.join(ROOT, 'products.js')).size;
   const allScriptsDeferred = [...idxDoc.querySelectorAll('script[src]')].every(s => s.hasAttribute('defer'));
-  const hasHeroPreload = !!idxDoc.querySelector('link[rel="preload"][as="image"][href="/images/ecoflow-banner.webp"]');
+  const hasHeroPreload = !!idxDoc.querySelector('link[rel="preload"][as="image"][href^="/images/ecoflow-banner.webp"]');
   const lazyBrandBadges = idxDoc.querySelectorAll('.product-brand-mark img[loading="lazy"][decoding="async"]').length;
   const hasNoTiktokHtml = !/tiktok\.com/i.test(idxHtml) && !/tiktok\.com/i.test(read('about.html')) && !/tiktok\.com/i.test(read('products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html'));
   const cssPerf = read('styles.css');
@@ -1066,6 +1067,20 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   ok('Two-finger inline pinch-to-zoom works in & out directly on all product photos (capped at 2.5×)',
      pErrs.length === 0 && zoomedIn && pillVisible && capped && zoomedOut && allowsPinchCss,
      `errs=${pErrs.length} in=${zoomedIn} pill=${pillVisible} cap=${capped} out=${zoomedOut}`);
+
+  /* Flagship catalog order, /collections/chargers.html + 3-model comparison table, quick nav, versioned homepage assets & accurate about.html */
+  const chgColDoc = new JSDOM(read('collections/chargers.html')).window.document;
+  const chgPdpDoc = new JSDOM(read('products/simtek-battery-charger-12v-30a.html')).window.document;
+  const idxCssHref = idxDoc.querySelector('link[rel="stylesheet"][href^="/styles.css"]')?.getAttribute('href') || '';
+  const aboutTxt = read('about.html');
+  ok('Flagship #1 order, /collections/chargers.html 3-row compare table, quick nav, ?v= homepage CSS & accurate about.html',
+     CATALOG[0].sku === 'HRL-INV-036' &&
+     chgColDoc.querySelectorAll('.charger-compare-table tbody tr').length === 3 &&
+     chgPdpDoc.querySelector('.charger-compare-table tr.is-current')?.textContent.includes('30A') &&
+     chgPdpDoc.querySelectorAll('.quick-collection-bar .qc-pill').length === 6 &&
+     /^\/styles\.css\?v=[0-9a-f]{8}$/.test(idxCssHref) &&
+     !aboutTxt.includes('Pay cash on delivery.'),
+     `#1=${CATALOG[0].sku} chgRows=3 css=${idxCssHref}`);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');

@@ -2533,6 +2533,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
               el('a', { class: 'sidebar-nav-link', href: '/collections/ecoflow.html', text: 'EcoFlow Power' }),
               el('a', { class: 'sidebar-nav-link', href: '/collections/inverters.html', text: 'Inverters' }),
               el('a', { class: 'sidebar-nav-link', href: '/collections/solar.html', text: 'Solar & MPPT' }),
+              el('a', { class: 'sidebar-nav-link', href: '/collections/chargers.html', text: 'Battery Chargers' }),
               el('a', { class: 'sidebar-nav-link', href: '/track.html', text: 'Track Order' }),
               el('a', { class: 'sidebar-nav-link', href: '/tools/solar-calculator.html', text: 'Solar Calculator' }),
               el('a', { class: 'sidebar-nav-link', href: '/blog/', text: 'Buying Guides' }),

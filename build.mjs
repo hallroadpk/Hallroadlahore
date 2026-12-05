@@ -293,6 +293,8 @@ const CSS_V = assetVer('styles.css');
 const CFG_V = assetVer('site.config.js');
 const PROD_V = assetVer('products.js');
 const APP_V = assetVer('app.js');
+const ECO_BANNER_V = assetVer('images/ecoflow-banner.webp');
+const SIM_BANNER_V = assetVer('images/simtek-banner.webp');
 const PAGE_CSS = `<link rel="stylesheet" href="/styles.css?v=${CSS_V}">`;
 const FONT = ''; /* brand font is self-hosted in styles.css */
 
@@ -363,6 +365,7 @@ const FOOTER = `<footer class="site-footer">
         <li><a href="/collections/ecoflow.html">EcoFlow power</a></li>
         <li><a href="/collections/inverters.html">Inverters</a></li>
         <li><a href="/collections/solar.html">Solar &amp; MPPT</a></li>
+        <li><a href="/collections/chargers.html">Battery chargers</a></li>
         <li><a href="/#WaterHeaters">Water heaters</a></li>
         <li><a href="/tools/solar-calculator.html">Solar calculator</a></li>
       </ul>
@@ -444,6 +447,69 @@ function renderMpptCompareTable(currentSlug = '') {
       </table></div>`;
 }
 
+/* Helper: dynamic Battery Charger comparison table built straight from products.json */
+const chargerRows = products
+  .filter(x => x.category === 'Chargers')
+  .map(x => {
+    const sp = x.specs || {};
+    const out = sp['Output'] || '—';
+    const inp = sp['Input'] || '—';
+    const disp = sp['Display'] || '—';
+    const type = sp['Type'] || '—';
+    const wShort = (x.warranty || '').replace(/\.$/, '').replace(/ official Simtek warranty/i, ' Simtek');
+    return { p: x, out, inp, disp, type, wShort };
+  })
+  .sort((a, b) => a.p.price - b.p.price);
+
+function renderChargerCompareTable(currentSlug = '') {
+  if (!chargerRows.length) return '';
+  return `<div class="pdp-guide-table-wrap mppt-compare-wrap"><table class="pdp-guide-table mppt-compare-table charger-compare-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Output</th>
+            <th>Display</th>
+            <th>Input AC</th>
+            <th>Type</th>
+            <th>Warranty</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${chargerRows.map(r => {
+            const active = r.p.slug === currentSlug;
+            const modelName = (r.p.specs && r.p.specs.Model) ? `${r.p.brand} ${r.p.specs.Model}` : r.p.title.en;
+            const label = active
+              ? `<strong>${escapeHtml(modelName)}</strong> <span class="mppt-here-pill">Viewing</span>`
+              : `<a href="/products/${r.p.slug}.html">${escapeHtml(modelName)}</a>`;
+            return `<tr${active ? ' class="is-current"' : ''}>
+            <td>${label}</td>
+            <td><strong>${escapeHtml(r.out)}</strong></td>
+            <td>${escapeHtml(r.disp)}</td>
+            <td>${escapeHtml(r.inp)}</td>
+            <td>${escapeHtml(r.type)}</td>
+            <td>${escapeHtml(r.wShort)}</td>
+            <td class="mppt-price-cell"><strong>Rs. ${r.p.price.toLocaleString('en-PK')}</strong></td>
+          </tr>`;
+          }).join('\n          ')}
+        </tbody>
+      </table></div>`;
+}
+
+function quickCollectionNav(activeSlug = '') {
+  const items = [
+    { slug: 'all', href: '/', label: 'All Products' },
+    { slug: 'inverters', href: '/collections/inverters.html', label: 'Inverters' },
+    { slug: 'solar', href: '/collections/solar.html', label: 'Solar & MPPT' },
+    { slug: 'chargers', href: '/collections/chargers.html', label: 'Battery Chargers' },
+    { slug: 'ecoflow', href: '/collections/ecoflow.html', label: 'EcoFlow' },
+    { slug: 'calc', href: '/tools/solar-calculator.html', label: 'Solar Calculator' }
+  ];
+  return `<nav class="quick-collection-bar" aria-label="Browse collections">${items.map(it =>
+    `<a class="qc-pill${it.slug === activeSlug ? ' active' : ''}" href="${it.href}"${it.slug === activeSlug ? ' aria-current="page"' : ''}>${escapeHtml(it.label)}</a>`
+  ).join('')}</nav>`;
+}
+
 /* --------------------------------------------------------- product pages */
 fs.rmSync(productsDir, { recursive: true, force: true });
 fs.mkdirSync(productsDir, { recursive: true });
@@ -516,6 +582,7 @@ for (const p of products) {
 <body class="page-product">
 ${siteHeader('shop')}
 <main id="main" class="pdp-page" data-product-id="${p.id}">
+  ${quickCollectionNav(p.category === 'Inverters' ? 'inverters' : p.category === 'Solar' ? 'solar' : p.category === 'Chargers' ? 'chargers' : p.category === 'EcoFlow' ? 'ecoflow' : '')}
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <ol>
       <li><a href="/">Home</a></li>
@@ -679,6 +746,16 @@ ${siteHeader('shop')}
           ${renderMpptCompareTable(p.slug)}
         </div>
       </details>
+    </div>` : ''}${p.category === 'Chargers' ? `
+
+    <div class="pdp-guides mppt-pdp-compare">
+      <details class="pdp-guide">
+        <summary>Compare all Simtek battery chargers (20A – 30A)</summary>
+        <div class="pdp-guide-body">
+          <p class="pdp-guide-intro">Compare output current, meter display, AC input range, and live price across all ${chargerRows.length} genuine Simtek automatic battery chargers in stock.</p>
+          ${renderChargerCompareTable(p.slug)}
+        </div>
+      </details>
     </div>` : ''}
 
     <div class="detail-cards">
@@ -781,6 +858,13 @@ const collectionDefs = [
     title: 'Solar & Battery Inverters',
     description: `Simtek Flux PV9000 grid-sharing solar inverter, Energy and Simko direct-solar PV inverters plus Alkaram battery inverters from Hall Road Lahore. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
     intro: 'From battery-free daytime and real-time grid-sharing solar inverters to 12V battery inverters for fans, lights and TVs. Every unit is tested before dispatch and backed by our returns policy.'
+  },
+  {
+    slug: 'chargers',
+    category: 'Chargers',
+    title: 'Simtek Automatic Battery Chargers (12V 20A & 30A)',
+    description: `Original Simtek 12V 20A LED, 12V 20A Digital Display, and 12V 30A 3-stage fully automatic battery chargers from G Power & Electronics, Hall Road Lahore. Rs. ${shippingFee} delivery, Cash on Delivery (partial advance) or ${advanceDiscountPct}% OFF full advance.`,
+    intro: 'Genuine Simtek switch-mode automatic battery chargers with full-charge auto cut-off and official 3-month Simtek warranty. Ideal for car, UPS, tubular and AGM 12V batteries — compare all 3 models below.'
   }
 ];
 for (const c of collectionDefs) {
@@ -814,6 +898,16 @@ for (const c of collectionDefs) {
       <a class="pdp-datasheet-pill" href="/tools/solar-calculator.html">Open Solar Calculator →</a>
     </div>
     ${renderMpptCompareTable()}
+  </section>` : c.slug === 'chargers' ? `
+  <section class="mppt-compare-section" aria-labelledby="chargerCompareHeading">
+    <div class="mppt-compare-head">
+      <div>
+        <h2 id="chargerCompareHeading">Compare Simtek Battery Chargers (20A – 30A)</h2>
+        <p>Live specs and pricing across all ${chargerRows.length} automatic 12V chargers. Eligible for COD (with small partial EasyPaisa / JazzCash advance) or save ${advanceDiscountPct}% OFF on full advance.</p>
+      </div>
+      <a class="pdp-datasheet-pill" href="/shipping.html">Delivery &amp; Advance Rules →</a>
+    </div>
+    ${renderChargerCompareTable()}
   </section>` : '';
   const html = `${head({
     title: `${c.title} | Hall Road Lahore`,
@@ -825,6 +919,7 @@ for (const c of collectionDefs) {
 <body class="page-static">
 ${siteHeader(c.slug)}
 <main id="main" class="catalog-container">
+  ${quickCollectionNav(c.slug)}
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">${escapeHtml(c.title)}</li></ol></nav>
   <div class="catalog-intro">
     <h1 class="catalog-seo-title">${escapeHtml(c.title)}</h1>
@@ -883,8 +978,33 @@ indexHtml = indexHtml.replace(
   /(<div class="product-grid" id="productGrid">)[\s\S]*?(<\/div>\s*<\/main>)/,
   (m, a, b) => `${a}\n<!-- SSR_CATALOG_START -->\n${ssrCards}\n<!-- SSR_CATALOG_END -->\n  ${b}`
 );
+/* Auto-version static assets on homepage & standalone pages so repeat visitors
+   always receive fresh CSS, JS & banners immediately after every deploy. */
+function stampAssetVersions(src) {
+  return src
+    .replace(/href="\/styles\.css(?:\?v=[0-9a-f]+)?"/g, `href="/styles.css?v=${CSS_V}"`)
+    .replace(/src="\/site\.config\.js(?:\?v=[0-9a-f]+)?"/g, `src="/site.config.js?v=${CFG_V}"`)
+    .replace(/src="\/products\.js(?:\?v=[0-9a-f]+)?"/g, `src="/products.js?v=${PROD_V}"`)
+    .replace(/src="\/app\.js(?:\?v=[0-9a-f]+)?"/g, `src="/app.js?v=${APP_V}"`)
+    .replace(/((?:src|href)="\/images\/ecoflow-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${ECO_BANNER_V}"`)
+    .replace(/((?:src|href)="\/images\/simtek-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${SIM_BANNER_V}"`);
+}
+indexHtml = stampAssetVersions(indexHtml);
 const indexChanged = indexHtml !== prevIndexHtml;
 if (indexChanged) fs.writeFileSync(indexPath, indexHtml);
+
+for (const relPage of [
+  'about.html', 'track.html', 'shipping.html', 'returns.html', 'privacy.html', 'terms.html', '404.html',
+  'tools/solar-calculator.html', 'blog/index.html',
+  'blog/how-to-choose-a-solar-inverter-in-pakistan.html',
+  'blog/pure-sine-wave-vs-modified-sine-wave.html'
+]) {
+  const absPage = path.join(ROOT, relPage);
+  if (!fs.existsSync(absPage)) continue;
+  const prevP = fs.readFileSync(absPage, 'utf8');
+  const nextP = stampAssetVersions(prevP);
+  if (nextP !== prevP) fs.writeFileSync(absPage, nextP);
+}
 
 /* --------------------------------------------------------------- sitemap.xml */
 const urls = [
