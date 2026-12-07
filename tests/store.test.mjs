@@ -1397,6 +1397,37 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      pubAfter.reviews.length === 1 && pubAfter.reviews[0].verified === true &&
      pubAfter.questions.length === 1 && pubAfter.questions[0].answer.includes('12V/24V') &&
      ordersOnly.length === 1 && ordersOnly[0].id === 'HRL-ORD-1');
+
+  /* Rich JSON-LD (real exact-SKU reviews only + FAQPage), honest jump stars, ?order= prefill & no "Energy Energy" */
+  const mppt85LdMatch = mppt85Html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const mppt85Graph = mppt85LdMatch ? JSON.parse(mppt85LdMatch[1])['@graph'] : [];
+  const mppt85ProdNode = mppt85Graph.find(n => n['@type'] === 'Product');
+  const mppt85FaqNode = mppt85Graph.find(n => n['@type'] === 'FAQPage');
+  const pv9000Html = fs.readFileSync('products/simtek-flux-series-pv9000-6kw-grid-sharing-solar-inverter.html', 'utf8');
+  const pv9000Graph = JSON.parse(pv9000Html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const pv9000ProdNode = pv9000Graph.find(n => n['@type'] === 'Product');
+  const noEnergyDup = !mppt85Html.includes('Energy Energy') && mppt85Html.includes('Energy MPPT 80A');
+  const honestStarsOk = mppt85Html.includes('5.0 (1) &middot; Write a review') &&
+    pv9000Html.includes('id="pdpJumpStars" aria-hidden="true">&#9734;</span>') &&
+    !pv9000ProdNode.aggregateRating;
+  const domPrefill = new JSDOM(mppt85Html, {
+    url: 'https://hallroadlahore.com/products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html?order=HRL-261207-5555#write-review',
+    runScripts: 'dangerously',
+    beforeParse(win) { win.scrollTo = () => {}; }
+  });
+  domPrefill.window.eval(fs.readFileSync('site.config.js', 'utf8'));
+  domPrefill.window.eval(fs.readFileSync('products.js', 'utf8'));
+  domPrefill.window.eval(fs.readFileSync('app.js', 'utf8'));
+  domPrefill.window.document.dispatchEvent(new domPrefill.window.Event('DOMContentLoaded'));
+  const prefilledOrder = (domPrefill.window.document.getElementById('pdpRevOrder') || {}).value === 'HRL-261207-5555';
+  ok('Verified-only JSON-LD Review/FAQPage schema, honest star jump link, ?order= prefill & deduped model table',
+     noEnergyDup && honestStarsOk && prefilledOrder &&
+     mppt85ProdNode?.aggregateRating?.reviewCount === 1 &&
+     mppt85ProdNode?.aggregateRating?.ratingValue === 5 &&
+     Array.isArray(mppt85ProdNode?.review) && mppt85ProdNode.review.length === 1 &&
+     Array.isArray(mppt85FaqNode?.mainEntity) && mppt85FaqNode.mainEntity.length >= 2 &&
+     !!ad.getElementById('homePendingQa'),
+     `noDup=${noEnergyDup} stars=${honestStarsOk} prefill=${prefilledOrder} revCount=${mppt85ProdNode?.aggregateRating?.reviewCount} faq=${mppt85FaqNode?.mainEntity?.length}`);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');

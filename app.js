@@ -2389,6 +2389,13 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var nameInp = el('input', { id: prefix + 'Name', type: 'text', class: 'pdp-comm-input', maxlength: '60', placeholder: lang === 'ur' ? 'مثلاً: بلال احمد' : 'e.g. Bilal A.', autocomplete: 'name' });
     var cityInp = el('input', { id: prefix + 'City', type: 'text', class: 'pdp-comm-input', maxlength: '60', placeholder: lang === 'ur' ? 'مثلاً: لاہور' : 'e.g. Lahore', autocomplete: 'address-level2' });
     var orderInp = el('input', { id: prefix + 'Order', type: 'text', class: 'pdp-comm-input', maxlength: '40', placeholder: lang === 'ur' ? 'اختیاری (مثلاً HRL-261207-1234)' : 'Optional (e.g. HRL-261207-1234)' });
+    try {
+      var qpMatch = (location.search || '').match(/[?&]order=([^&]+)/i);
+      if (qpMatch && qpMatch[1]) {
+        var preOrder = decodeURIComponent(qpMatch[1]).replace(/[^a-zA-Z0-9-]/g, '').slice(0, 40).toUpperCase();
+        if (preOrder) orderInp.value = preOrder;
+      }
+    } catch (e) {}
     var textInp = el('textarea', { id: prefix + 'Text', class: 'pdp-comm-input pdp-comm-textarea', rows: '3', maxlength: '600', placeholder: lang === 'ur' ? 'پروڈکٹ کی کوالٹی، پیکنگ اور ڈیلیوری کے بارے میں اپنا تجربہ لکھیں...' : 'Share how the product performs, packaging quality, delivery time...' });
     var counter = el('span', { class: 'pdp-comm-count', text: '0 / 600' });
     var errName = el('span', { class: 'pdp-comm-err' });
@@ -2696,7 +2703,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       if ($('#homeOpenReviewBtn')) $('#homeOpenReviewBtn').setAttribute('aria-expanded', 'false');
     }
     if (!wrap.firstChild) {
-      buildQaForm(wrap, isPdp ? p : null, isPdp ? 'pdpPendingQa' : '', function () {
+      buildQaForm(wrap, isPdp ? p : null, isPdp ? 'pdpPendingQa' : 'homePendingQa', function () {
         wrap.hidden = true;
         if (btn) btn.setAttribute('aria-expanded', 'false');
       });
@@ -2784,12 +2791,13 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     } else if (hRevWrap) { hRevWrap.textContent = ''; }
     var hQaWrap = $('#homeQaFormWrap');
     if (hQaWrap && !hQaWrap.hidden) {
-      buildQaForm(hQaWrap, null, '', function () {
+      buildQaForm(hQaWrap, null, 'homePendingQa', function () {
         hQaWrap.hidden = true;
         if (hQaBtn) hQaBtn.setAttribute('aria-expanded', 'false');
       });
     } else if (hQaWrap) { hQaWrap.textContent = ''; }
     renderPendingReviews('homePendingReviews', '');
+    renderPendingQa('homePendingQa', '');
     fetchRemoteCommunity('', function () { renderReviews(); });
   }
   function renderPdpReviews(prodArg) {
@@ -2839,9 +2847,10 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     });
     var hd = $('#pdpReviewsHeading');
     if (hd) hd.textContent = lang === 'ur' ? 'تصدیق شدہ کسٹمرز کی رائے' : 'Verified store reviews';
+    var exactEntries = scored.filter(function (x) { return x.exact; });
+    var exactCount = exactEntries.length;
     var sub = $('#pdpReviewsSub');
     if (sub) {
-      var exactCount = scored.filter(function (x) { return x.exact; }).length;
       sub.textContent = exactCount > 0
         ? (lang === 'ur' ? 'اس پروڈکٹ کے ریویوز شامل · پورے پاکستان کے خریدار' : exactCount + ' for this model · Real buyers across Pakistan')
         : (lang === 'ur' ? 'پورے پاکستان کے اصلی خریدار' : 'Real buyers across Pakistan');
@@ -2856,8 +2865,19 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         ? (lang === 'ur' ? 'گوگل پر ریویو دیں' : 'Review on Google')
         : (lang === 'ur' ? 'گوگل میپس' : 'Google Maps');
     }
+    var jsEl = $('#pdpJumpStars');
     var jr = $('#pdpJumpReviewText');
-    if (jr) jr.textContent = lang === 'ur' ? 'ریویو لکھیں' : 'Write a review';
+    if (exactCount > 0) {
+      var sumStars = exactEntries.reduce(function (acc, x) { return acc + (Number(x.r.stars) || 5); }, 0);
+      var avgStr = (sumStars / exactCount).toFixed(1);
+      if (jsEl) jsEl.textContent = starText(Math.round(sumStars / exactCount));
+      if (jr) jr.textContent = lang === 'ur'
+        ? (avgStr + ' (' + exactCount + ') · ریویو لکھیں')
+        : (avgStr + ' (' + exactCount + ') · Write a review');
+    } else {
+      if (jsEl) jsEl.textContent = '☆';
+      if (jr) jr.textContent = lang === 'ur' ? 'ریویو لکھیں' : 'Write a review';
+    }
     var jq = $('#pdpJumpQaText');
     if (jq) jq.textContent = lang === 'ur' ? 'سوال پوچھیں' : 'Ask a question';
 

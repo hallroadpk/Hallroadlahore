@@ -176,6 +176,15 @@
       waLink.textContent = 'Check live status on WhatsApp';
       result.appendChild(waLink);
 
+      result.appendChild(document.createTextNode(' · '));
+      const firstItem = (order.items && order.items[0]) || null;
+      const catalogList = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+      const matchedP = firstItem && catalogList.find(x => (firstItem.sku && x.sku === firstItem.sku) || (firstItem.slug && x.slug === firstItem.slug));
+      const revLink = document.createElement('a');
+      revLink.href = (matchedP ? ('/products/' + matchedP.slug + '.html') : '/') + '?order=' + encodeURIComponent(id) + '#write-review';
+      revLink.textContent = '★ Leave a review';
+      result.appendChild(revLink);
+
       steps.style.display='grid';
       steps.querySelectorAll('.track-step').forEach(el=>{
         const s = parseInt(el.dataset.step, 10);
@@ -209,6 +218,6 @@
   try { const c=JSON.parse(localStorage.getItem('hallroad_cart_v2')||'[]'); const b=$('#cartBadge'); if(b) b.textContent=c.reduce((a,i)=>a+(i.qty||1),0); } catch(e){}
 })();
 </script>
-<script src="/app.js?v=f202d9f3" defer></script>
+<script src="/app.js?v=2cbbc2a6" defer></script>
 </body>
 </html>
