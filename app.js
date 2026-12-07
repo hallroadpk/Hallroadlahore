@@ -1598,12 +1598,28 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     trackEvent('begin_checkout', { currency: 'PKR', value: cartTotal() });
     toggleCartDrawer(false);
     ensureCartAndCheckout();
+    ['custName', 'custPhone', 'custCity', 'custAddress'].forEach(function (id) {
+      var inp = $('#' + id);
+      if (inp && !inp.value.trim()) setFieldError(id, '', false);
+    });
     renderPaymentOptions();
     var m = $('#checkoutModal');
     renderOrderSummary();
     openOverlay(m);
+    if (m) m.scrollTop = 0;
   }
   function closeCheckoutModal() { closeOverlay($('#checkoutModal')); }
+
+  function cartRequiresFullAdvance() {
+    var payCfg = CFG.payment || {};
+    var threshold = Number(payCfg.fullAdvanceThreshold || 50000);
+    if (cartTotal() >= threshold) return true;
+    for (var i = 0; i < cart.length; i++) {
+      var p = findProduct(cart[i] && cart[i].id);
+      if (isFullAdvanceProduct(p)) return true;
+    }
+    return false;
+  }
 
   function renderOrderSummary() {
     var box = $('#orderSummary');
@@ -1611,7 +1627,12 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     box.textContent = '';
     var ship = selectedShippingRate();
     var sub = cartTotal();
-    var fin = computeOrderFinancials(sub, ship.fee, selectedPaymentId(), cart);
+    var paySel = $('#paymentMethod');
+    var mustFull = cartRequiresFullAdvance();
+    if (paySel && mustFull && paySel.value !== 'full_advance') {
+      paySel.value = 'full_advance';
+    }
+    var fin = computeOrderFinancials(sub, ship.fee, mustFull ? 'full_advance' : selectedPaymentId(), cart);
     var totalQty = cartCount();
 
     /* Clean Shopify-style summary header */
@@ -1682,8 +1703,11 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }
 
     if (fin.discountAmount > 0) {
+      var waivesTax = fin.taxPct > 0 && fin.discountAmount === fin.taxAmount;
       lines.appendChild(el('div', { class: 'chk-math-row is-discount' }, [
-        el('span', { text: (lang === 'ur' ? 'مکمل ایڈوانس بچت (' : 'Full advance discount (') + fin.discountPct + '% OFF)' }),
+        el('span', { text: lang === 'ur'
+          ? (waivesTax ? 'مکمل ایڈوانس بچت (%' + fin.discountPct + ' OFF — ٹیکس معاف)' : 'مکمل ایڈوانس بچت (%' + fin.discountPct + ' OFF)')
+          : (waivesTax ? 'Full advance discount (' + fin.discountPct + '% OFF — tax waived)' : 'Full advance discount (' + fin.discountPct + '% OFF)') }),
         el('strong', { text: '−' + money(fin.discountAmount) })
       ]));
     }
@@ -1747,7 +1771,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
   }
   function isValidPhone(raw) { return /^3\d{9}$/.test(normalizePhone(raw)); }
 
-  function setFieldError(inputId, msg) {
+  function setFieldError(inputId, msg, shouldFocus) {
     var input = $('#' + inputId);
     if (!input) return false;
     var group = input.closest('.form-group');
@@ -1756,7 +1780,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       if (group) group.classList.add('invalid');
       if (err) { err.textContent = msg; err.classList.add('show'); }
       input.setAttribute('aria-invalid', 'true');
-      input.focus();
+      if (shouldFocus) input.focus();
       return true;
     }
     if (group) group.classList.remove('invalid');
@@ -1784,7 +1808,8 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       lines.push('*Estimated Tax (' + (order.taxPct || 4) + '%):* ' + money(order.taxAmount));
     }
     if (order.discountAmount > 0) {
-      lines.push('*Full Advance Discount (' + order.discountPct + '% OFF):* -' + money(order.discountAmount));
+      var waWaivesTax = order.taxAmount > 0 && order.discountAmount === order.taxAmount;
+      lines.push('*Full Advance Discount (' + order.discountPct + '% OFF' + (waWaivesTax ? ' — Tax Waived' : '') + '):* -' + money(order.discountAmount));
     }
     if (order.shippingFee) {
       lines.push('*Delivery (' + (order.shippingRegion || order.city) + '):* ' + money(order.shippingFee));
@@ -1812,15 +1837,17 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var city = ($('#custCity').value || '').trim();
     var address = ($('#custAddress').value || '').trim();
     var paySel = $('#paymentMethod');
-    var paymentId = selectedPaymentId();
+    var mustFullAdv = cartRequiresFullAdvance();
+    if (paySel && mustFullAdv) paySel.value = 'full_advance';
+    var paymentId = mustFullAdv ? 'full_advance' : selectedPaymentId();
     var payment = paySel && paySel.options[paySel.selectedIndex] ? paySel.options[paySel.selectedIndex].textContent.trim() : 'Cash on Delivery (COD) with Advance Partial Payment';
     var notes = (($('#custNotes') || {}).value || '').trim().slice(0, 300);
 
     /* Validate — an order you cannot call back is worse than no order. */
-    if (setFieldError('custName', name.length < 3 ? t('errName') : '')) return;
-    if (setFieldError('custPhone', isValidPhone(phoneRaw) ? '' : t('errPhone'))) return;
-    if (setFieldError('custCity', city.length < 2 ? t('errCity') : '')) return;
-    if (setFieldError('custAddress', address.length < 10 ? t('errAddress') : '')) return;
+    if (setFieldError('custName', name.length < 3 ? t('errName') : '', true)) return;
+    if (setFieldError('custPhone', isValidPhone(phoneRaw) ? '' : t('errPhone'), true)) return;
+    if (setFieldError('custCity', city.length < 2 ? t('errCity') : '', true)) return;
+    if (setFieldError('custAddress', address.length < 10 ? t('errAddress') : '', true)) return;
 
     autoDetectRegionFromCity(city);
     var ship = selectedShippingRate();
@@ -2002,7 +2029,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
 
     /* Only now is the sale safely handed over — clear the cart. */
     cart = []; saveCart(); updateCartUI();
-    trackEvent('purchase', { order_id: order.id, value: order.total, currency: 'PKR', items: order.items });
+    trackEvent('purchase', { order_id: order.id, value: order.grandTotal || order.total, currency: 'PKR', items: order.items });
   }
 
   function copyText(text) {
@@ -2161,18 +2188,43 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       ]));
     });
   }
+  function buildAdvanceTiersDisclosure(payCfg) {
+    var tiersUl = el('ul', { class: 'pay-tier-list' });
+    (payCfg.codTiers || []).forEach(function (tier) {
+      var amt = tier.advance === 'full' ? (lang === 'ur' ? '100% مکمل' : '100% full') : money(tier.advance);
+      tiersUl.appendChild(el('li', {}, [
+        el('span', { text: L(tier) }),
+        el('strong', { text: amt })
+      ]));
+    });
+    return el('details', { class: 'pay-tiers-disclosure' }, [
+      el('summary', { text: lang === 'ur' ? 'تمام ایڈوانس ریٹس دیکھیں' : 'View advance payment rates' }),
+      tiersUl,
+      payCfg.fullAdvanceNote ? el('p', { class: 'pay-tiers-note', text: L(payCfg.fullAdvanceNote) }) : null
+    ]);
+  }
   function renderPaymentOptions() {
     var sel = $('#paymentMethod');
     if (!sel) return;
-    var prev = sel.value;
+    var mustFull = cartRequiresFullAdvance();
+    var userPicked = sel.dataset.userPicked || '';
     sel.textContent = '';
     ((CFG.payment && CFG.payment.methods) || []).forEach(function (m) {
       sel.appendChild(el('option', { value: m.id, text: L(m) }));
     });
-    if (prev && Array.prototype.slice.call(sel.options).some(function (o) { return o.value === prev; })) sel.value = prev;
+    if (mustFull) {
+      sel.value = 'full_advance';
+    } else if (userPicked && Array.prototype.slice.call(sel.options).some(function (o) { return o.value === userPicked; })) {
+      sel.value = userPicked;
+    } else {
+      sel.value = 'cod_advance';
+    }
     if (!sel.dataset.boundChange) {
       sel.dataset.boundChange = '1';
-      sel.addEventListener('change', function () { renderOrderSummary(); });
+      sel.addEventListener('change', function () {
+        if (!cartRequiresFullAdvance()) sel.dataset.userPicked = sel.value;
+        renderOrderSummary();
+      });
     }
     renderPaymentCards();
   }
@@ -2180,25 +2232,48 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var host = $('#paymentCards');
     var sel = $('#paymentMethod');
     if (!host || !sel) return;
-    var activeId = sel.value || 'cod_advance';
     var payCfg = CFG.payment || {};
     var discPct = Number(payCfg.advanceDiscountPct !== undefined ? payCfg.advanceDiscountPct : (payCfg.bankTransferDiscountPct || 4));
     var ship = selectedShippingRate();
     var sub = cartTotal();
+    var mustFull = finArg ? !!finArg.requiresFullAdvance : cartRequiresFullAdvance();
+    if (mustFull && sel.value !== 'full_advance') sel.value = 'full_advance';
+    var activeId = mustFull ? 'full_advance' : (sel.value || 'cod_advance');
     var fin = finArg || computeOrderFinancials(sub, ship.fee, activeId, cart);
     var estSaving = Math.round((sub * discPct) / 100);
     var phoneDisp = (CFG.contact && CFG.contact.phoneDisplay) || '0339 6202062';
 
+    /* For mandatory 100%-advance items (MPPT, Inverters, EcoFlow stations & Rs. 50,000+ orders),
+       hide COD completely so shoppers get ONE clean card with 4% Tax Waived (4% OFF) applied! */
+    var methods = (payCfg.methods || []).filter(function (m) {
+      return !fin.requiresFullAdvance || m.id === 'full_advance';
+    });
+    var isSingle = methods.length === 1;
+    host.classList.toggle('is-single', isSingle);
     host.textContent = '';
-    ((payCfg.methods) || []).forEach(function (m) {
-      var isSelected = m.id === activeId;
+
+    var oldNote = $('#codUnavailNote');
+    if (oldNote && oldNote.parentNode) oldNote.parentNode.removeChild(oldNote);
+
+    methods.forEach(function (m) {
+      var isSelected = isSingle || m.id === activeId;
       var isFull = m.id === 'full_advance';
-      var card = el('div', { class: 'pay-card' + (isSelected ? ' selected' : ''), 'data-pay-id': m.id });
+      var card = el('div', {
+        class: 'pay-card' + (isSelected ? ' selected has-body' : ''),
+        'data-pay-id': m.id
+      });
+      var badgeTxt = isFull
+        ? (fin.requiresFullAdvance && fin.taxPct === discPct
+            ? (lang === 'ur' ? '%' + discPct + ' ٹیکس معاف' : discPct + '% Tax Waived')
+            : (discPct + '% OFF'))
+        : '';
       var head = el('button', {
         type: 'button', role: 'radio', 'aria-checked': String(isSelected),
         class: 'pay-card-head',
         onclick: function () {
+          if (fin.requiresFullAdvance) return;
           sel.value = m.id;
+          sel.dataset.userPicked = m.id;
           renderOrderSummary();
         }
       }, [
@@ -2206,29 +2281,20 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         el('span', { class: 'pay-card-title', text: isFull
           ? (lang === 'ur' ? 'مکمل ایڈوانس — ایزی پیسا / جاز کیش' : 'Full Advance — EasyPaisa / JazzCash')
           : (lang === 'ur' ? 'کیش آن ڈیلیوری (جزوی ایڈوانس)' : 'Cash on Delivery (with Advance)') }),
-        isFull ? el('span', { class: 'pay-save-badge', text: discPct + '% OFF' }) : null
+        isFull ? el('span', { class: 'pay-save-badge', text: badgeTxt }) : null
       ]);
       card.appendChild(head);
 
       if (isSelected) {
         var body = el('div', { class: 'pay-card-body' });
         if (!isFull) {
-          if (fin.requiresFullAdvance) {
-            body.appendChild(el('p', {
-              class: 'pay-summary-line is-full-req',
-              text: lang === 'ur'
-                ? 'اس آرڈر پر 100% ایڈوانس (' + money(fin.advanceDue) + ') لازمی ہے — ' + (fin.fullAdvanceReason || '') + '۔ %' + discPct + ' بچت کے لیے نیچے مکمل ایڈوانس منتخب کریں۔'
-                : '100% advance (' + money(fin.advanceDue) + ') is required for this order (' + (fin.fullAdvanceReason || 'MPPT / Inverter / Power Station') + '). Select Full Advance below to save ' + money(estSaving) + ' (' + discPct + '% OFF).'
-            }));
-          } else {
-            body.appendChild(el('p', { class: 'pay-summary-line' }, [
-              document.createTextNode(lang === 'ur' ? 'آرڈر کنفرم کرنے کے لیے ابھی ' : 'Send '),
-              el('strong', { text: money(fin.advanceDue) }),
-              document.createTextNode(lang === 'ur' ? ' ایڈوانس بھیجیں اور باقی ' : ' advance now via EasyPaisa / JazzCash. Pay '),
-              el('strong', { text: money(fin.codBalance) }),
-              document.createTextNode(lang === 'ur' ? ' ڈیلیوری پر ادا کریں۔' : ' cash on delivery.')
-            ]));
-          }
+          body.appendChild(el('p', { class: 'pay-summary-line' }, [
+            document.createTextNode(lang === 'ur' ? 'آرڈر کنفرم کرنے کے لیے ابھی ' : 'Send '),
+            el('strong', { text: money(fin.advanceDue) }),
+            document.createTextNode(lang === 'ur' ? ' ایڈوانس بھیجیں اور باقی ' : ' advance now via EasyPaisa / JazzCash. Pay '),
+            el('strong', { text: money(fin.codBalance) }),
+            document.createTextNode(lang === 'ur' ? ' ڈیلیوری پر ادا کریں۔' : ' cash on delivery.')
+          ]));
           body.appendChild(officialAccountBlock(true));
           body.appendChild(el('p', {
             class: 'pay-how-line',
@@ -2236,37 +2302,35 @@ function $(sel, root) { return (root || document).querySelector(sel); }
               ? '1. واٹس ایپ (' + phoneDisp + ') پر اسٹاک کنفرم کریں · 2. ایڈوانس بھیجیں · 3. آرڈر آئی ڈی کے ساتھ اسکرین شاٹ شیئر کریں'
               : '1. Confirm stock on WhatsApp · 2. Send advance · 3. Share screenshot with Order ID'
           }));
-
-          var tiersUl = el('ul', { class: 'pay-tier-list' });
-          (payCfg.codTiers || []).forEach(function (tier) {
-            var amt = tier.advance === 'full' ? (lang === 'ur' ? '100% مکمل' : '100% full') : money(tier.advance);
-            tiersUl.appendChild(el('li', {}, [
-              el('span', { text: L(tier) }),
-              el('strong', { text: amt })
-            ]));
-          });
-          var det = el('details', { class: 'pay-tiers-disclosure' }, [
-            el('summary', { text: lang === 'ur' ? 'تمام ایڈوانس ریٹس دیکھیں' : 'View advance payment rates' }),
-            tiersUl,
-            payCfg.fullAdvanceNote ? el('p', { class: 'pay-tiers-note', text: L(payCfg.fullAdvanceNote) }) : null
-          ]);
-          body.appendChild(det);
+          body.appendChild(buildAdvanceTiersDisclosure(payCfg));
         } else {
+          if (fin.requiresFullAdvance) {
+            body.appendChild(el('p', {
+              class: 'pay-summary-line is-full-req',
+              text: lang === 'ur'
+                ? '100% ایڈوانس لازمی (' + (fin.fullAdvanceReason || 'انورٹر / MPPT / پاور اسٹیشن') + ') — اس آرڈر پر کیش آن ڈیلیوری دستیاب نہیں۔'
+                : '100% advance required (' + (fin.fullAdvanceReason || 'Includes MPPT / Inverter / Power Station') + ') — Cash on Delivery is unavailable for this item.'
+            }));
+          }
           body.appendChild(el('p', { class: 'pay-discount-line' }, [
             el('strong', { text: estSaving > 0
-              ? (lang === 'ur' ? money(estSaving) + ' فوری بچت (' + discPct + '% OFF)' : 'Save ' + money(estSaving) + ' (' + discPct + '% OFF)')
+              ? (lang === 'ur'
+                  ? money(estSaving) + ' فوری بچت (%' + discPct + ' OFF)'
+                  : (fin.requiresFullAdvance ? discPct + '% OFF — Save ' + money(estSaving) : 'Save ' + money(estSaving) + ' (' + discPct + '% OFF)'))
               : (discPct + '% OFF subtotal') }),
             document.createTextNode(lang === 'ur'
-              ? ' — متوقع ٹیکس کے برابر بچت! ڈیلیوری پر Rs. 0 ادا کرنا ہوگا۔'
+              ? ' — %' + fin.taxPct + ' متوقع ٹیکس خودکار طور پر معاف! ڈیلیوری پر Rs. 0 ادا کرنا ہوگا۔'
               : (fin.taxPct === discPct && estSaving > 0
-                  ? ' — offsets the ' + fin.taxPct + '% estimated tax. Rs. 0 due on delivery.'
+                  ? (fin.requiresFullAdvance
+                      ? ' — automatically waives the ' + fin.taxPct + '% estimated tax. Rs. 0 due on delivery.'
+                      : ' — offsets the ' + fin.taxPct + '% estimated tax. Rs. 0 due on delivery.')
                   : ' — pay ' + money(fin.grandTotal) + ' upfront, Rs. 0 on delivery.'))
           ]));
           body.appendChild(officialAccountBlock(true));
           body.appendChild(el('p', {
             class: 'pay-how-line',
             text: lang === 'ur'
-              ? 'واٹس ایپ (' + phoneDisp + ') پر اسٹاک کنفرم کر کے اسکرین شاٹ اور آرڈر آئی ڈی شیئر کریں۔'
+              ? '1. واٹس ایپ (' + phoneDisp + ') پر اسٹاک کنفرم کریں · 2. ' + money(fin.grandTotal) + ' بھیجیں · 3. آرڈر آئی ڈی کے ساتھ اسکرین شاٹ شیئر کریں'
               : '1. Confirm stock on WhatsApp · 2. Send ' + money(fin.grandTotal) + ' · 3. Share screenshot with Order ID'
           }));
         }
@@ -2274,6 +2338,18 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       }
       host.appendChild(card);
     });
+
+    if (fin.requiresFullAdvance && host.parentNode) {
+      var noteWrap = el('div', { id: 'codUnavailNote', class: 'pay-cod-unavail-note' }, [
+        el('div', {
+          text: lang === 'ur'
+            ? 'کیش آن ڈیلیوری (COD) صرف Rs. 50,000 سے کم چارجرز، اسیسریز اور چھوٹے پاور بینکس پر دستیاب ہے۔'
+            : 'Cash on Delivery is only available on eligible battery chargers, accessories & small power banks under Rs. 50,000.'
+        }),
+        buildAdvanceTiersDisclosure(payCfg)
+      ]);
+      host.parentNode.insertBefore(noteWrap, host.nextSibling);
+    }
   }
   function renderWhatsappLinks() {
     var num = (CFG.contact && CFG.contact.whatsapp) || '923396202062';
@@ -2984,18 +3060,30 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       o.addEventListener('mousedown', function (e) { if (e.target === o) closeOverlay(o); });
     });
 
-    /* Live inline validation so errors appear as you type, not only on submit. */
+    /* Gentle inline validation: never hijack focus on blur, and clear errors immediately while typing. */
     ['custName', 'custPhone', 'custCity', 'custAddress'].forEach(function (id) {
       var input = $('#' + id);
       if (!input) return;
+      var checkMsg = function (val) {
+        if (id === 'custPhone') return isValidPhone(val) ? '' : t('errPhone');
+        var minLen = id === 'custAddress' ? 10 : (id === 'custCity' ? 2 : 3);
+        return val.trim().length >= minLen ? '' : t(id === 'custName' ? 'errName' : id === 'custCity' ? 'errCity' : 'errAddress');
+      };
       input.addEventListener('blur', function () {
-        if (id === 'custPhone') setFieldError(id, isValidPhone(input.value) ? '' : t('errPhone'));
-        else setFieldError(id, input.value.trim().length >= (id === 'custAddress' ? 10 : 3) ? '' : t(id === 'custName' ? 'errName' : id === 'custCity' ? 'errCity' : 'errAddress'));
+        var group = input.closest('.form-group');
+        var wasInvalid = !!(group && group.classList.contains('invalid'));
+        if (input.value.trim().length > 0 || wasInvalid) {
+          setFieldError(id, checkMsg(input.value), false);
+        }
         if (id === 'custCity') autoDetectRegionFromCity(input.value);
       });
-      if (id === 'custCity') {
-        input.addEventListener('input', function () { autoDetectRegionFromCity(input.value); });
-      }
+      input.addEventListener('input', function () {
+        var group = input.closest('.form-group');
+        if (group && group.classList.contains('invalid') && !checkMsg(input.value)) {
+          setFieldError(id, '', false);
+        }
+        if (id === 'custCity') autoDetectRegionFromCity(input.value);
+      });
     });
 
     var form = $('#orderForm');
@@ -3058,10 +3146,18 @@ function $(sel, root) { return (root || document).querySelector(sel); }
 
   function syncSoundButton() {
     if (!soundBtnEl) return;
+    var hasAC = !!(window.AudioContext || window.webkitAudioContext);
+    var isRunning = !!(audioCtx && audioCtx.state === 'running');
+    var isPending = soundEnabled && hasAC && !isRunning;
     soundBtnEl.classList.toggle('is-muted', !soundEnabled);
+    soundBtnEl.classList.toggle('is-pending', isPending);
     soundBtnEl.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
-    soundBtnEl.setAttribute('aria-label', soundEnabled ? 'Mute scroll sound' : 'Enable scroll sound');
-    soundBtnEl.setAttribute('title', soundEnabled ? 'Scroll sound: On (click to mute)' : 'Scroll sound: Off (click to enable)');
+    soundBtnEl.setAttribute('aria-label', !soundEnabled
+      ? 'Enable scroll sound'
+      : (isPending ? 'Tap to activate scroll sound' : 'Mute scroll sound'));
+    soundBtnEl.setAttribute('title', !soundEnabled
+      ? 'Scroll sound: Off (click to enable)'
+      : (isPending ? 'Scroll sound: Ready (tap once to activate)' : 'Scroll sound: On (click to mute)'));
     soundBtnEl.innerHTML = soundEnabled ? SVG_SOUND_ON : SVG_SOUND_OFF;
   }
 
@@ -3074,61 +3170,91 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }, 120);
   }
 
+  function warmUpAudioHardware(ctx) {
+    try {
+      var silent = ctx.createBuffer(1, 1, ctx.sampleRate);
+      var s = ctx.createBufferSource();
+      s.buffer = silent;
+      s.connect(ctx.destination);
+      if (typeof s.start === 'function') s.start(0);
+    } catch (e) {}
+  }
+
   function ensureAudio() {
     if (!audioCtx) {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       try {
         audioCtx = new AC();
-        var len = Math.floor(audioCtx.sampleRate * 0.03);
+        var len = Math.floor(audioCtx.sampleRate * 0.036);
         noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
         var data = noiseBuf.getChannelData(0);
         for (var i = 0; i < len; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.24));
+        }
+        if ('onstatechange' in audioCtx) {
+          audioCtx.onstatechange = function () {
+            audioUnlocked = !!(audioCtx && audioCtx.state === 'running');
+            syncSoundButton();
+          };
         }
       } catch (e) {
         audioCtx = null;
         return null;
       }
     }
-    if (audioCtx.state === 'suspended') {
-      try { audioCtx.resume(); } catch (e) {}
+    if (audioCtx.state === 'running') {
+      if (!audioUnlocked) { audioUnlocked = true; syncSoundButton(); }
+    } else {
+      audioUnlocked = false;
     }
-    if (audioCtx.state === 'running') audioUnlocked = true;
     return audioCtx;
   }
 
   function unlockAudio(playConfirm) {
     var ctx = ensureAudio();
     if (!ctx) return;
-    if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+    if (ctx.state !== 'running' && typeof ctx.resume === 'function') {
       try {
         var p = ctx.resume();
+        warmUpAudioHardware(ctx);
         if (p && typeof p.then === 'function') {
           p.then(function () {
-            audioUnlocked = true;
-            if (playConfirm && soundEnabled) playWheelDetent(1, 0.72, true);
+            audioUnlocked = (ctx.state === 'running');
+            syncSoundButton();
+            if (playConfirm && soundEnabled && audioUnlocked) playWheelDetent(1, 0.85, true);
           }, function () {});
+        } else if (ctx.state === 'running') {
+          audioUnlocked = true;
+          syncSoundButton();
+          if (playConfirm && soundEnabled) playWheelDetent(1, 0.85, true);
         }
       } catch (e) {}
     } else if (ctx.state === 'running') {
       audioUnlocked = true;
-      if (playConfirm && soundEnabled) playWheelDetent(1, 0.72, true);
+      syncSoundButton();
+      if (playConfirm && soundEnabled) playWheelDetent(1, 0.85, true);
     }
   }
 
   function playWheelDetent(dir, velocityNorm, force) {
     if (!soundEnabled) return;
     var ts = nowMs();
-    if (!force && ts - lastTickAt < 58) return;
+    if (!force && ts - lastTickAt < 42) return;
     var ctx = ensureAudio();
-    if (!ctx || ctx.state !== 'running') return;
+    if (!ctx) return;
+    if (ctx.state !== 'running') {
+      try { if (typeof ctx.resume === 'function') ctx.resume(); } catch (e) {}
+      if (ctx.state !== 'running') { syncSoundButton(); return; }
+      audioUnlocked = true;
+      syncSoundButton();
+    }
     lastTickAt = ts;
     flashSoundButton();
 
     try {
       var t = ctx.currentTime;
-      var v = Math.max(0.42, Math.min(1.08, velocityNorm || 0.72));
+      var v = Math.max(0.55, Math.min(1.15, velocityNorm || 0.82));
       var isUp = dir < 0;
 
       if (noiseBuf) {
@@ -3136,26 +3262,26 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         src.buffer = noiseBuf;
         var bp = ctx.createBiquadFilter();
         bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(isUp ? 2950 : 2350, t);
-        bp.Q.setValueAtTime(3.4, t);
+        bp.frequency.setValueAtTime(isUp ? 2650 : 2150, t);
+        bp.Q.setValueAtTime(2.4, t);
         var ng = ctx.createGain();
         ng.gain.setValueAtTime(0.0001, t);
-        ng.gain.linearRampToValueAtTime(0.16 * v, t + 0.0014);
-        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.017);
+        ng.gain.linearRampToValueAtTime(0.26 * v, t + 0.0014);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
         src.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
-        src.start(t); src.stop(t + 0.022);
+        src.start(t); src.stop(t + 0.028);
       }
 
       var osc = ctx.createOscillator();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(isUp ? 420 : 340, t);
-      osc.frequency.exponentialRampToValueAtTime(isUp ? 175 : 138, t + 0.022);
+      osc.frequency.setValueAtTime(isUp ? 440 : 350, t);
+      osc.frequency.exponentialRampToValueAtTime(isUp ? 185 : 145, t + 0.026);
       var og = ctx.createGain();
       og.gain.setValueAtTime(0.0001, t);
-      og.gain.linearRampToValueAtTime(0.12 * v, t + 0.0018);
-      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+      og.gain.linearRampToValueAtTime(0.20 * v, t + 0.0018);
+      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
       osc.connect(og); og.connect(ctx.destination);
-      osc.start(t); osc.stop(t + 0.03);
+      osc.start(t); osc.stop(t + 0.036);
     } catch (e) {}
   }
 
@@ -3285,6 +3411,12 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         soundBtnEl.className = 'sound-toggle';
         syncSoundButton();
         soundBtnEl.addEventListener('click', function () {
+          var hasAC = !!(window.AudioContext || window.webkitAudioContext);
+          if (soundEnabled && hasAC && (!audioCtx || audioCtx.state !== 'running')) {
+            unlockAudio(true);
+            syncSoundButton();
+            return;
+          }
           toggleSound();
         });
         var langToggle = actions.querySelector('#langToggle');
@@ -3293,13 +3425,31 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       }
     }
 
-    /* Unlock Web Audio quietly on the shopper's first gesture */
-    var onFirstGesture = function () {
-      if (soundEnabled && !audioUnlocked) unlockAudio(false);
+    /* Unlock & automatically re-resume Web Audio across Android Chrome & iOS Safari.
+       Mobile Chrome honors touchend/pointerup/click user activations reliably (unlike
+       passive drag-scroll alone) and may suspend audioCtx after screen sleep or tab switch. */
+    var onUserGesture = function (ev) {
+      if (ev && ev.target && ev.target.closest && ev.target.closest('#soundToggle')) return;
+      if (soundEnabled && (!audioCtx || audioCtx.state !== 'running')) {
+        unlockAudio(false);
+      }
     };
-    window.addEventListener('pointerdown', onFirstGesture, { passive: true });
-    window.addEventListener('touchstart', onFirstGesture, { passive: true });
-    window.addEventListener('keydown', onFirstGesture, { passive: true });
+    window.addEventListener('pointerdown', onUserGesture, { passive: true });
+    window.addEventListener('pointerup', onUserGesture, { passive: true });
+    window.addEventListener('touchstart', onUserGesture, { passive: true });
+    window.addEventListener('touchend', onUserGesture, { passive: true });
+    window.addEventListener('click', onUserGesture, { passive: true });
+    window.addEventListener('keydown', onUserGesture, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && soundEnabled && audioCtx && audioCtx.state !== 'running') {
+        unlockAudio(false);
+      }
+    });
+    window.addEventListener('focus', function () {
+      if (soundEnabled && audioCtx && audioCtx.state !== 'running') {
+        unlockAudio(false);
+      }
+    }, { passive: true });
 
     /* Track pointer coordinates for fly-to-cart orb + subtle tap sound/ripple */
     document.addEventListener('click', function (ev) {
@@ -3414,15 +3564,21 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         a: a,
         cScale: cScale,
         s: cScale - (cScale - mScale) * arc,
-        rx: -sign * maxDeg * mult * Math.pow(a, 1.15),
+        /* Keep bordered secondary tables/accordions flat (rx=0) so thin lines never shimmer or vanish on mobile */
+        rx: row.isProduct ? (-sign * maxDeg * Math.pow(a, 1.15)) : 0,
         ty: (row.isProduct ? LIFT_Y * (1 - arc) : 0) + (-sign * tuck * mult * arc * a)
       };
     }
 
     function applyCardTransform(el, ty, rx, s) {
-      el.style.transform = 'perspective(' + PERSP + 'px) translate3d(0,' +
-        ty.toFixed(2) + 'px,0) rotateX(' + rx.toFixed(3) + 'deg) scale3d(' +
-        s.toFixed(4) + ',' + s.toFixed(4) + ',1)';
+      if (Math.abs(rx) < 0.005) {
+        el.style.transform = 'translate3d(0,' + ty.toFixed(2) + 'px,0) scale3d(' +
+          s.toFixed(4) + ',' + s.toFixed(4) + ',1)';
+      } else {
+        el.style.transform = 'perspective(' + PERSP + 'px) translate3d(0,' +
+          ty.toFixed(2) + 'px,0) rotateX(' + rx.toFixed(3) + 'deg) scale3d(' +
+          s.toFixed(4) + ',' + s.toFixed(4) + ',1)';
+      }
     }
 
     function rebuildRows(snap) {
@@ -3553,7 +3709,6 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       }
 
       var dy = y - lastScrollY;
-      var dir = dy === 0 ? 0 : (dy > 0 ? 1 : -1);
       scrollVel = scrollVel * 0.74 + Math.abs(dy) * 0.26;
       lastScrollY = y;
 
@@ -3648,10 +3803,16 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       if (bestIdx !== -1 && bestIdx !== activeCenterRowIdx) {
         var prevIdx = activeCenterRowIdx;
         activeCenterRowIdx = bestIdx;
-        if (prevIdx !== -1 && dir !== 0) {
+        if (prevIdx !== -1) {
+          var rowDelta = Math.abs(bestIdx - prevIdx);
           var stepDir = bestIdx > prevIdx ? 1 : -1;
-          var velNorm = 0.52 + Math.min(0.56, scrollVel / 65);
+          var velNorm = 0.62 + Math.min(0.5, scrollVel / 60);
           playWheelDetent(stepDir, velNorm, false);
+          if (rowDelta >= 2) {
+            (function (sd, vn) {
+              setTimeout(function () { playWheelDetent(sd, Math.max(0.52, vn * 0.84), false); }, 46);
+            })(stepDir, velNorm);
+          }
           var cRow = rows[bestIdx];
           if (cRow && cRow.isProduct) {
             for (var j = 0; j < cRow.items.length; j++) {
@@ -3705,11 +3866,16 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }
 
     var grid = $('#productGrid');
-    if (grid && typeof window.MutationObserver === 'function') {
-      new window.MutationObserver(function () {
-        activeCenterRowIdx = -1;
-        setTimeout(function () { rebuildRows(true); }, 25);
-      }).observe(grid, { childList: true });
+    if (grid) {
+      if (typeof window.MutationObserver === 'function') {
+        new window.MutationObserver(function () {
+          activeCenterRowIdx = -1;
+          setTimeout(function () { rebuildRows(true); }, 25);
+        }).observe(grid, { childList: true });
+      }
+      grid.addEventListener('load', function (ev) {
+        if (ev && ev.target && ev.target.tagName === 'IMG') scheduleRebuild();
+      }, true);
     }
 
     document.addEventListener('mouseover', function (ev) {

@@ -1132,6 +1132,150 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   ok('Brand logos positioned above product images (zero overlap) + Energy 1.5KW cleaned assets exist',
      marksBeforeImg && brandMarkNotAbs && energyImgOk,
      `jsMarks=${jsMarks.length} ssrMarks=${ssrMarks.length} beforeImg=${marksBeforeImg} notAbs=${brandMarkNotAbs} energyImg=${energyImgOk}`);
+
+  /* Mandatory 100%-advance checkout hides COD, auto-applies 4% Tax Waived (4% OFF), & COD items show both */
+  const { w: faw, errs: faErrs } = boot(HTML);
+  const fad = faw.document;
+  const mpptSku = CATALOG.find(p => p.category === 'Solar' && /mppt/i.test(p.title.en) && p.price === 16800) || CATALOG.find(p => p.category === 'Inverters');
+  const chgSku = CATALOG.find(p => p.category === 'Chargers' && p.price < 50000);
+  faw.HRL.setCart([{ id: mpptSku.id, variant: 0, qty: 1 }]);
+  faw.HRL.openCheckoutModal();
+  const payHost = fad.getElementById('paymentCards');
+  const fullOnlyCards = payHost.querySelectorAll('.pay-card');
+  const codHiddenOnMppt = payHost.classList.contains('is-single') &&
+    fullOnlyCards.length === 1 &&
+    fullOnlyCards[0].getAttribute('data-pay-id') === 'full_advance' &&
+    fad.getElementById('paymentMethod').value === 'full_advance' &&
+    !!fad.getElementById('codUnavailNote') &&
+    payHost.textContent.includes('4% Tax Waived') &&
+    fad.getElementById('checkoutSubmitTotal').textContent === faw.HRL.money(mpptSku.price + 499);
+  /* Tampering paymentMethod back to cod_advance on MPPT still submits as full_advance (tax waived) */
+  let openedWa = '';
+  faw.open = (u) => { openedWa = String(u || ''); return null; };
+  fad.getElementById('paymentMethod').value = 'cod_advance';
+  fad.getElementById('custName').value = 'Ahmed Raza';
+  fad.getElementById('custPhone').value = '03001234567';
+  fad.getElementById('custCity').value = 'Lahore';
+  fad.getElementById('custAddress').value = 'House 12, Block B, Gulberg 3, Lahore';
+  faw.HRL.submitOrder();
+  const savedOrders = JSON.parse(faw.localStorage.getItem('hallroad_orders') || '[]');
+  const lastOrd = savedOrders[savedOrders.length - 1];
+  const decodedWa = decodeURIComponent(openedWa);
+  const enforcedFullSubmit = !!lastOrd && lastOrd.paymentId === 'full_advance' &&
+    lastOrd.grandTotal === mpptSku.price + 499 && lastOrd.codBalance === 0 &&
+    lastOrd.requiresFullAdvance === true && lastOrd.discountAmount === lastOrd.taxAmount &&
+    decodedWa.includes('Tax Waived');
+  /* Switching back to a COD-eligible charger restores both stacked payment cards */
+  faw.HRL.setCart([{ id: chgSku.id, variant: 0, qty: 1 }]);
+  faw.HRL.openCheckoutModal();
+  const codRestored = !payHost.classList.contains('is-single') &&
+    payHost.querySelectorAll('.pay-card').length === 2 &&
+    !fad.getElementById('codUnavailNote') &&
+    fad.getElementById('paymentMethod').value === 'cod_advance';
+  /* Same charger at qty crossing Rs. 50,000 hides COD again automatically */
+  const qtyOver50k = Math.ceil(50000 / chgSku.price);
+  faw.HRL.setCart([{ id: chgSku.id, variant: 0, qty: qtyOver50k }]);
+  faw.HRL.openCheckoutModal();
+  const thresholdHidesCod = payHost.classList.contains('is-single') &&
+    payHost.querySelectorAll('.pay-card').length === 1 &&
+    fad.getElementById('paymentMethod').value === 'full_advance';
+  /* Urdu mode renders localized 4% Tax Waived badge & single-card copy */
+  fad.getElementById('langToggle').click();
+  const urOk = payHost.classList.contains('is-single') &&
+    payHost.textContent.includes('%4 ٹیکس معاف') &&
+    !!fad.getElementById('codUnavailNote');
+  fad.getElementById('langToggle').click();
+  /* Blur on empty input never hijacks focus, custCity accepts 2 chars, and invalid state clears live on input */
+  const nameInp = fad.getElementById('custName');
+  const phoneInp = fad.getElementById('custPhone');
+  const cityInp = fad.getElementById('custCity');
+  nameInp.value = '';
+  phoneInp.focus();
+  nameInp.dispatchEvent(new faw.Event('blur'));
+  const noFocusTrap = fad.activeElement === phoneInp && !nameInp.closest('.form-group').classList.contains('invalid');
+  nameInp.value = 'Al';
+  nameInp.dispatchEvent(new faw.Event('blur'));
+  const shortInvalid = nameInp.closest('.form-group').classList.contains('invalid') && fad.activeElement === phoneInp;
+  nameInp.value = 'Ali';
+  nameInp.dispatchEvent(new faw.Event('input'));
+  const liveCleared = !nameInp.closest('.form-group').classList.contains('invalid');
+  cityInp.value = 'OK';
+  cityInp.dispatchEvent(new faw.Event('blur'));
+  const cityTwoCharOk = !cityInp.closest('.form-group').classList.contains('invalid');
+  const payBorderCssOk = !/\.pay-cards\s*\{[^}]*overflow\s*:\s*hidden/.test(cssPerf) &&
+    cssPerf.includes('.pay-cards.is-single') &&
+    !/^:focus-visible\s*\{[^}]*border-radius:\s*4px/m.test(cssPerf) &&
+    /\.modal-overlay\s*\{[^}]*z-index:\s*1150/.test(cssPerf) &&
+    cssPerf.includes('.chk-form .form-group.invalid input') &&
+    cssPerf.includes('modalSpringIn .26s var(--glass-ease) backwards') &&
+    cssPerf.includes('.sound-toggle.is-pending::after') &&
+    !cssPerf.includes('@keyframes cardSwapIn');
+  ok('Full-advance checkout hides COD + waives 4% tax (EN/UR + Rs.50k threshold), fixes blur trap & rounded borders',
+     faErrs.length === 0 && codHiddenOnMppt && enforcedFullSubmit && codRestored && thresholdHidesCod && urOk && noFocusTrap && shortInvalid && liveCleared && cityTwoCharOk && payBorderCssOk,
+     `errs=${faErrs.length} mppt=${codHiddenOnMppt} sub=${enforcedFullSubmit} cod=${codRestored} over50k=${thresholdHidesCod} ur=${urOk} focus=${noFocusTrap}/${shortInvalid}/${liveCleared}/${cityTwoCharOk} css=${payBorderCssOk}`);
+
+  /* Web Audio scroll sound: resilient unlock, suspend re-resume, first-tap pending activate & inertia tick */
+  let mockCtx = null;
+  let oscStarts = 0;
+  let bufStarts = 0;
+  class MockAudioContext {
+    constructor() {
+      this.sampleRate = 44100;
+      this.currentTime = 0;
+      this.state = 'suspended';
+      this.onstatechange = null;
+      this.destination = {};
+      this.resumeCount = 0;
+      mockCtx = this;
+    }
+    createBuffer(ch, len) { return { getChannelData: () => new Float32Array(len) }; }
+    createBufferSource() { return { buffer: null, connect() {}, start() { bufStarts++; }, stop() {} }; }
+    createBiquadFilter() { return { type: '', frequency: { setValueAtTime() {} }, Q: { setValueAtTime() {} }, connect() {} }; }
+    createOscillator() { return { type: '', frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {}, start() { oscStarts++; }, stop() {} }; }
+    createGain() { return { gain: { setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} }; }
+    resume() {
+      this.resumeCount++;
+      this.state = 'running';
+      if (this.onstatechange) this.onstatechange();
+      return Promise.resolve();
+    }
+  }
+  const rafQueue = [];
+  const domAudio = new JSDOM(HTML, {
+    url: 'https://hallroadlahore.com/',
+    runScripts: 'dangerously',
+    beforeParse(win) {
+      win.AudioContext = MockAudioContext;
+      win.requestAnimationFrame = (cb) => { rafQueue.push(cb); return rafQueue.length; };
+      win.cancelAnimationFrame = () => {};
+      win.scrollTo = () => {};
+    }
+  });
+  const aw = domAudio.window;
+  const ad = aw.document;
+  aw.eval(fs.readFileSync('site.config.js', 'utf8'));
+  aw.eval(fs.readFileSync('products.js', 'utf8'));
+  aw.eval(fs.readFileSync('app.js', 'utf8'));
+  ad.dispatchEvent(new aw.Event('DOMContentLoaded'));
+  const sb = ad.getElementById('soundToggle');
+  const pendingAtBoot = !!sb && sb.classList.contains('is-pending') && !sb.classList.contains('is-muted');
+  /* Clicking pending speaker button activates & warms hardware instead of muting */
+  sb.click();
+  await Promise.resolve();
+  const activeAfterFirstTap = !!mockCtx && mockCtx.state === 'running' && !sb.classList.contains('is-pending') && !sb.classList.contains('is-muted') && oscStarts >= 1;
+  /* Simulate mobile OS suspending AudioContext after tab switch, then returning via touchend */
+  mockCtx.state = 'suspended';
+  if (mockCtx.onstatechange) mockCtx.onstatechange();
+  const flaggedPendingOnSuspend = sb.classList.contains('is-pending');
+  aw.dispatchEvent(new aw.Event('touchend'));
+  await Promise.resolve();
+  const resumedOnTouchend = mockCtx.state === 'running' && !sb.classList.contains('is-pending') && mockCtx.resumeCount >= 2;
+  /* Second tap while running mutes cleanly */
+  sb.click();
+  const mutedOnSecondTap = sb.classList.contains('is-muted');
+  ok('Web Audio scroll sound auto-unlocks, activates on pending tap, and re-resumes after mobile OS suspend',
+     pendingAtBoot && activeAfterFirstTap && flaggedPendingOnSuspend && resumedOnTouchend && mutedOnSecondTap && bufStarts >= 1,
+     `boot=${pendingAtBoot} act=${activeAfterFirstTap} susp=${flaggedPendingOnSuspend} res=${resumedOnTouchend} mute=${mutedOnSecondTap} osc=${oscStarts} buf=${bufStarts}`);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');

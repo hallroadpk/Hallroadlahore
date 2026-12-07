@@ -666,7 +666,7 @@ ${siteHeader('shop')}
         ${p.stock > 0 ? `<button type="button" class="checkout-btn add-to-cart-btn" data-action="add-from-page">Add to Cart</button>` : ''}
         <a class="whatsapp-order-link${p.stock > 0 ? '' : ' primary'}" href="#" data-action="${p.stock > 0 ? 'buy-now' : 'ask-whatsapp'}" data-product-id="${p.id}" rel="nofollow">${p.stock > 0 ? 'Order directly on WhatsApp' : 'Ask on WhatsApp for availability'}</a>
         <p class="buybox-note">${isFullAdvanceProduct(p)
-          ? `100% advance via EasyPaisa / JazzCash &middot; Save ${advanceDiscountPct}% on full advance.`
+          ? `100% advance via EasyPaisa / JazzCash (no COD) &middot; ${advanceDiscountPct}% OFF automatically waives ${taxRatePct}% est. tax.`
           : `COD with small EasyPaisa / JazzCash advance (from Rs. 500) &middot; Save ${advanceDiscountPct}% on full advance.`}</p>
       </div>
 
@@ -681,14 +681,16 @@ ${siteHeader('shop')}
         </li>
         ${isFullAdvanceProduct(p) ? `<li class="policy-alert">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span><strong>Full Advance Required:</strong> 100% advance via EasyPaisa / JazzCash for MPPTs, Inverters &amp; Power Stations.</span>
+          <span><strong>Full Advance Required (No COD):</strong> 100% advance via EasyPaisa / JazzCash for MPPTs, Inverters &amp; Power Stations.</span>
         </li>` : `<li>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <span><strong>Easy COD Advance:</strong> Rs. 500 (&lt;10k), Rs. 1,000 (10k–20k), Rs. 3,000 (20k–50k) via EasyPaisa / JazzCash.</span>
         </li>`}
         <li class="policy-discount">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="2"/><circle cx="15" cy="15" r="2"/><line x1="16" y1="8" x2="8" y2="16"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
-          <span><strong>Save ${advanceDiscountPct}% OFF:</strong> Pay 100% in advance via EasyPaisa / JazzCash at checkout (offsets ${taxRatePct}% est. tax).</span>
+          <span>${isFullAdvanceProduct(p)
+            ? `<strong>${advanceDiscountPct}% Tax Waived (${advanceDiscountPct}% OFF):</strong> Automatically applied at checkout — offsets the ${taxRatePct}% est. tax so Rs. 0 is due on delivery.`
+            : `<strong>Save ${advanceDiscountPct}% OFF:</strong> Pay 100% in advance via EasyPaisa / JazzCash at checkout (offsets ${taxRatePct}% est. tax).`}</span>
         </li>
         ${isHeavyCargoProduct(p) ? `<li>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>

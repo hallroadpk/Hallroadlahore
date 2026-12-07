@@ -52,7 +52,7 @@ button { font-family: inherit; }
 h1, h2, h3 { line-height: 1.25; }
 
 /* Visible keyboard focus everywhere — fixes "invisible to keyboard users" */
-:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
 /* Skip link — first focusable element on every page */
 .skip-link {
@@ -333,7 +333,7 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
 
 /* ---------- 11. Checkout + confirmation ---------- */
 .modal-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 1002;
+  position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 1150;
   display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
 }
 .modal-overlay.open { display: flex; }
@@ -572,7 +572,9 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
 
 .info-sidebar-overlay {
   position: fixed; inset: 0; background: rgba(15,23,42,.65); z-index: 1050;
-  display: none; backdrop-filter: blur(2px);
+  display: none;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
 }
 .info-sidebar-overlay.open { display: block; }
 
@@ -868,7 +870,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   touch-action: none;
 }
 .pdp-img-track::-webkit-scrollbar { display: none; }
-.pdp-img-track:focus-visible { box-shadow: inset 0 0 0 2px #0f172a; }
+.pdp-img-track:focus-visible { box-shadow: inset 0 0 0 2px #0f172a; border-radius: 12px; }
 .pdp-img-track.is-dragging {
   scroll-snap-type: none;
   scroll-behavior: auto;
@@ -964,7 +966,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
 .pdp-dot.active { width: 20px; background: #0f172a; }
 .pdp-dot:focus-visible { outline: 2px solid #0f172a; outline-offset: 3px; }
 .pdp-thumbs {
-  background: transparent; border: 0; padding: 14px 4px 2px; gap: 10px;
+  background: transparent; border: 0; padding: 14px 4px 8px; gap: 10px;
   justify-content: flex-start; scrollbar-width: none;
   -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
   overscroll-behavior-x: contain;
@@ -974,11 +976,12 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
 .pdp-thumbs > :last-child { margin-right: auto; }
 .pdp-thumb {
   width: 68px; height: 68px; border-radius: 12px; background: #f8fafc;
-  border: 0; padding: 4px; box-shadow: none; opacity: .78;
-  transition: box-shadow .18s ease, background .18s ease, opacity .18s ease, transform .18s ease;
+  border: 1.5px solid rgba(15, 23, 42, .08); padding: 4px; box-shadow: none; opacity: .82;
+  transition: box-shadow .18s ease, background .18s ease, border-color .18s ease, opacity .18s ease, transform .18s ease;
 }
+.pdp-thumb img { border-radius: 7px; display: block; }
 .pdp-thumb:hover { opacity: 1; }
-.pdp-thumb.active { background: #fff; opacity: 1; box-shadow: inset 0 0 0 2px #0f172a; }
+.pdp-thumb.active { background: #fff; opacity: 1; border: 2px solid #0f172a; box-shadow: 0 4px 12px rgba(15, 23, 42, .10); }
 .pdp-page-info { padding-top: 12px; }
 .pdp-brand { font-size: 12px; letter-spacing: .06em; color: #6e6e73; }
 .pdp-title {
@@ -1297,6 +1300,7 @@ ul.pdp-trust-strip.pdp-policy-list li small { color: #6e6e73; font-size: 12px; d
   padding: 18px 20px 14px;
   margin-bottom: 0 !important;
   border-bottom: 1px solid #eef0f3;
+  border-radius: 21px 21px 0 0;
   align-items: center !important;
 }
 .chk-head h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin: 0; color: #0f172a; }
@@ -1422,13 +1426,20 @@ ul.pdp-trust-strip.pdp-policy-list li small { color: #6e6e73; font-size: 12px; d
 .chk-form input[type="text"],
 .chk-form input[type="tel"],
 .chk-form textarea {
-  border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
+  border: 1.25px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
   font-size: 14px; background: #fff; color: #0f172a;
+  -webkit-appearance: none; appearance: none;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
+.chk-form textarea { resize: vertical; min-height: 68px; }
 .chk-form input:focus,
 .chk-form textarea:focus {
-  outline: none; border-color: #0f172a; box-shadow: 0 0 0 3px rgba(15, 23, 42, .08);
+  outline: none; border-color: #0f172a; box-shadow: 0 0 0 3px rgba(15, 23, 42, .09);
+}
+.chk-form .form-group.invalid input,
+.chk-form .form-group.invalid textarea {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, .10);
 }
 .chk-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .chk-notes-toggle { margin-top: 6px; }
@@ -1450,22 +1461,74 @@ ul.pdp-trust-strip.pdp-policy-list li small { color: #6e6e73; font-size: 12px; d
 .chk-ship-cargo { font-size: 11.5px; color: #1e40af; margin-top: 5px; font-weight: 600; }
 .chk-ship-fee { font-size: 14px; font-weight: 800; color: #0f172a; white-space: nowrap; }
 
-/* Unified stacked Payment radio frame (Shopify feel) */
+/* Unified stacked Payment radio frame (Shopify feel — ZERO corner clipping!) */
 .pay-cards {
-  border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #fff;
+  position: relative;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #fff;
 }
+.pay-cards.is-single {
+  border: 1.5px solid #2563eb;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.pay-card { position: relative; }
 .pay-card + .pay-card { border-top: 1px solid #e2e8f0; }
 .pay-card.selected { background: #fff; }
+.pay-card:first-child { border-radius: 11px 11px 0 0; }
+.pay-card:last-child { border-radius: 0 0 11px 11px; }
+.pay-card:only-child { border-radius: 10.5px; }
+
 .pay-card-head {
   width: 100%; display: flex; align-items: center; gap: 10px;
   padding: 13px 14px; background: #fff; border: 0; cursor: pointer;
   text-align: left; font: inherit; font-size: 13.5px; font-weight: 700; color: #0f172a;
-  transition: background .15s ease;
+  border-radius: 0;
+  transition: background .15s ease, border-color .15s ease;
 }
 .pay-card-head:hover { background: #f8fafc; }
-.pay-card.selected .pay-card-head {
+.pay-card:first-child .pay-card-head { border-radius: 11px 11px 0 0; }
+.pay-card:last-child:not(.has-body) .pay-card-head { border-radius: 0 0 11px 11px; }
+.pay-card:only-child .pay-card-head { border-radius: 10.5px 10.5px 0 0; }
+.pay-card:only-child:not(.has-body) .pay-card-head { border-radius: 10.5px; }
+
+/* Selected header overlaps outer 1px grey border with a true rounded 1.5px blue frame
+   so top-left, top-right, left, right & bottom curves stay 100% continuous & unbroken! */
+.pay-cards:not(.is-single) .pay-card.selected .pay-card-head {
+  position: relative;
+  z-index: 2;
+  width: calc(100% + 2px);
+  margin: -1px -1px 0 -1px;
+  padding: 12.5px 13.5px;
   background: #f0f5ff;
-  box-shadow: inset 0 0 0 1.5px #2563eb;
+  border: 1.5px solid #2563eb;
+  box-shadow: none;
+}
+.pay-cards:not(.is-single) .pay-card.selected:first-child .pay-card-head {
+  border-radius: 12px 12px 0 0;
+}
+.pay-cards:not(.is-single) .pay-card.selected:not(:first-child) .pay-card-head {
+  border-radius: 0;
+}
+.pay-cards:not(.is-single) .pay-card.selected:last-child:not(.has-body) .pay-card-head {
+  border-radius: 0 0 12px 12px;
+  margin-bottom: -1px;
+}
+/* Single mandatory 100% Full Advance card: twin of .chk-ship-card with unbroken 12px blue corners */
+.pay-cards.is-single .pay-card.selected .pay-card-head {
+  background: #f0f5ff;
+  border: 0;
+  border-bottom: 1px solid #bfdbfe;
+  border-radius: 10.5px 10.5px 0 0;
+  box-shadow: none;
+  cursor: default;
+}
+.pay-card-head:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  position: relative;
+  z-index: 3;
 }
 .pay-radio-dot {
   width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
@@ -1478,19 +1541,34 @@ ul.pdp-trust-strip.pdp-policy-list li small { color: #6e6e73; font-size: 12px; d
 .pay-card-title { flex: 1; line-height: 1.3; }
 .pay-save-badge {
   background: #16a34a; color: #fff; font-size: 10.5px; font-weight: 800;
-  padding: 3px 8px; border-radius: 999px; letter-spacing: .02em; white-space: nowrap;
+  padding: 3px 9px; border-radius: 999px; letter-spacing: .02em; white-space: nowrap;
 }
 .pay-card-body {
   padding: 13px 14px 14px; border-top: 1px solid #e2e8f0;
   background: #f8fafc; font-size: 12.5px; line-height: 1.48; color: #334155;
 }
+.pay-card.selected .pay-card-body { border-top: 0; }
+.pay-card:last-child .pay-card-body { border-radius: 0 0 11px 11px; }
+.pay-cards.is-single .pay-card-body { border-radius: 0 0 10.5px 10.5px; }
+
 .pay-summary-line { margin: 0 0 10px; color: #1e293b; }
-.pay-summary-line.is-full-req { color: #9a3412; font-weight: 600; }
+.pay-summary-line.is-full-req { color: #1e3a8a; font-weight: 600; font-size: 12px; margin-bottom: 6px; }
 .pay-discount-line { margin: 0 0 10px; color: #166534; }
+.pay-cod-unavail-note {
+  margin: 8px 2px 0;
+  font-size: 11.5px;
+  color: #64748b;
+  line-height: 1.45;
+}
+.pay-cod-unavail-note .pay-tiers-disclosure {
+  margin-top: 6px;
+  padding-top: 0;
+  border-top: 0;
+}
 
 /* EasyPaisa & JazzCash Account Card */
 .pay-account-box {
-  background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+  background: #fff; border: 1px solid #d5dce6; border-radius: 10px;
   padding: 10px 12px; margin: 0 0 9px;
 }
 .pay-account-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -2029,15 +2107,15 @@ header.site-header.is-scrolled,
 .pdp-dot.active { background: #0f172a; }
 
 .pdp-thumb {
-  background: rgba(248, 250, 252, .85);
-  border: 1px solid rgba(15, 23, 42, .06);
+  background: rgba(248, 250, 252, .9);
+  border: 1.5px solid rgba(15, 23, 42, .09);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85);
 }
-.pdp-thumb:hover { transform: translateY(-1px); border-color: rgba(15, 23, 42, .15); }
+.pdp-thumb:hover { transform: translateY(-1px); border-color: rgba(15, 23, 42, .24); }
 .pdp-thumb.active {
   background: #ffffff;
-  border-color: #0f172a;
-  box-shadow: inset 0 0 0 1px #0f172a, 0 4px 12px rgba(15, 23, 42, .09);
+  border: 2px solid #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .11);
 }
 
 /* Primary & Secondary PDP Buttons */
@@ -2048,7 +2126,7 @@ header.site-header.is-scrolled,
 .cfm-primary-btn {
   background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, .12);
+  border: 1px solid #0f172a;
   box-shadow: var(--glass-rim-dark), 0 6px 18px rgba(15, 23, 42, .16);
   transition: transform .18s var(--glass-ease), box-shadow .18s ease, filter .18s ease;
 }
@@ -2231,14 +2309,15 @@ ul.pdp-trust-strip.pdp-policy-list,
 #checkoutModal .modal-card,
 #confirmModal .modal-card {
   border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, .72);
+  border: 1px solid rgba(15, 23, 42, .14);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 28px 64px -12px rgba(15, 23, 42, .32);
 }
 .chk-submit-wrap {
-  background: rgba(255, 255, 255, .82);
+  background: rgba(255, 255, 255, .9);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  border-top: 1px solid rgba(15, 23, 42, .08);
+  border-top: 1px solid rgba(15, 23, 42, .09);
+  border-radius: 0 0 21px 21px;
 }
 .pdp-close-btn {
   background: rgba(15, 23, 42, .74);
@@ -2311,6 +2390,8 @@ html[dir="rtl"] .pdp-close-btn { right: auto; left: 12px; }
 html[dir="rtl"] .chk-item-qty { right: auto; left: -7px; }
 html[dir="rtl"] .chk-tax-tip { left: auto; right: 0; }
 html[dir="rtl"] .chk-tax-tip::after { left: auto; right: 98px; }
+html[dir="rtl"] .pay-card-head,
+html[dir="rtl"] .pay-cod-unavail-note { text-align: right; }
 html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255, 255, 255, .65); box-shadow: -18px 0 48px rgba(15, 23, 42, .18); }
 
 /* Graceful fallback for browsers without backdrop-filter */
@@ -2407,10 +2488,6 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
   from { opacity: 0; transform: scale(.94); }
   to { opacity: 1; transform: scale(1); }
 }
-@keyframes cardSwapIn {
-  from { opacity: 0; transform: translate3d(0, 10px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
 @keyframes detailReveal {
   from { opacity: 0; transform: translate3d(0, -4px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -2430,17 +2507,18 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
   to { opacity: 0; transform: translate3d(0, 10px, 0) scale(.96); }
 }
 
-/* Crisp Liquid Glass entrance for overlays, modals & zoom viewer */
+/* Crisp entrance (backwards fill-mode releases the GPU transform layer once settled
+   so hairline blue/black rounded borders & sticky glass stay razor-sharp on mobile!) */
 .pdp-overlay.open,
 .modal-overlay.open,
 .cart-drawer-overlay.open,
 .info-sidebar-overlay.open,
 .img-zoom-overlay.open {
-  animation: overlayFadeIn .2s var(--glass-ease) both;
+  animation: overlayFadeIn .2s var(--glass-ease) backwards;
 }
 .pdp-overlay.open .pdp-card,
 .modal-overlay.open .modal-card {
-  animation: modalSpringIn .28s var(--glass-ease) both;
+  animation: modalSpringIn .26s var(--glass-ease) backwards;
 }
 .img-zoom-overlay.open .img-zoom-img {
   animation: zoomImgIn .22s var(--glass-ease);
@@ -2502,13 +2580,13 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
 .pdp-guide[open] > .pdp-guide-body,
 .faq-list details[open] > p,
 .faq-list details[open] > div {
-  animation: detailReveal .22s var(--glass-ease) both;
+  animation: detailReveal .22s var(--glass-ease) backwards;
 }
 
 /* Tax tooltip smooth pop */
 .chk-tax-wrap.open .chk-tax-tip,
 .chk-tax-tip.open {
-  animation: tipPopIn .18s var(--glass-ease) both;
+  animation: tipPopIn .18s var(--glass-ease) backwards;
 }
 
 /* Subtle Liquid Glass specular glint sweep on desktop hover */
@@ -2594,7 +2672,7 @@ footer.site-footer,
 }
 
 /* ============================================================================
- * 26. Pure Seamless #FFFFFF Zero-Blur 3D Rolling Drum, Rounded CTAs & Sound UI
+ * 27. Pure Seamless #FFFFFF Zero-Blur 3D Rolling Drum, Rounded CTAs & Sound UI
  * - 100% seamless pure #ffffff canvas — zero card boxes, borders, fog, or blur.
  * - Every product row remains razor-sharp at opacity: 1 & filter: none.
  * - Smooth rAF cylindrical scroll animation + gentle center glint + subtle
@@ -2621,22 +2699,23 @@ header.site-header,
   background: rgba(255, 255, 255, .93);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
-  border-bottom: 1px solid rgba(15, 23, 42, .06);
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
   box-shadow: none;
 }
 header.is-scrolled,
 header.site-header.is-scrolled,
 .site-header.is-scrolled {
   background: rgba(255, 255, 255, .97);
-  border-bottom-color: rgba(15, 23, 42, .09);
+  border-bottom-color: rgba(15, 23, 42, .11);
   box-shadow: 0 6px 20px -10px rgba(15, 23, 42, .10);
 }
 
-/* Thin silky scroll progress hairline under sticky header */
+/* Thin silky scroll progress hairline flush along sticky header bottom */
 .scroll-progress-bar {
   position: absolute;
-  left: 0; right: 0; bottom: -1px;
+  left: 0; right: 0; bottom: 0;
   height: 2px;
+  z-index: 2;
   transform-origin: left center;
   transform: scaleX(0);
   background: linear-gradient(90deg, #0f172a 0%, #0284c7 55%, #16a34a 100%);
@@ -2647,16 +2726,18 @@ header.site-header.is-scrolled,
 }
 html[dir="rtl"] .scroll-progress-bar { transform-origin: right center; }
 header.is-scrolled .scroll-progress-bar,
-.site-header.is-scrolled .scroll-progress-bar { opacity: .9; }
+.site-header.is-scrolled .scroll-progress-bar { opacity: .92; }
 
 /* Compact header scroll-sound toggle (pairs beside Urdu & Cart) */
 .sound-toggle {
+  position: relative;
   width: 38px;
   height: 38px;
   min-width: 38px;
   border-radius: 999px;
-  background: #ffffff;
-  border: 1.5px solid var(--line-2);
+  background: rgba(255, 255, 255, .86);
+  border: 1.5px solid rgba(15, 23, 42, .16);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(15, 23, 42, .05);
   color: var(--ink);
   display: inline-flex;
   align-items: center;
@@ -2666,13 +2747,23 @@ header.is-scrolled .scroll-progress-bar,
   flex-shrink: 0;
   transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .14s var(--drum-ease), box-shadow .18s ease;
 }
-.sound-toggle:hover { border-color: var(--green); }
+.sound-toggle:hover { border-color: #0f172a; background: #ffffff; }
 .sound-toggle:active { transform: scale(.92); }
 .sound-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.sound-toggle.is-muted { color: #94a3b8; border-color: var(--line); }
+.sound-toggle.is-muted { color: #94a3b8; border-color: rgba(15, 23, 42, .11); }
+.sound-toggle.is-pending::after {
+  content: "";
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 1.5px #ffffff;
+  pointer-events: none;
+}
 .sound-toggle.is-ticking {
-  border-color: rgba(22, 163, 74, .55);
-  box-shadow: 0 0 0 3px rgba(37, 211, 102, .14);
+  border-color: rgba(22, 163, 74, .65);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, .16);
 }
 .sound-toggle svg { width: 16px; height: 16px; display: block; }
 
@@ -2702,6 +2793,7 @@ header.is-scrolled .scroll-progress-bar,
   border-radius: 0;
   padding: 0;
   box-shadow: none;
+  outline: 1px solid transparent; /* crisp subpixel anti-aliasing on 3D rotateX edges */
   opacity: 1;
   filter: none;
   transform-origin: center center;
@@ -2748,29 +2840,34 @@ header.is-scrolled .scroll-progress-bar,
 .product-card.drum-focus .product-image { transform: scale(1.03); }
 .product-card.drum-pressed .product-image { transform: scale(.97); }
 
-/* Clean 14px rounded glossy "View Details" & WhatsApp pills */
+/* Clean 14px rounded glossy "View Details" & WhatsApp pills — crisp unbroken dark/black rounded borders */
 .btn-add-cart {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   border-radius: 14px;
   margin-top: auto;
   background: linear-gradient(180deg, #273244 0%, #111827 55%, #090d16 100%);
-  border: 1px solid rgba(255, 255, 255, .2);
+  border: 1.5px solid #090d16;
   color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 4px 12px -4px rgba(15, 23, 42, .20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 4px 12px -4px rgba(15, 23, 42, .22);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   transition: transform .18s var(--drum-ease), box-shadow .24s ease, filter .18s ease;
 }
 .product-card > div + .btn-add-cart { margin-top: 12px; }
 .product-card:hover .btn-add-cart,
 .btn-add-cart:hover {
   background: linear-gradient(180deg, #334155 0%, #182235 55%, #0c1220 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 8px 18px -6px rgba(15, 23, 42, .28);
+  border-color: #090d16;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 8px 18px -6px rgba(15, 23, 42, .28);
 }
 .btn-add-cart:active { transform: scale(.975); }
 .btn-add-cart::after {
   content: "";
   position: absolute;
   top: 0; bottom: 0; left: -20%; width: 55%;
+  border-radius: inherit;
   background: linear-gradient(108deg, transparent 15%, rgba(255, 255, 255, .28) 50%, transparent 85%);
   transform: translate3d(-150%, 0, 0);
   transition: transform .62s var(--drum-ease);
@@ -2784,10 +2881,13 @@ header.is-scrolled .scroll-progress-bar,
 .product-card .wa-quick {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   border-radius: 14px;
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, .14);
+  border: 1.5px solid rgba(15, 23, 42, .22);
   color: #0f172a;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .16s var(--drum-ease);
 }
 .product-card .wa-quick:hover {
@@ -2796,6 +2896,29 @@ header.is-scrolled .scroll-progress-bar,
   color: #052e16;
 }
 .product-card .wa-quick:active { transform: scale(.975); }
+
+/* Keep crisp visible continuous dark borders on bordered cards & tables (no disappearing mobile lines) */
+.pdp-buybox,
+ul.pdp-trust-strip.pdp-policy-list,
+.pdp-shop-card,
+.pdp-manual-card,
+.pdp-review-card,
+.review-card,
+.detail-card,
+.pdp-guide,
+.faq-list details,
+.contact-card,
+.calc-panel,
+.mppt-compare-section,
+.spec-table {
+  border-color: rgba(15, 23, 42, .12);
+}
+.mppt-compare-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, .1);
+  background: #ffffff;
+}
 
 /* Harmonious 14px radius on secondary interactive controls */
 .cat-btn,
