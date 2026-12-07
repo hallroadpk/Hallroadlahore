@@ -51,19 +51,29 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
 .search-bar{box-sizing:border-box;width:100%;max-width:none;height:42px;display:flex;align-items:center;gap:10px;padding:0 16px;border:1.5px solid var(--line-2,#cbd5e1);border-radius:999px;background:var(--bg,#f8fafc)}
 .search-icon{position:static;transform:none;width:16px;height:16px;color:#64748b;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;pointer-events:none;line-height:0}
 .search-icon svg{width:16px;height:16px;display:block}
-.search-bar .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .search-bar input{flex:1;width:100%;height:100%;padding:0;border:none;border-radius:0;background:transparent;font-family:inherit;font-size:13.5px;color:var(--ink,#0f172a)}
 @media (max-width:768px){
   .header-content{padding:10px 12px 12px}
   .header-top-row{gap:8px}
-  .brand-logo-img{height:31px;max-width:165px}
+  .brand-link{padding-right:6px}
+  html[dir="rtl"] .brand-link{padding-right:0;padding-left:6px}
+  .brand-logo-img{height:26px;max-width:100%}
   .lang-toggle{height:36px;padding:0 11px;font-size:12.5px}
   .cart-btn-head{height:36px;padding:0 12px;font-size:13px;gap:6px}
   .search-bar{height:40px;padding:0 14px}
 }
+@media (max-width:480px){
+  .header-top-row{gap:6px}
+  .brand-logo-img{height:23px;max-width:132px}
+  .menu-btn-head{width:34px;height:34px;min-width:34px}
+  .header-actions{gap:5px}
+  .lang-toggle{height:34px;min-width:38px;padding:0 9px;font-size:12px}
+  .cart-btn-head{height:34px;padding:0 10px;font-size:12px;gap:5px}
+}
 </style>
 
-<link rel="stylesheet" href="/styles.css?v=280c8b60">
+<link rel="stylesheet" href="/styles.css?v=a16d9a78">
 
 <script type="application/ld+json">
 {
@@ -115,7 +125,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
         {
           "@type": "Question",
           "name": "What payment methods and advance rules apply?",
-          "acceptedAnswer": { "@type": "Answer", "text": "We accept EasyPaisa and JazzCash (0313-8085023) plus Cash on Delivery. Regular COD orders require a small booking advance: Rs. 500 (below Rs. 10,000), Rs. 1,000 (Rs. 10,000-19,999), Rs. 3,000 (Rs. 20,000-49,999), and 100% full advance for orders Rs. 50,000+. MPPT controllers, Inverters and EcoFlow power stations/batteries require 100% full advance. Every order shows a 4% estimated tax at checkout; select Full Advance (EasyPaisa / JazzCash) for 4% OFF." }
+          "acceptedAnswer": { "@type": "Answer", "text": "We accept EasyPaisa and JazzCash (0313-8085023) plus Cash on Delivery on eligible items. Regular COD orders under Rs. 50,000 require a small booking advance: Rs. 500 (below Rs. 10,000), Rs. 1,000 (Rs. 10,000-19,999), and Rs. 3,000 (Rs. 20,000-49,999). MPPT controllers, Inverters, EcoFlow power stations/batteries and orders Rs. 50,000+ require 100% full advance (COD is hidden at checkout and 4% OFF automatically waives the 4% est. tax). On COD-eligible orders, choosing Full Advance also gives 4% OFF." }
         },
         {
           "@type": "Question",
@@ -204,10 +214,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
 
 <!-- 5. PRODUCTS -->
 <main id="main" class="catalog-container">
-  <div class="catalog-intro">
-    <h1 class="catalog-seo-title" id="catalogSeoTitle">Solar Inverters, MPPT Controllers &amp; Battery Chargers — Hall Road Lahore</h1>
-    <p class="catalog-seo-sub" id="catalogSeoSub">Direct from <strong>G Power &amp; Electronics</strong> (Shop No. 1, Sarwar Centre, Hall Road, Lahore) &middot; Bench-tested 24h dispatch &middot; <strong>4% OFF</strong> Full Advance &amp; COD on accessories &middot; <a href="/tools/solar-calculator.html">Free Solar Calculator &rarr;</a></p>
-  </div>
+  <h1 class="sr-only" id="catalogSeoTitle">Solar Inverters, MPPT Controllers &amp; Battery Chargers — Hall Road Lahore</h1>
   <div class="catalog-toolbar">
     <h2 class="section-heading" id="catalogHeading">All Products</h2>
     <select id="sortSelect" class="sort-select" aria-label="Sort products"></select>
@@ -1021,7 +1028,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
     </details>
     <details>
       <summary>What payment methods and advance rules apply?</summary>
-      <p>We accept <strong>EasyPaisa &amp; JazzCash (0313-8085023)</strong> plus Cash on Delivery. Regular COD orders require a small booking advance: <strong>Rs. 500</strong> (below Rs. 10,000), <strong>Rs. 1,000</strong> (Rs. 10,000–19,999), <strong>Rs. 3,000</strong> (Rs. 20,000–49,999), and <strong>100% full advance</strong> for orders Rs. 50,000+. <strong>MPPT controllers, Inverters and EcoFlow power stations / batteries</strong> require 100% full advance. Every order shows a <strong>4% estimated tax</strong> at checkout — choose <strong>Full Advance (EasyPaisa / JazzCash)</strong> for <strong>4% OFF</strong>.</p>
+      <p>We accept <strong>EasyPaisa &amp; JazzCash (0313-8085023)</strong> plus Cash on Delivery on eligible items. Regular COD orders under Rs. 50,000 require a small booking advance: <strong>Rs. 500</strong> (below Rs. 10,000), <strong>Rs. 1,000</strong> (Rs. 10,000–19,999), and <strong>Rs. 3,000</strong> (Rs. 20,000–49,999). For <strong>MPPT controllers, Inverters, EcoFlow power stations / batteries, and orders Rs. 50,000+</strong>, COD is hidden at checkout and <strong>Full Advance</strong> is auto-selected with <strong>4% OFF (4% est. tax waived)</strong>. On COD-eligible orders, selecting Full Advance also gives <strong>4% OFF</strong>.</p>
     </details>
     <details>
       <summary>Are these products original? What warranty do I get?</summary>

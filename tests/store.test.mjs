@@ -1276,6 +1276,15 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   ok('Web Audio scroll sound auto-unlocks, activates on pending tap, and re-resumes after mobile OS suspend',
      pendingAtBoot && activeAfterFirstTap && flaggedPendingOnSuspend && resumedOnTouchend && mutedOnSecondTap && bufStarts >= 1,
      `boot=${pendingAtBoot} act=${activeAfterFirstTap} susp=${flaggedPendingOnSuspend} res=${resumedOnTouchend} mute=${mutedOnSecondTap} osc=${oscStarts} buf=${bufStarts}`);
+
+  /* Homepage removes giant visible .catalog-intro above All Products while preserving sr-only <h1> & mobile logo gap */
+  const homeIntroRemoved = !ad.querySelector('main .catalog-intro') &&
+    !!ad.querySelector('main h1.sr-only#catalogSeoTitle') &&
+    HTML.includes('.sr-only{position:absolute;') &&
+    cssPerf.includes('max-width: 132px');
+  ok('Homepage removes bulky intro banner above All Products (keeps sr-only <h1> & mobile header logo gap)',
+     homeIntroRemoved,
+     `introGone=${!ad.querySelector('main .catalog-intro')} srH1=${!!ad.querySelector('main h1.sr-only#catalogSeoTitle')}`);
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');
