@@ -2121,18 +2121,676 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       }));
     });
   }
+  /* ---------- CUSTOMER REVIEWS & Q&A (WhatsApp-verified + optional Worker API) ---------- */
+  var PENDING_REV_KEY = 'hallroad_pending_reviews_v1';
+  var PENDING_QA_KEY = 'hallroad_pending_qa_v1';
+  var remoteCommunityCache = {};
+
+  function readLocalList(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+  function saveLocalList(key, list) {
+    try { localStorage.setItem(key, JSON.stringify((list || []).slice(0, 30))); } catch (e) {}
+  }
+  function communityWaUrl(text) {
+    var num = (CFG.contact && CFG.contact.whatsapp) || '923396202062';
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
+  }
+  function communityEndpoint() {
+    var ep = (CFG.reviewsEndpoint || '').trim();
+    return ep ? ep.replace(/\/+$/, '') : '';
+  }
+  function starText(n) {
+    var count = Math.max(1, Math.min(5, parseInt(n, 10) || 5));
+    return '★★★★★'.slice(0, count) + '☆☆☆☆☆'.slice(0, 5 - count);
+  }
+  function starWord(n) {
+    var en = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+    var ur = ['', 'ناقص', 'مناسب', 'اچھا', 'بہت اچھا', 'شاندار'];
+    var idx = Math.max(1, Math.min(5, parseInt(n, 10) || 5));
+    return (lang === 'ur' ? ur : en)[idx];
+  }
+  function fetchRemoteCommunity(sku, onDone) {
+    var ep = communityEndpoint();
+    if (!ep || typeof window.fetch !== 'function') return;
+    var cacheKey = sku || 'ALL';
+    if (remoteCommunityCache[cacheKey]) {
+      if (remoteCommunityCache[cacheKey].loaded && onDone) onDone(remoteCommunityCache[cacheKey]);
+      return;
+    }
+    remoteCommunityCache[cacheKey] = { loaded: false, reviews: [], questions: [] };
+    var url = ep + '/community' + (sku ? ('?sku=' + encodeURIComponent(sku)) : '');
+    try {
+      window.fetch(url, { method: 'GET' }).then(function (r) {
+        if (!r.ok) return null;
+        return r.json();
+      }).then(function (data) {
+        if (!data) return;
+        remoteCommunityCache[cacheKey] = {
+          loaded: true,
+          reviews: Array.isArray(data.reviews) ? data.reviews : [],
+          questions: Array.isArray(data.questions) ? data.questions : []
+        };
+        if (onDone) onDone(remoteCommunityCache[cacheKey]);
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function postToCommunityEndpoint(path, payload) {
+    var ep = communityEndpoint();
+    if (!ep || typeof window.fetch !== 'function') return false;
+    try {
+      window.fetch(ep + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
+  function buildReviewWaMessage(entry) {
+    var lines = [
+      '★ NEW PRODUCT REVIEW — HallRoadLahore.com',
+      'Product: ' + (entry.product || 'General Store'),
+      'SKU: ' + (entry.sku || 'STORE'),
+      'Rating: ' + starText(entry.stars) + ' (' + entry.stars + '/5)',
+      'Name: ' + entry.name,
+      'City: ' + entry.city
+    ];
+    if (entry.orderId) lines.push('Order ID: ' + entry.orderId);
+    lines.push('Review: "' + entry.text + '"');
+    if (entry.url) lines.push('Page: ' + entry.url);
+    return lines.join('\n');
+  }
+  function buildQaWaMessage(entry) {
+    var lines = [
+      '❓ PRODUCT QUESTION — HallRoadLahore.com',
+      'Product: ' + (entry.product || 'General Store'),
+      'SKU: ' + (entry.sku || 'STORE'),
+      'Name: ' + entry.name
+    ];
+    if (entry.contact) lines.push('City / Contact: ' + entry.contact);
+    lines.push('Question: ' + entry.question);
+    if (entry.url) lines.push('Page: ' + entry.url);
+    return lines.join('\n');
+  }
+  function renderPendingReviews(hostId, skuFilter) {
+    var host = $('#' + hostId);
+    if (!host) return;
+    var all = readLocalList(PENDING_REV_KEY);
+    var items = skuFilter
+      ? all.filter(function (x) { return x.sku === skuFilter; })
+      : all;
+    host.textContent = '';
+    if (!items.length) { host.hidden = true; return; }
+    host.hidden = false;
+    host.appendChild(el('p', {
+      class: 'pdp-pending-label',
+      text: lang === 'ur'
+        ? 'آپ کے جمع کردہ ریویوز (تصدیق کے بعد سب کو نظر آئیں گے):'
+        : 'Your submitted reviews (visible only to you until verified & published):'
+    }));
+    var grid = el('div', { class: 'pdp-pending-grid' });
+    items.forEach(function (entry) {
+      var waMsg = buildReviewWaMessage(entry);
+      grid.appendChild(el('article', { class: 'pdp-pending-card' }, [
+        el('div', { class: 'pdp-pending-top' }, [
+          el('span', { class: 'review-stars', 'aria-label': entry.stars + ' out of 5 stars', text: starText(entry.stars) }),
+          el('span', { class: 'pdp-pending-badge', text: lang === 'ur' ? 'تصدیق زیر التوا' : 'Pending verification' })
+        ]),
+        (!skuFilter && entry.product) ? el('p', { class: 'pdp-pending-prod', text: entry.product + (entry.sku && entry.sku !== 'STORE' ? ' (' + entry.sku + ')' : '') }) : null,
+        el('p', { class: 'pdp-review-quote', text: '“' + entry.text + '”' }),
+        el('div', { class: 'pdp-review-foot' }, [
+          el('strong', { text: entry.name + ' · ' + entry.city + (entry.orderId ? ' · #' + entry.orderId : '') }),
+          el('div', { class: 'pdp-pending-acts' }, [
+            el('a', {
+              class: 'pdp-mini-link wa',
+              href: communityWaUrl(waMsg),
+              target: '_blank', rel: 'noopener',
+              text: lang === 'ur' ? 'واٹس ایپ پر بھیجیں' : 'Send on WhatsApp'
+            }),
+            el('button', {
+              type: 'button', class: 'pdp-mini-link',
+              text: lang === 'ur' ? 'کاپی' : 'Copy',
+              onclick: function () { copyText(waMsg); }
+            }),
+            el('button', {
+              type: 'button', class: 'pdp-mini-link del',
+              'aria-label': lang === 'ur' ? 'ڈرافٹ حذف کریں' : 'Remove draft',
+              text: '×',
+              onclick: function () {
+                var next = readLocalList(PENDING_REV_KEY).filter(function (x) { return x.id !== entry.id; });
+                saveLocalList(PENDING_REV_KEY, next);
+                renderPendingReviews(hostId, skuFilter);
+              }
+            })
+          ])
+        ])
+      ]));
+    });
+    host.appendChild(grid);
+  }
+  function renderPendingQa(hostId, skuFilter) {
+    var host = $('#' + hostId);
+    if (!host) return;
+    var all = readLocalList(PENDING_QA_KEY);
+    var items = skuFilter
+      ? all.filter(function (x) { return x.sku === skuFilter; })
+      : all;
+    host.textContent = '';
+    if (!items.length) { host.hidden = true; return; }
+    host.hidden = false;
+    host.appendChild(el('p', {
+      class: 'pdp-pending-label',
+      text: lang === 'ur'
+        ? 'آپ کے پوچھے گئے سوالات (شاپ کے جواب کا انتظار):'
+        : 'Your submitted questions (awaiting store reply):'
+    }));
+    var list = el('div', { class: 'pdp-pending-grid' });
+    items.forEach(function (entry) {
+      var waMsg = buildQaWaMessage(entry);
+      list.appendChild(el('article', { class: 'pdp-pending-card' }, [
+        el('div', { class: 'pdp-pending-top' }, [
+          el('strong', { class: 'pdp-qa-qlabel', text: (lang === 'ur' ? 'سوال: ' : 'Q: ') + entry.question }),
+          el('span', { class: 'pdp-pending-badge', text: lang === 'ur' ? 'جواب زیر التوا' : 'Awaiting reply' })
+        ]),
+        el('div', { class: 'pdp-review-foot' }, [
+          el('span', { text: entry.name + (entry.contact ? ' · ' + entry.contact : '') }),
+          el('div', { class: 'pdp-pending-acts' }, [
+            el('a', {
+              class: 'pdp-mini-link wa',
+              href: communityWaUrl(waMsg),
+              target: '_blank', rel: 'noopener',
+              text: lang === 'ur' ? 'واٹس ایپ پر بھیجیں' : 'Send on WhatsApp'
+            }),
+            el('button', {
+              type: 'button', class: 'pdp-mini-link',
+              text: lang === 'ur' ? 'کاپی' : 'Copy',
+              onclick: function () { copyText(waMsg); }
+            }),
+            el('button', {
+              type: 'button', class: 'pdp-mini-link del',
+              'aria-label': lang === 'ur' ? 'سوال حذف کریں' : 'Remove draft',
+              text: '×',
+              onclick: function () {
+                var next = readLocalList(PENDING_QA_KEY).filter(function (x) { return x.id !== entry.id; });
+                saveLocalList(PENDING_QA_KEY, next);
+                renderPendingQa(hostId, skuFilter);
+              }
+            })
+          ])
+        ])
+      ]));
+    });
+    host.appendChild(list);
+  }
+  function buildReviewForm(wrap, prod, pendingHostId, onClose) {
+    if (!wrap) return;
+    wrap.textContent = '';
+    var prefix = prod ? 'pdpRev' : 'homeRev';
+    var chosenStars = 5;
+    var hasEp = !!communityEndpoint();
+
+    var statusBox = el('div', { class: 'pdp-comm-status', hidden: true, role: 'status', 'aria-live': 'polite' });
+    var starCaption = el('span', { class: 'pdp-star-caption', text: '5/5 · ' + starWord(5) });
+    var starBtns = [];
+    var starGroup = el('div', {
+      class: 'pdp-star-picker', role: 'radiogroup',
+      'aria-label': lang === 'ur' ? 'اسٹار ریٹنگ منتخب کریں' : 'Select star rating'
+    });
+    function paintStars(val) {
+      starBtns.forEach(function (b, idx) {
+        var active = (idx + 1) <= val;
+        b.classList.toggle('is-lit', active);
+        b.setAttribute('aria-checked', String((idx + 1) === chosenStars));
+      });
+      starCaption.textContent = val + '/5 · ' + starWord(val);
+    }
+    for (var s = 1; s <= 5; s++) {
+      (function (val) {
+        var b = el('button', {
+          type: 'button', role: 'radio', 'aria-checked': String(val === 5),
+          'aria-label': val + (lang === 'ur' ? ' اسٹار' : (val === 1 ? ' star' : ' stars')),
+          class: 'pdp-star-btn is-lit',
+          text: '★',
+          onclick: function () { chosenStars = val; paintStars(chosenStars); },
+          onmouseenter: function () { paintStars(val); },
+          onkeydown: function (ev) {
+            if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') {
+              ev.preventDefault(); chosenStars = Math.min(5, chosenStars + 1); paintStars(chosenStars); starBtns[chosenStars - 1].focus();
+            } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') {
+              ev.preventDefault(); chosenStars = Math.max(1, chosenStars - 1); paintStars(chosenStars); starBtns[chosenStars - 1].focus();
+            }
+          }
+        });
+        starBtns.push(b);
+        starGroup.appendChild(b);
+      })(s);
+    }
+    starGroup.addEventListener('mouseleave', function () { paintStars(chosenStars); });
+
+    var prodSelect = null;
+    var prodRow = null;
+    if (!prod) {
+      prodSelect = el('select', { id: prefix + 'Product', class: 'pdp-comm-input' });
+      prodSelect.appendChild(el('option', { value: 'STORE', text: lang === 'ur' ? 'عمومی اسٹور کا تجربہ (Hall Road Lahore)' : 'General Store Experience (Hall Road Lahore)' }));
+      PRODUCTS.forEach(function (item) {
+        prodSelect.appendChild(el('option', { value: item.sku, text: L(item.title) + ' (' + item.sku + ')' }));
+      });
+      prodRow = el('div', { class: 'pdp-comm-field full' }, [
+        el('label', { for: prefix + 'Product', text: lang === 'ur' ? 'پروڈکٹ منتخب کریں' : 'Product purchased' }),
+        prodSelect
+      ]);
+    }
+
+    var nameInp = el('input', { id: prefix + 'Name', type: 'text', class: 'pdp-comm-input', maxlength: '60', placeholder: lang === 'ur' ? 'مثلاً: بلال احمد' : 'e.g. Bilal A.', autocomplete: 'name' });
+    var cityInp = el('input', { id: prefix + 'City', type: 'text', class: 'pdp-comm-input', maxlength: '60', placeholder: lang === 'ur' ? 'مثلاً: لاہور' : 'e.g. Lahore', autocomplete: 'address-level2' });
+    var orderInp = el('input', { id: prefix + 'Order', type: 'text', class: 'pdp-comm-input', maxlength: '40', placeholder: lang === 'ur' ? 'اختیاری (مثلاً HRL-261207-1234)' : 'Optional (e.g. HRL-261207-1234)' });
+    var textInp = el('textarea', { id: prefix + 'Text', class: 'pdp-comm-input pdp-comm-textarea', rows: '3', maxlength: '600', placeholder: lang === 'ur' ? 'پروڈکٹ کی کوالٹی، پیکنگ اور ڈیلیوری کے بارے میں اپنا تجربہ لکھیں...' : 'Share how the product performs, packaging quality, delivery time...' });
+    var counter = el('span', { class: 'pdp-comm-count', text: '0 / 600' });
+    var errName = el('span', { class: 'pdp-comm-err' });
+    var errCity = el('span', { class: 'pdp-comm-err' });
+    var errText = el('span', { class: 'pdp-comm-err' });
+
+    textInp.addEventListener('input', function () {
+      counter.textContent = textInp.value.length + ' / 600';
+      if (textInp.value.trim().length >= 10) { textInp.classList.remove('invalid'); errText.textContent = ''; }
+    });
+    nameInp.addEventListener('input', function () {
+      if (nameInp.value.trim().length >= 2) { nameInp.classList.remove('invalid'); errName.textContent = ''; }
+    });
+    cityInp.addEventListener('input', function () {
+      if (cityInp.value.trim().length >= 2) { cityInp.classList.remove('invalid'); errCity.textContent = ''; }
+    });
+
+    var form = el('form', { class: 'pdp-comm-form', novalidate: 'novalidate' }, [
+      el('div', { class: 'pdp-comm-form-head' }, [
+        el('strong', { text: prod
+          ? (lang === 'ur' ? 'اس پروڈکٹ پر ریویو لکھیں' : 'Write a review for ' + prod.title.en)
+          : (lang === 'ur' ? 'اپنا تجربہ شیئر کریں' : 'Write a Verified Store Review') }),
+        el('button', {
+          type: 'button', class: 'pdp-comm-close',
+          'aria-label': lang === 'ur' ? 'بند کریں' : 'Close form',
+          text: '×',
+          onclick: function () { if (onClose) onClose(); }
+        })
+      ]),
+      el('p', { class: 'pdp-comm-hint', text: hasEp
+        ? (lang === 'ur' ? 'آپ کا ریویو براہ راست ہماری ٹیم کو تصدیق کے لیے بھیجا جائے گا تاکہ جعلی ریویوز سے بچا جا سکے۔' : 'Your review is submitted for quick verification so every review stays 100% authentic.')
+        : (lang === 'ur' ? 'جمع کرانے پر آپ کا ریویو واٹس ایپ (0339 6202062) پر تصدیق کے لیے کھلے گا — تصدیق کے بعد صفحے پر شائع کر دیا جائے گا۔' : 'Submitting opens a pre-filled WhatsApp message (0339 6202062) so we can verify your purchase and publish your review permanently.') }),
+      el('div', { class: 'pdp-star-row' }, [
+        el('span', { class: 'pdp-star-label', text: lang === 'ur' ? 'آپ کی ریٹنگ:' : 'Your rating:' }),
+        starGroup,
+        starCaption
+      ]),
+      el('div', { class: 'pdp-comm-grid' }, [
+        prodRow,
+        el('div', { class: 'pdp-comm-field' }, [
+          el('label', { for: prefix + 'Name', text: (lang === 'ur' ? 'آپ کا نام' : 'Your name') + ' *' }),
+          nameInp, errName
+        ]),
+        el('div', { class: 'pdp-comm-field' }, [
+          el('label', { for: prefix + 'City', text: (lang === 'ur' ? 'شہر' : 'City') + ' *' }),
+          cityInp, errCity
+        ]),
+        el('div', { class: 'pdp-comm-field full' }, [
+          el('label', { for: prefix + 'Order', text: lang === 'ur' ? 'آرڈر آئی ڈی (تصدیق شدہ خریدار بیج کے لیے)' : 'Order ID (optional — for Verified buyer badge)' }),
+          orderInp
+        ]),
+        el('div', { class: 'pdp-comm-field full' }, [
+          el('div', { class: 'pdp-comm-label-row' }, [
+            el('label', { for: prefix + 'Text', text: (lang === 'ur' ? 'آپ کا ریویو' : 'Your review') + ' *' }),
+            counter
+          ]),
+          textInp, errText
+        ])
+      ]),
+      el('div', { class: 'pdp-comm-submit-row' }, [
+        el('button', { type: 'submit', class: 'pdp-comm-submit', text: hasEp
+          ? (lang === 'ur' ? 'ریویو جمع کرائیں' : 'Submit Review')
+          : (lang === 'ur' ? 'واٹس ایپ کے ذریعے ریویو بھیجیں' : 'Submit Review via WhatsApp') }),
+        el('button', { type: 'button', class: 'pdp-comm-cancel', text: lang === 'ur' ? 'منسوخ' : 'Cancel', onclick: function () { if (onClose) onClose(); } })
+      ]),
+      statusBox
+    ]);
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var nm = nameInp.value.trim();
+      var ct = cityInp.value.trim();
+      var od = orderInp.value.trim();
+      var tx = textInp.value.trim();
+      var badEl = null;
+      if (nm.length < 2) {
+        nameInp.classList.add('invalid');
+        errName.textContent = lang === 'ur' ? 'کم از کم 2 حروف کا نام لکھیں۔' : 'Please enter your name (at least 2 characters).';
+        badEl = badEl || nameInp;
+      } else { nameInp.classList.remove('invalid'); errName.textContent = ''; }
+      if (ct.length < 2) {
+        cityInp.classList.add('invalid');
+        errCity.textContent = lang === 'ur' ? 'اپنے شہر کا نام لکھیں۔' : 'Please enter your city.';
+        badEl = badEl || cityInp;
+      } else { cityInp.classList.remove('invalid'); errCity.textContent = ''; }
+      if (tx.length < 10) {
+        textInp.classList.add('invalid');
+        errText.textContent = lang === 'ur' ? 'کم از کم 10 حروف کا ریویو لکھیں۔' : 'Please write at least 10 characters.';
+        badEl = badEl || textInp;
+      } else { textInp.classList.remove('invalid'); errText.textContent = ''; }
+      if (badEl) { try { badEl.focus(); } catch (e) {} return; }
+
+      var targetSku = prod ? prod.sku : (prodSelect ? prodSelect.value : 'STORE');
+      var matchedProd = prod || PRODUCTS.filter(function (x) { return x.sku === targetSku; })[0] || null;
+      var entry = {
+        id: 'REV-' + Date.now().toString(36).toUpperCase(),
+        at: new Date().toISOString(),
+        sku: targetSku,
+        product: matchedProd ? matchedProd.title.en : 'General Store Experience',
+        name: nm,
+        city: ct,
+        orderId: od,
+        stars: chosenStars,
+        text: tx,
+        url: matchedProd ? ('https://hallroadlahore.com/products/' + matchedProd.slug + '.html') : 'https://hallroadlahore.com/'
+      };
+      var list = readLocalList(PENDING_REV_KEY);
+      list.unshift(entry);
+      saveLocalList(PENDING_REV_KEY, list);
+      renderPendingReviews(pendingHostId, prod ? prod.sku : '');
+
+      var posted = postToCommunityEndpoint('/reviews', entry);
+      var waMsg = buildReviewWaMessage(entry);
+      var waUrl = communityWaUrl(waMsg);
+
+      statusBox.textContent = '';
+      statusBox.hidden = false;
+      statusBox.appendChild(el('span', {
+        text: posted
+          ? (lang === 'ur' ? 'شکریہ! آپ کا ریویو تصدیق کے لیے موصول ہو گیا ہے اور نیچے محفوظ ہے۔ ' : 'Thank you! Your review was submitted for verification and saved below. ')
+          : (lang === 'ur' ? 'ریویو تیار ہے! تصدیق کے لیے نیچے واٹس ایپ پر Send دبائیں۔ ' : 'Review ready! Tap Send in WhatsApp to complete verification. ')
+      }));
+      statusBox.appendChild(el('a', { href: waUrl, target: '_blank', rel: 'noopener', text: lang === 'ur' ? 'واٹس ایپ کھولیں →' : 'Open WhatsApp →' }));
+
+      if (!posted) {
+        try { window.open(waUrl, '_blank', 'noopener'); } catch (e) {}
+      }
+      toast(lang === 'ur' ? 'شکریہ! آپ کا ریویو محفوظ ہو گیا ہے۔' : 'Thank you! Review saved & ready to verify.');
+      nameInp.value = ''; cityInp.value = ''; orderInp.value = ''; textInp.value = '';
+      counter.textContent = '0 / 600';
+      chosenStars = 5; paintStars(5);
+    });
+
+    wrap.appendChild(form);
+  }
+  function buildQaForm(wrap, prod, pendingHostId, onClose) {
+    if (!wrap) return;
+    wrap.textContent = '';
+    var prefix = prod ? 'pdpQa' : 'homeQa';
+    var hasEp = !!communityEndpoint();
+
+    var statusBox = el('div', { class: 'pdp-comm-status', hidden: true, role: 'status', 'aria-live': 'polite' });
+    var prodSelect = null;
+    var prodRow = null;
+    if (!prod) {
+      prodSelect = el('select', { id: prefix + 'Product', class: 'pdp-comm-input' });
+      prodSelect.appendChild(el('option', { value: 'STORE', text: lang === 'ur' ? 'عمومی سوال (ڈیلیوری / ادائیگی / وارنٹی)' : 'General Question (Delivery / Payment / Warranty)' }));
+      PRODUCTS.forEach(function (item) {
+        prodSelect.appendChild(el('option', { value: item.sku, text: L(item.title) + ' (' + item.sku + ')' }));
+      });
+      prodRow = el('div', { class: 'pdp-comm-field full' }, [
+        el('label', { for: prefix + 'Product', text: lang === 'ur' ? 'پروڈکٹ (اختیاری)' : 'Product (optional)' }),
+        prodSelect
+      ]);
+    }
+
+    var nameInp = el('input', { id: prefix + 'Name', type: 'text', class: 'pdp-comm-input', maxlength: '60', placeholder: lang === 'ur' ? 'مثلاً: حمزہ' : 'e.g. Hamza', autocomplete: 'name' });
+    var contactInp = el('input', { id: prefix + 'Contact', type: 'text', class: 'pdp-comm-input', maxlength: '60', placeholder: lang === 'ur' ? 'اختیاری (شہر یا واٹس ایپ نمبر)' : 'Optional (city or WhatsApp number)' });
+    var qInp = el('textarea', { id: prefix + 'Text', class: 'pdp-comm-input pdp-comm-textarea', rows: '3', maxlength: '400', placeholder: lang === 'ur' ? 'اپنا سوال لکھیں (مثلاً پینل کی تعداد، بیٹری، وارنٹی، ڈیلیوری)...' : 'Ask about panel sizing, battery compatibility, warranty, or delivery...' });
+    var counter = el('span', { class: 'pdp-comm-count', text: '0 / 400' });
+    var errName = el('span', { class: 'pdp-comm-err' });
+    var errQ = el('span', { class: 'pdp-comm-err' });
+
+    nameInp.addEventListener('input', function () {
+      if (nameInp.value.trim().length >= 2) { nameInp.classList.remove('invalid'); errName.textContent = ''; }
+    });
+    qInp.addEventListener('input', function () {
+      counter.textContent = qInp.value.length + ' / 400';
+      if (qInp.value.trim().length >= 8) { qInp.classList.remove('invalid'); errQ.textContent = ''; }
+    });
+
+    var form = el('form', { class: 'pdp-comm-form', novalidate: 'novalidate' }, [
+      el('div', { class: 'pdp-comm-form-head' }, [
+        el('strong', { text: prod
+          ? (lang === 'ur' ? 'اس پروڈکٹ کے بارے میں سوال پوچھیں' : 'Ask a question about ' + prod.title.en)
+          : (lang === 'ur' ? 'کوئی بھی سوال پوچھیں' : 'Ask G Power & Electronics a Question') }),
+        el('button', {
+          type: 'button', class: 'pdp-comm-close',
+          'aria-label': lang === 'ur' ? 'بند کریں' : 'Close form',
+          text: '×',
+          onclick: function () { if (onClose) onClose(); }
+        })
+      ]),
+      el('p', { class: 'pdp-comm-hint', text: hasEp
+        ? (lang === 'ur' ? 'ہمارے ٹیکنیشن جلد جواب دیں گے اور مفید سوالات یہاں شائع کیے جائیں گے۔' : 'Our Hall Road team answers promptly and helpful answers are published right on this page.')
+        : (lang === 'ur' ? 'پیر تا ہفتہ صبح 9 سے شام 5 تک ہمارے واٹس ایپ (0339 6202062) سے براہ راست جواب حاصل کریں۔' : 'Sends your question straight to our team on WhatsApp (0339 6202062 · Mon–Sat 9am–5pm) for a fast answer.') }),
+      el('div', { class: 'pdp-comm-grid' }, [
+        prodRow,
+        el('div', { class: 'pdp-comm-field' }, [
+          el('label', { for: prefix + 'Name', text: (lang === 'ur' ? 'آپ کا نام' : 'Your name') + ' *' }),
+          nameInp, errName
+        ]),
+        el('div', { class: 'pdp-comm-field' }, [
+          el('label', { for: prefix + 'Contact', text: lang === 'ur' ? 'شہر / واٹس ایپ (اختیاری)' : 'City / WhatsApp (optional)' }),
+          contactInp
+        ]),
+        el('div', { class: 'pdp-comm-field full' }, [
+          el('div', { class: 'pdp-comm-label-row' }, [
+            el('label', { for: prefix + 'Text', text: (lang === 'ur' ? 'آپ کا سوال' : 'Your question') + ' *' }),
+            counter
+          ]),
+          qInp, errQ
+        ])
+      ]),
+      el('div', { class: 'pdp-comm-submit-row' }, [
+        el('button', { type: 'submit', class: 'pdp-comm-submit', text: hasEp
+          ? (lang === 'ur' ? 'سوال بھیجیں' : 'Submit Question')
+          : (lang === 'ur' ? 'واٹس ایپ پر سوال پوچھیں' : 'Ask on WhatsApp') }),
+        el('button', { type: 'button', class: 'pdp-comm-cancel', text: lang === 'ur' ? 'منسوخ' : 'Cancel', onclick: function () { if (onClose) onClose(); } })
+      ]),
+      statusBox
+    ]);
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var nm = nameInp.value.trim();
+      var ct = contactInp.value.trim();
+      var qt = qInp.value.trim();
+      var badEl = null;
+      if (nm.length < 2) {
+        nameInp.classList.add('invalid');
+        errName.textContent = lang === 'ur' ? 'کم از کم 2 حروف کا نام لکھیں۔' : 'Please enter your name.';
+        badEl = badEl || nameInp;
+      } else { nameInp.classList.remove('invalid'); errName.textContent = ''; }
+      if (qt.length < 8) {
+        qInp.classList.add('invalid');
+        errQ.textContent = lang === 'ur' ? 'براہ کرم اپنا مکمل سوال لکھیں۔' : 'Please write at least 8 characters.';
+        badEl = badEl || qInp;
+      } else { qInp.classList.remove('invalid'); errQ.textContent = ''; }
+      if (badEl) { try { badEl.focus(); } catch (e) {} return; }
+
+      var targetSku = prod ? prod.sku : (prodSelect ? prodSelect.value : 'STORE');
+      var matchedProd = prod || PRODUCTS.filter(function (x) { return x.sku === targetSku; })[0] || null;
+      var entry = {
+        id: 'QA-' + Date.now().toString(36).toUpperCase(),
+        at: new Date().toISOString(),
+        sku: targetSku,
+        product: matchedProd ? matchedProd.title.en : 'General Store Inquiry',
+        name: nm,
+        contact: ct,
+        question: qt,
+        url: matchedProd ? ('https://hallroadlahore.com/products/' + matchedProd.slug + '.html') : 'https://hallroadlahore.com/'
+      };
+      var list = readLocalList(PENDING_QA_KEY);
+      list.unshift(entry);
+      saveLocalList(PENDING_QA_KEY, list);
+      if (pendingHostId) renderPendingQa(pendingHostId, prod ? prod.sku : '');
+
+      var posted = postToCommunityEndpoint('/questions', entry);
+      var waMsg = buildQaWaMessage(entry);
+      var waUrl = communityWaUrl(waMsg);
+
+      statusBox.textContent = '';
+      statusBox.hidden = false;
+      statusBox.appendChild(el('span', {
+        text: posted
+          ? (lang === 'ur' ? 'آپ کا سوال موصول ہو گیا ہے! فوری جواب کے لیے: ' : 'Question submitted! Want an instant reply? ')
+          : (lang === 'ur' ? 'سوال تیار ہے! فوری جواب کے لیے واٹس ایپ پر Send دبائیں۔ ' : 'Question ready! Tap Send in WhatsApp for a fast reply. ')
+      }));
+      statusBox.appendChild(el('a', { href: waUrl, target: '_blank', rel: 'noopener', text: lang === 'ur' ? 'واٹس ایپ کھولیں →' : 'Open WhatsApp →' }));
+
+      if (!posted) {
+        try { window.open(waUrl, '_blank', 'noopener'); } catch (e) {}
+      }
+      toast(lang === 'ur' ? 'آپ کا سوال محفوظ ہو گیا ہے۔' : 'Question ready to send!');
+      nameInp.value = ''; contactInp.value = ''; qInp.value = '';
+      counter.textContent = '0 / 400';
+    });
+
+    wrap.appendChild(form);
+  }
+  function openReviewForm(shouldScroll) {
+    var p = findProduct(modal.productId);
+    var isPdp = !!$('#pdpReviewFormWrap');
+    var wrap = isPdp ? $('#pdpReviewFormWrap') : $('#homeReviewFormWrap');
+    var btn = isPdp ? $('#openReviewFormBtn') : $('#homeOpenReviewBtn');
+    if (!wrap) return;
+    if (!isPdp && $('#homeQaFormWrap')) {
+      $('#homeQaFormWrap').hidden = true;
+      if ($('#homeOpenQaBtn')) $('#homeOpenQaBtn').setAttribute('aria-expanded', 'false');
+    }
+    if (!wrap.firstChild) {
+      buildReviewForm(wrap, isPdp ? p : null, isPdp ? 'pdpPendingReviews' : 'homePendingReviews', function () {
+        wrap.hidden = true;
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+    wrap.hidden = false;
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (shouldScroll) {
+      var target = isPdp ? ($('#pdpReviewsBlock') || wrap) : ($('#reviews') || wrap);
+      try { if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }
+    var focusEl = wrap.querySelector('.pdp-star-btn, input');
+    if (focusEl && shouldScroll) { try { focusEl.focus(); } catch (e) {} }
+  }
+  function openQaForm(shouldScroll) {
+    var p = findProduct(modal.productId);
+    var isPdp = !!$('#pdpQaFormWrap');
+    var wrap = isPdp ? $('#pdpQaFormWrap') : $('#homeQaFormWrap');
+    var btn = isPdp ? $('#openQaFormBtn') : $('#homeOpenQaBtn');
+    if (!wrap) return;
+    if (!isPdp && $('#homeReviewFormWrap')) {
+      $('#homeReviewFormWrap').hidden = true;
+      if ($('#homeOpenReviewBtn')) $('#homeOpenReviewBtn').setAttribute('aria-expanded', 'false');
+    }
+    if (!wrap.firstChild) {
+      buildQaForm(wrap, isPdp ? p : null, isPdp ? 'pdpPendingQa' : '', function () {
+        wrap.hidden = true;
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+    wrap.hidden = false;
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (shouldScroll) {
+      var target = isPdp ? ($('#pdpQaBlock') || wrap) : ($('#reviews') || wrap);
+      try { if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }
+    var focusEl = wrap.querySelector('input, textarea');
+    if (focusEl && shouldScroll) { try { focusEl.focus(); } catch (e) {} }
+  }
+  function initCommunityControls() {
+    var pdpRevBtn = $('#openReviewFormBtn');
+    if (pdpRevBtn && !pdpRevBtn.dataset.bound) {
+      pdpRevBtn.dataset.bound = '1';
+      pdpRevBtn.addEventListener('click', function () {
+        var wrap = $('#pdpReviewFormWrap');
+        if (wrap && !wrap.hidden) { wrap.hidden = true; pdpRevBtn.setAttribute('aria-expanded', 'false'); }
+        else openReviewForm(false);
+      });
+    }
+    var pdpQaBtn = $('#openQaFormBtn');
+    if (pdpQaBtn && !pdpQaBtn.dataset.bound) {
+      pdpQaBtn.dataset.bound = '1';
+      pdpQaBtn.addEventListener('click', function () {
+        var wrap = $('#pdpQaFormWrap');
+        if (wrap && !wrap.hidden) { wrap.hidden = true; pdpQaBtn.setAttribute('aria-expanded', 'false'); }
+        else openQaForm(false);
+      });
+    }
+    var homeRevBtn = $('#homeOpenReviewBtn');
+    if (homeRevBtn && !homeRevBtn.dataset.bound) {
+      homeRevBtn.dataset.bound = '1';
+      homeRevBtn.addEventListener('click', function () {
+        var wrap = $('#homeReviewFormWrap');
+        if (wrap && !wrap.hidden) { wrap.hidden = true; homeRevBtn.setAttribute('aria-expanded', 'false'); }
+        else openReviewForm(false);
+      });
+    }
+    var homeQaBtn = $('#homeOpenQaBtn');
+    if (homeQaBtn && !homeQaBtn.dataset.bound) {
+      homeQaBtn.dataset.bound = '1';
+      homeQaBtn.addEventListener('click', function () {
+        var wrap = $('#homeQaFormWrap');
+        if (wrap && !wrap.hidden) { wrap.hidden = true; homeQaBtn.setAttribute('aria-expanded', 'false'); }
+        else openQaForm(false);
+      });
+    }
+  }
+  function handleCommunityHash() {
+    var h = (location.hash || '').toLowerCase();
+    if (h === '#write-review') openReviewForm(true);
+    else if (h === '#ask-question') openQaForm(true);
+  }
   function renderReviews() {
     var host = $('#reviewGrid');
     if (!host) return;
     host.textContent = '';
-    (CFG.reviews || []).forEach(function (r) {
+    var remote = (remoteCommunityCache.ALL && remoteCommunityCache.ALL.reviews) || [];
+    var combined = remote.map(function (r) {
+      return { sku: r.sku, name: r.name, city: r.city, stars: r.stars, verified: r.verified, en: r.text, ur: r.text };
+    }).concat(CFG.reviews || []);
+    combined.forEach(function (r) {
       host.appendChild(el('div', { class: 'review-card' }, [
-        el('div', { class: 'stars', 'aria-label': r.stars + ' out of 5', text: '★★★★★'.slice(0, r.stars) + '☆☆☆☆☆'.slice(0, 5 - r.stars) }),
+        el('div', { class: 'stars', 'aria-label': r.stars + ' out of 5', text: starText(r.stars) }),
         el('p', { class: 'review-text', text: '“' + L(r) + '”' }),
         el('p', { class: 'review-author', text: '— ' + r.name + ', ' + r.city }),
-        el('span', { class: 'review-verify', text: r.verified ? 'Verified purchase' : 'Customer feedback' })
+        el('span', { class: 'review-verify', text: r.verified
+          ? (lang === 'ur' ? 'تصدیق شدہ خریدار' : 'Verified purchase')
+          : (lang === 'ur' ? 'کسٹمر کی رائے' : 'Customer feedback') })
       ]));
     });
+    var hRevBtn = $('#homeOpenReviewBtn');
+    if (hRevBtn) hRevBtn.textContent = lang === 'ur' ? '★ ریویو لکھیں' : '★ Write a Review';
+    var hQaBtn = $('#homeOpenQaBtn');
+    if (hQaBtn) hQaBtn.textContent = lang === 'ur' ? 'سوال پوچھیں' : 'Ask a Question';
+    var hRevWrap = $('#homeReviewFormWrap');
+    if (hRevWrap && !hRevWrap.hidden) {
+      buildReviewForm(hRevWrap, null, 'homePendingReviews', function () {
+        hRevWrap.hidden = true;
+        if (hRevBtn) hRevBtn.setAttribute('aria-expanded', 'false');
+      });
+    } else if (hRevWrap) { hRevWrap.textContent = ''; }
+    var hQaWrap = $('#homeQaFormWrap');
+    if (hQaWrap && !hQaWrap.hidden) {
+      buildQaForm(hQaWrap, null, '', function () {
+        hQaWrap.hidden = true;
+        if (hQaBtn) hQaBtn.setAttribute('aria-expanded', 'false');
+      });
+    } else if (hQaWrap) { hQaWrap.textContent = ''; }
+    renderPendingReviews('homePendingReviews', '');
+    fetchRemoteCommunity('', function () { renderReviews(); });
   }
   function renderPdpReviews(prodArg) {
     var block = $('#pdpReviewsBlock');
@@ -2140,25 +2798,38 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var all = (CFG.reviews || []);
     if (!block || !grid || !all.length) return;
     var p = prodArg || findProduct(modal.productId);
+    var pSku = (p && p.sku) ? String(p.sku).toUpperCase() : '';
     var cat = (p && p.category) ? p.category.toLowerCase() : '';
     var brand = (p && p.brand) ? p.brand.toLowerCase() : '';
-    var scored = all.map(function (r, idx) {
+
+    var remote = (pSku && remoteCommunityCache[pSku] && remoteCommunityCache[pSku].reviews) || [];
+    var pool = remote.map(function (r) {
+      return { sku: r.sku || pSku, name: r.name, city: r.city, stars: r.stars, verified: r.verified, en: r.text, ur: r.text, isRemote: true };
+    }).concat(all);
+
+    var scored = pool.map(function (r, idx) {
       var txt = (r.en || '').toLowerCase();
-      var score = 0;
+      var exact = !!(pSku && r.sku && String(r.sku).toUpperCase() === pSku);
+      var score = exact ? 10 : 0;
+      if (r.isRemote) score += 2;
       if (brand && txt.indexOf(brand) !== -1) score += 2;
       if (cat === 'inverters' && /inverter/.test(txt)) score += 2;
       else if (cat === 'solar' && /mppt|drain clip|solar/.test(txt)) score += 2;
       else if (cat === 'chargers' && /charger/.test(txt)) score += 2;
       else if (cat === 'waterheaters' && /water heater/.test(txt)) score += 2;
-      return { r: r, score: score, idx: idx };
+      return { r: r, exact: exact, score: score, idx: idx };
     });
     scored.sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); });
-    var pick = scored.slice(0, 3);
+    var showCount = Math.max(3, scored.filter(function (x) { return x.exact; }).length);
+    var pick = scored.slice(0, Math.min(showCount, 6));
     grid.textContent = '';
     pick.forEach(function (entry) {
       var r = entry.r;
-      grid.appendChild(el('article', { class: 'pdp-review-card' }, [
-        el('div', { class: 'review-stars', 'aria-label': r.stars + ' out of 5 stars', text: '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars) }),
+      grid.appendChild(el('article', { class: 'pdp-review-card' + (entry.exact ? ' is-exact-sku' : '') }, [
+        el('div', { class: 'pdp-review-top' }, [
+          el('div', { class: 'review-stars', 'aria-label': r.stars + ' out of 5 stars', text: starText(r.stars) }),
+          entry.exact ? el('span', { class: 'pdp-sku-pill', text: lang === 'ur' ? 'یہی پروڈکٹ' : 'This product' }) : null
+        ]),
         el('p', { class: 'pdp-review-quote', text: '“' + L(r) + '”' }),
         el('div', { class: 'pdp-review-foot' }, [
           el('strong', { text: r.name + ' · ' + r.city }),
@@ -2168,6 +2839,112 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     });
     var hd = $('#pdpReviewsHeading');
     if (hd) hd.textContent = lang === 'ur' ? 'تصدیق شدہ کسٹمرز کی رائے' : 'Verified store reviews';
+    var sub = $('#pdpReviewsSub');
+    if (sub) {
+      var exactCount = scored.filter(function (x) { return x.exact; }).length;
+      sub.textContent = exactCount > 0
+        ? (lang === 'ur' ? 'اس پروڈکٹ کے ریویوز شامل · پورے پاکستان کے خریدار' : exactCount + ' for this model · Real buyers across Pakistan')
+        : (lang === 'ur' ? 'پورے پاکستان کے اصلی خریدار' : 'Real buyers across Pakistan');
+    }
+    var revBtn = $('#openReviewFormBtn');
+    if (revBtn) revBtn.textContent = lang === 'ur' ? '★ ریویو لکھیں' : '★ Write a Review';
+    var gLink = $('#googleReviewLink');
+    if (gLink) {
+      var gUrl = (CFG.googleReviewUrl || '').trim() || (CFG.brand && CFG.brand.mapUrl) || '';
+      if (gUrl) gLink.href = gUrl;
+      gLink.textContent = (CFG.googleReviewUrl || '').trim()
+        ? (lang === 'ur' ? 'گوگل پر ریویو دیں' : 'Review on Google')
+        : (lang === 'ur' ? 'گوگل میپس' : 'Google Maps');
+    }
+    var jr = $('#pdpJumpReviewText');
+    if (jr) jr.textContent = lang === 'ur' ? 'ریویو لکھیں' : 'Write a review';
+    var jq = $('#pdpJumpQaText');
+    if (jq) jq.textContent = lang === 'ur' ? 'سوال پوچھیں' : 'Ask a question';
+
+    var revWrap = $('#pdpReviewFormWrap');
+    if (revWrap && !revWrap.hidden) {
+      buildReviewForm(revWrap, p, 'pdpPendingReviews', function () {
+        revWrap.hidden = true;
+        if (revBtn) revBtn.setAttribute('aria-expanded', 'false');
+      });
+    } else if (revWrap) { revWrap.textContent = ''; }
+    renderPendingReviews('pdpPendingReviews', pSku);
+    block.hidden = false;
+
+    renderPdpQA(p);
+    if (pSku) {
+      fetchRemoteCommunity(pSku, function () { renderPdpReviews(p); });
+    }
+  }
+  function renderPdpQA(prodArg) {
+    var block = $('#pdpQaBlock');
+    var listEl = $('#pdpQaList');
+    if (!block || !listEl) return;
+    var p = prodArg || findProduct(modal.productId);
+    var pSku = (p && p.sku) ? String(p.sku).toUpperCase() : '';
+    var pCat = (p && p.category) ? p.category : '';
+
+    var remote = (pSku && remoteCommunityCache[pSku] && remoteCommunityCache[pSku].questions) || [];
+    var local = (CFG.productQA || []).slice();
+    var scored = local.map(function (item, idx) {
+      var exact = !!(pSku && item.sku && String(item.sku).toUpperCase() === pSku);
+      var catMatch = !!(pCat && item.category && item.category === pCat);
+      var allMatch = item.category === 'all';
+      var score = exact ? 10 : (catMatch ? 4 : (allMatch ? 1 : 0));
+      return { item: item, exact: exact, score: score, idx: idx };
+    }).filter(function (x) { return x.score > 0; });
+    scored.sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); });
+
+    listEl.textContent = '';
+    remote.forEach(function (rq) {
+      listEl.appendChild(el('details', { class: 'pdp-qa-item', open: 'open' }, [
+        el('summary', { class: 'pdp-qa-q' }, [
+          el('span', { class: 'pdp-qa-tag q', text: lang === 'ur' ? 'س' : 'Q' }),
+          el('span', { text: rq.question })
+        ]),
+        el('div', { class: 'pdp-qa-a' }, [
+          el('span', { class: 'pdp-qa-tag a', text: lang === 'ur' ? 'ج' : 'A' }),
+          el('div', {}, [
+            el('p', { text: rq.answer }),
+            el('small', { class: 'pdp-qa-meta', text: (rq.name ? (lang === 'ur' ? 'پوچھا: ' : 'Asked by ') + rq.name + ' · ' : '') + (lang === 'ur' ? 'جواب: جی پاور اینڈ الیکٹرانکس' : 'Answered by G Power & Electronics') })
+          ])
+        ])
+      ]));
+    });
+    scored.slice(0, 4).forEach(function (entry, i) {
+      var it = entry.item;
+      var det = el('details', { class: 'pdp-qa-item' }, [
+        el('summary', { class: 'pdp-qa-q' }, [
+          el('span', { class: 'pdp-qa-tag q', text: lang === 'ur' ? 'س' : 'Q' }),
+          el('span', { text: L(it.q) })
+        ]),
+        el('div', { class: 'pdp-qa-a' }, [
+          el('span', { class: 'pdp-qa-tag a', text: lang === 'ur' ? 'ج' : 'A' }),
+          el('div', {}, [
+            el('p', { text: L(it.a) }),
+            el('small', { class: 'pdp-qa-meta', text: lang === 'ur' ? 'جی پاور اینڈ الیکٹرانکس · آفیشل جواب' : 'G Power & Electronics · Official store answer' })
+          ])
+        ])
+      ]);
+      if (i === 0 && remote.length === 0) det.setAttribute('open', '');
+      listEl.appendChild(det);
+    });
+
+    var hd = $('#pdpQaHeading');
+    if (hd) hd.textContent = lang === 'ur' ? 'سوالات و جوابات (Q&A)' : 'Questions & Answers';
+    var sub = $('#pdpQaSub');
+    if (sub) sub.textContent = lang === 'ur' ? 'جی پاور اینڈ الیکٹرانکس، ہال روڈ لاہور کے جوابات' : 'Answered by G Power & Electronics, Hall Road Lahore';
+    var qaBtn = $('#openQaFormBtn');
+    if (qaBtn) qaBtn.textContent = lang === 'ur' ? 'سوال پوچھیں' : 'Ask a Question';
+
+    var qaWrap = $('#pdpQaFormWrap');
+    if (qaWrap && !qaWrap.hidden) {
+      buildQaForm(qaWrap, p, 'pdpPendingQa', function () {
+        qaWrap.hidden = true;
+        if (qaBtn) qaBtn.setAttribute('aria-expanded', 'false');
+      });
+    } else if (qaWrap) { qaWrap.textContent = ''; }
+    renderPendingQa('pdpPendingQa', pSku);
     block.hidden = false;
   }
   function renderTrust() {
@@ -3002,6 +3779,16 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       }
       var trigger = e.target.closest('[data-action]');
       if (!trigger) return;
+      if (trigger.dataset.action === 'jump-review') {
+        e.preventDefault();
+        openReviewForm(true);
+        return;
+      }
+      if (trigger.dataset.action === 'jump-qa') {
+        e.preventDefault();
+        openQaForm(true);
+        return;
+      }
       var a = trigger.dataset.action;
       if (a === 'open-cart') { e.preventDefault(); toggleCartDrawer(true); }
       else if (a === 'close-cart') { e.preventDefault(); toggleCartDrawer(false); }
@@ -3933,8 +4720,11 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       });
     }
     initStaticPage();
+    initCommunityControls();
     /* Single unified render pass (avoids rebuilding all 36 cards & 8 sections twice on boot). */
     applyLanguage(lang);
+    handleCommunityHash();
+    window.addEventListener('hashchange', handleCommunityHash);
     initSeamlessRollingDrum();
     flushOrderQueue();
     initAnalytics();
@@ -3948,6 +4738,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     addFromModal: addFromModal, addToCart: addToCart, onSearchInput: onSearchInput,
     filterCategory: filterCategory, submitOrder: submitOrder,
     openCheckoutModal: openCheckoutModal, closeCheckoutModal: closeCheckoutModal,
+    openReviewForm: openReviewForm, openQaForm: openQaForm,
     openImageZoom: openImageZoom, setImageZoom: setImageZoom,
     getImageZoomState: function () { return { index: zoomState.index, scale: zoomState.scale, min: ZOOM_MIN, max: ZOOM_MAX }; },
     toggleSound: toggleSound, isSoundEnabled: function () { return soundEnabled; },

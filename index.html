@@ -73,7 +73,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
 }
 </style>
 
-<link rel="stylesheet" href="/styles.css?v=a16d9a78">
+<link rel="stylesheet" href="/styles.css?v=6a25ce0b">
 
 <script type="application/ld+json">
 {
@@ -694,9 +694,18 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
 </main>
 
 <!-- 7. REVIEWS -->
-<section class="reviews-section" aria-labelledby="reviewsHeading">
-  <h2 class="section-heading" id="reviewsHeading">What Our Customers Say</h2>
+<section class="reviews-section" id="reviews" aria-labelledby="reviewsHeading">
+  <div class="reviews-sec-head">
+    <h2 class="section-heading" id="reviewsHeading">What Our Customers Say</h2>
+    <div class="pdp-community-actions">
+      <button type="button" class="pdp-comm-btn primary" id="homeOpenReviewBtn" aria-expanded="false" aria-controls="homeReviewFormWrap">&#9733; Write a Review</button>
+      <button type="button" class="pdp-comm-btn" id="homeOpenQaBtn" aria-expanded="false" aria-controls="homeQaFormWrap">Ask a Question</button>
+    </div>
+  </div>
+  <div class="pdp-comm-form-wrap" id="homeReviewFormWrap" hidden></div>
+  <div class="pdp-comm-form-wrap" id="homeQaFormWrap" hidden></div>
   <div class="review-grid" id="reviewGrid"></div>
+  <div class="pdp-pending-wrap" id="homePendingReviews" hidden></div>
 </section>
 
 <!-- 8. TRUST BADGES -->
@@ -1101,8 +1110,8 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
   <p class="footer-legal">&copy; 2026 hallroadlahore.com. Prices in PKR and subject to change. Warranty terms are listed on each product page.</p>
 </footer>
 
-<script src="/site.config.js?v=2097bb60" defer></script>
+<script src="/site.config.js?v=5361795a" defer></script>
 <script src="/products.js?v=1bbf32d3" defer></script>
-<script src="/app.js?v=91f652ac" defer></script>
+<script src="/app.js?v=f202d9f3" defer></script>
 </body>
 </html>

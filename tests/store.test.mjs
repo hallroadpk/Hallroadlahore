@@ -1285,6 +1285,118 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   ok('Homepage removes bulky intro banner above All Products (keeps sr-only <h1> & mobile header logo gap)',
      homeIntroRemoved,
      `introGone=${!ad.querySelector('main .catalog-intro')} srH1=${!!ad.querySelector('main h1.sr-only#catalogSeoTitle')}`);
+
+  /* Product page Write a Review (#write-review), exact-SKU pin, Q&A (#ask-question), XSS safety & Urdu RTL */
+  const mppt85Html = fs.readFileSync('products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html', 'utf8');
+  let commWaUrls = [];
+  const dom85 = new JSDOM(mppt85Html, {
+    url: 'https://hallroadlahore.com/products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html#write-review',
+    runScripts: 'dangerously',
+    beforeParse(win) {
+      win.scrollTo = () => {};
+      win.open = (u) => { commWaUrls.push(String(u || '')); return null; };
+    }
+  });
+  const w85 = dom85.window, d85 = w85.document;
+  w85.eval(fs.readFileSync('site.config.js', 'utf8'));
+  w85.eval(fs.readFileSync('products.js', 'utf8'));
+  w85.eval(fs.readFileSync('app.js', 'utf8'));
+  d85.dispatchEvent(new w85.Event('DOMContentLoaded'));
+  const exactCard = d85.querySelector('#pdpReviewsGrid .pdp-review-card.is-exact-sku');
+  const revFormAutoOpen = !d85.getElementById('pdpReviewFormWrap').hidden && !!d85.getElementById('pdpRevName');
+  const firstQaText = (d85.querySelector('#pdpQaList .pdp-qa-q') || {}).textContent || '';
+  const exactQaPinned = firstQaText.includes('150 VOC');
+  /* Select 4 stars & submit review containing HTML injection attempt */
+  const starBtns = d85.querySelectorAll('#pdpReviewFormWrap .pdp-star-btn');
+  starBtns[3].click();
+  d85.getElementById('pdpRevName').value = 'Salman Q.';
+  d85.getElementById('pdpRevCity').value = 'Lahore';
+  d85.getElementById('pdpRevOrder').value = 'HRL-261207-9999';
+  d85.getElementById('pdpRevText').value = 'Great MPPT <img src=x onerror=alert(1)> solid charging!';
+  d85.querySelector('#pdpReviewFormWrap form').dispatchEvent(new w85.Event('submit', { bubbles: true, cancelable: true }));
+  const pendRevHost = d85.getElementById('pdpPendingReviews');
+  const revWaDecoded = decodeURIComponent(commWaUrls[0] || '');
+  const revSavedSafe = !pendRevHost.hidden &&
+    !pendRevHost.querySelector('img') &&
+    pendRevHost.textContent.includes('Salman Q.') &&
+    pendRevHost.textContent.includes('<img src=x onerror=alert(1)>') &&
+    revWaDecoded.includes('HRL-SOL-004') &&
+    revWaDecoded.includes('(4/5)') &&
+    revWaDecoded.includes('HRL-261207-9999') &&
+    d85.querySelectorAll('#pdpReviewsGrid .pdp-review-card').length === 3;
+  /* Submit a customer question */
+  d85.getElementById('openQaFormBtn').click();
+  d85.getElementById('pdpQaName').value = 'Hamza';
+  d85.getElementById('pdpQaContact').value = 'Multan';
+  d85.getElementById('pdpQaText').value = 'Can I run two 550W panels on 12V battery?';
+  d85.querySelector('#pdpQaFormWrap form').dispatchEvent(new w85.Event('submit', { bubbles: true, cancelable: true }));
+  const pendQaHost = d85.getElementById('pdpPendingQa');
+  const qaWaDecoded = decodeURIComponent(commWaUrls[1] || '');
+  const qaSavedOk = !pendQaHost.hidden &&
+    pendQaHost.textContent.includes('two 550W panels') &&
+    qaWaDecoded.includes('PRODUCT QUESTION') &&
+    qaWaDecoded.includes('HRL-SOL-004');
+  /* Delete pending draft cleanly */
+  pendRevHost.querySelector('.pdp-mini-link.del').click();
+  const revDeletedOk = pendRevHost.hidden;
+  /* Switch PDP to Urdu RTL and confirm localized review/Q&A labels */
+  d85.getElementById('langToggle').click();
+  const pdpUrOk = d85.getElementById('openReviewFormBtn').textContent.includes('ریویو لکھیں') &&
+    d85.getElementById('openQaFormBtn').textContent.includes('سوال پوچھیں') &&
+    d85.querySelector('#pdpReviewsGrid .pdp-sku-pill').textContent.includes('یہی پروڈکٹ');
+  /* Homepage inline review & Q&A forms expose 36-SKU product selector */
+  ad.getElementById('homeOpenReviewBtn').click();
+  const homeOpts = ad.querySelectorAll('#homeRevProduct option').length;
+  ad.getElementById('homeOpenQaBtn').click();
+  const homeQaOpen = !ad.getElementById('homeQaFormWrap').hidden && ad.getElementById('homeReviewFormWrap').hidden;
+  ok('PDP & Homepage Write a Review + Q&A forms work (hash deep-link, SKU pin, XSS-safe, WA msg, Urdu RTL)',
+     !!exactCard && revFormAutoOpen && exactQaPinned && revSavedSafe && qaSavedOk && revDeletedOk && pdpUrOk && homeOpts === CATALOG.length + 1 && homeQaOpen,
+     `exact=${!!exactCard} hash=${revFormAutoOpen} qaPin=${exactQaPinned} rev=${revSavedSafe} qa=${qaSavedOk} del=${revDeletedOk} ur=${pdpUrOk} opts=${homeOpts}`);
+
+  /* Cloudflare Worker community endpoints: submit pending, auth check, moderate approve & public read */
+  const cWorkerMod = await import('../functions/order-log-worker.js');
+  const cKv = new Map();
+  const cEnv = {
+    LIST_SECRET: 'mod-sec',
+    ORDERS: {
+      async put(k, v) { cKv.set(k, v); },
+      async list() { return { keys: [...cKv.keys()].map(name => ({ name })) }; },
+      async get(k) { return cKv.get(k); }
+    }
+  };
+  await cWorkerMod.default.fetch(new Request('https://w.example/orders', { method: 'POST', body: JSON.stringify({ id: 'HRL-ORD-1', total: 16800 }) }), cEnv);
+  const wRevRes = await cWorkerMod.default.fetch(new Request('https://w.example/reviews', {
+    method: 'POST',
+    body: JSON.stringify({ sku: 'HRL-SOL-004', product: 'Simtek 85A', name: 'Salman', city: 'Lahore', stars: 5, text: 'Works smoothly on two 580W panels.' })
+  }), cEnv);
+  const wRevBody = await wRevRes.json();
+  const wQaRes = await cWorkerMod.default.fetch(new Request('https://w.example/questions', {
+    method: 'POST',
+    body: JSON.stringify({ sku: 'HRL-SOL-004', name: 'Hamza', question: 'Does it support lithium battery?' })
+  }), cEnv);
+  const wQaBody = await wQaRes.json();
+  const pubBefore = await (await cWorkerMod.default.fetch(new Request('https://w.example/community?sku=HRL-SOL-004'), cEnv)).json();
+  const unauthPending = await cWorkerMod.default.fetch(new Request('https://w.example/community/pending?secret=wrong'), cEnv);
+  const authPending = await (await cWorkerMod.default.fetch(new Request('https://w.example/community/pending?secret=mod-sec'), cEnv)).json();
+  const qaNoAns = await cWorkerMod.default.fetch(new Request('https://w.example/community/moderate?secret=mod-sec', {
+    method: 'POST', body: JSON.stringify({ key: wQaBody.key, action: 'approve' })
+  }), cEnv);
+  await cWorkerMod.default.fetch(new Request('https://w.example/community/moderate?secret=mod-sec', {
+    method: 'POST', body: JSON.stringify({ key: wRevBody.key, action: 'approve', verified: true })
+  }), cEnv);
+  await cWorkerMod.default.fetch(new Request('https://w.example/community/moderate?secret=mod-sec', {
+    method: 'POST', body: JSON.stringify({ key: wQaBody.key, action: 'approve', answer: 'Yes, voltage settings can be tuned for 12V/24V banks.' })
+  }), cEnv);
+  const pubAfter = await (await cWorkerMod.default.fetch(new Request('https://w.example/community?sku=HRL-SOL-004'), cEnv)).json();
+  const ordersOnly = await (await cWorkerMod.default.fetch(new Request('https://w.example/orders?secret=mod-sec'), cEnv)).json();
+  ok('order-log-worker.js supports moderated reviews & Q&A endpoints without mixing into /orders',
+     wRevRes.status === 201 && wQaRes.status === 201 &&
+     pubBefore.reviews.length === 0 && pubBefore.questions.length === 0 &&
+     unauthPending.status === 401 && authPending.reviews.length === 1 && authPending.questions.length === 1 &&
+     qaNoAns.status === 400 &&
+     pubAfter.reviews.length === 1 && pubAfter.reviews[0].verified === true &&
+     pubAfter.questions.length === 1 && pubAfter.questions[0].answer.includes('12V/24V') &&
+     ordersOnly.length === 1 && ordersOnly[0].id === 'HRL-ORD-1');
 }
 
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');

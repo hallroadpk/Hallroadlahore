@@ -102,11 +102,16 @@ window.SITE_CONFIG = {
                     ur: "رقم واپسی آئٹم موصول ہونے کے 7 کاروباری دنوں میں ایزی پیسا یا جاز کیش سے کی جاتی ہے۔" }
   },
 
-  /* ---------- ORDER PIPELINE ----------
-     Paste the Cloudflare Worker URL here when ready. Until then every order is
-     still stored locally and sent via WhatsApp; failed POSTs are queued for retry. */
+  /* ---------- ORDER & COMMUNITY PIPELINE ----------
+     Paste your Cloudflare Worker base URL here when ready (e.g.
+     "https://hallroad-orders.yourname.workers.dev"). Until then every order,
+     review & customer question works immediately via WhatsApp + local preview. */
   orderEndpoint: "",
   orderEmail: "",
+  reviewsEndpoint: "",
+  /* Optional direct Google Business Profile review link (e.g. "https://g.page/r/.../review").
+     Falls back to brand.mapUrl when blank. */
+  googleReviewUrl: "",
 
   /* ---------- ANALYTICS ----------
      Paste IDs here when ready, e.g. googleAnalytics4: "G-ABC1234567".
@@ -147,25 +152,74 @@ window.SITE_CONFIG = {
     }
   },
 
-  /* ---------- REVIEWS ---------- */
+  /* ---------- REVIEWS ----------
+     Tag each review with `sku` (e.g. "HRL-SOL-004") so it pins first on that
+     exact product page with a "This product" badge. */
   reviews: [
-    { name: "Usman A.", city: "Faisalabad", stars: 5, verified: true,
+    { sku: "HRL-INV-010", name: "Usman A.", city: "Faisalabad", stars: 5, verified: true,
       en: "Bought the Alkaram 3000W inverter from G Power. Delivered to Faisalabad in 2 days on COD and runs fans, lights and TV effortlessly.",
       ur: "جی پاور سے الکرم 3000W انورٹر منگوایا۔ فیصل آباد 2 دن میں COD پر پہنچ گیا اور پنکھے، لائٹس اور ٹی وی بہترین چلا رہا ہے۔" },
-    { name: "Ali K.", city: "Karachi", stars: 5, verified: true,
+    { sku: "HRL-SOL-004", name: "Ali K.", city: "Karachi", stars: 5, verified: true,
       en: "Ordered the Simtek MPPT Plus 85A controller. Original sealed box with warranty card inside. Received in Karachi in 3 days.",
       ur: "سمٹیک MPPT Plus 85A کنٹرولر آرڈر کیا۔ اوریجنل پیکنگ اور وارنٹی کارڈ کے ساتھ کراچی میں 3 دن میں مل گیا۔" },
-    { name: "Rizwan M.", city: "Lahore", stars: 5, verified: true,
+    { sku: "HRL-CHG-006", name: "Rizwan M.", city: "Lahore", stars: 5, verified: true,
       en: "Same day delivery in Lahore for the Simtek 12V 30A smart battery charger. Genuine Hall Road wholesale rate, much cheaper than local market.",
       ur: "لاہور میں سیم ڈے ڈیلیوری پر سمٹیک 12V 30A بیٹری چارجر ملا۔ ہال روڈ کی اصل ہول سیل قیمت، لوکل مارکیٹ سے کافی سستا۔" },
-    { name: "Tariq H.", city: "Multan", stars: 5, verified: true,
+    { sku: "HRL-INV-015", name: "Tariq H.", city: "Multan", stars: 5, verified: true,
       en: "Running 3 solar panels directly on the Simko 3.2KW Black Panther PV inverter without battery. Daytime load runs free of cost!",
       ur: "سمکو 3.2KW بلیک پینتھر انورٹر پر بغیر بیٹری کے 3 سولر پینل چلا رہا ہوں۔ دن کا سارا لوڈ بالکل فری چل رہا ہے!" },
-    { name: "Kamran S.", city: "Rawalpindi", stars: 5, verified: true,
+    { sku: "HRL-WH-001", name: "Kamran S.", city: "Rawalpindi", stars: 5, verified: true,
       en: "The 3000W instant electric water heater tap with shower set is a lifesaver. Heats water in 3 seconds and temperature display is accurate.",
       ur: "3000W انسٹنٹ واٹر ہیٹر ٹیپ بہترین چیز ہے۔ 3 سیکنڈ میں پانی گرم کر دیتا ہے اور ڈسپلے بالکل درست ٹمپریچر دکھاتا ہے۔" },
-    { name: "Bilal Z.", city: "Peshawar", stars: 4, verified: true,
+    { sku: "HRL-SOL-016", name: "Bilal Z.", city: "Peshawar", stars: 4, verified: true,
       en: "Ordered 20pcs stainless steel solar drain clips (35mm). Snapped onto my Longi panels in 5 minutes—no more mud line at the bottom edge.",
       ur: "اسٹینلیس اسٹیل سولر ڈرین کلپس (35mm) منگوائے۔ 5 منٹ میں پینلز پر لگ گئے، اب بارش کے بعد مٹی جمع نہیں ہوتی۔" }
+  ],
+
+  /* ---------- PRODUCT Q&A ----------
+     Published buyer questions & official store answers. Add `sku` to target
+     one exact product, or `category` ("Solar", "Inverters", "Chargers",
+     "EcoFlow", "WaterHeaters", "all") to match a product group. */
+  productQA: [
+    { category: "Solar",
+      q: { en: "Is this an original sealed-box MPPT controller with warranty?",
+           ur: "کیا یہ اوریجنل سیل پیک MPPT کنٹرولر وارنٹی کے ساتھ آتا ہے؟" },
+      a: { en: "Yes. Every unit ships directly from G Power & Electronics (Shop No. 1, Sarwar Centre, Hall Road, Lahore) in original packaging with the warranty listed on this page.",
+           ur: "جی ہاں۔ ہر یونٹ براہ راست جی پاور اینڈ الیکٹرانکس (شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور) سے اصل پیکنگ اور اس صفحے پر درج وارنٹی کے ساتھ بھیجا جاتا ہے۔" } },
+    { sku: "HRL-SOL-004", category: "Solar",
+      q: { en: "How many solar panels can I connect to the Simtek MPPT Plus 85A (150 VOC)?",
+           ur: "Simtek MPPT Plus 85A (150 VOC) پر کتنے سولر پینل لگ سکتے ہیں؟" },
+      a: { en: "Stay under 150V open-circuit voltage (VOC) total across series panels. Message us your panel wattage and battery voltage (12V or 24V) on WhatsApp (0339 6202062) for a free wiring recommendation.",
+           ur: "سیریز میں لگے پینلز کا کل اوپن سرکٹ وولٹیج (VOC) 150V سے کم رکھیں۔ مفت وائرنگ مشورے کے لیے واٹس ایپ (0339 6202062) پر اپنے پینلز اور بیٹری (12V یا 24V) کی تفصیل بھیج دیں۔" } },
+    { category: "Solar",
+      q: { en: "Why is 100% advance required on MPPT controllers, and do I get 4% OFF?",
+           ur: "MPPT کنٹرولرز پر 100% ایڈوانس کیوں لازمی ہے اور کیا 4% ڈسکاؤنٹ ملتا ہے؟" },
+      a: { en: "To protect sensitive high-value units against courier returns, MPPT controllers require 100% advance via EasyPaisa / JazzCash (0313-8085023). Checkout automatically applies 4% OFF, waiving the 4% estimated tax so Rs. 0 is due on delivery.",
+           ur: "قیمتی اور حساس آلات کو کوریئر ریٹرن سے بچانے کے لیے MPPT کنٹرولرز پر ایزی پیسا / جاز کیش (0313-8085023) سے 100% ایڈوانس لازمی ہے۔ چیک آؤٹ پر خودکار %4 ڈسکاؤنٹ ملتا ہے جو %4 متوقع ٹیکس معاف کر دیتا ہے اور ڈیلیوری پر Rs. 0 ادا کرنا ہوتا ہے۔" } },
+    { category: "Inverters",
+      q: { en: "Are inverters tested before dispatch and shipped nationwide?",
+           ur: "کیا انورٹر بھیجنے سے پہلے ٹیسٹ کیے جاتے ہیں اور پورے پاکستان میں ڈیلیوری ہوتی ہے؟" },
+      a: { en: "Yes. Every inverter is verified before packing and dispatched within 24 hours (Mon–Sat). Heavy inverters (3KW–6KW) may dispatch via Cargo Service where cargo charges are paid on delivery.",
+           ur: "جی ہاں۔ ہر انورٹر پیکنگ سے پہلے چیک کیا جاتا ہے اور 24 گھنٹے (پیر تا ہفتہ) میں ڈسپیچ ہوتا ہے۔ بھاری انورٹرز (3KW–6KW) کارگو سروس سے بھیجے جا سکتے ہیں جہاں کارگو کرایہ ڈیلیوری پر ادا ہوتا ہے۔" } },
+    { category: "Inverters",
+      q: { en: "Is Cash on Delivery available on solar inverters?",
+           ur: "کیا سولر انورٹرز پر کیش آن ڈیلیوری (COD) دستیاب ہے؟" },
+      a: { en: "No — inverters require 100% advance via EasyPaisa / JazzCash (0313-8085023) after confirming stock on WhatsApp (0339 6202062). Checkout automatically gives 4% OFF, waiving the 4% estimated tax.",
+           ur: "نہیں — واٹس ایپ (0339 6202062) پر اسٹاک کنفرم کرنے کے بعد انورٹرز پر ایزی پیسا / جاز کیش (0313-8085023) سے 100% ایڈوانس لازمی ہے۔ چیک آؤٹ پر %4 ڈسکاؤنٹ خودکار لگتا ہے جس سے %4 متوقع ٹیکس معاف ہو جاتا ہے۔" } },
+    { category: "Chargers",
+      q: { en: "Can I order battery chargers on Cash on Delivery (COD)?",
+           ur: "کیا بیٹری چارجرز کیش آن ڈیلیوری (COD) پر منگوائے جا سکتے ہیں؟" },
+      a: { en: "Yes! Orders under Rs. 50,000 qualify for COD with a small EasyPaisa / JazzCash booking advance (Rs. 500 under 10k, Rs. 1,000 for 10k–19.9k, Rs. 3,000 for 20k–49.9k). Or choose Full Advance to get 4% OFF.",
+           ur: "جی ہاں! Rs. 50,000 سے کم آرڈرز پر معمولی ایڈوانس (10 ہزار سے کم پر Rs. 500، 10 تا 19.9 ہزار پر Rs. 1,000، 20 تا 49.9 ہزار پر Rs. 3,000) کے ساتھ COD دستیاب ہے، یا مکمل ایڈوانس پر %4 بچت حاصل کریں۔" } },
+    { category: "EcoFlow",
+      q: { en: "How does payment and delivery work for EcoFlow power stations vs RAPID power banks?",
+           ur: "EcoFlow پاور اسٹیشنز اور RAPID پاور بینکس کی ادائیگی اور ڈیلیوری کیسے ہوتی ہے؟" },
+      a: { en: "EcoFlow power stations, batteries, GLACIER & WAVE 2 require 100% advance (with 4% OFF waiving the 4% tax) and may ship via Cargo Service. RAPID power banks & 65W GaN chargers under Rs. 50,000 support COD with partial advance.",
+           ur: "EcoFlow پاور اسٹیشنز، بیٹریز، GLACIER اور WAVE 2 پر 100% ایڈوانس لازمی ہے (%4 ڈسکاؤنٹ کے ساتھ ٹیکس معاف)۔ Rs. 50,000 سے کم RAPID پاور بینکس اور 65W GaN چارجر جزوی ایڈوانس کے ساتھ COD پر دستیاب ہیں۔" } },
+    { category: "all",
+      q: { en: "How long does delivery take across Pakistan?",
+           ur: "پورے پاکستان میں ڈیلیوری میں کتنا وقت لگتا ہے؟" },
+      a: { en: "Lahore: same day or next working day. Punjab: 1–3 working days. Sindh, KPK & Balochistan: 3–5 working days. AJK & Gilgit-Baltistan: 4–7 working days. Flat Rs. 499 standard courier fee.",
+           ur: "لاہور: سیم ڈے یا اگلا کاروباری دن۔ پنجاب: 1–3 دن۔ سندھ، کے پی کے اور بلوچستان: 3–5 دن۔ آزاد کشمیر اور گلگت بلتستان: 4–7 دن۔ اسٹینڈرڈ کوریئر فیس صرف Rs. 499۔" } }
   ]
 };
