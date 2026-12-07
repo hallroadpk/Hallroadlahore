@@ -235,10 +235,25 @@ function brandMark(product) {
 }
 /* Keep generated product markup in sync with the single source of truth in site.config.js. */
 const siteConfigText = fs.readFileSync(path.join(ROOT, 'site.config.js'), 'utf8');
+const siteConfigObj = (() => {
+  try { return new Function('window', siteConfigText + '; return window.SITE_CONFIG || {};')({}); }
+  catch { return {}; }
+})();
+const siteReviews = Array.isArray(siteConfigObj.reviews) ? siteConfigObj.reviews : [];
+const siteQA = Array.isArray(siteConfigObj.productQA) ? siteConfigObj.productQA : [];
+const googleReviewUrl = String(siteConfigObj.googleReviewUrl || '').trim();
 const shippingFee = Number((siteConfigText.match(/shipping:[\s\S]*?fee:\s*(\d+)/) || [])[1] || 499);
 const fullAdvanceThreshold = Number((siteConfigText.match(/fullAdvanceThreshold:\s*(\d+)/) || [])[1] || 50000);
 const advanceDiscountPct = Number((siteConfigText.match(/advanceDiscountPct:\s*(\d+)/) || [])[1] || 4);
 const taxRatePct = Number((siteConfigText.match(/tax:[\s\S]*?ratePct:\s*(\d+)/) || [])[1] || 4);
+
+function formatModelLabel(brand, model, fallback) {
+  const m = String(model || '').trim();
+  const b = String(brand || '').trim();
+  if (!m) return fallback;
+  if (b && m.toLowerCase().startsWith(b.toLowerCase() + ' ')) return m;
+  return b ? `${b} ${m}` : m;
+}
 
 function isFullAdvanceProduct(p) {
   if (p.fullAdvance === true) return true;
@@ -429,7 +444,7 @@ function renderMpptCompareTable(currentSlug = '') {
         <tbody>
           ${mpptRows.map(r => {
             const active = r.p.slug === currentSlug;
-            const modelName = (r.p.specs && r.p.specs.Model) ? `${r.p.brand} ${r.p.specs.Model}` : r.p.title.en;
+            const modelName = formatModelLabel(r.p.brand, r.p.specs && r.p.specs.Model, r.p.title.en);
             const label = active
               ? `<strong>${escapeHtml(modelName)}</strong> <span class="mppt-here-pill">Viewing</span>`
               : `<a href="/products/${r.p.slug}.html">${escapeHtml(modelName)}</a>`;
@@ -478,7 +493,7 @@ function renderChargerCompareTable(currentSlug = '') {
         <tbody>
           ${chargerRows.map(r => {
             const active = r.p.slug === currentSlug;
-            const modelName = (r.p.specs && r.p.specs.Model) ? `${r.p.brand} ${r.p.specs.Model}` : r.p.title.en;
+            const modelName = formatModelLabel(r.p.brand, r.p.specs && r.p.specs.Model, r.p.title.en);
             const label = active
               ? `<strong>${escapeHtml(modelName)}</strong> <span class="mppt-here-pill">Viewing</span>`
               : `<a href="/products/${r.p.slug}.html">${escapeHtml(modelName)}</a>`;
@@ -543,32 +558,72 @@ for (const p of products) {
       returnMethod: 'https://schema.org/ReturnByMail'
     }
   }));
-  const jsonLd = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Product',
-        name: p.title.en,
-        sku: p.sku,
-        brand: { '@type': 'Brand', name: p.brand },
-        image: p.images.map(i => toAbsUrl(i)),
-        description: p.summary.en,
-        category: p.category,
-        offers: offers.length === 1 ? offers[0] : { '@type': 'AggregateOffer', lowPrice: Math.min(...offers.map(o => o.price)), highPrice: Math.max(...offers.map(o => o.price)), priceCurrency: 'PKR', offerCount: offers.length, offers },
-        additionalProperty: [
-          ...Object.entries(p.specs || {}).map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: String(v) })),
-          ...(hasSizes ? [{ '@type': 'PropertyValue', name: 'Available sizes', value: p.sizes.map(sz => sz.name).join(', ') }] : [])
-        ]
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-          { '@type': 'ListItem', position: 2, name: p.title.en, item: url }
-        ]
-      }
+  const exactReviews = siteReviews.filter(r => r && r.sku && String(r.sku).toUpperCase() === String(p.sku || '').toUpperCase());
+  const exactAvg = exactReviews.length
+    ? Number((exactReviews.reduce((acc, r) => acc + (Number(r.stars) || 5), 0) / exactReviews.length).toFixed(1))
+    : 0;
+  const matchedQA = siteQA
+    .map((item, idx) => {
+      const exact = !!(item.sku && String(item.sku).toUpperCase() === String(p.sku || '').toUpperCase());
+      const catMatch = !!(item.category && item.category === p.category);
+      const allMatch = item.category === 'all';
+      return { item, score: exact ? 10 : (catMatch ? 4 : (allMatch ? 1 : 0)), idx };
+    })
+    .filter(x => x.score > 0)
+    .sort((a, b) => (b.score - a.score) || (a.idx - b.idx))
+    .slice(0, 4)
+    .map(x => x.item);
+
+  const productNode = {
+    '@type': 'Product',
+    name: p.title.en,
+    sku: p.sku,
+    brand: { '@type': 'Brand', name: p.brand },
+    image: p.images.map(i => toAbsUrl(i)),
+    description: p.summary.en,
+    category: p.category,
+    offers: offers.length === 1 ? offers[0] : { '@type': 'AggregateOffer', lowPrice: Math.min(...offers.map(o => o.price)), highPrice: Math.max(...offers.map(o => o.price)), priceCurrency: 'PKR', offerCount: offers.length, offers },
+    additionalProperty: [
+      ...Object.entries(p.specs || {}).map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: String(v) })),
+      ...(hasSizes ? [{ '@type': 'PropertyValue', name: 'Available sizes', value: p.sizes.map(sz => sz.name).join(', ') }] : [])
     ]
-  });
+  };
+  if (exactReviews.length) {
+    productNode.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: exactAvg,
+      reviewCount: exactReviews.length,
+      bestRating: 5,
+      worstRating: 1
+    };
+    productNode.review = exactReviews.map(r => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: r.name },
+      reviewRating: { '@type': 'Rating', ratingValue: Number(r.stars) || 5, bestRating: 5, worstRating: 1 },
+      reviewBody: r.en
+    }));
+  }
+  const graphNodes = [
+    productNode,
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: p.title.en, item: url }
+      ]
+    }
+  ];
+  if (matchedQA.length) {
+    graphNodes.push({
+      '@type': 'FAQPage',
+      mainEntity: matchedQA.map(q => ({
+        '@type': 'Question',
+        name: q.q.en,
+        acceptedAnswer: { '@type': 'Answer', text: q.a.en }
+      }))
+    });
+  }
+  const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graphNodes }).replace(/</g, '\\u003c');
 
   const payMeta = isFullAdvanceProduct(p)
     ? `${advanceDiscountPct}% OFF on full advance via EasyPaisa/JazzCash`
@@ -620,7 +675,7 @@ ${siteHeader('shop')}
       <p class="pdp-brand">${escapeHtml(p.brand)} &middot; SKU ${escapeHtml(p.sku)}</p>
       <h1 class="pdp-title">${escapeHtml(p.title.en)}</h1>
       <div class="pdp-jump-links" aria-label="Customer reviews and questions">
-        <a href="#write-review" class="pdp-jump-link" data-action="jump-review"><span class="pdp-jump-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span id="pdpJumpReviewText">Write a review</span></a>
+        <a href="#write-review" class="pdp-jump-link" data-action="jump-review"><span class="pdp-jump-stars" id="pdpJumpStars" aria-hidden="true">${exactReviews.length ? ('&#9733;'.repeat(Math.round(exactAvg)) + '&#9734;'.repeat(5 - Math.round(exactAvg))) : '&#9734;'}</span> <span id="pdpJumpReviewText">${exactReviews.length ? `${exactAvg.toFixed(1)} (${exactReviews.length}) &middot; Write a review` : 'Write a review'}</span></a>
         <span class="pdp-jump-sep" aria-hidden="true">&middot;</span>
         <a href="#ask-question" class="pdp-jump-link" data-action="jump-qa"><span id="pdpJumpQaText">Ask a question</span></a>
       </div>
@@ -779,7 +834,7 @@ ${siteHeader('shop')}
       <div class="detail-card">
         <h3>Payment</h3>
         <p>${isFullAdvanceProduct(p)
-          ? `100% advance via EasyPaisa / JazzCash required for MPPTs, Inverters &amp; Power Stations. Save ${advanceDiscountPct}% on full advance.`
+          ? `100% advance via EasyPaisa / JazzCash required (no COD). ${advanceDiscountPct}% OFF automatically waives the ${taxRatePct}% est. tax at checkout.`
           : `COD with partial EasyPaisa / JazzCash advance (Rs. 500–3,000), or ${advanceDiscountPct}% OFF on full advance.`}</p>
         <p><a href="/terms.html">Payment rules &amp; terms</a></p>
       </div>
@@ -811,7 +866,7 @@ ${siteHeader('shop')}
         </div>
         <div class="pdp-community-actions">
           <button type="button" class="pdp-comm-btn primary" id="openReviewFormBtn" aria-expanded="false" aria-controls="pdpReviewFormWrap">&#9733; Write a Review</button>
-          <a class="pdp-comm-btn" id="googleReviewLink" href="https://www.google.com/maps/search/?api=1&amp;query=Sarwar+Centre+Hall+Road+Lahore" target="_blank" rel="noopener">Google Maps</a>
+          <a class="pdp-comm-btn" id="googleReviewLink" href="${escapeHtml(googleReviewUrl || 'https://www.google.com/maps/search/?api=1&query=Sarwar+Centre+Hall+Road+Lahore')}" target="_blank" rel="noopener">${googleReviewUrl ? 'Review on Google' : 'Google Maps'}</a>
         </div>
       </div>
       <div class="pdp-comm-form-wrap" id="pdpReviewFormWrap" data-anchor="write-review" hidden></div>
