@@ -619,6 +619,11 @@ ${siteHeader('shop')}
     <div class="pdp-page-info">
       <p class="pdp-brand">${escapeHtml(p.brand)} &middot; SKU ${escapeHtml(p.sku)}</p>
       <h1 class="pdp-title">${escapeHtml(p.title.en)}</h1>
+      <div class="pdp-jump-links" aria-label="Customer reviews and questions">
+        <a href="#write-review" class="pdp-jump-link" data-action="jump-review"><span class="pdp-jump-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span id="pdpJumpReviewText">Write a review</span></a>
+        <span class="pdp-jump-sep" aria-hidden="true">&middot;</span>
+        <a href="#ask-question" class="pdp-jump-link" data-action="jump-qa"><span id="pdpJumpQaText">Ask a question</span></a>
+      </div>
       ${p.manual ? `<div class="pdp-top-actions"><a class="pdp-datasheet-pill" href="${toSrc(p.manual.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> View User Manual / Datasheet (PDF)</a></div>` : ''}
       <p class="pdp-summary">${escapeHtml(p.summary.en)}</p>
 
@@ -798,11 +803,36 @@ ${siteHeader('shop')}
     </div>
 
     <div class="pdp-reviews-block" id="pdpReviewsBlock" hidden>
+      <span id="write-review" class="anchor-offset" aria-hidden="true"></span>
       <div class="pdp-reviews-head">
-        <h2 id="pdpReviewsHeading">Verified store reviews</h2>
-        <span class="pdp-reviews-sub">Real buyers across Pakistan</span>
+        <div class="pdp-reviews-title-wrap">
+          <h2 id="pdpReviewsHeading">Verified store reviews</h2>
+          <span class="pdp-reviews-sub" id="pdpReviewsSub">Real buyers across Pakistan</span>
+        </div>
+        <div class="pdp-community-actions">
+          <button type="button" class="pdp-comm-btn primary" id="openReviewFormBtn" aria-expanded="false" aria-controls="pdpReviewFormWrap">&#9733; Write a Review</button>
+          <a class="pdp-comm-btn" id="googleReviewLink" href="https://www.google.com/maps/search/?api=1&amp;query=Sarwar+Centre+Hall+Road+Lahore" target="_blank" rel="noopener">Google Maps</a>
+        </div>
       </div>
+      <div class="pdp-comm-form-wrap" id="pdpReviewFormWrap" data-anchor="write-review" hidden></div>
       <div class="pdp-reviews-grid" id="pdpReviewsGrid"></div>
+      <div class="pdp-pending-wrap" id="pdpPendingReviews" hidden></div>
+    </div>
+
+    <div class="pdp-qa-block" id="pdpQaBlock" hidden>
+      <span id="ask-question" class="anchor-offset" aria-hidden="true"></span>
+      <div class="pdp-reviews-head">
+        <div class="pdp-reviews-title-wrap">
+          <h2 id="pdpQaHeading">Questions &amp; Answers</h2>
+          <span class="pdp-reviews-sub" id="pdpQaSub">Answered by G Power &amp; Electronics, Hall Road Lahore</span>
+        </div>
+        <div class="pdp-community-actions">
+          <button type="button" class="pdp-comm-btn primary" id="openQaFormBtn" aria-expanded="false" aria-controls="pdpQaFormWrap">Ask a Question</button>
+        </div>
+      </div>
+      <div class="pdp-comm-form-wrap" id="pdpQaFormWrap" data-anchor="ask-question" hidden></div>
+      <div class="pdp-qa-list" id="pdpQaList"></div>
+      <div class="pdp-pending-wrap" id="pdpPendingQa" hidden></div>
     </div>
   </section>
 

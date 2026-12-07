@@ -141,3 +141,26 @@ Your static GitHub Pages website cannot send outbound messages directly to a cus
    - Advance payment prompt with **Account Details** and **Customer Support** buttons.
 3. Customer taps **Account Details** → Worker replies with **EasyPaisa / JazzCash (`0313-8085023`)**.
 4. Customer taps **Customer Support** → Worker replies with shop phone, address (`Shop No. 1, Sarwar Centre, Hall Road, Lahore`), and Mon–Sat hours.
+
+---
+
+## Customer Review Request Template (WhatsApp)
+
+Send this after delivering an order (replace the product URL or append `#write-review` to any product page to auto-open the star rating form):
+
+```text
+Assalam o Alaikum! Thank you for shopping with G Power & Electronics (Hall Road Lahore).
+
+Hope your product is working great! Could you please spare 30 seconds to share your star rating & honest review here?
+https://hallroadlahore.com/products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html#write-review
+
+Your review helps other buyers across Pakistan. JazakAllah!
+— Team HallRoadLahore.com (0339 6202062)
+```
+
+- **Direct Q&A link:** append `#ask-question` to any product page URL to auto-open the **Ask a Question** form.
+- **Automatic backend (optional):** once `functions/order-log-worker.js` is deployed, paste your Worker URL into `reviewsEndpoint` in `site.config.js`:
+  - `GET /community?sku=HRL-SOL-004` — public approved reviews & answered questions
+  - `POST /reviews` & `POST /questions` — saves new submissions as `pending`
+  - `GET /community/pending?secret=<LIST_SECRET>` — lists pending submissions
+  - `POST /community/moderate?secret=<LIST_SECRET>` — approve/reject (`{ "key": "rev:...", "action": "approve", "verified": true }`, or include `"answer": "..."` for `qa:...`)

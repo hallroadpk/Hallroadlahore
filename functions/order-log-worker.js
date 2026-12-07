@@ -79,12 +79,149 @@ export default {
     if (request.method === 'GET' && (url.pathname === '/orders' || (url.pathname === '/' && url.searchParams.get('list') === '1'))) {
       const secret = url.searchParams.get('secret');
       if (!env.LIST_SECRET || secret !== env.LIST_SECRET) return json({ error: 'unauthorised' }, 401);
-      const keys = await env.ORDERS.list();
+      const keys = await env.ORDERS.list({ prefix: 'ord:' });
       const out = [];
-      for (const k of keys.keys.slice(0, 100)) {
+      for (const k of keys.keys.filter(x => x.name.startsWith('ord:')).slice(0, 100)) {
         out.push(JSON.parse(await env.ORDERS.get(k.name)));
       }
       return json(out);
+    }
+
+    // Community KV helper: uses optional COMMUNITY binding or falls back to ORDERS with rev:/qa: prefixes
+    const communityKV = (env && (env.COMMUNITY || env.ORDERS)) || null;
+    const cleanText = (val, maxLen) => String(val || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, maxLen);
+
+    // Public read: approved reviews & answered questions (optional ?sku=HRL-SOL-004)
+    if (request.method === 'GET' && url.pathname === '/community') {
+      if (!communityKV) return json({ reviews: [], questions: [] });
+      const skuFilter = cleanText(url.searchParams.get('sku'), 40).toUpperCase();
+      const revList = await communityKV.list({ prefix: 'rev:' });
+      const qaList = await communityKV.list({ prefix: 'qa:' });
+      const reviews = [];
+      const questions = [];
+      for (const k of revList.keys.filter(x => x.name.startsWith('rev:')).slice(0, 200)) {
+        const raw = await communityKV.get(k.name);
+        if (!raw) continue;
+        const item = JSON.parse(raw);
+        if (item.status !== 'approved') continue;
+        if (skuFilter && String(item.sku || '').toUpperCase() !== skuFilter) continue;
+        reviews.push({ id: item.id, sku: item.sku || '', product: item.product || '', name: item.name, city: item.city, stars: item.stars, verified: Boolean(item.verified), text: item.text, at: item.at });
+      }
+      for (const k of qaList.keys.filter(x => x.name.startsWith('qa:')).slice(0, 200)) {
+        const raw = await communityKV.get(k.name);
+        if (!raw) continue;
+        const item = JSON.parse(raw);
+        if (item.status !== 'approved' || !item.answer) continue;
+        if (skuFilter && String(item.sku || '').toUpperCase() !== skuFilter) continue;
+        questions.push({ id: item.id, sku: item.sku || '', product: item.product || '', name: item.name, question: item.question, answer: item.answer, at: item.at, answeredAt: item.answeredAt || item.at });
+      }
+      reviews.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+      questions.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+      return json({ reviews, questions });
+    }
+
+    // Submit a customer review (stored as pending until moderated to prevent spam)
+    if (request.method === 'POST' && url.pathname === '/reviews') {
+      if (!communityKV) return json({ error: 'storage not configured' }, 503);
+      let body;
+      try { body = await request.json(); }
+      catch { return json({ error: 'bad json' }, 400); }
+      const name = cleanText(body && body.name, 60);
+      const city = cleanText(body && body.city, 60);
+      const text = cleanText(body && body.text, 600);
+      const stars = Math.max(1, Math.min(5, Math.round(Number(body && body.stars) || 0)));
+      if (name.length < 2 || city.length < 2 || text.length < 10 || !Number(body && body.stars)) {
+        return json({ error: 'invalid review fields' }, 400);
+      }
+      const at = new Date().toISOString();
+      const id = 'REV-' + Date.now().toString(36).toUpperCase();
+      const sku = cleanText(body.sku, 40).toUpperCase() || 'STORE';
+      const record = {
+        id, at, status: 'pending', verified: false,
+        sku, product: cleanText(body.product, 140),
+        name, city, stars,
+        orderId: cleanText(body.orderId, 40),
+        text
+      };
+      const key = 'rev:' + sku + ':' + at + ':' + id;
+      await communityKV.put(key, JSON.stringify(record));
+      return json({ ok: true, id, key, status: 'pending' }, 201);
+    }
+
+    // Submit a customer product question (stored as pending until answered & approved)
+    if (request.method === 'POST' && url.pathname === '/questions') {
+      if (!communityKV) return json({ error: 'storage not configured' }, 503);
+      let body;
+      try { body = await request.json(); }
+      catch { return json({ error: 'bad json' }, 400); }
+      const name = cleanText(body && body.name, 60);
+      const question = cleanText(body && body.question, 400);
+      if (name.length < 2 || question.length < 8) {
+        return json({ error: 'invalid question fields' }, 400);
+      }
+      const at = new Date().toISOString();
+      const id = 'QA-' + Date.now().toString(36).toUpperCase();
+      const sku = cleanText(body.sku, 40).toUpperCase() || 'STORE';
+      const record = {
+        id, at, status: 'pending',
+        sku, product: cleanText(body.product, 140),
+        name, contact: cleanText(body.contact, 60),
+        question, answer: ''
+      };
+      const key = 'qa:' + sku + ':' + at + ':' + id;
+      await communityKV.put(key, JSON.stringify(record));
+      return json({ ok: true, id, key, status: 'pending' }, 201);
+    }
+
+    // Admin: list pending reviews & questions (protected by LIST_SECRET)
+    if (request.method === 'GET' && url.pathname === '/community/pending') {
+      const secret = url.searchParams.get('secret');
+      if (!env.LIST_SECRET || secret !== env.LIST_SECRET) return json({ error: 'unauthorised' }, 401);
+      if (!communityKV) return json({ reviews: [], questions: [] });
+      const revList = await communityKV.list({ prefix: 'rev:' });
+      const qaList = await communityKV.list({ prefix: 'qa:' });
+      const reviews = [], questions = [];
+      for (const k of revList.keys.filter(x => x.name.startsWith('rev:')).slice(0, 200)) {
+        const item = JSON.parse(await communityKV.get(k.name));
+        if (item && item.status === 'pending') reviews.push({ key: k.name, ...item });
+      }
+      for (const k of qaList.keys.filter(x => x.name.startsWith('qa:')).slice(0, 200)) {
+        const item = JSON.parse(await communityKV.get(k.name));
+        if (item && item.status === 'pending') questions.push({ key: k.name, ...item });
+      }
+      return json({ reviews, questions });
+    }
+
+    // Admin: approve/reject a review or answer & approve a question (protected by LIST_SECRET)
+    if (request.method === 'POST' && url.pathname === '/community/moderate') {
+      const secret = url.searchParams.get('secret');
+      if (!env.LIST_SECRET || secret !== env.LIST_SECRET) return json({ error: 'unauthorised' }, 401);
+      if (!communityKV) return json({ error: 'storage not configured' }, 503);
+      let body;
+      try { body = await request.json(); }
+      catch { return json({ error: 'bad json' }, 400); }
+      const key = String((body && body.key) || '');
+      if (!key.startsWith('rev:') && !key.startsWith('qa:')) return json({ error: 'invalid key' }, 400);
+      const raw = await communityKV.get(key);
+      if (!raw) return json({ error: 'not found' }, 404);
+      const item = JSON.parse(raw);
+      const action = String((body && body.action) || '');
+      if (action === 'approve') {
+        item.status = 'approved';
+        if (key.startsWith('rev:') && body.verified !== undefined) item.verified = Boolean(body.verified);
+        if (key.startsWith('qa:')) {
+          const ans = cleanText(body.answer, 800);
+          if (!ans) return json({ error: 'answer required to approve question' }, 400);
+          item.answer = ans;
+          item.answeredAt = new Date().toISOString();
+        }
+      } else if (action === 'reject') {
+        item.status = 'rejected';
+      } else {
+        return json({ error: 'invalid action' }, 400);
+      }
+      await communityKV.put(key, JSON.stringify(item));
+      return json({ ok: true, key, status: item.status });
     }
 
     // Receive an order (accepts either worker root POST / or POST /orders)
