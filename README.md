@@ -78,6 +78,22 @@ discount at the honest 10% the suite enforces.
 > 51.2V LiFePO4 pack). The catalog has no battery category yet — add one before
 > promoting this model alongside batteries, or customers will have nowhere to go.
 
+### MUST Power OPTIMUM DUAL 4KW & 6KW (Dec 2026)
+
+| SKU | Model | Battery | Power | PV | Price | Was | Discount |
+|---|---|---|---|---|---|---|---|
+| `HRL-INV-040` | MP-OPTIMUM-DUAL PV 5500 | 24VDC | 4000VA/4000W (8000W surge) | 5500W, 500VDC, 100A MPPT | Rs. 105,000 | Rs. 132,000 | 20% |
+| `HRL-INV-041` | MP-OPTIMUM-DUAL PV 8500 | 48VDC | 6000VA/6000W (12000W surge) | 8500W, 500VDC, 120A MPPT | Rs. 135,000 | Rs. 158,800 | 15% |
+
+The slim wall-mount line between the MAGNUM and LIONEX series. Both support
+**parallel operation of up to 3 units** (18KW total), pentagon 500VDC PV input and a
+lithium BMS over RS485. Note the 4KW is 24V and the 6KW is 48V — the 4KW pairs with
+a 24V bank, the 6KW needs 48V.
+
+`oldPrice` is anchored to the market MRP (Rs 135,000 / Rs 160,000 on MUST Power's
+own site) and tuned so the badge shows an exact 20% / 15% — the 10/15/20 rule the
+test suite enforces. Do not inflate it.
+
 ### Storefront interface (Dec 2026)
 
 Two merchandising patterns taken from the reference storefront (alladin.pk):
