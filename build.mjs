@@ -944,8 +944,8 @@ const collectionDefs = [
     slug: 'inverters',
     category: 'Inverters',
     title: 'Solar & Battery Inverters',
-    description: `MUST Power MAGNUM-DUAL 3.5KW & 5.5KW hybrid inverters, Simtek Flux PV9000 grid-sharing solar inverter, Energy and Simko direct-solar PV inverters plus Alkaram battery inverters from Hall Road Lahore. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
-    intro: 'From battery-free daytime and real-time grid-sharing solar inverters to 12V battery inverters for fans, lights and TVs. The MUST Power MAGNUM-DUAL hybrid series combines an inverter, 100A MPPT solar charger and battery charger in one unit with dual AC output and built-in WiFi. Every unit is tested before dispatch and backed by our returns policy.'
+    description: `MUST Power LIONEX DUAL 6KW IP65 and MAGNUM-DUAL 3.5KW & 5.5KW hybrid inverters, Simtek Flux PV9000 grid-sharing solar inverter, Energy and Simko direct-solar PV inverters plus Alkaram battery inverters from Hall Road Lahore. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
+    intro: 'From battery-free daytime and real-time grid-sharing solar inverters to 12V battery inverters for fans, lights and TVs. The MUST Power range covers the IP65 LIONEX DUAL 6KW with dual MPPT trackers for outdoor installations, and the compact MAGNUM-DUAL hybrid series that combines an inverter, 100A MPPT charger and battery charger in one unit. Every unit is tested before dispatch and backed by our returns policy.'
   },
   {
     slug: 'chargers',

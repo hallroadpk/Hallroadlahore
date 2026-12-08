@@ -58,6 +58,26 @@ Specs come from the official datasheet. `6kw`-class units are flagged as heavy c
 in `isHeavyCargoProduct()`; the MAGNUM units are only 7.2kg / 9.0kg, so they ship as
 normal courier parcels.
 
+### MUST Power LIONEX DUAL 6KW IP65 (Dec 2026)
+
+| SKU | Model | Battery | Power | PV | Price | Was | Discount |
+|---|---|---|---|---|---|---|---|
+| `HRL-INV-039` | MP-LIONEX-DUAL 6KW | 48VDC | 6000W / 9000W peak | 9000W, 120–500VDC, 2× MPPT | Rs. 215,000 | Rs. 239,000 | 10% |
+
+The fully-featured flagship of the MUST range and mechanically different from the
+MAGNUM units: **IP65 outdoor-rated**, **two MPPT trackers** (2 × 15A, one string
+each) across a **120–500VDC** window, **125A** charging and a **fan-less** natural
+cooling design. 30kg net, 480 × 420 × 215mm, H4/MC4 DC connectors.
+
+Priced from the published market: MUST Power's own site lists this at Rs 265,000 MRP
+(currently Rs 225,000) and other dealers quote Rs 220,000–245,000, so Rs 215,000
+under-cuts the market while still leaving margin. The Rs 239,000 "was" keeps the
+discount at the honest 10% the suite enforces.
+
+> **Batteries.** This is a 48V inverter, so it needs a 48V battery bank (or a
+> 51.2V LiFePO4 pack). The catalog has no battery category yet — add one before
+> promoting this model alongside batteries, or customers will have nowhere to go.
+
 ### Storefront interface (Dec 2026)
 
 Two merchandising patterns taken from the reference storefront (alladin.pk):
