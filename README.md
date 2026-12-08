@@ -58,6 +58,27 @@ Specs come from the official datasheet. `6kw`-class units are flagged as heavy c
 in `isHeavyCargoProduct()`; the MAGNUM units are only 7.2kg / 9.0kg, so they ship as
 normal courier parcels.
 
+### Storefront interface (Dec 2026)
+
+Two merchandising patterns taken from the reference storefront (alladin.pk):
+
+1. **MUST Power brand banner** (`images/must-banner.webp`) sits under the EcoFlow and
+   Simtek banners on the homepage and links to `/collections/inverters.html`. It is
+   built from the MAGNUM studio shots plus the MAXXIMUS / OPTIMUM / LIONEX family
+   names from the printed MUST product catalogue. Regenerate by editing the artwork
+   and running `npm run build` (the `?v=` hash updates automatically).
+2. **"Today's Top Deals" shelf** — a short rail above the category tabs showing the
+   eight products with the largest real rupee saving. It is server-rendered (visible
+   without JS), re-rendered by `renderDealsShelf()` in `app.js` on load, language
+   switch and search, and **hidden whenever a category filter or search is active**
+   so no product appears twice on screen.
+3. **"Save Rs. X" pills** on every discounted product card, matching the reference
+   design. Positioned absolutely top-right so the brand mark stays directly before
+   the photo — an invariant the test suite enforces (`beforeImg=true`).
+
+> The saving shown is always `oldPrice - price` from `products.json`, so a shelf or
+> badge can never advertise a discount the catalog does not back.
+
 ### Adding real product photos
 
 Put your compressed photos in `images/products/` (e.g. `my-inverter-1.webp`), then point the product's `images` array at them in `products.json` and `npm run build`. The build only generates a placeholder when the file does **not** exist, so your photo wins. Compress first (e.g. squoosh.app → WebP, ~800px wide).

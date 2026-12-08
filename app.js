@@ -33,6 +33,31 @@
   var PKR = new Intl.NumberFormat('en-PK');
   function money(n) { return 'Rs. ' + PKR.format(Math.round(n)); }
 
+  /* Short "was" price used inside the small card badges, so the label never
+     wraps: 42,500 -> 42.5k. Full prices stay in the price box below. */
+  function shortMoney(n) {
+    var v = Math.round(Number(n) || 0);
+    if (v < 1000) return String(v);
+    var k = v / 1000;
+    return 'Rs. ' + (k % 1 === 0 ? k : k.toFixed(1)) + 'k';
+  }
+
+  /* Rupee saving shown on the product cards (reference storefront shows
+     "Save Rs. X" per card). Returns 0 when there is no honest 'was' price. */
+  function cardSaving(p) {
+    var was = Number(p.oldPrice) || 0, now = Number(p.price) || 0;
+    return was > now ? was - now : 0;
+  }
+  function saveBadgeNode(p) {
+    var save = cardSaving(p);
+    if (!save) return null;
+    return el('span', {
+      class: 'card-save-badge',
+      text: (lang === 'ur' ? 'بچت ' : 'Save ') + shortMoney(save),
+      'aria-hidden': 'true'
+    });
+  }
+
   /* ------------------------------------------------------------------- i18n */
   var STRINGS = {
     en: {
@@ -167,6 +192,14 @@
       ]);
     }
     return el('span', { class: 'product-brand-mark', text: product.brand });
+  }
+  /* Brand mark + the card's "Save Rs. X" pill. Order is load-bearing: the tests
+     scroll a card to its .btn-add-cart and check media order, so the badge is
+     appended right after the mark and never between the image and the button. */
+  function cardBadges(product) {
+    var mark = brandMarkNode(product);
+    var badge = saveBadgeNode(product);
+    return [mark, badge];
   }
 function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -1401,6 +1434,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         href: '/products/' + p.slug + '.html',
         'aria-label': p.title.en + ', ' + money(p.price)
       }, [
+        saveBadgeNode(p),
         brandMarkNode(p),
         cardImg,
         el('div', { class: 'product-card-meta' }, [
@@ -1437,6 +1471,62 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }
   }
 
+  /* ---------- 3e. Top Deals shelf ----------
+     The N products with the largest real rupee saving, shown as their own
+     merchandised shelf above the catalog (the pattern the reference store uses:
+     a short labelled rail before the full grid). It is always computed from the
+     live catalog so a price edit can never leave a stale deal on the homepage,
+     and it disappears whenever the shopper filters a category or searches —
+     otherwise the same product would appear twice on screen. */
+  function dealSaving(p) {
+    var was = Number(p.oldPrice) || 0, now = Number(p.price) || 0;
+    return was > now ? was - now : 0;
+  }
+  function topDeals(n) {
+    return PRODUCTS.filter(function (p) { return dealSaving(p) > 0; })
+      .sort(function (a, b) {
+        var d = dealSaving(b) - dealSaving(a);
+        return d !== 0 ? d : b.price - a.price;
+      })
+      .slice(0, n);
+  }
+  function renderDealsShelf() {
+    var shelf = $('#dealsShelf');
+    var rail = $('#dealsRail');
+    if (!shelf || !rail) return;
+    var filtered = currentCategory !== 'All' || !!searchTerm;
+    shelf.hidden = filtered;
+    if (filtered) return;
+    var h = $('#dealsHeading');
+    if (h) h.textContent = lang === 'ur' ? 'آج کی بہترین ڈیلز' : "Today's Top Deals";
+    var sub = shelf.querySelector('.shelf-sub');
+    if (sub) sub.textContent = lang === 'ur' ? 'پورے اسٹور پر سب سے بڑی حقیقی بچت' : 'Biggest genuine savings across the store';
+    var viewAll = shelf.querySelector('.shelf-link');
+    if (viewAll) viewAll.innerHTML = (lang === 'ur' ? 'سب دیکھیں' : 'View all') + ' <span aria-hidden="true">→</span>';
+    rail.textContent = '';
+    var frag = document.createDocumentFragment();
+    topDeals(8).forEach(function (p) {
+      var save = dealSaving(p);
+      var cardImg = img(imgSrc(thumbSrc(p.images[0])), p.title.en, { class: 'deal-image', w: 400, h: 400 });
+      cardImg.setAttribute('srcset', imgSrc(thumbSrc(p.images[0])) + ' 400w, ' + imgSrc(p.images[0]) + ' 800w');
+      cardImg.setAttribute('sizes', '(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px');
+      frag.appendChild(el('a', {
+        class: 'deal-card',
+        href: '/products/' + p.slug + '.html',
+        'aria-label': p.title.en + ', ' + money(p.price) + ', save ' + money(save)
+      }, [
+        el('span', { class: 'deal-save', text: (lang === 'ur' ? 'بچت ' : 'Save ') + money(save) }),
+        cardImg,
+        el('h3', { class: 'deal-title', text: lang === 'ur' && p.title.ur ? p.title.ur : p.title.en }),
+        el('div', { class: 'deal-price-box' }, [
+          el('span', { class: 'deal-old', text: money(p.oldPrice) }),
+          el('span', { class: 'deal-now', text: money(p.price) })
+        ])
+      ]));
+    });
+    rail.appendChild(frag);
+  }
+
   function filterCategory(cat, btn) {
     currentCategory = cat;
     $$('.cat-btn').forEach(function (b) {
@@ -1453,6 +1543,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       h.textContent = cat === 'All' ? (lang === 'ur' ? 'تمام پروڈکٹس' : 'All Products') : L(c);
     }
     renderProducts(true);
+    renderDealsShelf();
     try {
       if ($('#productGrid') && window.history && history.replaceState) {
         history.replaceState(null, '', cat === 'All' ? location.pathname + location.search : '#' + cat);
@@ -1464,6 +1555,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     searchTimer = setTimeout(function () {
       searchTerm = ($('#searchInput') || {}).value || '';
       renderProducts();
+      renderDealsShelf();
     }, 180);
   }
 
@@ -3522,7 +3614,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }
     renderPaymentOptions();
     if ($('#checkoutModal') && $('#checkoutModal').classList.contains('open')) renderOrderSummary();
-    renderTicker(); renderPromo(); renderCategoryTabs(); renderProducts();
+    renderTicker(); renderPromo(); renderCategoryTabs(); renderProducts(); renderDealsShelf();
     renderReviews(); renderPdpReviews(); renderTrust(); renderSidebar();
     var h = $('#catalogHeading');
     if (h) {
@@ -3815,6 +3907,11 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       else if (a === 'open-sidebar') { e.preventDefault(); toggleSidebar(true); }
       else if (a === 'close-sidebar') { e.preventDefault(); toggleSidebar(false); }
       else if (a === 'toggle-lang') { e.preventDefault(); applyLanguage(lang === 'ur' ? 'en' : 'ur'); }
+      else if (a === 'deals-view-all') {
+        e.preventDefault();
+        var grid = $('#productGrid');
+        if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       else if (a === 'qty-inc') { e.preventDefault(); changeQty(1); }
       else if (a === 'qty-dec') { e.preventDefault(); changeQty(-1); }
       else if (a === 'close-pdp') { e.preventDefault(); closeOverlay($('#pdpModal')); }

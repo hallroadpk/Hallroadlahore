@@ -310,6 +310,7 @@ const PROD_V = assetVer('products.js');
 const APP_V = assetVer('app.js');
 const ECO_BANNER_V = assetVer('images/ecoflow-banner.webp');
 const SIM_BANNER_V = assetVer('images/simtek-banner.webp');
+const MUST_BANNER_V = assetVer('images/must-banner.webp');
 const PAGE_CSS = `<link rel="stylesheet" href="/styles.css?v=${CSS_V}">`;
 const FONT = ''; /* brand font is self-hosted in styles.css */
 
@@ -1047,7 +1048,12 @@ indexHtml = indexHtml.replace(
 const ssrCards = products.map((p, i) => {
   const stockTxt = p.stock <= 0 ? 'Out of stock' : 'In stock';
   const stockCls = p.stock <= 0 ? ' out' : '';
+  const cardSave = (Number(p.oldPrice) > Number(p.price)) ? Number(p.oldPrice) - Number(p.price) : 0;
+  const cardSaveBadge = cardSave
+    ? `<span class="card-save-badge" aria-hidden="true">Save ${shortMoney(cardSave)}</span>`
+    : '';
   return `    <a class="product-card" href="/products/${p.slug}.html">
+      ${cardSaveBadge}
       ${brandMark(p)}
       <img class="product-image" src="${toSrc(thumbSrc(p.images[0]))}" srcset="${toSrc(thumbSrc(p.images[0]))} 400w, ${toSrc(p.images[0])} 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="${escapeHtml(p.title.en)}" width="400" height="400" decoding="async"${i >= 2 ? ' loading="lazy"' : ' fetchpriority="high"'}>
       <div>
@@ -1065,6 +1071,34 @@ indexHtml = indexHtml.replace(
   /(<div class="product-grid" id="productGrid">)[\s\S]*?(<\/div>\s*<\/main>)/,
   (m, a, b) => `${a}\n<!-- SSR_CATALOG_START -->\n${ssrCards}\n<!-- SSR_CATALOG_END -->\n  ${b}`
 );
+/* Short "was" price for the small card badge so the label never wraps. */
+function shortMoney(n) {
+  const v = Math.round(Number(n) || 0);
+  if (v < 1000) return 'Rs. ' + v;
+  const k = v / 1000;
+  return 'Rs. ' + (k % 1 === 0 ? k : k.toFixed(1)) + 'k';
+}
+/* 3e. Top Deals shelf, server-rendered so it is visible without JS.
+   Same rule as app.js topDeals(): largest real rupee saving first. */
+const dealSaving = (p) => (Number(p.oldPrice) > Number(p.price) ? Number(p.oldPrice) - Number(p.price) : 0);
+const ssrDeals = products
+  .filter(p => dealSaving(p) > 0)
+  .sort((a, b) => (dealSaving(b) - dealSaving(a)) || (b.price - a.price))
+  .slice(0, 8)
+  .map(p => `    <a class="deal-card" href="/products/${p.slug}.html" aria-label="${escapeHtml(p.title.en)}, Rs. ${p.price.toLocaleString('en-PK')}, save Rs. ${dealSaving(p).toLocaleString('en-PK')}">
+      <span class="deal-save">Save Rs. ${dealSaving(p).toLocaleString('en-PK')}</span>
+      <img class="deal-image" src="${toSrc(thumbSrc(p.images[0]))}" srcset="${toSrc(thumbSrc(p.images[0]))} 400w, ${toSrc(p.images[0])} 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="${escapeHtml(p.title.en)}" width="400" height="400" loading="lazy" decoding="async">
+      <h3 class="deal-title">${escapeHtml(p.title.en)}</h3>
+      <div class="deal-price-box">
+        <span class="deal-old">Rs. ${Number(p.oldPrice).toLocaleString('en-PK')}</span>
+        <span class="deal-now">Rs. ${p.price.toLocaleString('en-PK')}</span>
+      </div>
+    </a>`)
+  .join('\n');
+indexHtml = indexHtml.replace(
+  /(<div class="deals-rail" id="dealsRail">)[\s\S]*?(<\/div>\s*<\/section>\s*<\!-- 4\. CATEGORY TABS)/,
+  (m, a, b) => `${a}\n<!-- SSR_DEALS_START -->\n${ssrDeals}\n<!-- SSR_DEALS_END -->\n  ${b}`
+);
 /* Auto-version static assets on homepage & standalone pages so repeat visitors
    always receive fresh CSS, JS & banners immediately after every deploy. */
 function stampAssetVersions(src) {
@@ -1074,7 +1108,8 @@ function stampAssetVersions(src) {
     .replace(/src="\/products\.js(?:\?v=[0-9a-f]+)?"/g, `src="/products.js?v=${PROD_V}"`)
     .replace(/src="\/app\.js(?:\?v=[0-9a-f]+)?"/g, `src="/app.js?v=${APP_V}"`)
     .replace(/((?:src|href)="\/images\/ecoflow-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${ECO_BANNER_V}"`)
-    .replace(/((?:src|href)="\/images\/simtek-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${SIM_BANNER_V}"`);
+    .replace(/((?:src|href)="\/images\/simtek-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${SIM_BANNER_V}"`)
+    .replace(/((?:src|href)="\/images\/must-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${MUST_BANNER_V}"`);
 }
 indexHtml = stampAssetVersions(indexHtml);
 const indexChanged = indexHtml !== prevIndexHtml;
