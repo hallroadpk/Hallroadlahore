@@ -895,7 +895,10 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     const rel = u.replace('https://hallroadlahore.com/', '') || 'index.html';
     return fs.existsSync(path.join(ROOT, rel.endsWith('/') ? rel + 'index.html' : rel));
   });
-  ok('sitemap.xml has every product, collection and core page', locs.length === CATALOG.length + 15 && allExistOnDisk, `${locs.length} URLs`);
+  /* 16 non-product URLs = home + 5 collection pages (ecoflow, solar, inverters,
+     batteries, chargers) + track + solar calculator + 3 blog pages + about,
+     shipping, returns, privacy, terms. Bump this when a page is added. */
+  ok('sitemap.xml has every product, collection and core page', locs.length === CATALOG.length + 16 && allExistOnDisk, `${locs.length} URLs`);
 
   /* Escape closes #confirmModal */
   const cfmLive = boot(HTML);
@@ -1086,7 +1089,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      CATALOG[0].sku === 'HRL-INV-036' &&
      chgColDoc.querySelectorAll('.charger-compare-table tbody tr').length === 3 &&
      chgPdpDoc.querySelector('.charger-compare-table tr.is-current')?.textContent.includes('30A') &&
-     chgPdpDoc.querySelectorAll('.quick-collection-bar .qc-pill').length === 6 &&
+     chgPdpDoc.querySelectorAll('.quick-collection-bar .qc-pill').length === 7 &&
      /^\/styles\.css\?v=[0-9a-f]{8}$/.test(idxCssHref) &&
      !aboutTxt.includes('Pay cash on delivery.'),
      `#1=${CATALOG[0].sku} chgRows=3 css=${idxCssHref}`);

@@ -127,6 +127,18 @@ const ART = {
     <circle cx="245" cy="450" r="26" fill="#ef4444"/><circle cx="330" cy="450" r="26" fill="#0f172a"/>
     <rect x="400" y="420" width="190" height="60" rx="10" fill="#0f172a"/>
     <text x="495" y="460" font-size="26" font-weight="800" fill="#94a3b8" text-anchor="middle" font-family="monospace">PURE SINE</text>`,
+  Batteries: `
+    <rect x="250" y="210" width="300" height="400" rx="26" fill="#1e293b"/>
+    <rect x="278" y="238" width="244" height="90" rx="12" fill="#0f172a"/>
+    <rect x="300" y="262" width="60" height="18" rx="9" fill="#ef4444"/>
+    <rect x="300" y="292" width="130" height="14" rx="7" fill="#334155"/>
+    <g fill="#334155">
+      <rect x="278" y="356" width="244" height="14" rx="7"/><rect x="278" y="386" width="244" height="14" rx="7"/>
+      <rect x="278" y="416" width="180" height="14" rx="7"/>
+    </g>
+    <text x="400" y="500" font-size="40" font-weight="800" fill="#25d366" text-anchor="middle" font-family="monospace">51.2V</text>
+    <text x="400" y="546" font-size="26" font-weight="800" fill="#94a3b8" text-anchor="middle" font-family="monospace">LiFePO4</text>
+    <rect x="286" y="610" width="46" height="26" rx="6" fill="#ef4444"/><rect x="468" y="610" width="46" height="26" rx="6" fill="#0f172a"/>`,
   Chargers: `
     <rect x="230" y="250" width="340" height="240" rx="20" fill="#1e293b"/>
     <rect x="270" y="290" width="260" height="90" rx="10" fill="#0f172a"/>
@@ -259,6 +271,7 @@ function isFullAdvanceProduct(p) {
   if (p.fullAdvance === true) return true;
   if (p.fullAdvance === false) return false;
   if (p.category === 'Inverters') return true;
+  if (p.category === 'Batteries') return true;
   if (p.category === 'Solar' && !/drain clip/i.test(p.title.en)) return true;
   if (p.category === 'EcoFlow' && !/rapid\b.*power bank|gan charger/i.test(p.title.en)) return true;
   return (p.price || 0) >= fullAdvanceThreshold;
@@ -380,6 +393,7 @@ const FOOTER = `<footer class="site-footer">
         <li><a href="/">All products</a></li>
         <li><a href="/collections/ecoflow.html">EcoFlow power</a></li>
         <li><a href="/collections/inverters.html">Inverters</a></li>
+        <li><a href="/collections/batteries.html">Lithium batteries</a></li>
         <li><a href="/collections/solar.html">Solar &amp; MPPT</a></li>
         <li><a href="/collections/chargers.html">Battery chargers</a></li>
         <li><a href="/#WaterHeaters">Water heaters</a></li>
@@ -516,6 +530,7 @@ function quickCollectionNav(activeSlug = '') {
   const items = [
     { slug: 'all', href: '/', label: 'All Products' },
     { slug: 'inverters', href: '/collections/inverters.html', label: 'Inverters' },
+    { slug: 'batteries', href: '/collections/batteries.html', label: 'Batteries' },
     { slug: 'solar', href: '/collections/solar.html', label: 'Solar & MPPT' },
     { slug: 'chargers', href: '/collections/chargers.html', label: 'Battery Chargers' },
     { slug: 'ecoflow', href: '/collections/ecoflow.html', label: 'EcoFlow' },
@@ -638,7 +653,7 @@ for (const p of products) {
 <body class="page-product">
 ${siteHeader('shop')}
 <main id="main" class="pdp-page" data-product-id="${p.id}">
-  ${quickCollectionNav(p.category === 'Inverters' ? 'inverters' : p.category === 'Solar' ? 'solar' : p.category === 'Chargers' ? 'chargers' : p.category === 'EcoFlow' ? 'ecoflow' : '')}
+  ${quickCollectionNav(p.category === 'Inverters' ? 'inverters' : p.category === 'Batteries' ? 'batteries' : p.category === 'Solar' ? 'solar' : p.category === 'Chargers' ? 'chargers' : p.category === 'EcoFlow' ? 'ecoflow' : '')}
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <ol>
       <li><a href="/">Home</a></li>
@@ -944,8 +959,15 @@ const collectionDefs = [
     slug: 'inverters',
     category: 'Inverters',
     title: 'Solar & Battery Inverters',
-    description: `MUST Power LIONEX DUAL 6KW IP65, OPTIMUM DUAL 4KW & 6KW, MAGNUM-DUAL 3.5KW & 5.5KW hybrid inverters, Simtek Flux PV9000 grid-sharing solar inverter, Energy and Simko direct-solar PV inverters plus Alkaram battery inverters from Hall Road Lahore. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
-    intro: 'From battery-free daytime and real-time grid-sharing solar inverters to 12V battery inverters for fans, lights and TVs. The MUST Power range runs from the compact MAGNUM-DUAL 3.5KW through the slim OPTIMUM-DUAL 4KW and 6KW up to the IP65 LIONEX DUAL 6KW with dual MPPT trackers — every one combining an inverter, MPPT solar charger and battery charger in a single wall unit. Every unit is tested before dispatch and backed by our returns policy.'
+    description: `MUST Power LIONEX DUAL 6KW IP65, OPTIMUM DUAL 4KW & 6KW, MAGNUM-DUAL 3.5KW & 5.5KW hybrid inverters, Simtek Flux PV9000 grid-sharing solar inverter, Energy and Simko direct-solar PV inverters plus Alkaram battery inverters from Hall Road Lahore. Pair any 48V hybrid with our LiFePO4 battery bank. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
+    intro: 'From battery-free daytime and real-time grid-sharing solar inverters to 12V battery inverters for fans, lights and TVs. The MUST Power range runs from the compact MAGNUM-DUAL 3.5KW through the slim OPTIMUM-DUAL 4KW and 6KW up to the IP65 LIONEX DUAL 6KW with dual MPPT trackers — every one combining an inverter, MPPT solar charger and battery charger in a single wall unit. Every unit is tested before dispatch and backed by our returns policy. Running a 48V hybrid? Add a lithium battery bank from our batteries collection — the 4KW OPTIMUM is 24V, so check the voltage first.'
+  },
+  {
+    slug: 'batteries',
+    category: 'Batteries',
+    title: 'Lithium Solar Batteries (48V / 51.2V LiFePO4)',
+    description: `MUST Power MAXIMUS 48100 5.12kWh 51.2V LiFePO4 lithium battery for 48V hybrid solar inverters — 6000 cycles, CAN/RS485 BMS communication, up to 15 modules in parallel — from Hall Road Lahore. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
+    intro: 'The battery bank is the half of a hybrid system people forget to budget for — the inverter and panels are useless after sunset without one. Our lithium range starts with the MUST Power MAXIMUS 48100, a 5.12kWh 51.2V LiFePO4 module that talks to your inverter over CAN or RS485 and stacks up to 15 deep. Match the voltage to your inverter first: this module suits 48V and 51.2V hybrids such as the MUST OPTIMUM 6KW and LIONEX 6KW, not 24V units.'
   },
   {
     slug: 'chargers',

@@ -94,6 +94,29 @@ a 24V bank, the 6KW needs 48V.
 own site) and tuned so the badge shows an exact 20% / 15% — the 10/15/20 rule the
 test suite enforces. Do not inflate it.
 
+### MUST Power MAXIMUS 48100 lithium battery (Dec 2026)
+
+| SKU | Model | Format | Energy | Price |
+|---|---|---|---|---|
+| `HRL-BAT-042` | MP-MAXIMUS-48100 | 51.2V / 100Ah LiFePO4 | 5.12kWh | Rs. 235,000 |
+
+The first entry in the **Batteries** category. Until now every MUST hybrid in the
+catalog was battery-dependent with nowhere on the site to buy the battery — this
+closes that gap.
+
+Points worth keeping straight:
+
+- **This is a 48V/51.2V module.** It suits the OPTIMUM 6KW (`HRL-INV-041`) and
+  LIONEX 6KW (`HRL-INV-039`). It does **not** suit the OPTIMUM 4KW
+  (`HRL-INV-040`), which is 24V. Voltage is the first thing to check.
+- **No `oldPrice`.** The site has no confirmed MRP for this unit, so it shows no
+  discount badge rather than an invented one. Hall Road market range for a
+  5.12kWh LiFePO4 pack is roughly Rs 225,000–248,500 (August–December 2026);
+  Rs 235,000 sits mid-band. Add `oldPrice` only if a real MRP is confirmed.
+- 6000 cycles @ 80% DOD, 100A continuous charge/discharge, CAN 2.0 /
+  RS485 / RS232, up to 15 modules in parallel (76.8kWh), 45kg.
+- Warrantied like the inverters: 5 years total — 2 years parts + 3 years service.
+
 ### Storefront interface (Dec 2026)
 
 Two merchandising patterns taken from the reference storefront (alladin.pk):

@@ -12,6 +12,11 @@
       "ur": "انورٹرز"
     },
     {
+      "id": "Batteries",
+      "en": "Lithium Batteries",
+      "ur": "لیتھیم بیٹریاں"
+    },
+    {
       "id": "Chargers",
       "en": "Battery Chargers",
       "ur": "بیٹری چارجرز"
@@ -2826,6 +2831,102 @@
       "zoomImages": [
         "images/products/must-optimum-dual-6kw-1-hd.webp",
         "images/products/must-optimum-dual-6kw-2-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "slug": "must-power-maximus-48100-5-12kwh-lithium-battery",
+      "sku": "HRL-BAT-042",
+      "brand": "MUST Power",
+      "category": "Batteries",
+      "stock": 4,
+      "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Must be installed by a qualified installer on a compatible 48V/51.2V inverter to keep the warranty valid.",
+      "title": {
+        "en": "MUST Power MAXIMUS 48100 5.12kWh 51.2V 100Ah LiFePO4 Lithium Battery",
+        "ur": "مسٹ پاور میکنیمس 48100 5.12kWh 51.2V 100Ah لیتھیم بیٹری"
+      },
+      "price": 235000,
+      "summary": {
+        "en": "MUST Power MAXIMUS 48100 — a 5.12kWh LiFePO4 battery module (51.2V, 100Ah) built for 48V hybrid inverters, with 6000 cycles at 80% depth of discharge. Connects to your inverter over CAN or RS485 so the BMS controls charging, and stacks up to 15 modules in parallel for 76.8kWh. Mounts on a wall, stacked on the floor, or in an optional rack.",
+        "ur": "مسٹ پاور میکنیمس 48100 — 5.12kWh لیتھیم (LiFePO4) بیٹری ماڈیول (51.2V، 100Ah) جو 48V ہائبرڈ انورٹرز کے لیے بنایا گیا ہے، 80% ڈسچارج پر 6000 سائیکل۔ CAN یا RS485 کے ذریعے انورٹر سے جڑتی ہے اور BMS چارجنگ کنٹرول کرتا ہے۔ 15 ماڈیول تک متوازی (76.8kWh)۔ دیوار پر، فرش پر اسٹیک یا ریک میں نصب ہو سکتی ہے۔"
+      },
+      "features": {
+        "en": [
+          "5.12kWh usable-class LiFePO4 storage — 51.2V nominal, 100Ah",
+          "6000 charge cycles at 80% depth of discharge, 25°C",
+          "Built for 48V hybrid inverters — pairs with OPTIMUM 6KW and LIONEX 6KW",
+          "CAN 2.0, RS485 and RS232 communication so the BMS talks to the inverter",
+          "100A maximum continuous charge and discharge current",
+          "Stack up to 15 modules in parallel for 76.8kWh of storage",
+          "Three mounting options: wall-mounted, stacked (up to 5), or rack-mounted",
+          "Built-in WiFi smart BMS module with local LCD monitoring",
+          "LiFePO4 chemistry — thermally stable, no off-gassing, no maintenance",
+          "Charges at 0–45°C, discharges at −10–55°C for Pakistani summers",
+          "Over-charge, over-discharge, over-current, temperature and short-circuit protection",
+          "Holds over 90% charge after 28 days in storage",
+          "SPPC steel case, 625.5 × 442 × 177mm, 45kg net",
+          "CE-EMC, IEC62619 and UN38.3 certified"
+        ],
+        "ur": [
+          "5.12kWh لیتھیم (LiFePO4) اسٹوریج — 51.2V، 100Ah",
+          "80% ڈسچارج پر 6000 چارج سائیکل، 25°C",
+          "48V ہائبرڈ انورٹرز کے لیے — OPTIMUM 6KW اور LIONEX 6KW کے ساتھ",
+          "CAN 2.0، RS485 اور RS232 کمیونیکیشن — BMS انورٹر سے رابطہ کرتا ہے",
+          "100A زیادہ سے زیادہ مسلسل چارج اور ڈسچارج کرنٹ",
+          "15 ماڈیول تک متوازی — 76.8kWh اسٹوریج",
+          "تین طریقے: دیوار پر، فرش پر اسٹیک (5 تک) یا ریک میں",
+          "بلٹ اِن وائی فائی اسمارٹ BMS اور مقامی LCD مانیٹرنگ",
+          "لیتھیم آئرن فاسفیٹ — محفوظ، گیس خارج نہیں کرتی، دیکھ بھال نہیں چاہیے",
+          "0–45°C پر چارج، −10–55°C پر ڈسچارج — پاکستانی گرمی کے لیے",
+          "اوور چارج، اوور ڈسچارج، اوور کرنٹ، درجہ حرارت اور شارٹ سرکٹ تحفظ",
+          "28 دن اسٹوریج کے بعد بھی 90% سے زیادہ چارج برقرار",
+          "SPPC اسٹیل کیس، 625.5 × 442 × 177 ملی میٹر، 45 کلوگرام",
+          "CE-EMC، IEC62619 اور UN38.3 سرٹیفائیڈ"
+        ]
+      },
+      "specs": {
+        "Model": "MP-MAXIMUS-48100",
+        "Battery Type": "LiFePO4 (Lithium Iron Phosphate)",
+        "Nominal Voltage": "51.2 V",
+        "Nominal Capacity": "100 Ah",
+        "Nominal Energy": "5120 Wh (5.12 kWh)",
+        "Life Cycles": "6000 cycles @ 80% DOD, 25°C",
+        "Recommended Charge Voltage": "58.4 V",
+        "Recommended Charge Current": "20 A",
+        "End of Discharge Voltage": "44 V",
+        "Standard Charge / Discharge": "20 A / 50 A",
+        "Max Continuous Charge": "100 A",
+        "Max Continuous Discharge": "100 A",
+        "BMS Cut-Off (Charge / Discharge)": "58.4 V (3.65V/cell) / 44.0 V (2.75V/cell)",
+        "Charge Temperature": "0°C – 45°C",
+        "Discharge Temperature": "−10°C – 55°C",
+        "Storage Temperature": "−5°C – 35°C",
+        "Shipment Voltage": "≥ 51.2 V",
+        "Module Parallel": "Up to 15 units",
+        "Communication": "CAN 2.0 / RS232 / RS485",
+        "Case Material": "SPPC steel",
+        "Machine Dimensions (H×W×D)": "625.5 × 442 × 177 mm",
+        "Carton Box (W×H×D)": "688 × 557 × 227 mm",
+        "Wooden Box (W×H×D)": "696 × 565 × 335 mm",
+        "Net Weight": "45 kg",
+        "Gross Weight": "48 kg (carton) / 58 kg (wooden box)",
+        "Certification": "CE-EMC, IEC62619, UN38.3 / MSDS"
+      },
+      "images": [
+        "images/products/must-maximus-48100-1.webp",
+        "images/products/must-maximus-48100-2.webp",
+        "images/products/must-maximus-48100-3.webp"
+      ],
+      "zoomImages": [
+        "images/products/must-maximus-48100-1-hd.webp",
+        "images/products/must-maximus-48100-2-hd.webp",
+        "images/products/must-maximus-48100-3-hd.webp"
       ],
       "variants": [
         {
