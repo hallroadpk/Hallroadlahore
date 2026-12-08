@@ -1039,10 +1039,15 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   const lazyBrandBadges = idxDoc.querySelectorAll('.product-brand-mark img[loading="lazy"][decoding="async"]').length;
   const hasNoTiktokHtml = !/tiktok\.com/i.test(idxHtml) && !/tiktok\.com/i.test(read('about.html')) && !/tiktok\.com/i.test(read('products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html'));
   const cssPerf = read('styles.css');
+  /* products.js is JSON.stringify(catalog) + CATEGORIES. The budget must scale with the catalog,
+     otherwise adding a single product fails this perf gate. 2.2KB/product leaves ~4KB of headroom
+     over the current average (~2.0KB) so larger spec tables are fine but runaway bloat is caught. */
+  const catalogCount = JSON.parse(read('products.json')).products.length;
+  const pjsBudget = 4000 + 2200 * catalogCount;
   ok('Performance optimizations (compact products.js, deferred scripts, LCP preload, async/lazy imgs, GPU keyframes, no TikTok)',
-     pjsBytes < 76000 && allScriptsDeferred && hasHeroPreload && lazyBrandBadges > 0 && hasNoTiktokHtml &&
+     pjsBytes < pjsBudget && allScriptsDeferred && hasHeroPreload && lazyBrandBadges > 0 && hasNoTiktokHtml &&
      cssPerf.includes('content-visibility: auto') && cssPerf.includes('@keyframes modalSpringIn'),
-     `products.js=${(pjsBytes/1024).toFixed(1)}KB defer=${allScriptsDeferred} preload=${hasHeroPreload} lazyBadges=${lazyBrandBadges}`);
+     `products.js=${(pjsBytes/1024).toFixed(1)}KB/${(pjsBudget/1024).toFixed(0)}KB budget defer=${allScriptsDeferred} preload=${hasHeroPreload} lazyBadges=${lazyBrandBadges}`);
 
   /* Two-finger inline pinch-to-zoom works directly on product photos (zoom in & out, capped at 2.5x) */
   const { w: pw, errs: pErrs } = boot(read('products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html'));

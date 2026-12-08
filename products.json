@@ -2395,6 +2395,148 @@
           "extraCost": 1000
         }
       ]
+    },
+    {
+      "id": 37,
+      "slug": "must-power-magnum-dual-3-5kw-hybrid-solar-inverter",
+      "sku": "HRL-INV-037",
+      "brand": "MUST Power",
+      "category": "Inverters",
+      "stock": 5,
+      "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Tested before dispatch.",
+      "title": {
+        "en": "MUST Power MAGNUM DUAL PV 4200 3.5KW Hybrid Solar Inverter (24V)",
+        "ur": "مسٹ پاور میگنم ڈوئل PV 4200 3.5KW ہائبرڈ سولر انورٹر (24V)"
+      },
+      "price": 80000,
+      "oldPrice": 100000,
+      "summary": {
+        "en": "Genuine MUST Power MAGNUM-DUAL 3.5KW hybrid inverter: pure sine wave inverter, 100A MPPT solar charger and battery charger in one 7.2kg unit. Runs without a battery, takes 4200W of solar at up to 450VDC, and powers dual outputs from a 24V bank — ideal for a 3–4 fan home.",
+        "ur": "اصل مسٹ پاور میگنم ڈوئل 3.5KW ہائبرڈ انورٹر: پیور سائن ویو انورٹر، 100A MPPT سولر چارجر اور بیٹری چارجر ایک ہی 7.2 کلوگرام یونٹ میں۔ بیٹری کے بغیر چلتا ہے، 450VDC تک 4200W سولر لیتا ہے اور 24V بینک سے ڈوئل آؤٹ پٹ دیتا ہے — 3 سے 4 پنکھوں والے گھر کے لیے بہترین۔"
+      },
+      "features": {
+        "en": [
+          "Inverter + 100A MPPT solar charger + AC battery charger in one compact 7.2kg unit",
+          "3.5KW (3500VA/3500W) pure sine wave with 7000W surge for fridges and motors",
+          "Runs without a battery — daytime solar directly, then grid or battery at night",
+          "450VDC max PV input, 4200W array, 18A PV current, 60–360VDC MPPT range",
+          "24V system with 27.4VDC float charge and 30VDC overcharge protection",
+          "Dual AC output for smart load management — lights and fans on a separate circuit",
+          "3-step charging for flooded/AGM/GEL/lead-acid, 4-step for lithium; BMS over CAN port",
+          "Built-in WiFi plus USB and RS485 monitoring; 10ms UPS transfer; CE-EMC + LVD certified"
+        ],
+        "ur": [
+          "انورٹر + 100A MPPT سولر چارجر + AC بیٹری چارجر ایک ہی کمپیکٹ 7.2 کلوگرام یونٹ میں",
+          "3.5KW (3500VA/3500W) پیور سائن ویو اور 7000W سرج — فریج اور موٹر کے لیے",
+          "بیٹری کے بغیر چلتا ہے — دن میں سولر، پھر رات کو گرڈ یا بیٹری",
+          "450VDC زیادہ سے زیادہ PV ان پٹ، 4200W سولر، 18A کرنٹ، 60–360VDC MPPT رینج",
+          "24V سسٹم، 27.4VDC فلواٹ چارج اور 30VDC اوور چارج پروٹیکشن",
+          "اسمارٹ لوڈ مینجمنٹ کے لیے ڈوئل AC آؤٹ پٹ — لائٹس اور پنکھے الگ سرکٹ پر",
+          "فلڈڈ/AGM/GEL/لیڈ ایسڈ کے لیے 3 اسٹیپ، لیتھیم کے لیے 4 اسٹیپ؛ CAN پورٹ پر BMS",
+          "بلٹ ان وائی فائی، USB اور RS485 مانیٹرنگ؛ 10ms UPS ٹرانسفر؛ CE-EMC + LVD سرٹیفائیڈ"
+        ]
+      },
+      "specs": {
+        "Model": "MP-MAGNUM-DUAL 3.5KW (MAGNUM DUAL PV 4200)",
+        "Type": "High-frequency hybrid solar inverter / charger",
+        "Battery System Voltage": "24 VDC",
+        "Rated Power (Main + Second Load)": "3500VA / 3500W",
+        "Surge Power": "7000W",
+        "Output Waveform": "Pure sine wave",
+        "Transfer Time": "10ms (UPS / VDE4105) — 20ms (APL)",
+        "Max PV Array Power": "4200 W (450VDC, 18A)",
+        "MPPT Voltage Range": "60–360 VDC",
+        "Max Charge Current": "100 A (solar) / 60 A (AC)",
+        "Dimensions (W×H×D)": "367 × 318 × 122.5 mm",
+        "Net Weight": "7.2 kg"
+      },
+      "images": [
+        "images/products/must-magnum-dual-3-5kw-1.webp",
+        "images/products/must-magnum-dual-3-5kw-2.webp",
+        "images/products/must-magnum-dual-3-5kw-3.webp"
+      ],
+      "zoomImages": [
+        "images/products/must-magnum-dual-3-5kw-1-hd.webp",
+        "images/products/must-magnum-dual-3-5kw-2-hd.webp",
+        "images/products/must-magnum-dual-3-5kw-3-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "slug": "must-power-magnum-dual-5-5kw-hybrid-solar-inverter",
+      "sku": "HRL-INV-038",
+      "brand": "MUST Power",
+      "category": "Inverters",
+      "stock": 5,
+      "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Tested before dispatch.",
+      "title": {
+        "en": "MUST Power MAGNUM DUAL PV 6200 5.5KW Hybrid Solar Inverter (48V)",
+        "ur": "مسٹ پاور میگنم ڈوئل PV 6200 5.5KW ہائبرڈ سولر انورٹر (48V)"
+      },
+      "price": 99000,
+      "oldPrice": 110000,
+      "summary": {
+        "en": "Genuine MUST Power MAGNUM-DUAL 5.5KW hybrid inverter for 48V systems: pure sine wave inverter, 100A MPPT solar charger and 100A AC charger in one 9kg unit. Takes 6200W of solar at up to 450VDC, delivers 11000W surge for inverter ACs, and runs dual outputs from solar, grid and battery.",
+        "ur": "اصل مسٹ پاور میگنم ڈوئل 5.5KW ہائبرڈ انورٹر برائے 48V سسٹم: پیور سائن ویو انورٹر، 100A MPPT سولر چارجر اور 100A AC چارجر ایک ہی 9 کلوگرام یونٹ میں۔ 450VDC تک 6200W سولر لیتا ہے، انورٹر اے سی کے لیے 11000W سرج دیتا ہے اور سولر، گرڈ اور بیٹری سے ڈوئل آؤٹ پٹ چلاتا ہے۔"
+      },
+      "features": {
+        "en": [
+          "Inverter + 100A MPPT solar charger + 100A AC charger in one compact 9kg unit",
+          "5.5KW (5500VA/5500W) pure sine wave with a huge 11000W surge for inverter ACs",
+          "Runs without a battery — daytime solar directly, then grid or battery at night",
+          "450VDC max PV input, 6200W array, 28A PV current, 60–360VDC MPPT range",
+          "48V system with 54.8VDC float charge and 60VDC overcharge protection",
+          "Full 100A AC charging — recharge a large 48V bank fast from WAPDA or generator",
+          "Dual AC output for smart load management — lights and fans on a separate circuit",
+          "3-step charging for lead-acid, 4-step for lithium; BMS over CAN; built-in WiFi, USB, RS485"
+        ],
+        "ur": [
+          "انورٹر + 100A MPPT سولر چارجر + 100A AC چارجر ایک ہی کمپیکٹ 9 کلوگرام یونٹ میں",
+          "5.5KW (5500VA/5500W) پیور سائن ویو اور بھاری 11000W سرج — انورٹر اے سی کے لیے",
+          "بیٹری کے بغیر چلتا ہے — دن میں سولر، پھر رات کو گرڈ یا بیٹری",
+          "450VDC زیادہ سے زیادہ PV ان پٹ، 6200W سولر، 28A کرنٹ، 60–360VDC MPPT رینج",
+          "48V سسٹم، 54.8VDC فلواٹ چارج اور 60VDC اوور چارج پروٹیکشن",
+          "مکمل 100A AC چارجنگ — بڑی 48V بیٹری واپڈا یا جنریٹر سے تیزی سے چارج کریں",
+          "اسمارٹ لوڈ مینجمنٹ کے لیے ڈوئل AC آؤٹ پٹ — لائٹس اور پنکھے الگ سرکٹ پر",
+          "لیڈ ایسڈ کے لیے 3 اسٹیپ، لیتھیم کے لیے 4 اسٹیپ؛ CAN پر BMS؛ وائی فائی، USB، RS485"
+        ]
+      },
+      "specs": {
+        "Model": "MP-MAGNUM-DUAL 5.5KW (MAGNUM DUAL PV 6200)",
+        "Type": "High-frequency hybrid solar inverter / charger",
+        "Battery System Voltage": "48 VDC",
+        "Rated Power (Main + Second Load)": "5500VA / 5500W",
+        "Surge Power": "11000W",
+        "Output Waveform": "Pure sine wave",
+        "Transfer Time": "10ms (UPS / VDE4105) — 20ms (APL)",
+        "Max PV Array Power": "6200 W (450VDC, 28A)",
+        "MPPT Voltage Range": "60–360 VDC",
+        "Max Charge Current": "100 A (solar) / 100 A (AC)",
+        "Dimensions (W×H×D)": "454 × 318 × 122.5 mm",
+        "Net Weight": "9.0 kg"
+      },
+      "images": [
+        "images/products/must-magnum-dual-5-5kw-1.webp",
+        "images/products/must-magnum-dual-5-5kw-2.webp",
+        "images/products/must-magnum-dual-5-5kw-3.webp"
+      ],
+      "zoomImages": [
+        "images/products/must-magnum-dual-5-5kw-1-hd.webp",
+        "images/products/must-magnum-dual-5-5kw-2-hd.webp",
+        "images/products/must-magnum-dual-5-5kw-3-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
     }
   ]
 }

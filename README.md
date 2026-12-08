@@ -38,6 +38,26 @@ There is **no runtime dependency and no build server**. Everything a visitor nee
 
 The 18 EcoFlow products were added from the EcoFlow Pakistan price list. The selling `price` is **`RRP + 5%`** (rounded up to the nearest Rs. 100), and `oldPrice` is the struck-through "was" price calculated so the saving shows **15% off** for models up to Rs. 150,000 and **20% off** above that. The dealer **`RDP`** and the old **`Retailer Price`** column are deliberately not published. All products currently have stock; EcoFlow items are set to 5 units with the same **7-day replacement** policy as the rest of the store. Each model has a photo gallery; the seven RAPID Magnetic 10,000mAh angles were supplied by the shop owner. Some gallery shots are representative of the model family — replace them with exact SKU photos when available.
 
+### MUST Power MAGNUM-DUAL 4.2KW / 6.2KW hybrid inverters (Dec 2026)
+
+Two hybrid inverters were added from the MUST Power MAGNUM-DUAL series datasheet
+(`MP-MAGNUM-DUAL 3.5KW` and `5.5KW`, sold as MAGNUM DUAL PV 4200 / PV 6200):
+
+| SKU | Model | Battery | Power | Price | Was | Discount |
+|---|---|---|---|---|---|---|
+| `HRL-INV-037` | MP-MAGNUM-DUAL 3.5KW | 24VDC | 3500VA/3500W | Rs. 80,000 | Rs. 100,000 | 20% |
+| `HRL-INV-038` | MP-MAGNUM-DUAL 5.5KW | 48VDC | 5500VA/5500W | Rs. 99,000 | Rs. 110,000 | 10% |
+
+Both are `category: "Inverters"`, so they inherit the **100% advance** payment rule
+and the 5-year warranty (2 years parts + 3 years service) recorded in each product's
+`warranty` field. The "was" prices sit at the top of the published market range
+(MUST Power Pakistan lists Rs. 105,000 / Rs. 125,000 MRP) and keep the discount at
+the honest 10/15/20% the test suite enforces — do not inflate them.
+
+Specs come from the official datasheet. `6kw`-class units are flagged as heavy cargo
+in `isHeavyCargoProduct()`; the MAGNUM units are only 7.2kg / 9.0kg, so they ship as
+normal courier parcels.
+
 ### Adding real product photos
 
 Put your compressed photos in `images/products/` (e.g. `my-inverter-1.webp`), then point the product's `images` array at them in `products.json` and `npm run build`. The build only generates a placeholder when the file does **not** exist, so your photo wins. Compress first (e.g. squoosh.app → WebP, ~800px wide).
