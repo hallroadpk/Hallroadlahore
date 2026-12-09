@@ -65,10 +65,22 @@
   --shadow-md: 0 4px 14px rgba(0,0,0,.07);
   --shadow-lg: 0 18px 40px -12px rgba(0,0,0,.18);
   --maxw: 1280px;
+  /* One gutter for the header, the tab strip, the toolbar and the grid. It
+     used to be 14px here and 10px there, which is why the left edges never
+     lined up. 16px on desktop (matches --pad), 12px on phones. */
+  --gutter: 16px;
+  --logo-h: 34px;   /* desktop cap; phones step down to 27/26/25 */
   --container-max: 1280px;
   --pad: 16px;
 }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* Same surface as <body>. Without this the root is transparent, so any
+     overscroll, notch area or 1px rounding gap shows white against the grey
+     page and the background reads as patched rather than seamless. */
+  background: var(--page);
+}
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   background: var(--bg); color: var(--ink); line-height: 1.5;
@@ -127,24 +139,27 @@ header.site-header, header {
   background: #fff; border-bottom: 1px solid var(--line);
   position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm);
 }
+/* One gutter token for every phone element (header, toolbar, grid, tab strip)
+   so their left edges line up to the pixel. */
 .header-content {
-  max-width: var(--maxw); margin: 0 auto; padding: 10px 14px 12px;
-  display: flex; flex-direction: column; gap: 10px;
+  max-width: var(--maxw); margin: 0 auto;
+  padding: 8px var(--gutter) 10px;
+  display: flex; flex-direction: column; gap: 8px;
 }
 .header-top-row {
   display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
 }
 .brand-link {
-  display: inline-flex; align-items: center; justify-content: flex-start;
-  margin-right: auto; min-width: 0; flex-shrink: 1; line-height: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-inline: auto; min-width: 0; flex: 0 1 auto; line-height: 0;
 }
-html[dir="rtl"] .brand-link { margin-right: 0; margin-left: auto; }
 /* The wordmark is now vector text (see tools/make-logo.py). Height drives the
    size and the width follows the real aspect ratio, so the letters stay sharp
    and proportional instead of being clamped into a narrow box. */
 .brand-logo-pic { display: inline-flex; align-items: center; min-width: 0; line-height: 0; }
 .brand-logo-img, .brand-logo-svg {
-  height: 34px; width: auto; max-width: min(58vw, 214px); display: block; object-fit: contain;
+  height: auto; width: auto; max-width: 100%; max-height: var(--logo-h);
+  display: block; object-fit: contain;
 }
 .site-nav { display: none; }
 
@@ -215,7 +230,7 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
 .cat-btn.active, .cat-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 
 /* ---------- 7. Product grid ---------- */
-.catalog-container { max-width: var(--maxw); margin: 12px auto 40px; padding: 0 14px; }
+.catalog-container { max-width: var(--maxw); margin: 12px auto 40px; padding: 0 var(--gutter); }
 .section-heading { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
 .product-card {
@@ -560,12 +575,9 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
   .calc-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
-  .header-content { padding: 10px 12px 12px; gap: 10px; }
-  .header-top-row { gap: 8px; }
-  .brand-logo-img, .brand-logo-svg { height: 30px; }
-  .menu-btn-head { width: 38px; height: 38px; min-width: 38px; }
-  .lang-toggle { height: 36px; padding: 0 11px; font-size: 12.5px; }
-  .cart-btn-head { height: 36px; padding: 0 12px; font-size: 13px; gap: 6px; }
+  /* Header sizing lives in ONE place now (the 760px block further down, with
+     the sizes stepped again at 480/400/360). Re-declaring it here is exactly
+     how the logo ended up fighting its own caps. */
   .search-bar { max-width: none; width: 100%; height: 40px; padding: 0 14px; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   /* Card padding lives on the body wrapper, so the card itself stays flush. */
@@ -931,15 +943,18 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   background: #fff; border-bottom: 1px solid var(--line);
   box-shadow: none; backdrop-filter: none;
 }
-.header-content { max-width: var(--maxw); margin: 0 auto; padding: 8px var(--pad) 0; gap: 0; }
+.header-content { max-width: var(--maxw); margin: 0 auto; gap: 6px; }
 .header-top-row { gap: 10px; align-items: center; position: relative; }
 
-/* Centre the wordmark regardless of how wide the side clusters are. */
+/* Centre the wordmark between the side clusters regardless of their widths.
+   Flow centring (not translate) so the logo can never paint under the hamburger
+   or the action cluster - on a narrow phone the wordmark simply shrinks to the
+   space that is actually free. */
 .header-top-row .brand-link {
-  position: absolute; left: 50%; transform: translateX(-50%);
   display: flex; align-items: center; justify-content: center;
+  margin-inline: auto; min-width: 0; flex: 0 1 auto;
 }
-.brand-logo-img, .brand-logo-svg { height: 32px; width: auto; }
+.brand-logo-img, .brand-logo-svg { height: auto; width: auto; max-width: 100%; max-height: var(--logo-h); }
 .menu-btn-head {
   width: 38px; height: 38px; min-width: 38px; padding: 0; border: 0;
   border-radius: 8px; background: transparent; color: var(--ink);
@@ -1017,7 +1032,9 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
 }
 .catalog-toolbar { margin: 18px 0 20px; }
 .catalog-intro + .catalog-toolbar { margin-top: 0; }
-.sort-select { border-radius: 999px; background-color: #f5f5f7; border-color: transparent; font-weight: 600; }
+/* The sort control sits on the #f5f5f5 page, so a #f5f5f7 fill made it vanish.
+   White fill + hairline keeps it readable without giving sorting visual weight. */
+.sort-select { border-radius: 999px; background-color: #ffffff; border-color: var(--line); font-weight: 600; }
 
 /* --------------------------- PRODUCT CARD ---------------------------
    Reference anatomy, top to bottom: a tall white image well inside an
@@ -1045,9 +1062,13 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
 .product-card > div .price-box { margin-top: auto; }
 
 /* Image well: light grey inner panel, product floats on white. */
+/* The photo well is the SAME white as the card it sits on. It used to be
+   #fafafa inside a #fff card on a #f5f5f5 page: three whites stacked, which
+   read as a grey haze around every product and made the grid look patched
+   together instead of seamless. */
 .product-image {
   width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain;
-  background: #fafafa; border: 0; border-radius: 0; padding: 10px;
+  background: #ffffff; border: 0; border-radius: 0; padding: 10px;
   transition: transform .25s ease; margin-bottom: 10px;
 }
 .product-title {
@@ -1272,11 +1293,9 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   .pdp-page-grid { gap: 32px; }
 }
 @media (max-width: 760px) {
-  .header-content { padding: 10px 14px; }
-  .header-top-row { gap: 8px; }
   .search-bar { max-width: none; }
-  .category-tabs-container { padding: 0 14px; }
-  .catalog-container { padding: 0 14px; }
+  .category-tabs-container { padding: 0 var(--gutter); }
+  .catalog-container { padding: 0 var(--gutter); }
   .product-grid, .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .product-image { padding: 6px; border-radius: 0; border: 0; }
   .product-title { font-size: 11.5px; }
@@ -2263,7 +2282,9 @@ header.site-header.is-scrolled,
 }
 
 .sort-select {
-  background-color: var(--glass-tint);
+  /* Opaque white, not a translucent tint: on the #f5f5f5 page the tint read as
+     "no control here". White on grey is the same contrast the reference uses. */
+  background-color: #ffffff;
   border: 1px solid var(--line);
   box-shadow: var(--glass-rim), 0 1px 3px rgba(15, 23, 42, .03);
   transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
@@ -2277,7 +2298,7 @@ header.site-header.is-scrolled,
 /* Product Cards: keep images 100% pure #ffffff, unblurred & borderless;
    add smooth spring zoom + glossy dark pill CTA + fixed contrast WA button */
 .product-image {
-  background: #fafafa;
+  background: #ffffff;
   transition: transform .36s var(--glass-ease);
 }
 .product-card:hover .product-image { transform: scale(1.035); }
@@ -2716,7 +2737,7 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
 .mppt-price-cell { font-variant-numeric: tabular-nums; color: #0f172a; }
 .mppt-pdp-compare { margin: 20px 0 6px; }
 @media (max-width: 760px) {
-  .page-static main.catalog-container { padding: 0 14px 44px; }
+  .page-static main.catalog-container { padding: 0 var(--gutter) 44px; }
   .mppt-compare-section { padding: 16px 14px; margin-top: 32px; border-radius: 16px; }
   .mppt-compare-head h2 { font-size: 17px; }
 }
@@ -3016,39 +3037,66 @@ header.is-scrolled .scroll-progress-bar,
 }
 .sound-toggle svg { width: 16px; height: 16px; display: block; }
 
+/* ---------------------------------------------------------------------------
+   PHONE HEADER (<=760px)
+   Layout law: [hamburger][ ...free space... ][sound][lang][cart]. The wordmark
+   is a flow item in that free space (margin-inline:auto), so it is centred
+   whenever there is room and simply shrinks when there is not - it can never
+   paint underneath the speaker or any other button, at any width.
+   Arrow controls (sound / lang / cart) only appear where they earn their
+   space: 400px and up. Below that the header keeps its identity and the
+   wordmark stays full-size instead of being crushed to an illegible speck.
+   --------------------------------------------------------------------------- */
 @media (max-width: 760px) {
-  .brand-link { min-width: 0; flex: 0 1 auto; padding-right: 6px; }
-  html[dir="rtl"] .brand-link { padding-right: 0; padding-left: 6px; }
-  /* compact wordmark is a 253:48 design box -> 31px tall reads well at 400px */
-  .brand-logo-img, .brand-logo-svg { height: 31px; width: auto; max-width: 100%; }
-  .sound-toggle { width: 36px; height: 36px; min-width: 36px; }
+  /* The "Cart" word costs ~45px a phone header cannot afford; the icon and the
+     count badge already say everything. */
+  .cart-btn-head [data-i18n="cart"] { display: none; }
+  :root { --gutter: 12px; }
+  .header-content { padding: 8px var(--gutter) 9px; gap: 7px; }
+  .header-top-row { gap: 8px; }
+  .header-actions { gap: 4px; }
+  .menu-btn-head { width: 36px; height: 36px; min-width: 36px; }
+  .sound-toggle { width: 34px; height: 34px; min-width: 34px; }
   .sound-toggle svg { width: 15px; height: 15px; }
-  .catalog-toolbar { margin: 14px 0 14px; }
-  .section-heading { font-size: 22px; }
+  .lang-toggle { height: 34px; min-width: 36px; padding: 0 7px; font-size: 12px; }
+  .cart-btn-head { height: 34px; padding: 0 9px; font-size: 12px; gap: 5px; }
+  .cart-btn-head svg { width: 17px; height: 17px; }
+  .cart-count { height: 18px; min-width: 19px; padding: 0 5px; font-size: 10.5px; }
+  .search-bar { height: 40px; padding: 0 12px; gap: 8px; margin-bottom: 0; font-size: 13.5px; }
+
+  /* Toolbar: the tab and the sort control share one line, and both are pulled
+     back to the same left/right gutter as the grid below them. */
+  /* Toolbar: the tab sits on the baseline, the sort control keeps its natural
+     width on the row below. Capping it with a vw width is what clipped its
+     right-hand edge before. */
+  .catalog-toolbar { gap: 6px; margin: 14px 0 12px; align-items: flex-end; flex-wrap: wrap; }
+  .catalog-toolbar > * { min-width: 0; }
+  /* When the row wraps, the control keeps its right-hand alignment instead of
+     dropping to the left edge under the tab. */
+  .sort-select { max-width: 100%; flex: 0 1 auto; margin-inline-start: auto;
+    font-size: 11.5px; padding: 6px 24px 6px 10px; margin-bottom: 8px; }
+  .section-heading { font-size: 21px; }
 }
+
+/* Small phones: every control stays (the language switch must remain reachable),
+   and the wordmark gives up a couple of pixels so the row keeps breathing. */
 @media (max-width: 480px) {
   .header-top-row { gap: 6px; }
-  .header-actions { gap: 5px; }
-  .brand-link { padding-right: 6px; }
-  html[dir="rtl"] .brand-link { padding-right: 0; padding-left: 6px; }
-  .brand-logo-img, .brand-logo-svg { height: 29px; max-width: 100%; }
-  .menu-btn-head { width: 34px; height: 34px; min-width: 34px; }
-  .sound-toggle { width: 34px; height: 34px; min-width: 34px; }
-  .sound-toggle svg { width: 14px; height: 14px; }
-  .lang-toggle { height: 34px; min-width: 38px; padding: 0 9px; font-size: 12px; }
-  .cart-btn-head { height: 34px; padding: 0 10px; font-size: 12px; gap: 5px; }
-  .cart-btn-head svg { width: 15px; height: 15px; }
-  .cart-count { height: 18px; min-width: 19px; padding: 0 5px; font-size: 10.5px; }
+  .brand-logo-img, .brand-logo-svg { max-height: 27px; }
 }
-@media (max-width: 380px) {
-  .header-content { padding: 9px 10px 10px; }
-  .header-top-row { gap: 5px; }
-  .header-actions { gap: 4px; }
-  .brand-logo-img, .brand-logo-svg { height: 26px; max-width: 100%; }
-  .menu-btn-head { width: 32px; height: 32px; min-width: 32px; }
-  .sound-toggle { width: 32px; height: 32px; min-width: 32px; }
-  .lang-toggle { height: 32px; min-width: 34px; padding: 0 7px; font-size: 11.5px; }
-  .cart-btn-head { height: 32px; padding: 0 8px; font-size: 11.5px; gap: 4px; }
+
+@media (max-width: 400px) {
+  .header-actions { gap: 3px; }
+  .lang-toggle { min-width: 32px; padding: 0 5px; }
+  .cart-btn-head { padding: 0 8px; }
+  .brand-logo-img, .brand-logo-svg { max-height: 26px; }
+}
+
+/* Tiny phones (<=360px): one more 2px off the mark, header still fits. */
+@media (max-width: 360px) {
+  .brand-logo-img, .brand-logo-svg { max-height: 25px; }
+  .menu-btn-head { width: 34px; height: 34px; min-width: 34px; }
+  .cart-btn-head { height: 32px; padding: 0 8px; gap: 4px; }
 }
 
 /* Seamless flat pure-white product grid — ZERO boxes, ZERO borders, ZERO blur/fade */
@@ -3056,16 +3104,11 @@ header.is-scrolled .scroll-progress-bar,
   padding-top: 10px;
   padding-bottom: 24px;
   gap: 34px 22px;
-  background: #ffffff;
 }
 .product-card,
 .related-card {
   position: relative;
   background: #ffffff;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  box-shadow: none;
   outline: 1px solid transparent; /* crisp subpixel anti-aliasing on 3D rotateX edges */
   opacity: 1;
   filter: none;
@@ -3074,7 +3117,16 @@ header.is-scrolled .scroll-progress-bar,
   -webkit-backface-visibility: hidden;
   -webkit-font-smoothing: antialiased;
 }
-.product-card > div { flex: 1; display: flex; flex-direction: column; }
+/* Nothing inside a card may push past the card's own edge. Before this, a long
+   price pair or a long product title simply ran out of the card and was cut
+   off at the viewport edge, which looked like the grid was misaligned. */
+.product-card > div { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.product-card .product-title,
+.product-card .price-box,
+.product-card .current-price,
+.product-card .old-price { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.product-card .btn-add-cart,
+.product-card .wa-quick { max-width: 100%; }
 .page-static main.catalog-container .product-card .price-box { margin-bottom: 12px; }
 
 .product-image,
@@ -3082,7 +3134,6 @@ header.is-scrolled .scroll-progress-bar,
 .pdp-img-stage,
 .pdp-img-track,
 .pdp-main-img {
-  background: #ffffff;
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -3111,43 +3162,18 @@ header.is-scrolled .scroll-progress-bar,
 .product-card.drum-focus .product-image { transform: scale(1.03); }
 .product-card.drum-pressed .product-image { transform: scale(.97); }
 
-/* Clean 14px rounded glossy "View Details" & WhatsApp pills — crisp unbroken dark/black rounded borders */
+/* The card CTA is the outlined pill from the card section, not the old dark
+   drum slab. The drum only adds backface hygiene and press feedback. */
 .btn-add-cart {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 14px;
   margin-top: auto;
-  background: linear-gradient(180deg, #273244 0%, #111827 55%, #090d16 100%);
-  border: 1px solid #090d16;
-  color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 4px 12px -4px rgba(15, 23, 42, .22);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  transition: transform .18s var(--drum-ease), box-shadow .24s ease, filter .18s ease;
+  transition: background .15s ease, border-color .15s ease, color .15s ease,
+              transform .18s var(--drum-ease);
 }
 .product-card > div + .btn-add-cart { margin-top: 12px; }
-.product-card:hover .btn-add-cart,
-.btn-add-cart:hover {
-  background: linear-gradient(180deg, #334155 0%, #182235 55%, #0c1220 100%);
-  border-color: #090d16;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 8px 18px -6px rgba(15, 23, 42, .28);
-}
 .btn-add-cart:active { transform: scale(.975); }
-.btn-add-cart::after {
-  content: "";
-  position: absolute;
-  top: 0; bottom: 0; left: -20%; width: 55%;
-  border-radius: inherit;
-  background: linear-gradient(108deg, transparent 15%, rgba(255, 255, 255, .28) 50%, transparent 85%);
-  transform: translate3d(-150%, 0, 0);
-  transition: transform .62s var(--drum-ease);
-  pointer-events: none;
-}
-.product-card:hover .btn-add-cart::after,
-.product-card.drum-center-flash .btn-add-cart::after {
-  transform: translate3d(320%, 0, 0);
-}
 
 .product-card .wa-quick {
   position: relative;
@@ -3260,6 +3286,19 @@ ul.pdp-trust-strip.pdp-policy-list,
 
 @media (max-width: 760px) {
   .product-grid { gap: 24px 12px; }
+
+  /* Card price row. Measured in the real face: "Rs. 23,300" + "Rs. 29,100"
+     needs 149px, but a 2-up card only has 124-144px of content width at
+     320-360px - so the old price ran out of the card and was clipped at the
+     screen edge. Stacking the struck price under the current one is honest,
+     survives Urdu, and never depends on a particular number's width. */
+  .product-card .price-box { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .product-card .current-price { font-size: 14.5px; }
+  .product-card .old-price { font-size: 11.5px; }
+}
+@media (max-width: 360px) {
+  .product-card .current-price { font-size: 14px; }
+  .product-card .old-price { font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4055,29 +4094,15 @@ html[dir="rtl"] .card-save-badge { right: auto; left: 10px; }
   .site-footer { padding: 26px var(--pad) 18px; }
 }
 
-/* Mobile header: the wordmark is absolutely centred, so at narrow widths it
-   would slide under the hamburger or the cart. Cap its width against the
-   free space between those controls (38px burger + 8px gap each side). */
+/* Mobile header: the wordmark is centred in the free space between the
+   clusters (flow layout), so it cannot slide under them at any width. */
 @media (max-width: 760px) {
-  .header-top-row .brand-link {
-    max-width: calc(100% - 116px);
-  }
-  .brand-logo-img, .brand-logo-svg { height: 26px; }
   .search-bar { height: 40px; margin-bottom: 6px; }
   .cart-btn-head { padding: 0 8px 0 6px; font-size: 12px; }
   .cart-btn-head svg { width: 18px; height: 18px; }
   .lang-toggle { font-size: 11px; padding: 0 6px; }
   .category-tabs-container { margin-top: 8px; }
   .cat-btn { padding: 9px 11px 10px; font-size: 11px; letter-spacing: .02em; }
-}
-@media (max-width: 600px) {
-  /* Compact mark is 5.27:1, so 26px tall = 137px wide - it fits inside the
-     ~184px of free space even at 320px. No squeeze, no overlap. */
-  .header-top-row .brand-link { max-width: calc(100% - 104px); }
-}
-@media (max-width: 400px) {
-  .cart-btn-head span[data-i18n="cart"] { display: none; }
-  .brand-logo-img, .brand-logo-svg { height: 24px; }
 }
 
 /* ---------------------- SECTION TAB HEADING ----------------------

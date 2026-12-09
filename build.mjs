@@ -376,7 +376,7 @@ ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}
 function brandLogo(inverse = false) {
   const full = inverse ? '/images/logo-inverse.svg' : '/images/logo.svg';
   return `<picture class="brand-logo-pic">
-          <source media="(max-width: 480px)" srcset="/images/logo-compact.svg" width="253" height="48">
+          <source media="(max-width: 600px)" srcset="/images/logo-compact.svg" width="253" height="48">
           <img src="${full}" alt="Hall Road Lahore" width="373" height="48" class="brand-logo-img" decoding="async" fetchpriority="high">
         </picture>`;
 }
