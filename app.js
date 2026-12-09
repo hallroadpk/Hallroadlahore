@@ -1521,7 +1521,8 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         el('div', { class: 'deal-price-box' }, [
           el('span', { class: 'deal-old', text: money(p.oldPrice) }),
           el('span', { class: 'deal-now', text: money(p.price) })
-        ])
+        ]),
+        el('span', { class: 'btn-add-cart', text: lang === 'ur' ? 'تفصیل دیکھیں' : 'View Details' })
       ]));
     });
     rail.appendChild(frag);

@@ -77,7 +77,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
 }
 </style>
 
-<link rel="stylesheet" href="/styles.css?v=19806c5b">
+<link rel="stylesheet" href="/styles.css?v=d8a92868">
 
 <script type="application/ld+json">
 {
@@ -223,7 +223,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
   </div>
 </header>
 
-<!-- 3b. BRAND MOSAIC — Simtek leads at full width, then EcoFlow and MUST
+<!-- 3a. BRAND MOSAIC — Simtek leads at full width, then EcoFlow and MUST
      split the row beneath it. Each tile is its own crop, made at the layout
      aspect ratio, so nothing important gets cut by object-fit. -->
 <div class="brand-mosaic">
@@ -252,6 +252,68 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
   </div>
 </div>
 
+<!-- 3b. CATEGORY TILES — the reference's "Shop By Categories" disc row.
+     Built by build.mjs from products.json so every disc points at a real
+     collection page and carries a live product count. -->
+<section class="cat-tiles-panel" aria-labelledby="catTilesHeading">
+  <div class="cat-tiles-head">
+    <h2 class="cat-tiles-title" id="catTilesHeading">Shop by category</h2>
+    <a class="cat-tiles-viewall" href="/#productGrid" data-action="deals-view-all">View all</a>
+  </div>
+  <div class="cat-tiles" id="catTiles">
+<!-- SSR_CATTILES_START -->
+    <a class="cat-tile" href="/collections/inverters.html">
+      <span class="cat-tile-ring"><img src="/images/products/simtek-flux-pv9000-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">Inverters</span>
+      <span class="cat-tile-count">12 items</span>
+    </a>
+    <a class="cat-tile" href="/collections/batteries.html">
+      <span class="cat-tile-ring"><img src="/images/products/must-maximus-48100-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">Lithium Batteries</span>
+      <span class="cat-tile-count">1 item</span>
+    </a>
+    <a class="cat-tile" href="/collections/solar.html">
+      <span class="cat-tile-ring"><img src="/images/products/simtek-mppt-plus-120a-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">Solar &amp; MPPT</span>
+      <span class="cat-tile-count">7 items</span>
+    </a>
+    <a class="cat-tile" href="/collections/chargers.html">
+      <span class="cat-tile-ring"><img src="/images/products/simtek-charger-12v-30a-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">Battery Chargers</span>
+      <span class="cat-tile-count">3 items</span>
+    </a>
+    <a class="cat-tile" href="/collections/ecoflow.html">
+      <span class="cat-tile-ring"><img src="/images/products/ecoflow-river-2-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">EcoFlow Power</span>
+      <span class="cat-tile-count">18 items</span>
+    </a>
+    <a class="cat-tile" href="/#WaterHeaters">
+      <span class="cat-tile-ring"><img src="/images/products/instant-electric-water-heater-tap-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">Water Heaters</span>
+      <span class="cat-tile-count">1 item</span>
+    </a>
+<!-- SSR_CATTILES_END -->
+  </div>
+</section>
+
+<!-- 3c. CONFIDENCE RIBBON — the reference's orange "Buy With Confidence"
+     band. The three claims are the ones the store can actually keep. -->
+<div class="confidence-band">
+  <div class="confidence-inner">
+    <span class="confidence-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+    </span>
+    <div class="confidence-text">
+      <div class="confidence-title">Buy with confidence</div>
+      <div class="confidence-sub">Best prices in Hall Road &middot; 7-day replacement policy &middot; Real shop, real warranty</div>
+    </div>
+    <div class="confidence-badge">
+      <b>100%</b>
+      <span>Original</span>
+    </div>
+  </div>
+</div>
+
 <!-- 3e. TOP DEALS SHELF — biggest genuine savings first. app.js re-renders it in the
      current language; the SSR markup below is the English fallback and is hidden
      by JS whenever a category filter or search is active. -->
@@ -273,6 +335,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
         <span class="deal-old">Rs. 589,400</span>
         <span class="deal-now">Rs. 471,500</span>
       </div>
+      <span class="btn-add-cart">View Details</span>
     </a>
     <a class="deal-card" href="/products/ecoflow-delta-2-max-plus.html" aria-label="EcoFlow DELTA 2 Max Plus, Rs. 303,500, save Rs. 75,900">
       <span class="deal-save">Save Rs. 75,900</span>
@@ -282,6 +345,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
         <span class="deal-old">Rs. 379,400</span>
         <span class="deal-now">Rs. 303,500</span>
       </div>
+      <span class="btn-add-cart">View Details</span>
     </a>
     <a class="deal-card" href="/products/ecoflow-delta-2-max.html" aria-label="EcoFlow DELTA 2 Max, Rs. 240,500, save Rs. 60,200">
       <span class="deal-save">Save Rs. 60,200</span>
@@ -291,6 +355,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
         <span class="deal-old">Rs. 300,700</span>
         <span class="deal-now">Rs. 240,500</span>
       </div>
+      <span class="btn-add-cart">View Details</span>
     </a>
     <a class="deal-card" href="/products/ecoflow-delta-pro-extra-battery.html" aria-label="EcoFlow DELTA Pro Extra Battery, Rs. 230,000, save Rs. 57,500">
       <span class="deal-save">Save Rs. 57,500</span>
@@ -300,6 +365,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
         <span class="deal-old">Rs. 287,500</span>
         <span class="deal-now">Rs. 230,000</span>
       </div>
+      <span class="btn-add-cart">View Details</span>
     </a>
     <a class="deal-card" href="/products/ecoflow-glacier.html" aria-label="EcoFlow GLACIER Portable Refrigerator, Rs. 167,000, save Rs. 41,800">
       <span class="deal-save">Save Rs. 41,800</span>
@@ -309,6 +375,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
         <span class="deal-old">Rs. 208,800</span>
         <span class="deal-now">Rs. 167,000</span>
       </div>
+      <span class="btn-add-cart">View Details</span>
     </a>
     <a class="deal-card" href="/products/must-power-optimum-dual-4kw-hybrid-solar-inverter.html" aria-label="MUST Power OPTIMUM DUAL PV 5500 4KW Hybrid Solar Inverter (24V), Rs. 105,000, save Rs. 27,000">
       <span class="deal-save">Save Rs. 27,000</span>
@@ -318,6 +385,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
         <span class="deal-old">Rs. 132,000</span>
         <span class="deal-now">Rs. 105,000</span>
       </div>
+      <span class="btn-add-cart">View Details</span>
     </a>
     <a class="deal-card" href="/products/must-power-lionex-dual-6kw-ip65-hybrid-solar-inverter.html" aria-label="MUST Power LIONEX DUAL PV 9000 6KW IP65 Hybrid Solar Inverter (48V), Rs. 215,000, save Rs. 24,000">
       <span class="deal-save">Save Rs. 24,000</span>
@@ -327,6 +395,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
         <span class="deal-old">Rs. 239,000</span>
         <span class="deal-now">Rs. 215,000</span>
       </div>
+      <span class="btn-add-cart">View Details</span>
     </a>
     <a class="deal-card" href="/products/ecoflow-wave-2.html" aria-label="EcoFlow WAVE 2 Portable Air Conditioner, Rs. 135,500, save Rs. 24,000">
       <span class="deal-save">Save Rs. 24,000</span>
@@ -336,6 +405,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
         <span class="deal-old">Rs. 159,500</span>
         <span class="deal-now">Rs. 135,500</span>
       </div>
+      <span class="btn-add-cart">View Details</span>
     </a>
 <!-- SSR_DEALS_END -->
   </div>
@@ -1369,6 +1439,6 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
 
 <script src="/site.config.js?v=5361795a" defer></script>
 <script src="/products.js?v=e151475d" defer></script>
-<script src="/app.js?v=26c9b0f5" defer></script>
+<script src="/app.js?v=876ef8d6" defer></script>
 </body>
 </html>

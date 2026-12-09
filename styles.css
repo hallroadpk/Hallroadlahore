@@ -15,29 +15,50 @@
 /* ---------- 1. Reset & base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --ink: #0f172a;
-  --ink-2: #1e293b;
-  --muted: #64748b;
-  --muted-2: #94a3b8;
-  --line: #e2e8f0;
-  --line-2: #cbd5e1;
-  --bg: #f8fafc;
-  --bg-2: #f1f5f9;
-  --green: #25d366;
-  --green-dark: #065f46;
-  --green-bg: #ecfdf5;
-  --red: #ef4444;
+  /* Palette sampled from the reference storefront, not guessed:
+     orange #fd6506 (category tab), announcement #242424, page #f5f5f5,
+     price red #e31d18, card white. The old slate/green set is kept as named
+     aliases below so component rules that reference --ink/--green keep working
+     and no rule silently falls back to an undefined var. */
+  --ink: #1d1d1f;
+  --ink-2: #3a3a3c;
+  --muted: #6b6b70;
+  --muted-2: #9a9aa0;
+  --line: #e8e8e8;
+  --line-2: #d8d8d8;
+  --bg: #f5f5f5;
+  --bg-2: #efefef;
+  --green: #25d366;        /* WhatsApp brand - kept for WA actions only */
+  --green-dark: #128c4a;
+  --green-bg: #e8f8ee;
+  --red: #e31d18;          /* reference price red */
+  --red-2: #ff2d1f;
+  --red-dark: #b8140f;
   --amber: #f59e0b;
   --amber-bg: #fef3c7;
   --amber-ink: #92400e;
   --blue: #00c6ff;
   --yellow: #ffc107;
-  --radius: 14px;
-  --shadow-sm: 0 2px 12px rgba(0,0,0,.04);
-  --shadow-md: 0 10px 20px rgba(0,0,0,.05);
-  --shadow-lg: 0 25px 50px -12px rgba(0,0,0,.25);
-  --maxw: 1200px;
-  --container-max: 1120px;
+
+  /* Reference chrome */
+  --brand: #fd6506;        /* ALLADIN orange */
+  --brand-2: #ff8a3d;
+  --brand-dark: #e35400;
+  --brand-tint: #fff2e8;
+  --brand-tint-2: #ffe4d1;
+  --announce: #242424;
+  --surface: #ffffff;
+  --page: #f5f5f5;
+
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.03);
+  --shadow-md: 0 4px 14px rgba(0,0,0,.07);
+  --shadow-lg: 0 18px 40px -12px rgba(0,0,0,.18);
+  --maxw: 1280px;
+  --container-max: 1280px;
+  --pad: 16px;
 }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
@@ -218,10 +239,24 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
 .review-author { font-size: 12px; font-weight: 800; }
 .review-verify { font-size: 10.5px; font-weight: 800; color: var(--muted); display: block; margin-top: 4px; }
 
-.trust-section { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 40px 16px; margin-top: 40px; }
-.trust-grid { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
-.trust-icon { width: 34px; height: 34px; margin: 0 auto 12px; color: var(--green-dark); }
-.trust-title { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+/* "Why shop with us" band. The reference uses an orange confidence ribbon;
+   here the same idea is carried by the icons so it stays a proof strip
+   rather than a shouting advert. */
+.trust-section {
+  background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 28px 16px; margin-top: 26px;
+}
+.trust-grid {
+  max-width: var(--maxw); margin: 0 auto; display: grid;
+  grid-template-columns: repeat(4, 1fr); gap: 18px; text-align: center;
+}
+.trust-icon {
+  width: 40px; height: 40px; margin: 0 auto 10px; color: var(--brand);
+  background: var(--brand-tint); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; padding: 9px;
+}
+.trust-title { font-size: 13px; font-weight: 800; margin-bottom: 4px; color: var(--ink); }
+.trust-desc { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 .trust-desc { font-size: 12px; color: var(--muted); }
 
 .site-footer { background: var(--ink); color: var(--muted-2); padding: 40px 16px 24px; font-size: 13px; }
@@ -495,10 +530,15 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
   .cart-btn-head { height: 36px; padding: 0 12px; font-size: 13px; gap: 6px; }
   .search-bar { max-width: none; width: 100%; height: 40px; padding: 0 14px; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .product-card { padding: 11px; border-radius: 14px; }
-  .product-image { height: 135px; }
-  .product-title { font-size: 12.5px; min-height: 34px; }
-  .current-price { font-size: 15px; }
+  /* Card padding lives on the body wrapper, so the card itself stays flush. */
+  .product-card { padding: 0 0 10px; border-radius: var(--radius); }
+  .product-card > div { padding: 0 9px; }
+  .product-image { height: auto; aspect-ratio: 1 / 1; padding: 6px; margin-bottom: 8px; }
+  .product-title { font-size: 11.5px; line-height: 1.4; margin-bottom: 6px; }
+  .current-price { font-size: 13.5px; }
+  .old-price { font-size: 11px; }
+  .btn-add-cart { font-size: 11.5px; padding: 8px 10px; margin: 8px 9px 0; }
+  .card-save-badge { font-size: 8.5px; padding: 3px 5px; }
   .pdp-main-img { height: 250px; }
   .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
   .catalog-seo-title { font-size: 16px; }
@@ -826,34 +866,81 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   letter-spacing: .01em; padding: 9px 16px; text-transform: none;
 }
 
-/* Header: white, thin, sticky, lots of breathing room */
+/* ---------------------------- HEADER ----------------------------
+   Reference layout: hamburger + search on the left, logo centred,
+   account/cart on the right, then a borderless search row, then the
+   orange category tab strip. White, sticky, with a soft lift once scrolled. */
 .site-header, header.site-header {
-  background: rgba(255, 255, 255, .92); border-bottom: 1px solid #e8e8ed;
-  box-shadow: none; backdrop-filter: saturate(180%) blur(18px);
+  background: #fff; border-bottom: 1px solid var(--line);
+  box-shadow: none; backdrop-filter: none;
 }
-.header-content { max-width: 1120px; margin: 0 auto; padding: 12px 20px; gap: 10px; }
-.header-top-row { gap: 14px; }
-.brand-logo-img, .brand-logo-svg { height: 30px; }
-.menu-btn-head {
-  width: 40px; height: 40px; padding: 0; border: 1px solid #e8e8ed;
-  border-radius: 50%; background: #fff; color: #1d1d1f;
-}
-.lang-toggle { height: 38px; border-color: #d2d2d7; border-radius: 999px; font-weight: 600; background: #fff; }
-.cart-btn-head { height: 38px; border-radius: 999px; padding: 0 16px; font-size: 13px; }
-.search-bar {
-  max-width: 520px; margin: 0 auto; height: 40px; background: #f5f5f7;
-  border: 1px solid transparent; border-radius: 999px; font-size: 14px;
-}
-.search-bar:focus-within { background: #fff; border-color: #1d1d1f; }
+.header-content { max-width: var(--maxw); margin: 0 auto; padding: 8px var(--pad) 0; gap: 0; }
+.header-top-row { gap: 10px; align-items: center; position: relative; }
 
-/* Category chips */
-.category-tabs-container { max-width: 1120px; padding: 0 20px; margin-top: 18px; }
-.cat-btn {
-  background: #f5f5f7; border: 1px solid transparent; color: #1d1d1f;
-  border-radius: 999px; padding: 10px 20px; font-size: 13px; font-weight: 600;
+/* Centre the wordmark regardless of how wide the side clusters are. */
+.header-top-row .brand-link {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: center;
 }
-.cat-btn:hover { background: #ebebef; }
-.cat-btn.active { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
+.brand-logo-img, .brand-logo-svg { height: 32px; width: auto; }
+.menu-btn-head {
+  width: 38px; height: 38px; min-width: 38px; padding: 0; border: 0;
+  border-radius: 8px; background: transparent; color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.menu-btn-head:hover { background: var(--bg); color: var(--ink); }
+.header-actions { margin-left: auto; gap: 4px; }
+.lang-toggle {
+  height: 34px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent;
+  font-weight: 700; font-size: 12px; letter-spacing: .02em; color: var(--ink-2);
+}
+.lang-toggle:hover { border: 0; background: var(--bg); }
+.cart-btn-head {
+  height: 38px; border-radius: var(--radius-pill); padding: 0 13px 0 11px;
+  font-size: 13px; font-weight: 600; gap: 6px;
+  background: transparent; color: var(--ink); border: 0; position: relative;
+}
+.cart-btn-head:hover { background: var(--bg); }
+.cart-count {
+  background: var(--brand); color: #fff; border-radius: var(--radius-pill);
+  min-width: 18px; height: 18px; font-size: 11px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;
+}
+
+/* Search: its own full-width row, like the reference. */
+.search-bar {
+  max-width: none; width: 100%; margin: 0 0 8px; height: 42px;
+  background: var(--bg); border: 1px solid transparent;
+  border-radius: var(--radius); font-size: 14px; padding: 0 14px;
+}
+.search-bar:focus-within { background: #fff; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-tint); }
+.search-icon { color: var(--muted); }
+
+/* ----------------------- CATEGORY TAB STRIP -----------------------
+   Reference: a rounded white panel whose active tab is a solid orange
+   block with a squared-off bottom edge, sitting on an orange hairline. */
+.category-tabs-container {
+  max-width: var(--maxw); padding: 0 var(--pad) 0;
+  margin: 12px auto 0; display: flex; flex-wrap: nowrap; gap: 0;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  border-bottom: 2px solid var(--brand-tint-2);
+}
+.category-tabs-container::-webkit-scrollbar { display: none; }
+.cat-btn {
+  background: transparent; border: 0; color: var(--ink-2);
+  border-radius: var(--radius) var(--radius) 0 0; padding: 11px 15px 12px;
+  font-size: 12.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .035em; white-space: nowrap; flex: 0 0 auto;
+  position: relative; margin-bottom: -2px; border-bottom: 2px solid transparent;
+  transition: color .15s, background .15s;
+}
+.cat-btn:hover { background: var(--brand-tint); color: var(--brand-dark); }
+.cat-btn.active {
+  background: var(--brand); border-bottom-color: var(--brand); color: #fff;
+  box-shadow: 0 2px 8px rgba(253, 101, 6, .3);
+}
+.cat-btn.active:hover { background: var(--brand-dark); color: #fff; }
 
 /* Catalogue intro and toolbar */
 .catalog-intro { background: transparent; border: 0; padding: 34px 0 8px; margin-bottom: 24px; }
@@ -863,44 +950,72 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
 }
 .catalog-seo-sub { font-size: 14px; color: #6e6e73; line-height: 1.6; max-width: 80ch; }
 .catalog-seo-sub a { color: #1d1d1f; text-decoration: underline; text-underline-offset: 3px; }
-.section-heading { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.section-heading {
+  font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--ink);
+  line-height: 1.2;
+}
 .catalog-toolbar { margin: 18px 0 20px; }
 .catalog-intro + .catalog-toolbar { margin-top: 0; }
 .sort-select { border-radius: 999px; background-color: #f5f5f7; border-color: transparent; font-weight: 600; }
 
-/* Product grid: white image wells everywhere, generous spacing */
-.product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 22px; }
+/* --------------------------- PRODUCT CARD ---------------------------
+   Reference anatomy, top to bottom: a tall white image well inside an
+   inset grey frame, the title in plain grey-black, the current price in
+   bold red with the struck-through old price in grey, a solid red
+   "Save Rs. X" block, then a full-width outlined pill button. Hover lifts
+   the card and turns the pill black — one motion, not three. */
+.product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .product-card {
-  background: transparent; border: 0; border-radius: 0; padding: 0; gap: 0;
-  box-shadow: none; transition: none; text-decoration: none; color: inherit;
+  background: #fff; border: 1px solid #efefef; border-radius: var(--radius);
+  padding: 0 0 12px; gap: 0; overflow: hidden;
+  box-shadow: none; transition: box-shadow .2s ease, border-color .2s ease;
+  text-decoration: none; color: inherit; position: relative;
+  display: flex; flex-direction: column;
 }
-.product-card:hover { transform: none; box-shadow: none; border-color: transparent; }
-.product-card:hover .product-image { transform: scale(1.03); }
-.product-card-meta { flex: 1; display: flex; flex-direction: column; }
+.product-card:hover { box-shadow: var(--shadow-md); border-color: #e2e2e2; }
+.product-card:hover .product-image { transform: scale(1.04); }
+.product-card-meta { flex: 1; display: flex; flex-direction: column; padding: 0 12px; }
+/* The card body wrapper is a bare <div> in both the SSR markup and the JS
+   card builder, so it needs the side padding the brand mark and photo
+   deliberately do not have. Without this the title, price and stock line
+   run flush to the card edge. */
+.product-card > div { flex: 1; display: flex; flex-direction: column; padding: 0 12px; }
+.product-card > div .price-box { margin-top: auto; }
+
+/* Image well: light grey inner panel, product floats on white. */
 .product-image {
   width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain;
-  background: #fff; border: 0; border-radius: 14px; padding: 8px;
-  transition: transform .2s ease;
+  background: #fafafa; border: 0; border-radius: 0; padding: 10px;
+  transition: transform .25s ease; margin-bottom: 10px;
 }
 .product-title {
-  font-size: 15px; font-weight: 600; line-height: 1.4; min-height: 0;
-  margin-top: 14px; color: #1d1d1f;
+  font-size: 13px; font-weight: 500; line-height: 1.45; min-height: 0;
+  margin: 0 0 8px; color: var(--ink-2);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-.price-box { margin-top: 6px; align-items: center; }
-.current-price, .pdp-price-current { font-size: 16px; font-weight: 700; color: #1d1d1f; }
-.old-price { font-size: 13px; color: #86868b; }
+.price-box { margin-top: auto; align-items: center; gap: 7px; flex-wrap: wrap; }
+.current-price, .pdp-price-current { font-size: 15px; font-weight: 800; color: var(--red); letter-spacing: -.01em; }
+.old-price {
+  font-size: 12.5px; color: var(--muted); font-weight: 600;
+  text-decoration: line-through; text-decoration-thickness: 1.5px;
+}
 .discount-badge {
-  top: 12px; left: 12px; background: #ffefec; color: #c9342c;
-  font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+  top: 10px; left: 10px; background: var(--red); color: #fff;
+  font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 4px;
+  letter-spacing: .02em;
 }
-.stock-chip { font-size: 11px; font-weight: 600; color: #24863f; }
-.stock-chip.out { color: #c9342c; }
+.stock-chip { font-size: 11px; font-weight: 600; color: #1f8a44; margin-top: 6px; }
+.stock-chip.out { color: var(--red); }
+
 .btn-add-cart {
-  display: block; text-align: center;
-  background: #1d1d1f; border-radius: 999px; padding: 11px 14px;
-  font-size: 13px; font-weight: 600; margin-top: 14px;
+  /* Reset: it is a <span> inside the card <a>, restyled as a real button. */
+  display: block; text-align: center; margin: 10px 12px 0;
+  border: 1px solid #d9d9d9; background: #fff; color: var(--ink-2);
+  font-size: 12.5px; font-weight: 700; border-radius: var(--radius-pill);
+  padding: 9px 12px; transition: background .15s, color .15s, border-color .15s;
 }
-.btn-add-cart:hover { background: #333336; }
+.btn-add-cart:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .product-card .wa-quick {
   background: #fff; border: 1px solid #d2d2d7; color: #1d1d1f;
   border-radius: 999px; font-weight: 600; margin-top: 8px;
@@ -1094,9 +1209,10 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   .search-bar { max-width: none; }
   .category-tabs-container { padding: 0 14px; }
   .catalog-container { padding: 0 14px; }
-  .product-grid, .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-  .product-image { padding: 4px; border-radius: 12px; border: 0; }
-  .product-title { font-size: 14px; }
+  .product-grid, .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-image { padding: 6px; border-radius: 0; border: 0; }
+  .product-title { font-size: 11.5px; }
+  .product-card > div { padding: 0 9px; }
   .pdp-page-grid { grid-template-columns: minmax(0, 1fr); padding: 8px 0 44px; gap: 20px; }
   .pdp-page-media { position: static; min-width: 0; }
   .pdp-img-stage { margin: 0 -16px; }
@@ -1948,72 +2064,76 @@ body.page-product { overflow-x: clip; }
   }
 }
 
-/* Whisper-light ambient gradient ONLY in the very top band (header + strip),
-   fading to 100% exact #ffffff so borderless product cutouts stay seamless. */
+/* Flat #f5f5f5 page, exactly as the reference. This is also cheaper than the
+   old triple radial-gradient: one opaque fill instead of three composited
+   gradient layers behind every scroll frame. */
 body {
-  background-color: #ffffff;
-  background-image:
-    radial-gradient(640px 210px at 14% 0%, rgba(14, 165, 233, .065), transparent 72%),
-    radial-gradient(620px 210px at 86% 0%, rgba(37, 211, 102, .06), transparent 72%),
-    linear-gradient(180deg, rgba(241, 245, 249, .55) 0%, #ffffff 230px);
-  background-repeat: no-repeat;
+  background-color: var(--page);
+  background-image: none;
 }
 
-/* Promo strip: sleek dark frosted ribbon with subtle specular highlight */
+/* Announcement bar: flat #242424, matching the reference exactly.
+   No gradient, no glow - it is a utility ribbon, not a headline. */
 .promo-flash {
-  background: linear-gradient(90deg, #0b1120 0%, #151e31 50%, #0b1120 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, .09);
-  box-shadow: inset 0 -1px 0 rgba(37, 211, 102, .24);
+  background: var(--announce);
+  border-bottom: 0;
+  box-shadow: none;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  padding: 9px 14px;
 }
 
-/* Sticky Liquid Glass Header (with dynamic .is-scrolled depth) */
+/* Sticky header: solid white, gaining a hairline shadow once scrolled.
+   The reference never frosts its header; a flat bar also scrolls cheaper
+   than a backdrop-filter on mid-range Android. */
 header,
 header.site-header,
 .site-header {
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: var(--glass-blur-lg);
-  backdrop-filter: var(--glass-blur-lg);
-  border-bottom: 1px solid rgba(15, 23, 42, .07);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 1px 0 rgba(255, 255, 255, .45);
-  transition: background .24s var(--glass-ease), box-shadow .24s var(--glass-ease), border-color .24s var(--glass-ease);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  transition: box-shadow .2s ease;
 }
 header.is-scrolled,
 header.site-header.is-scrolled,
 .site-header.is-scrolled {
-  background: rgba(255, 255, 255, .78);
-  border-bottom-color: rgba(15, 23, 42, .1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 10px 30px rgba(15, 23, 42, .07);
+  background: #fff;
+  border-bottom-color: var(--line);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .07);
 }
 
-/* Header pill controls: specular capsules (no nested backdrop-filter inside frosted header for 60fps scroll) */
+/* Header controls: flat and quiet. Only the cart keeps a pill, because it
+   carries the count badge and needs to read as the primary action. */
 .menu-btn-head,
 .lang-toggle {
-  background: rgba(255, 255, 255, .74);
-  border: 1px solid var(--glass-stroke);
-  box-shadow: var(--glass-rim), var(--glass-shadow-sm);
-  transition: transform .18s var(--glass-ease), background .18s ease, border-color .18s ease, box-shadow .18s ease;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transition: background .15s ease;
 }
 .menu-btn-head:hover,
 .lang-toggle:hover {
-  background: rgba(255, 255, 255, .94);
-  border-color: var(--glass-stroke-strong);
-  box-shadow: var(--glass-rim), 0 4px 14px rgba(15, 23, 42, .08);
-  transform: translateY(-1px);
-  color: #0f172a;
+  background: var(--bg);
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  color: var(--ink);
 }
 .menu-btn-head:active,
 .lang-toggle:active { transform: scale(.96); }
 
 .cart-btn-head {
-  background: linear-gradient(180deg, rgba(30, 41, 59, .92) 0%, rgba(15, 23, 42, .96) 100%);
-  border: 1px solid rgba(255, 255, 255, .14);
-  box-shadow: var(--glass-rim-dark), 0 4px 14px rgba(15, 23, 42, .16);
-  transition: transform .18s var(--glass-ease), box-shadow .18s ease, filter .18s ease;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transition: background .15s ease;
 }
 .cart-btn-head:hover {
-  background: linear-gradient(180deg, rgba(39, 51, 71, .96) 0%, rgba(15, 23, 42, .98) 100%);
-  box-shadow: var(--glass-rim-dark), 0 6px 20px rgba(15, 23, 42, .22);
-  transform: translateY(-1px);
+  background: var(--bg);
+  box-shadow: none;
+  transform: none;
 }
 .cart-btn-head:active { transform: scale(.96); }
 
@@ -2090,20 +2210,19 @@ header.site-header.is-scrolled,
 /* Product Cards: keep images 100% pure #ffffff, unblurred & borderless;
    add smooth spring zoom + glossy dark pill CTA + fixed contrast WA button */
 .product-image {
-  background: #ffffff;
+  background: #fafafa;
   transition: transform .36s var(--glass-ease);
 }
 .product-card:hover .product-image { transform: scale(1.035); }
+/* Card CTA follows the reference: outlined ghost pill that fills black on
+   hover. Solid-black-by-default was too heavy repeated 42 times down a page. */
 .btn-add-cart {
-  background: linear-gradient(180deg, #27272a 0%, #141416 100%);
-  border: 1px solid rgba(255, 255, 255, .1);
-  box-shadow: var(--glass-rim-dark), 0 3px 10px rgba(15, 23, 42, .12);
-  transition: transform .18s var(--glass-ease), box-shadow .18s ease, background .18s ease;
+  background: #fff; border: 1px solid #d9d9d9; box-shadow: none;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
 }
 .product-card:hover .btn-add-cart,
 .btn-add-cart:hover {
-  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-  box-shadow: var(--glass-rim-dark), 0 6px 16px rgba(15, 23, 42, .18);
+  background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: none;
 }
 .product-card:active .btn-add-cart { transform: scale(.98); }
 
@@ -2918,9 +3037,7 @@ header.is-scrolled .scroll-progress-bar,
 .product-card.drum-center,
 .related-card.drum-center { z-index: 4; }
 .product-card.drum-center .btn-add-cart {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .34),
-    0 10px 22px -8px rgba(15, 23, 42, .30);
+  background: var(--ink); border-color: var(--ink); color: #fff;
 }
 
 /* Hover / finger focus gently lifts the product image without snapping */
@@ -3527,17 +3644,18 @@ html[dir="rtl"] .pdp-qa-item { text-align: right; }
 .deals-shelf[hidden] { display: none; }
 .shelf-head {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  align-items: baseline;
+  justify-content: flex-start;
   gap: 14px;
   margin: 0 2px 12px;
 }
 .shelf-title {
   margin: 0;
-  font-size: clamp(18px, 2.4vw, 23px);
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: -.02em;
   color: var(--ink);
+  line-height: 1.2;
 }
 .shelf-sub {
   margin: 3px 0 0;
@@ -3545,20 +3663,23 @@ html[dir="rtl"] .pdp-qa-item { text-align: right; }
   font-weight: 500;
   color: var(--muted);
 }
+/* Reference "View all": small grey label with a thin underline that
+   darkens on hover. Not a primary button. */
 .shelf-link {
   flex: none;
   background: none;
   border: none;
-  padding: 4px 2px;
+  padding: 2px 0;
   font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
   cursor: pointer;
-  border-bottom: 2px solid var(--red);
-  transition: color .2s ease, border-color .2s ease;
+  border-bottom: 1px solid var(--line-2);
+  transition: color .15s ease, border-color .15s ease;
+  align-self: center;
 }
-.shelf-link:hover { color: var(--red); }
+.shelf-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* Horizontal rail on mobile, grid on wider screens. */
 .deals-rail {
@@ -3586,24 +3707,27 @@ html[dir="rtl"] .pdp-qa-item { text-align: right; }
   .deals-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* Deal cards are product cards with a saving tag, so they share the same
+   geometry rather than inventing a second card language. */
 .deal-card {
   position: relative;
   display: flex;
   flex-direction: column;
   scroll-snap-align: start;
-  padding: 12px 12px 14px;
-  border-radius: 16px;
+  padding: 0 0 12px;
+  border-radius: var(--radius);
   background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid #efefef;
+  box-shadow: none;
+  overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transition: transform .28s var(--glass-ease, ease), box-shadow .28s var(--glass-ease, ease), border-color .28s ease;
+  transition: box-shadow .2s ease, border-color .2s ease;
 }
 .deal-card:hover {
-  transform: translateY(-3px);
+  transform: none;
   box-shadow: var(--shadow-md);
-  border-color: var(--line-2);
+  border-color: #e2e2e2;
 }
 .deal-image {
   display: block;
@@ -3611,27 +3735,29 @@ html[dir="rtl"] .pdp-qa-item { text-align: right; }
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  margin: 26px 0 10px;
-  mix-blend-mode: multiply;
+  background: #fafafa;
+  padding: 10px;
+  margin: 0 0 10px;
 }
 .deal-save {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 8px;
+  left: 8px;
   z-index: 2;
-  background: #fdecea;
-  color: #c9342c;
-  font-size: 11px;
-  font-weight: 800;
+  background: var(--red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
   letter-spacing: .01em;
-  padding: 4px 9px;
-  border-radius: 999px;
+  padding: 4px 8px;
+  border-radius: 4px;
   white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(227, 29, 24, .3);
 }
 html[dir="rtl"] .deal-save { left: auto; right: 10px; }
 html[dir="rtl"] .deal-card { text-align: right; }
 .deal-title {
-  margin: 0 0 8px;
+  margin: 0 12px 8px;
   font-size: 12.8px;
   font-weight: 600;
   line-height: 1.35;
@@ -3644,6 +3770,9 @@ html[dir="rtl"] .deal-card { text-align: right; }
 }
 .deal-price-box {
   margin-top: auto;
+  margin-left: 12px;
+  margin-right: 12px;
+  margin-bottom: 0;
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -3658,15 +3787,15 @@ html[dir="rtl"] .deal-card { text-align: right; }
 }
 .deal-now {
   order: 1;
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--red);
   letter-spacing: -.01em;
 }
 @media (max-width: 760px) {
   .deals-shelf { width: calc(100% - 20px); margin-bottom: 14px; }
   .deals-rail { grid-auto-columns: minmax(158px, 44vw); gap: 10px; }
-  .deal-card { padding: 10px 10px 12px; border-radius: 14px; }
+  .deal-card { padding: 0 0 10px; border-radius: var(--radius); }
   .deal-title { font-size: 12px; }
   .deal-now { font-size: 14px; }
   .deal-save { font-size: 10px; padding: 3px 7px; }
@@ -3681,24 +3810,140 @@ html[dir="rtl"] .deal-card { text-align: right; }
    Absolutely positioned at the top-right so it stays clear of the brand mark
    (top-left) and the photo — the card's first child must remain the image so
    the "brand mark sits directly above the photo" invariant keeps holding. */
+/* Solid red rupee-saving block, sat over the photo's top-left corner — the
+   position the reference uses for its "Save Rs. X" tag. It reads as a price
+   claim, so it has to be the same red as the current price beneath it. */
 .card-save-badge {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 8px;
+  left: 8px;
   z-index: 2;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: #fdecea;
-  color: #c9342c;
-  font-size: 10.5px;
-  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
   letter-spacing: .01em;
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
+  box-shadow: 0 1px 4px rgba(227, 29, 24, .3);
 }
-html[dir="rtl"] .card-save-badge { right: auto; left: 10px; }
+html[dir="rtl"] .card-save-badge { left: auto; right: 8px; }
 @media (max-width: 760px) {
-  .card-save-badge { top: 8px; right: 8px; padding: 3px 6px; font-size: 9.5px; }
-  html[dir="rtl"] .card-save-badge { right: auto; left: 8px; }
+  .card-save-badge { top: 6px; left: 6px; padding: 3px 6px; font-size: 9px; }
+  html[dir="rtl"] .card-save-badge { left: auto; right: 6px; }
+}
+
+/* =============================================================================
+   REFERENCE SECTION ADDITIONS — new blocks that mirror alladin.pk's front page
+   but are driven from products.json / site.config.js, never hardcoded.
+   ========================================================================== */
+
+/* ---------------------- SHOP BY CATEGORY (round tiles) ----------------------
+   Reference: a white panel of large circular thumbnails with the category
+   name beneath, horizontally scrollable on phones. Each tile links to the
+   real collection page, so this is navigation, not decoration. */
+.cat-tiles-panel {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad);
+}
+.cat-tiles-head {
+  display: flex; align-items: baseline; gap: 14px; margin: 0 0 12px;
+}
+.cat-tiles-title {
+  font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--ink);
+  margin: 0; line-height: 1.2;
+}
+.cat-tiles-viewall {
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  border-bottom: 1px solid var(--line-2); padding-bottom: 1px;
+}
+.cat-tiles-viewall:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+.cat-tiles {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 116px;
+  gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  background: #fff; border: 1px solid #efefef; border-radius: var(--radius);
+  padding: 18px 12px 16px;
+}
+.cat-tiles::-webkit-scrollbar { display: none; }
+@media (min-width: 761px) {
+  .cat-tiles {
+    grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-columns: auto; overflow-x: visible; gap: 6px;
+  }
+}
+@media (min-width: 1100px) {
+  .cat-tiles { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+.cat-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 9px;
+  text-align: center; scroll-snap-align: start; padding: 4px 2px;
+  border-radius: var(--radius); transition: background .15s ease;
+}
+.cat-tile:hover { background: #fafafa; }
+.cat-tile-ring {
+  width: 84px; height: 84px; border-radius: 50%;
+  background: #f4f4f4; border: 1px solid #ededed;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; padding: 7px; flex: none;
+  transition: border-color .18s ease, transform .18s ease;
+}
+.cat-tile:hover .cat-tile-ring { border-color: var(--brand); transform: translateY(-2px); }
+.cat-tile-ring img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+.cat-tile-name {
+  font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.3;
+  max-width: 100px;
+}
+.cat-tile-count { font-size: 10.5px; color: var(--muted-2); font-weight: 600; }
+
+@media (max-width: 480px) {
+  .cat-tile-ring { width: 74px; height: 74px; }
+  .cat-tiles { grid-auto-columns: 100px; padding: 14px 10px 12px; }
+  .cat-tile-name { font-size: 11px; }
+}
+
+/* ------------------- BUY WITH CONFIDENCE ribbon -------------------
+   Reference: full-width orange band with white text and a badge at the
+   right. Kept under 60px tall so it is a reassurance strip, not a wall. */
+.confidence-band {
+  max-width: var(--maxw); margin: 14px auto 0; padding: 0 var(--pad);
+}
+.confidence-inner {
+  display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(100deg, #ff7a1a 0%, var(--brand) 55%, #f05a00 100%);
+  border-radius: var(--radius); padding: 11px 18px; color: #fff;
+  position: relative; overflow: hidden;
+}
+.confidence-inner::after {
+  content: ""; position: absolute; right: -40px; top: -60px;
+  width: 190px; height: 190px; border-radius: 50%;
+  background: rgba(255, 255, 255, .1); pointer-events: none;
+}
+.confidence-icon {
+  width: 30px; height: 30px; flex: none; color: #fff; opacity: .95;
+  display: flex; align-items: center; justify-content: center;
+}
+.confidence-icon svg { width: 100%; height: 100%; }
+.confidence-text { min-width: 0; }
+.confidence-title {
+  font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25;
+}
+.confidence-sub { font-size: 11.5px; font-weight: 500; opacity: .92; line-height: 1.4; }
+.confidence-badge {
+  margin-left: auto; flex: none; text-align: center;
+  background: rgba(0, 0, 0, .2); border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: var(--radius); padding: 5px 12px; position: relative; z-index: 1;
+}
+.confidence-badge b { display: block; font-size: 13px; font-weight: 800; line-height: 1.1; }
+.confidence-badge span { font-size: 8.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+@media (max-width: 560px) {
+  .confidence-badge { display: none; }
+  .confidence-title { font-size: 13px; }
+  .confidence-sub { font-size: 10.5px; }
 }

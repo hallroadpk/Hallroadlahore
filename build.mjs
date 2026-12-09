@@ -1138,12 +1138,44 @@ const ssrDeals = products
         <span class="deal-old">Rs. ${Number(p.oldPrice).toLocaleString('en-PK')}</span>
         <span class="deal-now">Rs. ${p.price.toLocaleString('en-PK')}</span>
       </div>
+      <span class="btn-add-cart">View Details</span>
     </a>`)
   .join('\n');
 indexHtml = indexHtml.replace(
   /(<div class="deals-rail" id="dealsRail">)[\s\S]*?(<\/div>\s*<\/section>\s*<\!-- 4\. CATEGORY TABS)/,
   (m, a, b) => `${a}\n<!-- SSR_DEALS_START -->\n${ssrDeals}\n<!-- SSR_DEALS_END -->\n  ${b}`
 );
+/* 3e-bis. Category tiles ("Shop by category"). One disc per populated
+   category, using the first product photo in that category as the thumbnail -
+   real merchandising photography, no icons or stock art. Each tile links to
+   the matching collection page, so this doubles as the primary browse entry
+   point on mobile where the tab strip scrolls off screen. */
+const CAT_TILE_DEFS = [
+  { id: 'Inverters', href: '/collections/inverters.html', label: 'Inverters' },
+  { id: 'Batteries', href: '/collections/batteries.html', label: 'Lithium Batteries' },
+  { id: 'Solar', href: '/collections/solar.html', label: 'Solar & MPPT' },
+  { id: 'Chargers', href: '/collections/chargers.html', label: 'Battery Chargers' },
+  { id: 'EcoFlow', href: '/collections/ecoflow.html', label: 'EcoFlow Power' },
+  { id: 'WaterHeaters', href: '/#WaterHeaters', label: 'Water Heaters' }
+];
+const ssrCatTiles = CAT_TILE_DEFS.map(def => {
+  const group = products.filter(p => p.category === def.id);
+  if (!group.length) return '';
+  /* Thumbnail: prefer a product whose photo reads well small (a clean product
+     shot), which in practice means the first item in catalog order. */
+  const hero = group[0];
+  const count = group.length;
+  return `    <a class="cat-tile" href="${def.href}">
+      <span class="cat-tile-ring"><img src="${toSrc(thumbSrc(hero.images[0]))}" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">${escapeHtml(def.label)}</span>
+      <span class="cat-tile-count">${count} ${count === 1 ? 'item' : 'items'}</span>
+    </a>`;
+}).filter(Boolean).join('\n');
+indexHtml = indexHtml.replace(
+  /(<div class="cat-tiles" id="catTiles">)[\s\S]*?(<\/div>\s*<\/section>)/,
+  (m, a, b) => `${a}\n<!-- SSR_CATTILES_START -->\n${ssrCatTiles}\n<!-- SSR_CATTILES_END -->\n  ${b}`
+);
+
 /* 3f. Menu categories, server-rendered.
    These used to be hand-written in index.html and silently drifted: the shipped
    page advertised "36" products and had no Batteries entry at all, months after
