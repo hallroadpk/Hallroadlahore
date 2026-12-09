@@ -1224,6 +1224,67 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      noCardLines && squareCorners && cardRulesClean && noTransparentOutline,
      `cardClean=${noCardLines} square=${squareCorners} allRules=${everyCardRule.length} clean=${cardRulesClean} noHack=${noTransparentOutline}`);
 
+  /* The two card CTAs must be one identical box. They used to be laid out by
+     different rules - the dark pill had a 12px side inset and a pill radius,
+     the WhatsApp pill had no inset and a 14px radius - so the stacked buttons
+     were different widths with mismatched rounded ends. */
+  const declOf = (rule, prop) => {
+    const d = rule.slice(rule.indexOf('{') + 1, rule.lastIndexOf('}'))
+      .split(';').map(x => x.split(':')).filter(p => p.length === 2)
+      .map(([a, b]) => [a.trim().toLowerCase(), b.trim()]);
+    const hit = d.filter(([p]) => p === prop);
+    return hit.length ? hit[hit.length - 1][1] : null;
+  };
+  /* Only the FINAL declaration of each property counts, so walk the whole sheet
+     and keep the last value that any matching rule sets. */
+  const finalDecl = (selectorRe, prop) => {
+    let val = null;
+    for (const m of cssCode.matchAll(selectorRe)) {
+      const v = declOf(m[0], prop);
+      if (v !== null) val = v;
+    }
+    return val;
+  };
+  const btnSel = /(^|\n)\.btn-add-cart[^{]*\{[^}]*\}/g;
+  const waSel = /(^|\n)\.product-card \.wa-quick[^{]*\{[^}]*\}/g;
+  const pairAligned =
+    /999px/.test(finalDecl(btnSel, 'border-radius') || '') &&
+    /999px/.test(finalDecl(waSel, 'border-radius') || '') &&
+    /9px/.test(finalDecl(btnSel, 'margin') || '') &&
+    /9px/.test(finalDecl(waSel, 'margin-left') || '') &&
+    /9px/.test(finalDecl(waSel, 'margin-right') || '') &&
+    finalDecl(btnSel, 'min-height') === finalDecl(waSel, 'min-height') &&
+    (finalDecl(btnSel, 'padding') || '').replace(/\s/g, '') === (finalDecl(waSel, 'padding') || '').replace(/\s/g, '');
+  ok('View Details and WhatsApp pills share one identical box (width, height, radius)',
+     pairAligned,
+     `btn=${finalDecl(btnSel, 'margin')}/${finalDecl(btnSel, 'min-height')}/${finalDecl(btnSel, 'border-radius')} wa=${finalDecl(waSel, 'margin-left')}/${finalDecl(waSel, 'min-height')}/${finalDecl(waSel, 'border-radius')}`);
+
+  /* Shop-by-category must be seamless: no grey disc, no ring, no panel tint and
+     no hover panel behind the product. */
+  const ringRule = (cssCode.match(/(^|\n)\.cat-tile-ring\s*\{[^}]*\}/) || [''])[0];
+  const tileRule = (cssCode.match(/(^|\n)\.cat-tile\s*\{[^}]*\}/) || [''])[0];
+  const panelRule = (cssCode.match(/(^|\n)\.cat-tiles-panel\s*\{[^}]*\}/) || [''])[0];
+  const hoverRule = (cssCode.match(/\.cat-tile:hover[^{]*\{[^}]*\}/) || [''])[0];
+  const seamlessTiles =
+    /none|transparent/.test(declOf(ringRule, 'background') || '') &&
+    ['0', 'none'].includes(declOf(ringRule, 'border') || '') &&
+    /none|transparent|0/.test(declOf(panelRule, 'background') || '') &&
+    !/background:\s*(#|rgba?\()/.test(hoverRule) &&
+    !/border-radius:\s*50%/.test(ringRule);
+  ok('Shop-by-category is seamless: no grey disc, ring, panel or hover box',
+     seamlessTiles,
+     `ringBg=${declOf(ringRule, 'background')} ringBorder=${declOf(ringRule, 'border')} panelBg=${declOf(panelRule, 'background')} hover="${hoverRule.slice(hoverRule.indexOf('{') + 1, hoverRule.indexOf('}')).trim()}"`);
+
+  /* And the art has to stay big: a regression back to a 72-96px thumbnail with
+     inner padding is what made the tiles read as tiny icons. */
+  const catTileSizes = [...cssCode.matchAll(/@media \(max-width: (\d+)px\)\s*\{[\s\S]*?\.cat-tiles\s*\{[^}]*grid-auto-columns:\s*(\d+)px/g)]
+    .map(m => [Number(m[1]), Number(m[2])]);
+  const artBigEnough = catTileSizes.length >= 2 && catTileSizes.every(([, w]) => w >= 104) &&
+    /min-height:\s*2\.6em/.test(cssCode);
+  ok('Category tiles keep large art and reserve two name lines so the counts align',
+     artBigEnough,
+     catTileSizes.map(([bp, w]) => `<=${bp}px:${w}px`).join(' '));
+
   /* Every brand logo / discount mark sits directly BEFORE .product-image (never overlapping photo) */
   const jsMarks = [...md.querySelectorAll('#productGrid .product-brand-mark, #productGrid .product-discount-mark')];
   const ssrMarks = [...idxDoc.querySelectorAll('#productGrid .product-brand-mark, #productGrid .product-discount-mark')];
