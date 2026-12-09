@@ -3888,7 +3888,7 @@ html[dir="rtl"] .card-save-badge { left: auto; right: 8px; }
    name beneath, horizontally scrollable on phones. Each tile links to the
    real collection page, so this is navigation, not decoration. */
 .cat-tiles-panel {
-  max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad);
+  max-width: calc(var(--maxw) + 32px); margin: 0 auto; padding: 0 var(--pad);
 }
 .cat-tiles-head {
   display: flex; align-items: baseline; gap: 14px; margin: 0 0 12px;
@@ -3907,8 +3907,7 @@ html[dir="rtl"] .card-save-badge { left: auto; right: 8px; }
   display: grid; grid-auto-flow: column; grid-auto-columns: 116px;
   gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch; scrollbar-width: none;
-  background: #fff; border: 1px solid #efefef; border-radius: var(--radius);
-  padding: 18px 12px 16px;
+  padding: 14px 0 4px;
 }
 .cat-tiles::-webkit-scrollbar { display: none; }
 @media (min-width: 761px) {
@@ -3927,11 +3926,17 @@ html[dir="rtl"] .card-save-badge { left: auto; right: 8px; }
   border-radius: var(--radius); transition: background .15s ease;
 }
 .cat-tile:hover { background: #fafafa; }
+/* The reference gives these discs real presence - roughly 190px on a
+   1180px viewport, one third of the row each. We show six categories, so
+   each gets ~180px and the disc scales with the column instead of a fixed
+   thumbnail size that reads as an icon rather than a product. */
 .cat-tile-ring {
-  width: 84px; height: 84px; border-radius: 50%;
-  background: #f4f4f4; border: 1px solid #ededed;
+  width: clamp(96px, 15vw, 168px);
+  aspect-ratio: 1 / 1; height: auto;
+  border-radius: 50%;
+  background: #f6f6f6; border: 1px solid #eee;
   display: flex; align-items: center; justify-content: center;
-  overflow: hidden; padding: 7px; flex: none;
+  overflow: hidden; padding: 7%; flex: none;
   transition: border-color .18s ease, transform .18s ease;
 }
 .cat-tile:hover .cat-tile-ring { border-color: var(--brand); transform: translateY(-2px); }
@@ -3939,15 +3944,20 @@ html[dir="rtl"] .card-save-badge { left: auto; right: 8px; }
   width: 100%; height: 100%; object-fit: contain; display: block;
 }
 .cat-tile-name {
-  font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.3;
-  max-width: 100px;
+  font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3;
+  max-width: 100%;
 }
-.cat-tile-count { font-size: 10.5px; color: var(--muted-2); font-weight: 600; }
+.cat-tile-count { font-size: 11px; color: var(--muted-2); font-weight: 600; }
 
-@media (max-width: 480px) {
-  .cat-tile-ring { width: 74px; height: 74px; }
-  .cat-tiles { grid-auto-columns: 100px; padding: 14px 10px 12px; }
-  .cat-tile-name { font-size: 11px; }
+@media (max-width: 760px) {
+  .cat-tile-ring { width: 82px; }
+  .cat-tiles { grid-auto-columns: 104px; padding: 14px 10px 12px; }
+  .cat-tile-name { font-size: 11.5px; }
+  .cat-tile-count { font-size: 10px; }
+}
+@media (max-width: 400px) {
+  .cat-tile-ring { width: 72px; }
+  .cat-tiles { grid-auto-columns: 94px; }
 }
 
 /* ------------------- BUY WITH CONFIDENCE ribbon -------------------
@@ -4035,4 +4045,101 @@ html[dir="rtl"] .card-save-badge { left: auto; right: 8px; }
 @media (max-width: 400px) {
   .cart-btn-head span[data-i18n="cart"] { display: none; }
   .brand-logo-img, .brand-logo-svg { height: 24px; }
+}
+
+/* ---------------------- SECTION TAB HEADING ----------------------
+   The reference's most recognisable typographic device: a solid orange
+   tab sitting on a hairline that runs the full width, like a filing tab.
+   It gives each shelf a clear start without adding a whole band of colour. */
+.section-tab {
+  display: inline-flex; align-items: center;
+  background: var(--brand); color: #fff;
+  font-size: 12.5px; font-weight: 800; letter-spacing: .03em;
+  text-transform: uppercase;
+  padding: 8px 15px 9px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  margin: 0;
+  position: relative;
+  line-height: 1.1;
+}
+/* The hairline is the row's own border-bottom. An earlier version also drew
+   it with an ::after using right:-200vw, which both doubled the line and
+   could open a horizontal scroll on phones. One line, one source. */
+.shelf-head, .cat-tiles-head {
+  position: relative;
+  align-items: flex-end;
+  padding-bottom: 0;
+  border-bottom: 2px solid var(--brand-tint-2);
+  margin-bottom: 12px;
+}
+.shelf-head .shelf-title, .cat-tiles-head .cat-tiles-title { margin: 0; }
+.shelf-head .shelf-link, .cat-tiles-head .cat-tiles-viewall { margin-bottom: 9px; }
+.catalog-toolbar { position: relative; border-bottom: 2px solid var(--brand-tint-2); align-items: flex-end; padding-bottom: 0; }
+.catalog-toolbar .section-heading { margin: 0; }
+.catalog-toolbar .sort-select { margin-bottom: 9px; }
+
+/* Keep the tab readable when a heading wraps to two lines on a phone. */
+@media (max-width: 480px) {
+  .section-tab { font-size: 11px; padding: 7px 11px 8px; }
+}
+
+/* -------------------------- HERO COPY --------------------------
+   Text sits on the photograph's dark left third, which is empty on the
+   Simtek crop, so nothing important is covered. Scaled in vw with a clamp
+   so the headline stays legible on a phone without overrunning the units. */
+/* The Simtek crop is almost entirely product: the clear band on the left is
+   only ~22% wide, so text laid over it lands on the blue PV9000. Rather than
+   shrink the copy to unreadable or cover the merchandise, a left-to-right
+   scrim darkens that band - the same trick the reference uses on its hero.
+   It is a gradient, so it costs one composited layer and no image bytes. */
+/* The copy needs ~42% of the width to sit comfortably, but the products
+   start at 21%. So the scrim has to be strong across that whole band and
+   fall away fast - a gentle fade leaves the headline sitting on the blue
+   unit and reads as a mistake. */
+.brand-banner-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(6, 10, 18, .93) 0%,
+    rgba(6, 10, 18, .90) 30%,
+    rgba(6, 10, 18, .74) 42%,
+    rgba(6, 10, 18, .30) 52%,
+    rgba(6, 10, 18, 0) 62%);
+  z-index: 1;
+}
+.hero-copy {
+  position: absolute; left: clamp(16px, 3.2vw, 44px); top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: clamp(4px, .6vw, 9px); max-width: min(50%, 380px);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .5);
+  pointer-events: none; z-index: 2;
+}
+.hero-eyebrow {
+  font-size: clamp(9px, 1.05vw, 12px); font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase; color: #ffd9bd;
+}
+.hero-title {
+  font-size: clamp(16px, 2.9vw, 38px); font-weight: 800; line-height: 1.12;
+  letter-spacing: -.02em; color: #fff;
+}
+.hero-title em { font-style: normal; color: #ffb066; }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #fff; color: var(--ink); border-radius: var(--radius-pill);
+  font-size: clamp(10px, 1.1vw, 13px); font-weight: 800;
+  padding: clamp(6px, .85vw, 11px) clamp(12px, 1.6vw, 20px);
+  margin-top: clamp(3px, .5vw, 7px);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .22);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.brand-banner-hero:hover .hero-cta {
+  transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+}
+/* The hero already carries a caption logo at top-left in the old layout; on
+   the hero it now competes with the headline, so hide it there only. */
+.brand-banner-hero .brand-banner-caption { display: none; }
+.brand-banner-hero > img:first-child { position: relative; z-index: 0; }
+@media (max-width: 560px) {
+  .hero-copy { max-width: 62%; gap: 4px; }
+  .hero-title br { display: none; }
 }
