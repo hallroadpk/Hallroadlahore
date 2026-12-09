@@ -3807,7 +3807,7 @@ html[dir="rtl"] .pdp-qa-item { text-align: right; }
 .deal-save {
   position: absolute;
   top: 8px;
-  left: 8px;
+  right: 8px;
   z-index: 2;
   background: var(--red);
   color: #fff;
@@ -3819,7 +3819,7 @@ html[dir="rtl"] .pdp-qa-item { text-align: right; }
   white-space: nowrap;
   box-shadow: 0 1px 4px rgba(227, 29, 24, .3);
 }
-html[dir="rtl"] .deal-save { left: auto; right: 10px; }
+html[dir="rtl"] .deal-save { right: auto; left: 10px; }
 html[dir="rtl"] .deal-card { text-align: right; }
 .deal-title {
   margin: 0 12px 8px;
@@ -3878,10 +3878,15 @@ html[dir="rtl"] .deal-card { text-align: right; }
 /* Solid red rupee-saving block, sat over the photo's top-left corner — the
    position the reference uses for its "Save Rs. X" tag. It reads as a price
    claim, so it has to be the same red as the current price beneath it. */
+/* Top-RIGHT, not top-left. The brand mark (Simtek / EcoFlow / MUST) is the
+   first thing in the card and sits at the top-left, so a badge pinned there
+   covers the manufacturer's logo - which is both a legibility bug and a
+   merchandising one: buyers scan for the brand before the price. The card
+   has a clear margin on the right. */
 .card-save-badge {
   position: absolute;
   top: 10px;
-  left: 10px;
+  right: 10px;
   z-index: 3;
   padding: 4px 8px;
   border-radius: 4px;
@@ -3895,10 +3900,10 @@ html[dir="rtl"] .deal-card { text-align: right; }
   pointer-events: none;
   box-shadow: 0 1px 4px rgba(227, 29, 24, .3);
 }
-html[dir="rtl"] .card-save-badge { left: auto; right: 8px; }
+html[dir="rtl"] .card-save-badge { right: auto; left: 10px; }
 @media (max-width: 760px) {
-  .card-save-badge { top: 6px; left: 6px; padding: 3px 6px; font-size: 9px; }
-  html[dir="rtl"] .card-save-badge { left: auto; right: 6px; }
+  .card-save-badge { top: 6px; right: 6px; left: auto; padding: 3px 6px; font-size: 9px; }
+  html[dir="rtl"] .card-save-badge { right: auto; left: 6px; }
 }
 
 /* =============================================================================
