@@ -102,8 +102,12 @@ header.site-header, header {
   margin-right: auto; min-width: 0; flex-shrink: 1; line-height: 0;
 }
 html[dir="rtl"] .brand-link { margin-right: 0; margin-left: auto; }
+/* The wordmark is now vector text (see tools/make-logo.py). Height drives the
+   size and the width follows the real aspect ratio, so the letters stay sharp
+   and proportional instead of being clamped into a narrow box. */
+.brand-logo-pic { display: inline-flex; align-items: center; min-width: 0; line-height: 0; }
 .brand-logo-img, .brand-logo-svg {
-  height: 36px; width: auto; max-width: 195px; display: block; object-fit: contain;
+  height: 34px; width: auto; max-width: min(58vw, 214px); display: block; object-fit: contain;
 }
 .site-nav { display: none; }
 
@@ -225,6 +229,7 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
   max-width: var(--maxw); margin: 0 auto; display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; text-align: left;
 }
+.footer-logo { display: block; height: 34px; width: auto; max-width: 280px; margin: 0 0 10px; }
 .footer-brand { color: #fff; font-weight: 900; font-size: 17px; margin-bottom: 8px; }
 .site-footer h3 { color: #fff; font-size: 13px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .6px; }
 .site-footer ul { list-style: none; display: grid; gap: 7px; }
@@ -484,7 +489,7 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
 @media (max-width: 768px) {
   .header-content { padding: 10px 12px 12px; gap: 10px; }
   .header-top-row { gap: 8px; }
-  .brand-logo-img, .brand-logo-svg { height: 31px; max-width: 165px; }
+  .brand-logo-img, .brand-logo-svg { height: 30px; }
   .menu-btn-head { width: 38px; height: 38px; min-width: 38px; }
   .lang-toggle { height: 36px; padding: 0 11px; font-size: 12.5px; }
   .cart-btn-head { height: 36px; padding: 0 12px; font-size: 13px; gap: 6px; }
@@ -634,7 +639,13 @@ html[dir="rtl"] .info-sidebar { left: auto; right: 0; transform: translateX(100%
   padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
   background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 700;
   cursor: pointer; text-align: left; width: 100%; transition: .15s;
+  text-decoration: none; box-sizing: border-box;
 }
+/* Home sits above the categories with a little breathing room and a house glyph */
+.sidebar-home { margin-bottom: 6px; background: var(--ink); color: #fff; border-color: var(--ink); }
+.sidebar-home:hover { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+.sidebar-home .sidebar-cat-count { background: rgba(255,255,255,.16); border-color: transparent; color: #fff; font-size: 13px; padding: 1px 8px; }
+.sidebar-home:hover .sidebar-cat-count { background: rgba(255,255,255,.26); }
 .sidebar-cat-item:hover, .sidebar-cat-item.active {
   background: var(--green-bg); border-color: var(--green); color: var(--green-dark);
 }
@@ -770,7 +781,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
 }
 .header-content { max-width: 1120px; margin: 0 auto; padding: 12px 20px; gap: 10px; }
 .header-top-row { gap: 14px; }
-.brand-logo-img, .brand-logo-svg { height: 28px; max-width: 170px; }
+.brand-logo-img, .brand-logo-svg { height: 30px; }
 .menu-btn-head {
   width: 40px; height: 40px; padding: 0; border: 1px solid #e8e8ed;
   border-radius: 50%; background: #fff; color: #1d1d1f;
@@ -2771,7 +2782,8 @@ header.is-scrolled .scroll-progress-bar,
 @media (max-width: 760px) {
   .brand-link { min-width: 0; flex: 0 1 auto; padding-right: 6px; }
   html[dir="rtl"] .brand-link { padding-right: 0; padding-left: 6px; }
-  .brand-logo-img, .brand-logo-svg { height: 26px; width: auto; max-width: 100%; }
+  /* compact wordmark is a 253:48 design box -> 31px tall reads well at 400px */
+  .brand-logo-img, .brand-logo-svg { height: 31px; width: auto; max-width: 100%; }
   .sound-toggle { width: 36px; height: 36px; min-width: 36px; }
   .sound-toggle svg { width: 15px; height: 15px; }
   .catalog-toolbar { margin: 14px 0 14px; }
@@ -2782,7 +2794,7 @@ header.is-scrolled .scroll-progress-bar,
   .header-actions { gap: 5px; }
   .brand-link { padding-right: 6px; }
   html[dir="rtl"] .brand-link { padding-right: 0; padding-left: 6px; }
-  .brand-logo-img, .brand-logo-svg { height: 23px; max-width: 132px; }
+  .brand-logo-img, .brand-logo-svg { height: 29px; max-width: 100%; }
   .menu-btn-head { width: 34px; height: 34px; min-width: 34px; }
   .sound-toggle { width: 34px; height: 34px; min-width: 34px; }
   .sound-toggle svg { width: 14px; height: 14px; }
@@ -2795,7 +2807,7 @@ header.is-scrolled .scroll-progress-bar,
   .header-content { padding: 9px 10px 10px; }
   .header-top-row { gap: 5px; }
   .header-actions { gap: 4px; }
-  .brand-logo-img, .brand-logo-svg { height: 20px; max-width: 112px; }
+  .brand-logo-img, .brand-logo-svg { height: 26px; max-width: 100%; }
   .menu-btn-head { width: 32px; height: 32px; min-width: 32px; }
   .sound-toggle { width: 32px; height: 32px; min-width: 32px; }
   .lang-toggle { height: 32px; min-width: 34px; padding: 0 7px; font-size: 11.5px; }

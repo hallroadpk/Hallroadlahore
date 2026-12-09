@@ -3547,6 +3547,16 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       catHost.textContent = '';
       var counts = { All: PRODUCTS.length };
       PRODUCTS.forEach(function (p) { counts[p.category] = (counts[p.category] || 0) + 1; });
+      /* Home first: a way back to the top from any collection view. */
+      catHost.appendChild(el('a', {
+        class: 'sidebar-cat-item sidebar-home',
+        href: '/',
+        'data-sidebar-home': '',
+        onclick: function () { toggleSidebar(false); }
+      }, [
+        el('span', { text: lang === 'ur' ? 'ہوم' : 'Home' }),
+        el('span', { class: 'sidebar-cat-count', 'aria-hidden': 'true', text: '\u2302' })
+      ]));
       presentCategories().forEach(function (c) {
         var isActive = currentCategory === c.id;
         catHost.appendChild(el('button', {

@@ -350,12 +350,28 @@ function head({ title, description, canonical, image, jsonLd, lang = 'en', extra
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${image}">
 <meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="icon" href="/images/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
 ${extraHead ? extraHead + '\n' : ''}${FONT}
 ${PAGE_CSS}
 ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}
 </head>`;
+}
+
+/* Responsive wordmark. Below 480px the browser picks the compact bolt+wordmark
+   (true 133px design width) instead of squeezing the full lockup into the same
+   box, which is what made the old logo illegible on phones. The srcset widths
+   are the real design widths, so no scaling blur is introduced. */
+function brandLogo(inverse = false) {
+  const full = inverse ? '/images/logo-inverse.svg' : '/images/logo.svg';
+  return `<picture class="brand-logo-pic">
+          <source media="(max-width: 480px)" srcset="/images/logo-compact.svg" width="253" height="48">
+          <img src="${full}" alt="Hall Road Lahore" width="373" height="48" class="brand-logo-img" decoding="async" fetchpriority="high">
+        </picture>`;
 }
 
 function siteHeader(active) {
@@ -367,7 +383,7 @@ function siteHeader(active) {
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
       </button>
       <a class="brand-link" href="/" aria-label="Hall Road Lahore - home">
-        <img src="/images/logo.svg" alt="Hall Road Lahore" width="195" height="36" class="brand-logo-img">
+        ${brandLogo()}
       </a>
       <div class="header-actions">
         <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">اردو</button>
@@ -384,7 +400,7 @@ function siteHeader(active) {
 const FOOTER = `<footer class="site-footer">
   <div class="footer-grid">
     <div>
-      <div class="footer-brand">Hall Road Lahore</div>
+      <img class="footer-logo" src="/images/logo-inverse.svg" alt="Hall Road Lahore" width="300" height="39" loading="lazy" decoding="async">
       <p>G Power &amp; Electronics — Shop No. 1, Sarwar Centre, Hall Road, Lahore, Punjab, Pakistan.</p>
     </div>
     <div>
@@ -1121,6 +1137,24 @@ indexHtml = indexHtml.replace(
   /(<div class="deals-rail" id="dealsRail">)[\s\S]*?(<\/div>\s*<\/section>\s*<\!-- 4\. CATEGORY TABS)/,
   (m, a, b) => `${a}\n<!-- SSR_DEALS_START -->\n${ssrDeals}\n<!-- SSR_DEALS_END -->\n  ${b}`
 );
+/* 3f. Menu categories, server-rendered.
+   These used to be hand-written in index.html and silently drifted: the shipped
+   page advertised "36" products and had no Batteries entry at all, months after
+   the catalog passed 40. Generating them here means the no-JS fallback (and the
+   first paint, before renderSidebar() runs) is always correct. */
+const ssrSidebarCats = (() => {
+  const counts = { All: products.length };
+  products.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+  const rows = [{ id: 'All', en: 'All Products' }]
+    .concat(categories.filter(c => c.id !== 'All' && counts[c.id]).map(c => ({ id: c.id, en: c.en })));
+  const home = '        <a class="sidebar-cat-item sidebar-home" href="/" data-sidebar-home><span>Home</span><span class="sidebar-cat-count" aria-hidden="true">⌂</span></a>';
+  return home + '\n' + rows.map((c, i) => `        <button type="button" class="sidebar-cat-item${i === 0 ? ' active' : ''}" data-sidebar-cat="${escapeHtml(c.id)}"><span>${escapeHtml(c.en)}</span><span class="sidebar-cat-count">${counts[c.id] || 0}</span></button>`).join('\n');
+})();
+indexHtml = indexHtml.replace(
+  /(<div class="sidebar-cat-list" id="sidebarCategories">)[\s\S]*?(<\/div>)/,
+  (m, a, b) => `${a}\n<!-- SSR_SIDEBAR_CATS_START -->\n${ssrSidebarCats}\n<!-- SSR_SIDEBAR_CATS_END -->\n      </div>`
+);
+
 /* Auto-version static assets on homepage & standalone pages so repeat visitors
    always receive fresh CSS, JS & banners immediately after every deploy. */
 function stampAssetVersions(src) {

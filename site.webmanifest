@@ -1,0 +1,15 @@
+{
+  "name": "Hall Road Lahore",
+  "short_name": "Hall Road",
+  "description": "Original solar inverters, lithium batteries, battery chargers and solar accessories from Hall Road, Lahore.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "/images/favicon-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/images/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

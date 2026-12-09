@@ -26,8 +26,12 @@
 
 <meta name="theme-color" content="#0f172a">
 <meta name="format-detection" content="telephone=yes">
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="icon" href="/images/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="image" href="/images/ecoflow-banner.webp?v=fd36bd6e" fetchpriority="high">
 
 <!-- Critical header CSS, inlined so the sticky header lays out correctly on first paint (and even if
@@ -73,23 +77,46 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
 }
 </style>
 
-<link rel="stylesheet" href="/styles.css?v=0fdaf7bc">
+<link rel="stylesheet" href="/styles.css?v=2e0e7186">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://hallroadlahore.com/#organization",
+      "name": "Hall Road Lahore",
+      "legalName": "G Power & Electronics",
+      "url": "https://hallroadlahore.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://hallroadlahore.com/#logo",
+        "url": "https://hallroadlahore.com/images/logo.png",
+        "contentUrl": "https://hallroadlahore.com/images/logo.png",
+        "width": 600,
+        "height": 160,
+        "caption": "Hall Road Lahore"
+      },
+      "image": "https://hallroadlahore.com/images/og-cover.png",
+      "description": "Original solar inverters, lithium batteries, battery chargers and solar accessories direct from G Power & Electronics, Shop No. 1, Sarwar Centre, Hall Road, Lahore, with Cash on Delivery across Pakistan.",
+      "telephone": "+92-339-6202062",
+      "email": "gpower.pk1@gmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Shop No. 1, Sarwar Centre, Hall Road", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK" },
+      "sameAs": ["https://hallroadlahore.com/"]
+    },
+    {
       "@type": "Store",
       "@id": "https://hallroadlahore.com/#store",
       "name": "Hall Road Lahore",
       "legalName": "G Power & Electronics",
       "url": "https://hallroadlahore.com/",
-      "logo": "https://hallroadlahore.com/images/logo.svg",
+      "logo": "https://hallroadlahore.com/images/logo.png",
       "image": "https://hallroadlahore.com/images/og-cover.png",
       "description": "Original solar inverters, battery chargers and solar accessories direct from G Power & Electronics, Shop No. 1, Sarwar Centre, Hall Road, Lahore, with Cash on Delivery across Pakistan.",
       "telephone": "+92-339-6202062",
       "email": "gpower.pk1@gmail.com",
+      "parentOrganization": { "@id": "https://hallroadlahore.com/#organization" },
       "address": { "@type": "PostalAddress", "streetAddress": "Shop No. 1, Sarwar Centre, Hall Road", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK" },
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
@@ -171,7 +198,10 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       </button>
 
       <button class="brand-link" type="button" data-action="scroll-top" aria-label="Hall Road Lahore - back to top" style="background:none;border:none;padding:0;cursor:pointer;">
-        <img src="/images/logo.svg" alt="Hall Road Lahore" width="195" height="36" class="brand-logo-img">
+        <picture class="brand-logo-pic">
+          <source media="(max-width: 480px)" srcset="/images/logo-compact.svg" width="253" height="48">
+          <img src="/images/logo.svg" alt="Hall Road Lahore" width="373" height="48" class="brand-logo-img" decoding="async" fetchpriority="high">
+        </picture>
       </button>
 
       <div class="header-actions">
@@ -1019,12 +1049,16 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
     <div>
       <div class="sidebar-section-title">Shop by Category</div>
       <div class="sidebar-cat-list" id="sidebarCategories">
-        <button type="button" class="sidebar-cat-item active" data-sidebar-cat="All"><span>All Products</span><span class="sidebar-cat-count">36</span></button>
-        <button type="button" class="sidebar-cat-item" data-sidebar-cat="Inverters"><span>Inverters</span><span class="sidebar-cat-count">7</span></button>
+<!-- SSR_SIDEBAR_CATS_START -->
+        <a class="sidebar-cat-item sidebar-home" href="/" data-sidebar-home><span>Home</span><span class="sidebar-cat-count" aria-hidden="true">⌂</span></a>
+        <button type="button" class="sidebar-cat-item active" data-sidebar-cat="All"><span>All Products</span><span class="sidebar-cat-count">42</span></button>
+        <button type="button" class="sidebar-cat-item" data-sidebar-cat="Inverters"><span>Inverters</span><span class="sidebar-cat-count">12</span></button>
+        <button type="button" class="sidebar-cat-item" data-sidebar-cat="Batteries"><span>Lithium Batteries</span><span class="sidebar-cat-count">1</span></button>
         <button type="button" class="sidebar-cat-item" data-sidebar-cat="Chargers"><span>Battery Chargers</span><span class="sidebar-cat-count">3</span></button>
         <button type="button" class="sidebar-cat-item" data-sidebar-cat="Solar"><span>Solar Accessories</span><span class="sidebar-cat-count">7</span></button>
         <button type="button" class="sidebar-cat-item" data-sidebar-cat="WaterHeaters"><span>Water Heaters</span><span class="sidebar-cat-count">1</span></button>
         <button type="button" class="sidebar-cat-item" data-sidebar-cat="EcoFlow"><span>EcoFlow Power</span><span class="sidebar-cat-count">18</span></button>
+<!-- SSR_SIDEBAR_CATS_END -->
       </div>
     </div>
 
@@ -1327,6 +1361,6 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
 
 <script src="/site.config.js?v=5361795a" defer></script>
 <script src="/products.js?v=e151475d" defer></script>
-<script src="/app.js?v=e8f5f41d" defer></script>
+<script src="/app.js?v=26c9b0f5" defer></script>
 </body>
 </html>

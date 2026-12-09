@@ -1290,13 +1290,18 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      `boot=${pendingAtBoot} act=${activeAfterFirstTap} susp=${flaggedPendingOnSuspend} res=${resumedOnTouchend} mute=${mutedOnSecondTap} osc=${oscStarts} buf=${bufStarts}`);
 
   /* Homepage removes giant visible .catalog-intro above All Products while preserving sr-only <h1> & mobile logo gap */
+  /* The mobile logo used to be kept inside the header by clamping it to a
+     132px-wide box, which shrank the wordmark to ~11px letters. It is now a
+     <picture> that swaps in a genuinely narrower bolt+wordmark below 480px, so
+     the letters stay large. Assert the swap exists instead of the old clamp. */
+  const compactLogo = !!ad.querySelector('picture.brand-logo-pic source[media*="480px"][srcset*="logo-compact"]');
   const homeIntroRemoved = !ad.querySelector('main .catalog-intro') &&
     !!ad.querySelector('main h1.sr-only#catalogSeoTitle') &&
     HTML.includes('.sr-only{position:absolute;') &&
-    cssPerf.includes('max-width: 132px');
-  ok('Homepage removes bulky intro banner above All Products (keeps sr-only <h1> & mobile header logo gap)',
+    compactLogo;
+  ok('Homepage removes bulky intro banner above All Products (keeps sr-only <h1> & large mobile logo)',
      homeIntroRemoved,
-     `introGone=${!ad.querySelector('main .catalog-intro')} srH1=${!!ad.querySelector('main h1.sr-only#catalogSeoTitle')}`);
+     `introGone=${!ad.querySelector('main .catalog-intro')} srH1=${!!ad.querySelector('main h1.sr-only#catalogSeoTitle')} compactLogo=${compactLogo}`);
 
   /* Product page Write a Review (#write-review), exact-SKU pin, Q&A (#ask-question), XSS safety & Urdu RTL */
   const mppt85Html = fs.readFileSync('products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html', 'utf8');
