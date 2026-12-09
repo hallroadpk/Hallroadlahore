@@ -1303,7 +1303,18 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      132px-wide box, which shrank the wordmark to ~11px letters. It is now a
      <picture> that swaps in a genuinely narrower bolt+wordmark below 480px, so
      the letters stay large. Assert the swap exists instead of the old clamp. */
-  const compactLogo = !!ad.querySelector('picture.brand-logo-pic source[media*="480px"][srcset*="logo-compact"]');
+  /* The compact mark must swap in while the header still has the room for it.
+     At 601-760px the full lockup is 26px tall = 199px wide against ~236px of
+     free space between the hamburger and cart: tight but legible. Below 600px
+     that space collapses and the full lockup would either squeeze or slide
+     under a control, so the compact mark takes over. Asserting the breakpoint
+     loosely means the intent is pinned without pinning a magic number. */
+  const compactLogo = (() => {
+    const src = ad.querySelector('picture.brand-logo-pic source[srcset*="logo-compact"]');
+    if (!src) return false;
+    const m = /max-width:\s*(\d+)px/.exec(src.getAttribute('media') || '');
+    return !!m && Number(m[1]) >= 560 && Number(m[1]) <= 700;
+  })();
   const homeIntroRemoved = !ad.querySelector('main .catalog-intro') &&
     !!ad.querySelector('main h1.sr-only#catalogSeoTitle') &&
     HTML.includes('.sr-only{position:absolute;') &&

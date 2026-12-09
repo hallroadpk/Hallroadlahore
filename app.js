@@ -3267,7 +3267,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
           el('h2', { id: 'cartDrawerTitle', style: 'font-size:16px;font-weight:800;', text: t('yourCart') }),
           el('button', {
             type: 'button', 'data-action': 'close-cart', 'aria-label': t('closeCart'),
-            style: 'background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;', text: '✕'
+            style: 'background:none;border:none;color:inherit;font-size:22px;cursor:pointer;line-height:1;', text: '✕'
           })
         ]),
         el('div', { class: 'cart-drawer-body', id: 'cartDrawerItems' }),
