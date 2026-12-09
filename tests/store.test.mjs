@@ -1197,10 +1197,32 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     /box-shadow:\s*none;/.test(cardBlock);
   /* The square-corner pin lives in its own rule right after the card block. */
   const squareCorners = /\.product-card,\s*\n\.product-card:hover,\s*\n\.related-card,\s*\n\.related-card:hover\s*\{\s*border-radius:\s*0;/.test(cssCode);
+  /* Not just the main block: NO rule in the whole sheet may give a card a
+     border, an outline or a rounded corner. The earlier version only checked
+     one block, which is how two legacy rules (a #efefef border and a 16px
+     radius) survived and repainted the box at other breakpoints. */
+  const everyCardRule = [...cssCode.matchAll(/\.product-card[^{}]*\{[^}]*\}/g)]
+    .map(m => m[0])
+    .filter(r => !/\.wa-quick|\.btn-add-cart|\.product-image|\.product-title|\.price-box|\.current-price|\.old-price|\.product-brand-mark|\.card-save-badge|\.stock|\.is-entering|drum-/.test(r));
+  /* Parse declarations rather than pattern-matching whole blocks: a value is
+     only offending if it is not literally 0/none. */
+  const drawsLine = (rule) => {
+    const decls = rule.slice(rule.indexOf('{') + 1, rule.lastIndexOf('}'))
+      .split(';').map(d => d.split(':')).filter(p => p.length === 2)
+      .map(([p, v]) => [p.trim().toLowerCase(), v.trim().toLowerCase()]);
+    return decls.some(([prop, val]) => {
+      if (!/^(border|border-(top|right|bottom|left)|outline|outline-width)$/.test(prop)) {
+        if (!/^border-radius$/.test(prop)) return false;
+        return !/^(0|0px|0 0|0px 0px)$/.test(val);
+      }
+      return !/^(0|none|0px|transparent)$/.test(val) && !/^0\s/.test(val);
+    });
+  };
+  const cardRulesClean = everyCardRule.length > 0 && everyCardRule.every(r => !drawsLine(r));
   const noTransparentOutline = !/outline:\s*1px solid transparent/.test(cssCode);
-  ok('Product cards draw no black border/outline/shadow and the transparent-outline hack is gone',
-     noCardLines && squareCorners && noTransparentOutline,
-     `cardClean=${noCardLines} square=${squareCorners} noHack=${noTransparentOutline}`);
+  ok('No rule anywhere draws a black border, outline or rounded box on a product card',
+     noCardLines && squareCorners && cardRulesClean && noTransparentOutline,
+     `cardClean=${noCardLines} square=${squareCorners} allRules=${everyCardRule.length} clean=${cardRulesClean} noHack=${noTransparentOutline}`);
 
   /* Every brand logo / discount mark sits directly BEFORE .product-image (never overlapping photo) */
   const jsMarks = [...md.querySelectorAll('#productGrid .product-brand-mark, #productGrid .product-discount-mark')];

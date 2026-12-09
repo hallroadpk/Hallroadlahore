@@ -233,12 +233,14 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
 .catalog-container { max-width: var(--maxw); margin: 12px auto 40px; padding: 0 var(--gutter); }
 .section-heading { font-size: 20px; font-weight: 800; margin-bottom: 16px; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+/* Legacy card shell kept for its layout only. It must NOT declare a border or a
+   radius: a card is a flat white block, and any border here is a black line. */
 .product-card {
-  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px;
+  background: #fff; border: 0; border-radius: 0; padding: 12px;
   display: flex; flex-direction: column; gap: 9px; transition: .2s; cursor: pointer; position: relative;
   text-align: left; font: inherit; color: inherit; width: 100%;
 }
-.product-card:hover { box-shadow: var(--shadow-md); border-color: var(--line-2); }
+.product-card:hover { box-shadow: var(--shadow-md); border-color: transparent; }
 .product-image {
   width: 100%; height: 180px; object-fit: contain; background: #fff;
   border-radius: 10px; aspect-ratio: 1 / 1;
@@ -581,7 +583,7 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
   .search-bar { max-width: none; width: 100%; height: 40px; padding: 0 14px; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   /* Card padding lives on the body wrapper, so the card itself stays flush. */
-  .product-card { padding: 0 0 10px; border-radius: var(--radius); }
+  .product-card { padding: 0 0 10px; border-radius: 0; }
   .product-card > div { padding: 0 9px; }
   .product-image { height: auto; aspect-ratio: 1 / 1; padding: 6px; margin-bottom: 8px; }
   .product-title { font-size: 11.5px; line-height: 1.4; margin-bottom: 6px; }
@@ -1044,14 +1046,14 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
    the card and turns the pill black — one motion, not three. */
 .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .product-card {
-  background: #fff; border: 1px solid #efefef; border-radius: var(--radius);
+  background: #fff; border: 0; border-radius: 0;
   padding: 0 0 12px; gap: 0; overflow: hidden;
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
   box-shadow: none; transition: box-shadow .2s ease, border-color .2s ease;
   text-decoration: none; color: inherit; position: relative;
   display: flex; flex-direction: column;
 }
-.product-card:hover { box-shadow: var(--shadow-md); border-color: var(--line-2); }
+.product-card:hover { box-shadow: var(--shadow-md); border-color: transparent; }
 .product-card:hover .product-image { transform: scale(1.04); }
 .product-card-meta { flex: 1; display: flex; flex-direction: column; padding: 0 12px; }
 /* The card body wrapper is a bare <div> in both the SSR markup and the JS
