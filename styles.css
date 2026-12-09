@@ -2316,8 +2316,10 @@ header.site-header.is-scrolled,
 
 /* WCAG-safe WhatsApp quick button contrast (#052e16 on #25d366 = 10.4:1) */
 .product-card .wa-quick {
-  background: rgba(255, 255, 255, .82);
-  border: 1px solid var(--glass-stroke-strong);
+  /* Opaque. At 82% the page grey showed through the pill, so its hairline
+     border read as a box drawn on the card rather than as a button. */
+  background: #ffffff;
+  border: 1px solid var(--line-2);
   box-shadow: var(--glass-rim);
   transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s var(--glass-ease);
 }
@@ -3109,7 +3111,15 @@ header.is-scrolled .scroll-progress-bar,
 .related-card {
   position: relative;
   background: #ffffff;
-  outline: 1px solid transparent; /* crisp subpixel anti-aliasing on 3D rotateX edges */
+  /* No border, no outline, no shadow: a card is a white block on the grey page.
+     The old `outline: 1px solid transparent` was meant to steady the 3D drum
+     edges, but on Android Chrome a transparent outline is composited through
+     black, so every card picked up a hairline box - the "black line around the
+     products" in the screenshot. `backface-visibility` alone gives the same
+     crispness without drawing anything. */
+  border: 0;
+  outline: 0;
+  box-shadow: none;
   opacity: 1;
   filter: none;
   transform-origin: center center;
@@ -3117,6 +3127,17 @@ header.is-scrolled .scroll-progress-bar,
   -webkit-backface-visibility: hidden;
   -webkit-font-smoothing: antialiased;
 }
+/* Hover lifts the card with a shadow only - never by drawing a border. */
+.product-card:hover,
+.related-card:hover { border: 0; outline: 0; }
+/* The white card is a flat block. The rounded 16px corner came from an older
+   card style and is what let a clipped image edge read as a dark arc against
+   the grey page; a square edge is what the reference uses and it cannot
+   produce a stray curve. */
+.product-card,
+.product-card:hover,
+.related-card,
+.related-card:hover { border-radius: 0; }
 /* Nothing inside a card may push past the card's own edge. Before this, a long
    price pair or a long product title simply ran out of the card and was cut
    off at the viewport edge, which looked like the grid was misaligned. */

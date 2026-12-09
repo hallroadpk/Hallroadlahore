@@ -40,11 +40,12 @@ function baseDiscount(p) {
 const results = [];
 const ok = (n, cond, d) => results.push({ n, pass: !!cond, d: d || '' });
 
-function boot(html, seed) {
+function boot(html, seed, hook) {
   const errs = [];
   const dom = new JSDOM(html, {
     runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://hallroadlahore.com/',
     beforeParse(w) {
+      if (hook) hook(w);
       Object.defineProperty(w.HTMLElement.prototype, 'innerText', {
         get() { return this.textContent; }, set(v) { this.textContent = v; }, configurable: true
       });
@@ -1139,6 +1140,67 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      mErrs.length === 0 && hasProgressBar && noPreviewBar && soundInitOn && soundMutedOk && soundUnmutedOk &&
      cardPressed && btnRipple && scrollReleasedPress && cartPulsed && hasSeamlessCss,
      `errs=${mErrs.length} bar=${hasProgressBar} noPrev=${noPreviewBar} snd=${soundInitOn}/${soundMutedOk}/${soundUnmutedOk} press=${cardPressed} rip=${btnRipple} rel=${scrollReleasedPress} pulse=${cartPulsed} css=${hasSeamlessCss}`);
+
+  /* The scroll "drum" has to actually move: on a scroll event the product cards
+     must receive a real transform, and the default sound setting must stay ON.
+     Both are features the owner asked for by name; this pins them so a future
+     CSS/JS refactor cannot quietly ship a static page with no sound. */
+  const drumRaf = [];
+  const drumLive = boot(HTML, null, (win) => {
+    win.requestAnimationFrame = (cb) => { drumRaf.push(cb); return drumRaf.length; };
+    win.cancelAnimationFrame = () => {};
+    win.scrollTo = () => {};
+    /* jsdom has no layout engine, so give it just enough of one for the drum to
+       register rows: every element has a box, sits near the top of the page and
+       has a real offsetParent. */
+    Object.defineProperty(win.HTMLElement.prototype, 'offsetParent',
+      { get() { return this.parentElement || null; }, configurable: true });
+    Object.defineProperty(win.HTMLElement.prototype, 'offsetHeight',
+      { get() { return 400; }, configurable: true });
+    Object.defineProperty(win.HTMLElement.prototype, 'offsetTop',
+      { get() { return 60; }, configurable: true });
+  });
+  const dw = drumLive.w, dd = dw.document;
+  const drumCards = [...dd.querySelectorAll('#productGrid .product-card')];
+  Object.defineProperty(dw, 'innerWidth', { value: 390, configurable: true });
+  Object.defineProperty(dw, 'innerHeight', { value: 844, configurable: true });
+  Object.defineProperty(dw, 'scrollY', { value: 600, configurable: true });
+  dw.dispatchEvent(new dw.Event('scroll'));
+  // The drum applies its transform inside requestAnimationFrame; drive a frame.
+  for (let f = 0; f < 4 && drumRaf.length; f++) {
+    const batch = drumRaf.splice(0, drumRaf.length);
+    batch.forEach((cb) => { try { cb(16 * (f + 1)); } catch (e) {} });
+  }
+  const transformed = drumCards.some(c => /translate3d|scale3d/.test(c.style.transform || ''));
+  const progressed = (() => {
+    const bar = dd.querySelector('header .scroll-progress-bar');
+    const m = /scaleX\(([\d.]+)\)/.exec((bar && bar.style.transform) || '');
+    return !!m && Number(m[1]) > 0;
+  })();
+  const soundDefaultOn = dw.HRL.isSoundEnabled() === true;
+  const drumCssIntact = cssTxt.includes('@keyframes drumRipple') &&
+    /\.product-card\.drum-center\b/.test(cssTxt) &&
+    /\.product-card\.drum-pressed\b/.test(cssTxt) &&
+    cssTxt.includes('--drum-ease');
+  ok('Scroll animation still runs (cards transform + progress bar) and sound defaults on',
+     transformed && progressed && soundDefaultOn && drumCssIntact && drumLive.errs.length === 0,
+     `xform=${transformed} bar=${progressed} snd=${soundDefaultOn} css=${drumCssIntact} errs=${drumLive.errs.length}`);
+
+  /* No card may be drawn with a border, outline or shadow - that is the black
+     hairline the owner asked to remove. Also assert the transparent-outline
+     compositing hack is gone for good. */
+  /* Strip comments first: the rule's own comment quotes the old hack, and a
+     test that looks for a string in prose is not a test. */
+  const cssCode = cssTxt.replace(/\/\*[\s\S]*?\*\//g, '');
+  const cardBlock = (cssCode.match(/\.product-card,\s*\n\.related-card\s*\{[\s\S]*?\}/) || [''])[0];
+  const noCardLines = /border:\s*0;/.test(cardBlock) && /outline:\s*0;/.test(cardBlock) &&
+    /box-shadow:\s*none;/.test(cardBlock);
+  /* The square-corner pin lives in its own rule right after the card block. */
+  const squareCorners = /\.product-card,\s*\n\.product-card:hover,\s*\n\.related-card,\s*\n\.related-card:hover\s*\{\s*border-radius:\s*0;/.test(cssCode);
+  const noTransparentOutline = !/outline:\s*1px solid transparent/.test(cssCode);
+  ok('Product cards draw no black border/outline/shadow and the transparent-outline hack is gone',
+     noCardLines && squareCorners && noTransparentOutline,
+     `cardClean=${noCardLines} square=${squareCorners} noHack=${noTransparentOutline}`);
 
   /* Every brand logo / discount mark sits directly BEFORE .product-image (never overlapping photo) */
   const jsMarks = [...md.querySelectorAll('#productGrid .product-brand-mark, #productGrid .product-discount-mark')];
