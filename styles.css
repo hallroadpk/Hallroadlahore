@@ -589,7 +589,8 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
   .product-title { font-size: 11.5px; line-height: 1.4; margin-bottom: 6px; }
   .current-price { font-size: 13.5px; }
   .old-price { font-size: 11px; }
-  .btn-add-cart { font-size: 11.5px; padding: 8px 10px; margin: 8px 9px 0; }
+  .btn-add-cart { font-size: 11.5px; padding: 0 10px; margin: 8px 9px 0; min-height: 36px; }
+  .product-card .wa-quick { margin-left: 9px; margin-right: 9px; min-height: 36px; padding: 0 10px; }
   .card-save-badge { font-size: 8.5px; padding: 3px 5px; }
   .pdp-main-img { height: 250px; }
   .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
@@ -633,7 +634,7 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
 /* ---------- 19. WhatsApp quick button on product cards ---------- */
 .product-card .wa-quick {
   display: flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 800;
+  padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 800;
   color: var(--green-dark); background: var(--green-bg); border: 1px solid #a7f3d0;
   cursor: pointer; transition: background .15s ease;
 }
@@ -1096,17 +1097,26 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
 .stock-chip { font-size: 11px; font-weight: 600; color: #1f8a44; margin-top: 6px; }
 .stock-chip.out { color: var(--red); }
 
+/* ONE box for both card CTAs. "View Details" and "WhatsApp" used to be laid out
+   by different rules - the dark pill had a 12px side inset and a pill radius,
+   the WhatsApp pill had no inset and a 14px radius - so the two stacked buttons
+   were different widths and their rounded ends did not line up. They now share
+   the same margins, height, radius and padding, and only the colours differ. */
 .btn-add-cart {
-  /* Reset: it is a <span> inside the card <a>, restyled as a real button. */
-  display: block; text-align: center; margin: 10px 12px 0;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; margin: 10px 9px 0;
   border: 1px solid var(--line-2); background: #fff; color: var(--ink-2);
-  font-size: 12.5px; font-weight: 700; border-radius: var(--radius-pill);
-  padding: 9px 12px; transition: background .15s, color .15s, border-color .15s;
+  font-size: 12.5px; font-weight: 700; border-radius: 999px;
+  padding: 0 12px; min-height: 38px; box-sizing: border-box;
+  transition: background .15s, color .15s, border-color .15s;
 }
 .btn-add-cart:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .product-card .wa-quick {
   background: #fff; border: 1px solid var(--line-2); color: #1d1d1f;
   border-radius: 999px; font-weight: 600; margin-top: 8px;
+  /* matches .btn-add-cart exactly so the two pills are the same width */
+  margin-left: 9px; margin-right: 9px; min-height: 38px;
+  padding: 0 12px; box-sizing: border-box;
 }
 
 /* Product detail page — two columns, big image, short copy */
@@ -3202,7 +3212,7 @@ header.is-scrolled .scroll-progress-bar,
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 14px;
+  border-radius: 999px;
   background: #ffffff;
   border: 1px solid var(--line-2);
   color: #0f172a;
@@ -3978,8 +3988,13 @@ html[dir="rtl"] .card-save-badge { right: auto; left: 10px; }
    Reference: a white panel of large circular thumbnails with the category
    name beneath, horizontally scrollable on phones. Each tile links to the
    real collection page, so this is navigation, not decoration. */
+/* No panel, no card, no tint: the tile band sits straight on the page so it
+   matches the shelf above and the deals below. This block used to be a white
+   panel with the page's 16px padding inside it, which painted a white band
+   behind the discs and made the row look like a separate widget. */
 .cat-tiles-panel {
-  max-width: calc(var(--maxw) + 32px); margin: 0 auto; padding: 0 var(--pad);
+  max-width: var(--maxw); margin: 10px auto 0; padding: 0 var(--gutter);
+  background: none; border: 0; border-radius: 0;
 }
 .cat-tiles-head {
   display: flex; align-items: baseline; gap: 14px; margin: 0 0 12px;
@@ -3999,7 +4014,7 @@ html[dir="rtl"] .card-save-badge { right: auto; left: 10px; }
 .cat-tiles-viewall:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
 .cat-tiles {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 116px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 124px;
   gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch; scrollbar-width: none;
   padding: 14px 0 4px;
@@ -4016,43 +4031,62 @@ html[dir="rtl"] .card-save-badge { right: auto; left: 10px; }
 }
 
 .cat-tile {
-  display: flex; flex-direction: column; align-items: center; gap: 9px;
-  text-align: center; scroll-snap-align: start; padding: 4px 2px;
-  border-radius: var(--radius); transition: background .15s ease;
+  -webkit-tap-highlight-color: transparent;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  text-align: center; scroll-snap-align: start; padding: 2px 0;
+  border-radius: 0; transition: transform .18s ease;
+  /* the art may be 8% wider than the column; the tile itself must not grow */
+  min-width: 0; overflow: visible;
 }
-.cat-tile:hover { background: #fafafa; }
-/* The reference gives these discs real presence - roughly 190px on a
-   1180px viewport, one third of the row each. We show six categories, so
-   each gets ~180px and the disc scales with the column instead of a fixed
-   thumbnail size that reads as an icon rather than a product. */
+/* No tile chrome at all: no grey disc, no ring, no hover panel. The product
+   photo sits straight on the page, so the row reads as one seamless strip
+   instead of four boxes with pictures inside them. */
+.cat-tile:hover,
+.cat-tile:focus-visible { background: none; }
+.cat-tile:hover .cat-tile-ring { transform: translateY(-3px); }
 .cat-tile-ring {
-  width: clamp(96px, 15vw, 168px);
+  /* The art fills its column exactly - the column is what got bigger, so two
+     neighbouring products can never touch. The old disc was 96-168px with 7%
+     inner padding, so the product itself was only ~80% of that; now it is the
+     full column width. Measured on the real photos the product fills 73-94% of
+     its frame, so this is roughly a third more product at the same row width. */
+  width: 100%;
   aspect-ratio: 1 / 1; height: auto;
-  border-radius: 50%;
-  background: #f6f6f6; border: 1px solid #eee;
+  /* The square box is only a frame for the art - it must never paint, not even
+     the 300ms grey tap flash a mobile browser adds to a tapped link. */
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 0;
+  background: none; border: 0;
   display: flex; align-items: center; justify-content: center;
-  overflow: hidden; padding: 7%; flex: none;
-  transition: border-color .18s ease, transform .18s ease;
+  overflow: visible; padding: 0; flex: none;
+  transition: transform .18s ease;
 }
-.cat-tile:hover .cat-tile-ring { border-color: var(--brand); transform: translateY(-2px); }
 .cat-tile-ring img {
   width: 100%; height: 100%; object-fit: contain; display: block;
+  /* the photos ship on a near-white plate; a soft multiply drops that plate
+     into the page so no pale square edge shows where the image ends */
+  mix-blend-mode: multiply;
 }
 .cat-tile-name {
   font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3;
   max-width: 100%;
+  /* Two reserved lines: "Lithium Batteries" wraps while "Inverters" does not,
+     and without this its item count dropped out of line with its neighbours. */
+  min-height: 2.6em;
 }
 .cat-tile-count { font-size: 11px; color: var(--muted-2); font-weight: 600; }
 
 @media (max-width: 760px) {
-  .cat-tile-ring { width: 82px; }
-  .cat-tiles { grid-auto-columns: 104px; padding: 14px 10px 12px; }
-  .cat-tile-name { font-size: 11.5px; }
-  .cat-tile-count { font-size: 10px; }
+  /* Column width lives on the base rule so the strip and the desktop grid can
+     never disagree; here only the padding tightens up. */
+  .cat-tile-ring { width: 100%; }
+  .cat-tiles { padding: 10px 0 6px; }
+  .cat-tile-name { font-size: 12.5px; min-height: 2.6em; }
+  .cat-tile-count { font-size: 10.5px; }
 }
 @media (max-width: 400px) {
-  .cat-tile-ring { width: 72px; }
-  .cat-tiles { grid-auto-columns: 94px; }
+  .cat-tile-ring { width: 100%; }
+  .cat-tiles { grid-auto-columns: 112px; gap: 6px; }
 }
 
 /* ------------------- BUY WITH CONFIDENCE ribbon -------------------
