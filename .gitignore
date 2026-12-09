@@ -11,3 +11,7 @@ node_modules/
 # products/
 # sitemap.xml
 # images/products/
+
+# Local proof renders (not shipped)
+proof-header.png
+proof-phone-grid.png
