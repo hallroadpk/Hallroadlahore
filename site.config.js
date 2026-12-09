@@ -125,7 +125,7 @@ window.SITE_CONFIG = {
 
   /* ---------- UI ---------- */
   ui: {
-    themeColor: "#0f172a",
+    themeColor: "#242424",
     defaultLanguage: "en",
     enableLanguageToggle: true,
     promo: {
