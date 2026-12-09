@@ -4853,7 +4853,14 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     applyLanguage(lang);
     handleCommunityHash();
     window.addEventListener('hashchange', handleCommunityHash);
-    initSeamlessRollingDrum();
+    try {
+      initSeamlessRollingDrum();
+    } catch (drumErr) {
+      /* Progressive 3-D flourish, not a requirement: if anything in the drum
+         path fails on a specific device/browser pairing, the rest of the
+         store (grid, cart, checkout, sound toggle) must still boot. */
+      if (window.console && console.warn) console.warn('Rolling-drum init failed; continuing without it.', drumErr);
+    }
     flushOrderQueue();
     initAnalytics();
   }
