@@ -79,7 +79,7 @@ html[dir="rtl"] .brand-link{left:auto;right:50%;transform:translateX(50%)}
 }
 </style>
 
-<link rel="stylesheet" href="/styles.css?v=533e514f">
+<link rel="stylesheet" href="/styles.css?v=f87d5790">
 
 <script type="application/ld+json">
 {
@@ -422,7 +422,17 @@ html[dir="rtl"] .brand-link{left:auto;right:50%;transform:translateX(50%)}
 </section>
 
 <!-- 4. CATEGORY TABS -->
-<div class="category-tabs-container" id="categoryTabs" role="group" aria-label="Filter by category"></div>
+<div class="category-tabs-container" id="categoryTabs" role="group" aria-label="Filter by category">
+<!-- SSR_CATTABS_START -->
+  <a class="cat-btn active" href="/" data-category="All" aria-current="page">All Products</a>
+  <a class="cat-btn" href="/collections/inverters.html" data-category="Inverters">Inverters</a>
+  <a class="cat-btn" href="/collections/batteries.html" data-category="Batteries">Lithium Batteries</a>
+  <a class="cat-btn" href="/collections/chargers.html" data-category="Chargers">Battery Chargers</a>
+  <a class="cat-btn" href="/collections/solar.html" data-category="Solar">Solar Accessories</a>
+  <a class="cat-btn" href="/#WaterHeaters" data-category="WaterHeaters">Water Heaters</a>
+  <a class="cat-btn" href="/collections/ecoflow.html" data-category="EcoFlow">EcoFlow Power</a>
+<!-- SSR_CATTABS_END -->
+</div>
 
 <!-- 5. PRODUCTS -->
 <main id="main" class="catalog-container">

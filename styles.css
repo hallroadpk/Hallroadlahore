@@ -984,6 +984,9 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   border-bottom: 2px solid var(--brand-tint-2);
 }
 .category-tabs-container::-webkit-scrollbar { display: none; }
+/* Tag-agnostic: the server renders these as <a> (so they work with JS off)
+   and renderCategoryTabs replaces them with <button> on boot. Both must look
+   identical, hence the explicit text-decoration reset for the anchors. */
 .cat-btn {
   background: transparent; border: 0; color: var(--ink-2);
   border-radius: var(--radius) var(--radius) 0 0; padding: 11px 15px 12px;
@@ -991,6 +994,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
   letter-spacing: .035em; white-space: nowrap; flex: 0 0 auto;
   position: relative; margin-bottom: -2px; border-bottom: 2px solid transparent;
   transition: color .15s, background .15s;
+  text-decoration: none; font-family: inherit; cursor: pointer;
 }
 .cat-btn:hover { background: var(--brand-tint); color: var(--brand-dark); }
 .cat-btn.active {

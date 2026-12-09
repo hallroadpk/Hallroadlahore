@@ -1145,6 +1145,36 @@ indexHtml = indexHtml.replace(
   /(<div class="deals-rail" id="dealsRail">)[\s\S]*?(<\/div>\s*<\/section>\s*<\!-- 4\. CATEGORY TABS)/,
   (m, a, b) => `${a}\n<!-- SSR_DEALS_START -->\n${ssrDeals}\n<!-- SSR_DEALS_END -->\n  ${b}`
 );
+const CATEGORIES_PRESENT = () => {
+  const counts = {};
+  products.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+  return categories.filter(c => c.id !== 'All' && counts[c.id]);
+};
+
+/* 3d. Category tab strip, server-rendered.
+   app.js rebuilds this on load (renderCategoryTabs), but without JS the strip
+   was completely empty - and it is now the most prominent navigation on the
+   page, an orange tab row directly under the header. Static anchors are also
+   better for crawlers. The JS render replaces these on boot.
+   Anchors, not buttons: with JS off a link still works, landing on the
+   collection page. */
+/* Only categories with a real collection page get a link. Water Heaters has a
+   single product and no /collections page, so it falls back to the on-page
+   filter anchor rather than an href that would 404 with JS disabled. */
+const CAT_SLUGS = { Inverters: 'inverters', Batteries: 'batteries', Chargers: 'chargers',
+                    Solar: 'solar', EcoFlow: 'ecoflow' };
+const ssrCatTabs = [{ id: 'All', label: 'All Products', href: '/' }]
+  .concat(CATEGORIES_PRESENT().map(c => ({
+    id: c.id, label: c.en,
+    href: CAT_SLUGS[c.id] ? '/collections/' + CAT_SLUGS[c.id] + '.html' : '/#' + c.id
+  })))
+  .map((t, i) => `  <a class="cat-btn${i === 0 ? ' active' : ''}" href="${t.href}" data-category="${escapeHtml(t.id)}"${i === 0 ? ' aria-current="page"' : ''}>${escapeHtml(t.label)}</a>`)
+  .join('\n');
+indexHtml = indexHtml.replace(
+  /(<div class="category-tabs-container" id="categoryTabs"[^>]*>)[\s\S]*?(<\/div>)/,
+  (m, a, b) => `${a}\n<!-- SSR_CATTABS_START -->\n${ssrCatTabs}\n<!-- SSR_CATTABS_END -->\n${b}`
+);
+
 /* 3e-bis. Category tiles ("Shop by category"). One disc per populated
    category, using the first product photo in that category as the thumbnail -
    real merchandising photography, no icons or stock art. Each tile links to
