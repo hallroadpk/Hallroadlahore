@@ -710,19 +710,52 @@ html[dir="rtl"] .info-sidebar { left: auto; right: 0; transform: translateX(100%
 .sidebar-wa-cta:hover { filter: brightness(1.06); }
 
 /* ------------------------------------------------------------- EcoFlow banner */
+/* ------------------------------------------------- brand mosaic (hero + 2 tiles)
+   Simtek gets the full width at 1400x520 (2.69:1). EcoFlow and MUST divide the
+   row beneath at 700x350 each (2:1) — deliberately shorter, so the eye lands on
+   Simtek first and the two companions read as a supporting pair.
+   Every image is cropped to its own box aspect ratio at build time, so
+   object-fit never eats a product. */
+.brand-mosaic {
+  max-width: calc(var(--container-max, 1180px) + 32px);
+  width: calc(100% - 32px);
+  margin: 0 auto 12px;
+  display: grid;
+  gap: 12px;
+}
+.brand-mosaic-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
 .brand-banner {
   position: relative;
   display: block;
-  margin: 0 auto 12px;
-  max-width: calc(var(--container-max, 1180px) + 32px);
-  width: calc(100% - 32px);
+  margin: 0;
+  width: 100%;
   border-radius: 14px;
   overflow: hidden;
   background: #0b1016;
 }
-.brand-banner > img:first-child { display: block; width: 100%; height: 210px; object-fit: cover; object-position: center; }
+.brand-banner > img:first-child { display: block; width: 100%; object-fit: cover; object-position: center; }
+/* aspect-ratio keeps the crop honest at every viewport, so the pre-made crops
+   line up and nothing is stretched. */
+.brand-banner-hero > img:first-child { aspect-ratio: 1400 / 490; }
+.brand-banner-tile > img:first-child { aspect-ratio: 700 / 350; }
+/* Below 760px keep the hero close to its native ratio: forcing a tall box would
+   make object-fit:cover slice the outer MPPT units off both edges. */
 @media (max-width: 760px) {
-  .brand-banner > img:first-child { height: 140px; }
+  .brand-banner-hero > img:first-child { aspect-ratio: 1400 / 620; }
+}
+/* Two half-width tiles become unreadable under ~560px (captions wrap, product
+   detail turns to mush), so they stack full-width instead. They still sit below
+   the Simtek hero, which is the ordering that was asked for. */
+@media (max-width: 560px) {
+  .brand-mosaic-split { grid-template-columns: 1fr; }
+  .brand-banner-tile > img:first-child { aspect-ratio: 700 / 320; }
+  .brand-banner-caption-must { padding: 6px 9px; }
+  .must-tile-title { font-size: 11px; }
+  .must-tile-sub { font-size: 9.5px; }
 }
 .brand-banner-logo {
   display: block;
@@ -733,6 +766,23 @@ html[dir="rtl"] .info-sidebar { left: auto; right: 0; transform: translateX(100%
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .55));
 }
 .brand-banner-logo.simtek-banner-logo { filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0, 0, 0, .55)); opacity: .94; }
+/* Inside a half-width tile the caption sits on a much smaller canvas, so the
+   brand mark scales with the tile rather than the viewport. */
+.brand-banner-tile .brand-banner-logo { width: clamp(66px, 9vw, 92px); }
+/* MUST tile: the crop has no printed wordmark, so the caption carries it.
+   Muted so it reads as a label, not a second headline. */
+.brand-banner-caption-must {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 7px 11px;
+}
+.must-tile-title {
+  font-size: clamp(11px, 1.05vw, 13px); font-weight: 800; letter-spacing: .09em;
+  color: #fff; line-height: 1.15;
+}
+.must-tile-sub {
+  font-size: clamp(9px, .82vw, 10.5px); font-weight: 600; letter-spacing: .02em;
+  color: rgba(255, 255, 255, .74); line-height: 1.2;
+}
 .brand-banner::before {
   content: '';
   position: absolute;
@@ -754,7 +804,9 @@ html[dir="rtl"] .info-sidebar { left: auto; right: 0; transform: translateX(100%
   pointer-events: none;
 }
 @media (max-width: 700px) {
-  .brand-banner { width: calc(100% - 20px); border-radius: 10px; }
+  .brand-mosaic { width: calc(100% - 20px); gap: 8px; }
+  .brand-mosaic-split { gap: 8px; }
+  .brand-banner { border-radius: 10px; }
   .brand-banner-caption { top: 10px; left: 10px; padding: 6px 8px; }
   .brand-banner-logo { width: clamp(92px, 26vw, 130px); }
   .brand-banner::before { background: linear-gradient(90deg, rgba(4, 9, 15, .45) 0%, transparent 55%); }

@@ -32,7 +32,7 @@
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="/images/ecoflow-banner.webp?v=fd36bd6e" fetchpriority="high">
+<link rel="preload" as="image" href="/images/simtek-banner-hero.webp?v=0d7484e0" fetchpriority="high">
 
 <!-- Critical header CSS, inlined so the sticky header lays out correctly on first paint (and even if
      /styles.css is slow or fails to load). It sits BEFORE the stylesheet link on purpose: styles.css is the
@@ -77,7 +77,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
 }
 </style>
 
-<link rel="stylesheet" href="/styles.css?v=2e0e7186">
+<link rel="stylesheet" href="/styles.css?v=19806c5b">
 
 <script type="application/ld+json">
 {
@@ -223,26 +223,34 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
   </div>
 </header>
 
-<!-- 3b. ECOFLOW BANNER — supplied artwork with a short caption on the empty left side -->
-<a class="brand-banner" href="/collections/ecoflow.html" aria-label="Shop EcoFlow portable power stations">
-  <img src="/images/ecoflow-banner.webp?v=fd36bd6e" alt="EcoFlow portable power stations on display" width="1797" height="937" fetchpriority="high" decoding="async">
-  <div class="brand-banner-caption">
-    <img class="brand-banner-logo" src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="520" height="301" decoding="async">
-  </div>
-</a>
+<!-- 3b. BRAND MOSAIC — Simtek leads at full width, then EcoFlow and MUST
+     split the row beneath it. Each tile is its own crop, made at the layout
+     aspect ratio, so nothing important gets cut by object-fit. -->
+<div class="brand-mosaic">
+  <a class="brand-banner brand-banner-hero" href="/collections/solar.html" aria-label="Shop Simtek MPPT controllers and battery chargers">
+    <img src="/images/simtek-banner-hero.webp?v=0d7484e0" alt="Simtek MPPT solar charge controllers and battery chargers" width="1400" height="490" fetchpriority="high" decoding="async">
+    <div class="brand-banner-caption">
+      <img class="brand-banner-logo simtek-banner-logo" src="/images/brand/simtek-logo.webp" alt="Simtek" width="260" height="97" decoding="async">
+    </div>
+  </a>
 
-<!-- 3c. SIMTEK BANNER — official Simtek MPPT & battery chargers -->
-<a class="brand-banner" href="/collections/solar.html" aria-label="Shop Simtek MPPT controllers and battery chargers">
-  <img src="/images/simtek-banner.webp?v=ebb655df" alt="Simtek MPPT solar charge controllers and battery chargers" width="1600" height="589" decoding="async">
-  <div class="brand-banner-caption">
-    <img class="brand-banner-logo simtek-banner-logo" src="/images/brand/simtek-logo.webp" alt="Simtek" width="260" height="97" decoding="async">
-  </div>
-</a>
+  <div class="brand-mosaic-split">
+    <a class="brand-banner brand-banner-tile" href="/collections/ecoflow.html" aria-label="Shop EcoFlow portable power stations">
+      <img src="/images/ecoflow-banner-tile.webp?v=20d615dd" alt="EcoFlow portable power stations on display" width="700" height="350" loading="lazy" decoding="async">
+      <div class="brand-banner-caption">
+        <img class="brand-banner-logo" src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="520" height="301" decoding="async">
+      </div>
+    </a>
 
-<!-- 3d. MUST POWER BANNER — LIONEX / MAGNUM / OPTIMUM / MAXXIMUS hybrid inverters -->
-<a class="brand-banner" href="/collections/inverters.html" aria-label="Shop MUST Power hybrid solar inverters">
-  <img src="/images/must-banner.webp?v=0b3f9caa" alt="MUST Power hybrid solar inverters and MAXIMUS 5.12kWh lithium battery — LIONEX DUAL 6KW IP65, OPTIMUM DUAL, MAGNUM DUAL and MAXIMUS battery" width="1600" height="600" loading="lazy" decoding="async">
-</a>
+    <a class="brand-banner brand-banner-tile" href="/collections/inverters.html" aria-label="Shop MUST Power hybrid solar inverters and lithium batteries">
+      <img src="/images/must-banner-tile.webp?v=467a9020" alt="MUST Power hybrid solar inverters and MAXIMUS lithium battery" width="700" height="350" loading="lazy" decoding="async">
+      <div class="brand-banner-caption brand-banner-caption-must">
+        <span class="must-tile-title">MUST POWER</span>
+        <span class="must-tile-sub">Inverters &amp; lithium batteries</span>
+      </div>
+    </a>
+  </div>
+</div>
 
 <!-- 3e. TOP DEALS SHELF — biggest genuine savings first. app.js re-renders it in the
      current language; the SSR markup below is the English fallback and is hidden

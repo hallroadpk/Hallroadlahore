@@ -599,8 +599,16 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   ok('Homepage <title> is concise (<= 65 chars) and <h1> is present',
      rawHome.title.length <= 65 && !!rawHome.querySelector('main h1'),
      `title=${rawHome.title.length}ch`);
-  ok('EcoFlow banner links to its own collection page',
-     rawHome.querySelector('.brand-banner')?.getAttribute('href') === '/collections/ecoflow.html');
+  /* Brand mosaic: Simtek leads full-width, EcoFlow + MUST split the row below. */
+  const mosaicBanners = [...rawHome.querySelectorAll('.brand-mosaic .brand-banner')];
+  ok('Brand mosaic leads with Simtek, then EcoFlow and MUST tiles',
+     mosaicBanners.length === 3 &&
+     mosaicBanners[0].getAttribute('href') === '/collections/solar.html' &&
+     mosaicBanners[0].classList.contains('brand-banner-hero') &&
+     mosaicBanners[1].getAttribute('href') === '/collections/ecoflow.html' &&
+     mosaicBanners[2].getAttribute('href') === '/collections/inverters.html' &&
+     mosaicBanners.slice(1).every(b => b.classList.contains('brand-banner-tile')),
+     mosaicBanners.map(b => b.getAttribute('href')).join(' > '));
 
   const ecoCollection = new JSDOM(read('collections/ecoflow.html')).window.document;
   ok('EcoFlow collection page lists only EcoFlow products',
@@ -1038,7 +1046,8 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   const idxDoc = new JSDOM(idxHtml).window.document;
   const pjsBytes = fs.statSync(path.join(ROOT, 'products.js')).size;
   const allScriptsDeferred = [...idxDoc.querySelectorAll('script[src]')].every(s => s.hasAttribute('defer'));
-  const hasHeroPreload = !!idxDoc.querySelector('link[rel="preload"][as="image"][href^="/images/ecoflow-banner.webp"]');
+  /* Simtek now leads the brand mosaic, so it is the LCP image. */
+  const hasHeroPreload = !!idxDoc.querySelector('link[rel="preload"][as="image"][href^="/images/simtek-banner-hero.webp"]');
   const lazyBrandBadges = idxDoc.querySelectorAll('.product-brand-mark img[loading="lazy"][decoding="async"]').length;
   const hasNoTiktokHtml = !/tiktok\.com/i.test(idxHtml) && !/tiktok\.com/i.test(read('about.html')) && !/tiktok\.com/i.test(read('products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html'));
   const cssPerf = read('styles.css');

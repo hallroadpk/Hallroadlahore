@@ -321,9 +321,16 @@ const CSS_V = assetVer('styles.css');
 const CFG_V = assetVer('site.config.js');
 const PROD_V = assetVer('products.js');
 const APP_V = assetVer('app.js');
-const ECO_BANNER_V = assetVer('images/ecoflow-banner.webp');
-const SIM_BANNER_V = assetVer('images/simtek-banner.webp');
-const MUST_BANNER_V = assetVer('images/must-banner.webp');
+/* Every banner asset, keyed by filename. Stamping is driven off this map so a
+   new/re-cropped banner can never ship without a cache-busting ?v= — that was
+   an easy way to serve a stale tile from a CDN edge.
+   The full-size originals are kept because the tiles are cropped from them;
+   only the three composed files below are served. */
+const BANNER_V = {
+  'ecoflow-banner-tile.webp': assetVer('images/ecoflow-banner-tile.webp'),
+  'must-banner-tile.webp': assetVer('images/must-banner-tile.webp'),
+  'simtek-banner-hero.webp': assetVer('images/simtek-banner-hero.webp')
+};
 const PAGE_CSS = `<link rel="stylesheet" href="/styles.css?v=${CSS_V}">`;
 const FONT = ''; /* brand font is self-hosted in styles.css */
 
@@ -1163,9 +1170,8 @@ function stampAssetVersions(src) {
     .replace(/src="\/site\.config\.js(?:\?v=[0-9a-f]+)?"/g, `src="/site.config.js?v=${CFG_V}"`)
     .replace(/src="\/products\.js(?:\?v=[0-9a-f]+)?"/g, `src="/products.js?v=${PROD_V}"`)
     .replace(/src="\/app\.js(?:\?v=[0-9a-f]+)?"/g, `src="/app.js?v=${APP_V}"`)
-    .replace(/((?:src|href)="\/images\/ecoflow-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${ECO_BANNER_V}"`)
-    .replace(/((?:src|href)="\/images\/simtek-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${SIM_BANNER_V}"`)
-    .replace(/((?:src|href)="\/images\/must-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${MUST_BANNER_V}"`);
+    .replace(/((?:src|href)="\/images\/([a-z-]*banner[a-z-]*\.webp))(?:\?v=[0-9a-f]+)?"/g,
+             (m, whole, file) => BANNER_V[file] ? `${whole}?v=${BANNER_V[file]}"` : m);
 }
 indexHtml = stampAssetVersions(indexHtml);
 const indexChanged = indexHtml !== prevIndexHtml;
