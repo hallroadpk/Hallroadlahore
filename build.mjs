@@ -1168,7 +1168,7 @@ const ssrCatTiles = CAT_TILE_DEFS.map(def => {
   return `    <a class="cat-tile" href="${def.href}">
       <span class="cat-tile-ring"><img src="${toSrc(thumbSrc(hero.images[0]))}" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
       <span class="cat-tile-name">${escapeHtml(def.label)}</span>
-      <span class="cat-tile-count">${count} ${count === 1 ? 'item' : 'items'}</span>
+      <span class="cat-tile-count" aria-hidden="true">${count} ${count === 1 ? 'item' : 'items'}</span>
     </a>`;
 }).filter(Boolean).join('\n');
 indexHtml = indexHtml.replace(

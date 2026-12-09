@@ -3916,9 +3916,13 @@ html[dir="rtl"] .card-save-badge { left: auto; right: 8px; }
   font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--ink);
   margin: 0; line-height: 1.2;
 }
+/* A <button>, not an <a>: it scrolls to the grid rather than navigating, so
+   without JS an <a href="/#productGrid"> would jump to a fragment that means
+   nothing. Buttons inherit the browser's chrome, so reset all of it. */
 .cat-tiles-viewall {
-  font-size: 12px; font-weight: 600; color: var(--muted);
-  border-bottom: 1px solid var(--line-2); padding-bottom: 1px;
+  font: inherit; font-size: 12px; font-weight: 600; color: var(--muted);
+  background: none; border: 0; border-bottom: 1px solid var(--line-2);
+  padding: 0 0 1px; cursor: pointer;
 }
 .cat-tiles-viewall:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
