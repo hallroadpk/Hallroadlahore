@@ -1275,6 +1275,20 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      seamlessTiles,
      `ringBg=${declOf(ringRule, 'background')} ringBorder=${declOf(ringRule, 'border')} panelBg=${declOf(panelRule, 'background')} hover="${hoverRule.slice(hoverRule.indexOf('{') + 1, hoverRule.indexOf('}')).trim()}"`);
 
+  /* The tile grid must declare exactly as many desktop columns as there are
+     categories. It once declared 8 tracks for 6 tiles, so on a 1180px screen
+     the row stopped two cells short of the right gutter and read as misaligned
+     next to the shelves above and below. */
+  const tileCount = (HTML.match(/class="cat-tile"/g) || []).length;
+  /* Scope to the .cat-tiles rules only - the sheet has dozens of other grids. */
+  const catGridRules = [...cssCode.matchAll(/[^{}]*\.cat-tiles\b[^{}]*\{[^}]*\}/g)].map(m => m[0]);
+  const gridTracks = catGridRules
+    .map(r => /grid-template-columns:\s*repeat\((\d+)/.exec(r))
+    .filter(Boolean).map(m => Number(m[1]));
+  ok('Category row declares one desktop track per tile (no short right edge)',
+     tileCount > 0 && gridTracks.length > 0 && gridTracks.every(n => n === tileCount),
+     `${tileCount} tiles vs tracks ${JSON.stringify(gridTracks)}`);
+
   /* And the art has to stay big: a regression back to a 72-96px thumbnail with
      inner padding is what made the tiles read as tiny icons. */
   const catTileSizes = [...cssCode.matchAll(/@media \(max-width: (\d+)px\)\s*\{[\s\S]*?\.cat-tiles\s*\{[^}]*grid-auto-columns:\s*(\d+)px/g)]
