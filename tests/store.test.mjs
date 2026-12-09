@@ -1154,6 +1154,29 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      marksBeforeImg && brandMarkNotAbs && energyImgOk,
      `jsMarks=${jsMarks.length} ssrMarks=${ssrMarks.length} beforeImg=${marksBeforeImg} notAbs=${brandMarkNotAbs} energyImg=${energyImgOk}`);
 
+  /* The "Save Rs. X" badge must sit on the RIGHT of the card. It is absolutely
+     positioned while the brand mark (Simtek / EcoFlow / MUST) is the first
+     static element at the top-LEFT, so pinning the badge left covers the
+     manufacturer's logo - a legibility bug the owner caught on the live site.
+     Asserting the resolved side (not just the absence of 'left') because
+     'left: auto' alone would still let an inherited left offset win. */
+  /* Several .card-save-badge rules exist (base position, RTL flip, mobile
+     size). Pick the one that actually declares the position, otherwise the
+     assertion silently reads a size-only override and always fails. */
+  const positionalRule = (sel) => {
+    const all = [...cssPerf.matchAll(new RegExp(sel + '\\s*\\{([^}]*)\\}', 'g'))].map(m => m[1]);
+    return all.find(b => /position\s*:\s*absolute/.test(b)) || '';
+  };
+  const badgeRule = positionalRule('\\.card-save-badge');
+  const dealBadgeRule = positionalRule('\\.deal-save');
+  const rightAnchored = (b) => /right\s*:\s*[^;]*[1-9]/.test(b) &&
+    !/(^|;)\s*left\s*:\s*(?!auto)[^;]*[1-9]/.test(b);
+  const badgeOnRight = rightAnchored(badgeRule);
+  const dealBadgeOnRight = rightAnchored(dealBadgeRule);
+  ok('Save badges sit on the right so they never cover the brand logo',
+     badgeOnRight && dealBadgeOnRight,
+     `card=${badgeOnRight} deal=${dealBadgeOnRight}`);
+
   /* Mandatory 100%-advance checkout hides COD, auto-applies 4% Tax Waived (4% OFF), & COD items show both */
   const { w: faw, errs: faErrs } = boot(HTML);
   const fad = faw.document;
