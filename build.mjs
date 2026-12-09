@@ -127,6 +127,18 @@ const ART = {
     <circle cx="245" cy="450" r="26" fill="#ef4444"/><circle cx="330" cy="450" r="26" fill="#0f172a"/>
     <rect x="400" y="420" width="190" height="60" rx="10" fill="#0f172a"/>
     <text x="495" y="460" font-size="26" font-weight="800" fill="#94a3b8" text-anchor="middle" font-family="monospace">PURE SINE</text>`,
+  Batteries: `
+    <rect x="250" y="210" width="300" height="400" rx="26" fill="#1e293b"/>
+    <rect x="278" y="238" width="244" height="90" rx="12" fill="#0f172a"/>
+    <rect x="300" y="262" width="60" height="18" rx="9" fill="#ef4444"/>
+    <rect x="300" y="292" width="130" height="14" rx="7" fill="#334155"/>
+    <g fill="#334155">
+      <rect x="278" y="356" width="244" height="14" rx="7"/><rect x="278" y="386" width="244" height="14" rx="7"/>
+      <rect x="278" y="416" width="180" height="14" rx="7"/>
+    </g>
+    <text x="400" y="500" font-size="40" font-weight="800" fill="#25d366" text-anchor="middle" font-family="monospace">51.2V</text>
+    <text x="400" y="546" font-size="26" font-weight="800" fill="#94a3b8" text-anchor="middle" font-family="monospace">LiFePO4</text>
+    <rect x="286" y="610" width="46" height="26" rx="6" fill="#ef4444"/><rect x="468" y="610" width="46" height="26" rx="6" fill="#0f172a"/>`,
   Chargers: `
     <rect x="230" y="250" width="340" height="240" rx="20" fill="#1e293b"/>
     <rect x="270" y="290" width="260" height="90" rx="10" fill="#0f172a"/>
@@ -259,6 +271,7 @@ function isFullAdvanceProduct(p) {
   if (p.fullAdvance === true) return true;
   if (p.fullAdvance === false) return false;
   if (p.category === 'Inverters') return true;
+  if (p.category === 'Batteries') return true;
   if (p.category === 'Solar' && !/drain clip/i.test(p.title.en)) return true;
   if (p.category === 'EcoFlow' && !/rapid\b.*power bank|gan charger/i.test(p.title.en)) return true;
   return (p.price || 0) >= fullAdvanceThreshold;
@@ -308,8 +321,16 @@ const CSS_V = assetVer('styles.css');
 const CFG_V = assetVer('site.config.js');
 const PROD_V = assetVer('products.js');
 const APP_V = assetVer('app.js');
-const ECO_BANNER_V = assetVer('images/ecoflow-banner.webp');
-const SIM_BANNER_V = assetVer('images/simtek-banner.webp');
+/* Every banner asset, keyed by filename. Stamping is driven off this map so a
+   new/re-cropped banner can never ship without a cache-busting ?v= — that was
+   an easy way to serve a stale tile from a CDN edge.
+   The full-size originals are kept because the tiles are cropped from them;
+   only the three composed files below are served. */
+const BANNER_V = {
+  'ecoflow-banner-tile.webp': assetVer('images/ecoflow-banner-tile.webp'),
+  'must-banner-tile.webp': assetVer('images/must-banner-tile.webp'),
+  'simtek-banner-hero.webp': assetVer('images/simtek-banner-hero.webp')
+};
 const PAGE_CSS = `<link rel="stylesheet" href="/styles.css?v=${CSS_V}">`;
 const FONT = ''; /* brand font is self-hosted in styles.css */
 
@@ -336,12 +357,28 @@ function head({ title, description, canonical, image, jsonLd, lang = 'en', extra
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${image}">
 <meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="icon" href="/images/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
 ${extraHead ? extraHead + '\n' : ''}${FONT}
 ${PAGE_CSS}
 ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}
 </head>`;
+}
+
+/* Responsive wordmark. Below 480px the browser picks the compact bolt+wordmark
+   (true 133px design width) instead of squeezing the full lockup into the same
+   box, which is what made the old logo illegible on phones. The srcset widths
+   are the real design widths, so no scaling blur is introduced. */
+function brandLogo(inverse = false) {
+  const full = inverse ? '/images/logo-inverse.svg' : '/images/logo.svg';
+  return `<picture class="brand-logo-pic">
+          <source media="(max-width: 480px)" srcset="/images/logo-compact.svg" width="253" height="48">
+          <img src="${full}" alt="Hall Road Lahore" width="373" height="48" class="brand-logo-img" decoding="async" fetchpriority="high">
+        </picture>`;
 }
 
 function siteHeader(active) {
@@ -353,7 +390,7 @@ function siteHeader(active) {
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
       </button>
       <a class="brand-link" href="/" aria-label="Hall Road Lahore - home">
-        <img src="/images/logo.svg" alt="Hall Road Lahore" width="195" height="36" class="brand-logo-img">
+        ${brandLogo()}
       </a>
       <div class="header-actions">
         <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">اردو</button>
@@ -370,7 +407,7 @@ function siteHeader(active) {
 const FOOTER = `<footer class="site-footer">
   <div class="footer-grid">
     <div>
-      <div class="footer-brand">Hall Road Lahore</div>
+      <img class="footer-logo" src="/images/logo-inverse.svg" alt="Hall Road Lahore" width="300" height="39" loading="lazy" decoding="async">
       <p>G Power &amp; Electronics — Shop No. 1, Sarwar Centre, Hall Road, Lahore, Punjab, Pakistan.</p>
     </div>
     <div>
@@ -379,6 +416,7 @@ const FOOTER = `<footer class="site-footer">
         <li><a href="/">All products</a></li>
         <li><a href="/collections/ecoflow.html">EcoFlow power</a></li>
         <li><a href="/collections/inverters.html">Inverters</a></li>
+        <li><a href="/collections/batteries.html">Lithium batteries</a></li>
         <li><a href="/collections/solar.html">Solar &amp; MPPT</a></li>
         <li><a href="/collections/chargers.html">Battery chargers</a></li>
         <li><a href="/#WaterHeaters">Water heaters</a></li>
@@ -515,6 +553,7 @@ function quickCollectionNav(activeSlug = '') {
   const items = [
     { slug: 'all', href: '/', label: 'All Products' },
     { slug: 'inverters', href: '/collections/inverters.html', label: 'Inverters' },
+    { slug: 'batteries', href: '/collections/batteries.html', label: 'Batteries' },
     { slug: 'solar', href: '/collections/solar.html', label: 'Solar & MPPT' },
     { slug: 'chargers', href: '/collections/chargers.html', label: 'Battery Chargers' },
     { slug: 'ecoflow', href: '/collections/ecoflow.html', label: 'EcoFlow' },
@@ -637,7 +676,7 @@ for (const p of products) {
 <body class="page-product">
 ${siteHeader('shop')}
 <main id="main" class="pdp-page" data-product-id="${p.id}">
-  ${quickCollectionNav(p.category === 'Inverters' ? 'inverters' : p.category === 'Solar' ? 'solar' : p.category === 'Chargers' ? 'chargers' : p.category === 'EcoFlow' ? 'ecoflow' : '')}
+  ${quickCollectionNav(p.category === 'Inverters' ? 'inverters' : p.category === 'Batteries' ? 'batteries' : p.category === 'Solar' ? 'solar' : p.category === 'Chargers' ? 'chargers' : p.category === 'EcoFlow' ? 'ecoflow' : '')}
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <ol>
       <li><a href="/">Home</a></li>
@@ -943,8 +982,15 @@ const collectionDefs = [
     slug: 'inverters',
     category: 'Inverters',
     title: 'Solar & Battery Inverters',
-    description: `Simtek Flux PV9000 grid-sharing solar inverter, Energy and Simko direct-solar PV inverters plus Alkaram battery inverters from Hall Road Lahore. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
-    intro: 'From battery-free daytime and real-time grid-sharing solar inverters to 12V battery inverters for fans, lights and TVs. Every unit is tested before dispatch and backed by our returns policy.'
+    description: `MUST Power LIONEX DUAL 6KW IP65, OPTIMUM DUAL 4KW & 6KW, MAGNUM-DUAL 3.5KW & 5.5KW hybrid inverters, Simtek Flux PV9000 grid-sharing solar inverter, Energy and Simko direct-solar PV inverters plus Alkaram battery inverters from Hall Road Lahore. Pair any 48V hybrid with our LiFePO4 battery bank. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
+    intro: 'From battery-free daytime and real-time grid-sharing solar inverters to 12V battery inverters for fans, lights and TVs. The MUST Power range runs from the compact MAGNUM-DUAL 3.5KW through the slim OPTIMUM-DUAL 4KW and 6KW up to the IP65 LIONEX DUAL 6KW with dual MPPT trackers — every one combining an inverter, MPPT solar charger and battery charger in a single wall unit. Every unit is tested before dispatch and backed by our returns policy. Running a 48V hybrid? Add a lithium battery bank from our batteries collection — the 4KW OPTIMUM is 24V, so check the voltage first.'
+  },
+  {
+    slug: 'batteries',
+    category: 'Batteries',
+    title: 'Lithium Solar Batteries (48V / 51.2V LiFePO4)',
+    description: `MUST Power MAXIMUS 48100 5.12kWh 51.2V LiFePO4 lithium battery for 48V hybrid solar inverters — 6000 cycles, CAN/RS485 BMS communication, up to 15 modules in parallel — from Hall Road Lahore. Rs. ${shippingFee} delivery, ${advanceDiscountPct}% OFF full advance via EasyPaisa & JazzCash.`,
+    intro: 'The battery bank is the half of a hybrid system people forget to budget for — the inverter and panels are useless after sunset without one. Our lithium range starts with the MUST Power MAXIMUS 48100, a 5.12kWh 51.2V LiFePO4 module that talks to your inverter over CAN or RS485 and stacks up to 15 deep. Match the voltage to your inverter first: this module suits 48V and 51.2V hybrids such as the MUST OPTIMUM 6KW and LIONEX 6KW, not 24V units.'
   },
   {
     slug: 'chargers',
@@ -1047,7 +1093,12 @@ indexHtml = indexHtml.replace(
 const ssrCards = products.map((p, i) => {
   const stockTxt = p.stock <= 0 ? 'Out of stock' : 'In stock';
   const stockCls = p.stock <= 0 ? ' out' : '';
+  const cardSave = (Number(p.oldPrice) > Number(p.price)) ? Number(p.oldPrice) - Number(p.price) : 0;
+  const cardSaveBadge = cardSave
+    ? `<span class="card-save-badge" aria-hidden="true">Save ${shortMoney(cardSave)}</span>`
+    : '';
   return `    <a class="product-card" href="/products/${p.slug}.html">
+      ${cardSaveBadge}
       ${brandMark(p)}
       <img class="product-image" src="${toSrc(thumbSrc(p.images[0]))}" srcset="${toSrc(thumbSrc(p.images[0]))} 400w, ${toSrc(p.images[0])} 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="${escapeHtml(p.title.en)}" width="400" height="400" decoding="async"${i >= 2 ? ' loading="lazy"' : ' fetchpriority="high"'}>
       <div>
@@ -1065,6 +1116,114 @@ indexHtml = indexHtml.replace(
   /(<div class="product-grid" id="productGrid">)[\s\S]*?(<\/div>\s*<\/main>)/,
   (m, a, b) => `${a}\n<!-- SSR_CATALOG_START -->\n${ssrCards}\n<!-- SSR_CATALOG_END -->\n  ${b}`
 );
+/* Short "was" price for the small card badge so the label never wraps. */
+function shortMoney(n) {
+  const v = Math.round(Number(n) || 0);
+  if (v < 1000) return 'Rs. ' + v;
+  const k = v / 1000;
+  return 'Rs. ' + (k % 1 === 0 ? k : k.toFixed(1)) + 'k';
+}
+/* 3e. Top Deals shelf, server-rendered so it is visible without JS.
+   Same rule as app.js topDeals(): largest real rupee saving first. */
+const dealSaving = (p) => (Number(p.oldPrice) > Number(p.price) ? Number(p.oldPrice) - Number(p.price) : 0);
+const ssrDeals = products
+  .filter(p => dealSaving(p) > 0)
+  .sort((a, b) => (dealSaving(b) - dealSaving(a)) || (b.price - a.price))
+  .slice(0, 8)
+  .map(p => `    <a class="deal-card" href="/products/${p.slug}.html" aria-label="${escapeHtml(p.title.en)}, Rs. ${p.price.toLocaleString('en-PK')}, save Rs. ${dealSaving(p).toLocaleString('en-PK')}">
+      <span class="deal-save">Save Rs. ${dealSaving(p).toLocaleString('en-PK')}</span>
+      <img class="deal-image" src="${toSrc(thumbSrc(p.images[0]))}" srcset="${toSrc(thumbSrc(p.images[0]))} 400w, ${toSrc(p.images[0])} 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="${escapeHtml(p.title.en)}" width="400" height="400" loading="lazy" decoding="async">
+      <h3 class="deal-title">${escapeHtml(p.title.en)}</h3>
+      <div class="deal-price-box">
+        <span class="deal-old">Rs. ${Number(p.oldPrice).toLocaleString('en-PK')}</span>
+        <span class="deal-now">Rs. ${p.price.toLocaleString('en-PK')}</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>`)
+  .join('\n');
+indexHtml = indexHtml.replace(
+  /(<div class="deals-rail" id="dealsRail">)[\s\S]*?(<\/div>\s*<\/section>\s*<\!-- 4\. CATEGORY TABS)/,
+  (m, a, b) => `${a}\n<!-- SSR_DEALS_START -->\n${ssrDeals}\n<!-- SSR_DEALS_END -->\n  ${b}`
+);
+const CATEGORIES_PRESENT = () => {
+  const counts = {};
+  products.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+  return categories.filter(c => c.id !== 'All' && counts[c.id]);
+};
+
+/* 3d. Category tab strip, server-rendered.
+   app.js rebuilds this on load (renderCategoryTabs), but without JS the strip
+   was completely empty - and it is now the most prominent navigation on the
+   page, an orange tab row directly under the header. Static anchors are also
+   better for crawlers. The JS render replaces these on boot.
+   Anchors, not buttons: with JS off a link still works, landing on the
+   collection page. */
+/* Only categories with a real collection page get a link. Water Heaters has a
+   single product and no /collections page, so it falls back to the on-page
+   filter anchor rather than an href that would 404 with JS disabled. */
+const CAT_SLUGS = { Inverters: 'inverters', Batteries: 'batteries', Chargers: 'chargers',
+                    Solar: 'solar', EcoFlow: 'ecoflow' };
+const ssrCatTabs = [{ id: 'All', label: 'All Products', href: '/' }]
+  .concat(CATEGORIES_PRESENT().map(c => ({
+    id: c.id, label: c.en,
+    href: CAT_SLUGS[c.id] ? '/collections/' + CAT_SLUGS[c.id] + '.html' : '/#' + c.id
+  })))
+  .map((t, i) => `  <a class="cat-btn${i === 0 ? ' active' : ''}" href="${t.href}" data-category="${escapeHtml(t.id)}"${i === 0 ? ' aria-current="page"' : ''}>${escapeHtml(t.label)}</a>`)
+  .join('\n');
+indexHtml = indexHtml.replace(
+  /(<div class="category-tabs-container" id="categoryTabs"[^>]*>)[\s\S]*?(<\/div>)/,
+  (m, a, b) => `${a}\n<!-- SSR_CATTABS_START -->\n${ssrCatTabs}\n<!-- SSR_CATTABS_END -->\n${b}`
+);
+
+/* 3e-bis. Category tiles ("Shop by category"). One disc per populated
+   category, using the first product photo in that category as the thumbnail -
+   real merchandising photography, no icons or stock art. Each tile links to
+   the matching collection page, so this doubles as the primary browse entry
+   point on mobile where the tab strip scrolls off screen. */
+const CAT_TILE_DEFS = [
+  { id: 'Inverters', href: '/collections/inverters.html', label: 'Inverters' },
+  { id: 'Batteries', href: '/collections/batteries.html', label: 'Lithium Batteries' },
+  { id: 'Solar', href: '/collections/solar.html', label: 'Solar & MPPT' },
+  { id: 'Chargers', href: '/collections/chargers.html', label: 'Battery Chargers' },
+  { id: 'EcoFlow', href: '/collections/ecoflow.html', label: 'EcoFlow Power' },
+  { id: 'WaterHeaters', href: '/#WaterHeaters', label: 'Water Heaters' }
+];
+const ssrCatTiles = CAT_TILE_DEFS.map(def => {
+  const group = products.filter(p => p.category === def.id);
+  if (!group.length) return '';
+  /* Thumbnail: prefer a product whose photo reads well small (a clean product
+     shot), which in practice means the first item in catalog order. */
+  const hero = group[0];
+  const count = group.length;
+  return `    <a class="cat-tile" href="${def.href}">
+      <span class="cat-tile-ring"><img src="${toSrc(thumbSrc(hero.images[0]))}" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">${escapeHtml(def.label)}</span>
+      <span class="cat-tile-count" aria-hidden="true">${count} ${count === 1 ? 'item' : 'items'}</span>
+    </a>`;
+}).filter(Boolean).join('\n');
+indexHtml = indexHtml.replace(
+  /(<div class="cat-tiles" id="catTiles">)[\s\S]*?(<\/div>\s*<\/section>)/,
+  (m, a, b) => `${a}\n<!-- SSR_CATTILES_START -->\n${ssrCatTiles}\n<!-- SSR_CATTILES_END -->\n  ${b}`
+);
+
+/* 3f. Menu categories, server-rendered.
+   These used to be hand-written in index.html and silently drifted: the shipped
+   page advertised "36" products and had no Batteries entry at all, months after
+   the catalog passed 40. Generating them here means the no-JS fallback (and the
+   first paint, before renderSidebar() runs) is always correct. */
+const ssrSidebarCats = (() => {
+  const counts = { All: products.length };
+  products.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+  const rows = [{ id: 'All', en: 'All Products' }]
+    .concat(categories.filter(c => c.id !== 'All' && counts[c.id]).map(c => ({ id: c.id, en: c.en })));
+  const home = '        <a class="sidebar-cat-item sidebar-home" href="/" data-sidebar-home><span>Home</span><span class="sidebar-cat-count" aria-hidden="true">⌂</span></a>';
+  return home + '\n' + rows.map((c, i) => `        <button type="button" class="sidebar-cat-item${i === 0 ? ' active' : ''}" data-sidebar-cat="${escapeHtml(c.id)}"><span>${escapeHtml(c.en)}</span><span class="sidebar-cat-count">${counts[c.id] || 0}</span></button>`).join('\n');
+})();
+indexHtml = indexHtml.replace(
+  /(<div class="sidebar-cat-list" id="sidebarCategories">)[\s\S]*?(<\/div>)/,
+  (m, a, b) => `${a}\n<!-- SSR_SIDEBAR_CATS_START -->\n${ssrSidebarCats}\n<!-- SSR_SIDEBAR_CATS_END -->\n      </div>`
+);
+
 /* Auto-version static assets on homepage & standalone pages so repeat visitors
    always receive fresh CSS, JS & banners immediately after every deploy. */
 function stampAssetVersions(src) {
@@ -1073,8 +1232,8 @@ function stampAssetVersions(src) {
     .replace(/src="\/site\.config\.js(?:\?v=[0-9a-f]+)?"/g, `src="/site.config.js?v=${CFG_V}"`)
     .replace(/src="\/products\.js(?:\?v=[0-9a-f]+)?"/g, `src="/products.js?v=${PROD_V}"`)
     .replace(/src="\/app\.js(?:\?v=[0-9a-f]+)?"/g, `src="/app.js?v=${APP_V}"`)
-    .replace(/((?:src|href)="\/images\/ecoflow-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${ECO_BANNER_V}"`)
-    .replace(/((?:src|href)="\/images\/simtek-banner\.webp)(?:\?v=[0-9a-f]+)?"/g, `$1?v=${SIM_BANNER_V}"`);
+    .replace(/((?:src|href)="\/images\/([a-z-]*banner[a-z-]*\.webp))(?:\?v=[0-9a-f]+)?"/g,
+             (m, whole, file) => BANNER_V[file] ? `${whole}?v=${BANNER_V[file]}"` : m);
 }
 indexHtml = stampAssetVersions(indexHtml);
 const indexChanged = indexHtml !== prevIndexHtml;

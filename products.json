@@ -12,6 +12,11 @@
       "ur": "انورٹرز"
     },
     {
+      "id": "Batteries",
+      "en": "Lithium Batteries",
+      "ur": "لیتھیم بیٹریاں"
+    },
+    {
       "id": "Chargers",
       "en": "Battery Chargers",
       "ur": "بیٹری چارجرز"
@@ -2393,6 +2398,540 @@
         {
           "name": "With Shower Set",
           "extraCost": 1000
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "slug": "must-power-magnum-dual-3-5kw-hybrid-solar-inverter",
+      "sku": "HRL-INV-037",
+      "brand": "MUST Power",
+      "category": "Inverters",
+      "stock": 5,
+      "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Tested before dispatch.",
+      "title": {
+        "en": "MUST Power MAGNUM DUAL PV 4200 3.5KW Hybrid Solar Inverter (24V)",
+        "ur": "مسٹ پاور میگنم ڈوئل PV 4200 3.5KW ہائبرڈ سولر انورٹر (24V)"
+      },
+      "price": 80000,
+      "oldPrice": 100000,
+      "summary": {
+        "en": "Genuine MUST Power MAGNUM-DUAL 3.5KW hybrid inverter: pure sine wave inverter, 100A MPPT solar charger and battery charger in one 7.2kg unit. Runs without a battery, takes 4200W of solar at up to 450VDC, and powers dual outputs from a 24V bank — ideal for a 3–4 fan home.",
+        "ur": "اصل مسٹ پاور میگنم ڈوئل 3.5KW ہائبرڈ انورٹر: پیور سائن ویو انورٹر، 100A MPPT سولر چارجر اور بیٹری چارجر ایک ہی 7.2 کلوگرام یونٹ میں۔ بیٹری کے بغیر چلتا ہے، 450VDC تک 4200W سولر لیتا ہے اور 24V بینک سے ڈوئل آؤٹ پٹ دیتا ہے — 3 سے 4 پنکھوں والے گھر کے لیے بہترین۔"
+      },
+      "features": {
+        "en": [
+          "Inverter + 100A MPPT solar charger + AC battery charger in one compact 7.2kg unit",
+          "3.5KW (3500VA/3500W) pure sine wave with 7000W surge for fridges and motors",
+          "Runs without a battery — daytime solar directly, then grid or battery at night",
+          "450VDC max PV input, 4200W array, 18A PV current, 60–360VDC MPPT range",
+          "24V system with 27.4VDC float charge and 30VDC overcharge protection",
+          "Dual AC output for smart load management — lights and fans on a separate circuit",
+          "3-step charging for flooded/AGM/GEL/lead-acid, 4-step for lithium; BMS over CAN port",
+          "Built-in WiFi plus USB and RS485 monitoring; 10ms UPS transfer; CE-EMC + LVD certified"
+        ],
+        "ur": [
+          "انورٹر + 100A MPPT سولر چارجر + AC بیٹری چارجر ایک ہی کمپیکٹ 7.2 کلوگرام یونٹ میں",
+          "3.5KW (3500VA/3500W) پیور سائن ویو اور 7000W سرج — فریج اور موٹر کے لیے",
+          "بیٹری کے بغیر چلتا ہے — دن میں سولر، پھر رات کو گرڈ یا بیٹری",
+          "450VDC زیادہ سے زیادہ PV ان پٹ، 4200W سولر، 18A کرنٹ، 60–360VDC MPPT رینج",
+          "24V سسٹم، 27.4VDC فلواٹ چارج اور 30VDC اوور چارج پروٹیکشن",
+          "اسمارٹ لوڈ مینجمنٹ کے لیے ڈوئل AC آؤٹ پٹ — لائٹس اور پنکھے الگ سرکٹ پر",
+          "فلڈڈ/AGM/GEL/لیڈ ایسڈ کے لیے 3 اسٹیپ، لیتھیم کے لیے 4 اسٹیپ؛ CAN پورٹ پر BMS",
+          "بلٹ ان وائی فائی، USB اور RS485 مانیٹرنگ؛ 10ms UPS ٹرانسفر؛ CE-EMC + LVD سرٹیفائیڈ"
+        ]
+      },
+      "specs": {
+        "Model": "MP-MAGNUM-DUAL 3.5KW (MAGNUM DUAL PV 4200)",
+        "Type": "High-frequency hybrid solar inverter / charger",
+        "Battery System Voltage": "24 VDC",
+        "Rated Power (Main + Second Load)": "3500VA / 3500W",
+        "Surge Power": "7000W",
+        "Output Waveform": "Pure sine wave",
+        "Transfer Time": "10ms (UPS / VDE4105) — 20ms (APL)",
+        "Max PV Array Power": "4200 W (450VDC, 18A)",
+        "MPPT Voltage Range": "60–360 VDC",
+        "Max Charge Current": "100 A (solar) / 60 A (AC)",
+        "Dimensions (W×H×D)": "367 × 318 × 122.5 mm",
+        "Net Weight": "7.2 kg"
+      },
+      "images": [
+        "images/products/must-magnum-dual-3-5kw-1.webp",
+        "images/products/must-magnum-dual-3-5kw-2.webp",
+        "images/products/must-magnum-dual-3-5kw-3.webp"
+      ],
+      "zoomImages": [
+        "images/products/must-magnum-dual-3-5kw-1-hd.webp",
+        "images/products/must-magnum-dual-3-5kw-2-hd.webp",
+        "images/products/must-magnum-dual-3-5kw-3-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "slug": "must-power-magnum-dual-5-5kw-hybrid-solar-inverter",
+      "sku": "HRL-INV-038",
+      "brand": "MUST Power",
+      "category": "Inverters",
+      "stock": 5,
+      "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Tested before dispatch.",
+      "title": {
+        "en": "MUST Power MAGNUM DUAL PV 6200 5.5KW Hybrid Solar Inverter (48V)",
+        "ur": "مسٹ پاور میگنم ڈوئل PV 6200 5.5KW ہائبرڈ سولر انورٹر (48V)"
+      },
+      "price": 99000,
+      "oldPrice": 110000,
+      "summary": {
+        "en": "Genuine MUST Power MAGNUM-DUAL 5.5KW hybrid inverter for 48V systems: pure sine wave inverter, 100A MPPT solar charger and 100A AC charger in one 9kg unit. Takes 6200W of solar at up to 450VDC, delivers 11000W surge for inverter ACs, and runs dual outputs from solar, grid and battery.",
+        "ur": "اصل مسٹ پاور میگنم ڈوئل 5.5KW ہائبرڈ انورٹر برائے 48V سسٹم: پیور سائن ویو انورٹر، 100A MPPT سولر چارجر اور 100A AC چارجر ایک ہی 9 کلوگرام یونٹ میں۔ 450VDC تک 6200W سولر لیتا ہے، انورٹر اے سی کے لیے 11000W سرج دیتا ہے اور سولر، گرڈ اور بیٹری سے ڈوئل آؤٹ پٹ چلاتا ہے۔"
+      },
+      "features": {
+        "en": [
+          "Inverter + 100A MPPT solar charger + 100A AC charger in one compact 9kg unit",
+          "5.5KW (5500VA/5500W) pure sine wave with a huge 11000W surge for inverter ACs",
+          "Runs without a battery — daytime solar directly, then grid or battery at night",
+          "450VDC max PV input, 6200W array, 28A PV current, 60–360VDC MPPT range",
+          "48V system with 54.8VDC float charge and 60VDC overcharge protection",
+          "Full 100A AC charging — recharge a large 48V bank fast from WAPDA or generator",
+          "Dual AC output for smart load management — lights and fans on a separate circuit",
+          "3-step charging for lead-acid, 4-step for lithium; BMS over CAN; built-in WiFi, USB, RS485"
+        ],
+        "ur": [
+          "انورٹر + 100A MPPT سولر چارجر + 100A AC چارجر ایک ہی کمپیکٹ 9 کلوگرام یونٹ میں",
+          "5.5KW (5500VA/5500W) پیور سائن ویو اور بھاری 11000W سرج — انورٹر اے سی کے لیے",
+          "بیٹری کے بغیر چلتا ہے — دن میں سولر، پھر رات کو گرڈ یا بیٹری",
+          "450VDC زیادہ سے زیادہ PV ان پٹ، 6200W سولر، 28A کرنٹ، 60–360VDC MPPT رینج",
+          "48V سسٹم، 54.8VDC فلواٹ چارج اور 60VDC اوور چارج پروٹیکشن",
+          "مکمل 100A AC چارجنگ — بڑی 48V بیٹری واپڈا یا جنریٹر سے تیزی سے چارج کریں",
+          "اسمارٹ لوڈ مینجمنٹ کے لیے ڈوئل AC آؤٹ پٹ — لائٹس اور پنکھے الگ سرکٹ پر",
+          "لیڈ ایسڈ کے لیے 3 اسٹیپ، لیتھیم کے لیے 4 اسٹیپ؛ CAN پر BMS؛ وائی فائی، USB، RS485"
+        ]
+      },
+      "specs": {
+        "Model": "MP-MAGNUM-DUAL 5.5KW (MAGNUM DUAL PV 6200)",
+        "Type": "High-frequency hybrid solar inverter / charger",
+        "Battery System Voltage": "48 VDC",
+        "Rated Power (Main + Second Load)": "5500VA / 5500W",
+        "Surge Power": "11000W",
+        "Output Waveform": "Pure sine wave",
+        "Transfer Time": "10ms (UPS / VDE4105) — 20ms (APL)",
+        "Max PV Array Power": "6200 W (450VDC, 28A)",
+        "MPPT Voltage Range": "60–360 VDC",
+        "Max Charge Current": "100 A (solar) / 100 A (AC)",
+        "Dimensions (W×H×D)": "454 × 318 × 122.5 mm",
+        "Net Weight": "9.0 kg"
+      },
+      "images": [
+        "images/products/must-magnum-dual-5-5kw-1.webp",
+        "images/products/must-magnum-dual-5-5kw-2.webp",
+        "images/products/must-magnum-dual-5-5kw-3.webp"
+      ],
+      "zoomImages": [
+        "images/products/must-magnum-dual-5-5kw-1-hd.webp",
+        "images/products/must-magnum-dual-5-5kw-2-hd.webp",
+        "images/products/must-magnum-dual-5-5kw-3-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "slug": "must-power-lionex-dual-6kw-ip65-hybrid-solar-inverter",
+      "sku": "HRL-INV-039",
+      "brand": "MUST Power",
+      "category": "Inverters",
+      "stock": 5,
+      "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Tested before dispatch.",
+      "title": {
+        "en": "MUST Power LIONEX DUAL PV 9000 6KW IP65 Hybrid Solar Inverter (48V)",
+        "ur": "مسٹ پاور لائنیکس ڈوئل PV 9000 6KW IP65 ہائبرڈ سولر انورٹر (48V)"
+      },
+      "price": 215000,
+      "oldPrice": 239000,
+      "summary": {
+        "en": "MUST Power LIONEX DUAL 6KW (6000W) outdoor-rated IP65 hybrid inverter for 48V systems, with dual MPPT trackers and a wide 120–500VDC PV window. Takes 9000W of solar, delivers 9000W peak for 10 seconds, charges at up to 125A, and supports both lead-acid and lithium (BMS) batteries. Fan-less and silent, it is built for rooftops where a conventional inverter would not survive.",
+        "ur": "مسٹ پاور لائنیکس ڈوئل 6KW (6000W) آؤٹ ڈور IP65 ہائبرڈ انورٹر برائے 48V سسٹم، ڈوئل MPPT ٹریکرز اور 120–500VDC کا وسیع PV رینج۔ 9000W سولر لیتا ہے، 10 سیکنڈ کے لیے 9000W پیک دیتا ہے، 125A تک چارج کرتا ہے اور لیڈ ایسڈ و لیتھیم (BMS) بیٹریاں سپورٹ کرتا ہے۔ فین لیس اور خاموش — چھتوں کے لیے بہترین جہاں عام انورٹر نہیں ٹک سکتا۔"
+      },
+      "features": {
+        "en": [
+          "IP65 water-proof and dust-proof — safe on an outdoor wall, balcony or rooftop",
+          "6KW (6000W) pure sine wave output with 9000W peak for 10 seconds",
+          "Dual MPPT trackers (2 × 15A, one string each) for east/west panel arrays",
+          "Wide 120–500VDC MPPT window, 500V max DC, 9000W max PV array power",
+          "48V system, 40–60V battery range — works with lead-acid or lithium packs",
+          "125A maximum charging current (6000W charge power), 3-stage adaptive charging",
+          "Intelligent BMS battery management with CAN communication to lithium batteries",
+          "Fan-less, low-noise design — no cooling fan to clog with dust",
+          "LED + LCD display with smart settings for working mode and charge current",
+          "WiFi, USB, RS485 and GPRS communication for remote monitoring",
+          "Full protection: overload, short circuit, over-temperature, over-voltage and deep discharge",
+          "Efficiency up to 97.1%; MP-8764 efficiency 99.8%",
+          "H4 / MC4 DC connectors and terminal-block AC connection, natural cooling",
+          "Operates -20°C to +60°C (derating above 45°C), altitude up to 3000m"
+        ],
+        "ur": [
+          "IP65 واٹر پروف اور دھول سے محفوظ — باہر دیوار، بالکنی یا چھت پر محفوظ",
+          "6KW (6000W) پیور سائن ویو آؤٹ پٹ، 10 سیکنڈ کے لیے 9000W پیک",
+          "ڈوئل MPPT ٹریکرز (2 × 15A، ہر ایک پر ایک سٹرنگ) مشرق/مغرب پینلز کے لیے",
+          "120–500VDC کا وسیع MPPT رینج، 500V زیادہ سے زیادہ DC، 9000W زیادہ سے زیادہ سولر",
+          "48V سسٹم، 40–60V بیٹری رینج — لیڈ ایسڈ یا لیتھیم بیٹریوں کے ساتھ",
+          "125A زیادہ سے زیادہ چارجنگ کرنٹ (6000W چارج پاور)، 3 اسٹیپ ایڈاپٹو چارجنگ",
+          "لیتھیم بیٹریوں کے لیے CAN کمیونیکیشن کے ساتھ ذہین BMS بیٹری مینجمنٹ",
+          "فین لیس، کم شور ڈیزائن — کوئی کولنگ فین نہیں جو دھول سے بند ہو",
+          "LED + LCD ڈسپلے، ورکنگ موڈ اور چارج کرنٹ کی اسمارٹ سیٹنگ",
+          "ریموٹ مانیٹرنگ کے لیے وائی فائی، USB، RS485 اور GPRS کمیونیکیشن",
+          "مکمل تحفظ: اوور لوڈ، شارٹ سرکٹ، اوور ٹمپریچر، اوور وولٹیج اور ڈیپ ڈسچارج",
+          "97.1% تک کارکردگی؛ MP-8764 کارکردگی 99.8%",
+          "H4 / MC4 DC کنیکٹر اور ٹرمینل بلاک AC کنیکشن، قدرتی کولنگ",
+          "‎-20°C سے +60°C تک آپریشن (45°C سے اوپر ڈیریٹنگ)، 3000m تک بلندی"
+        ]
+      },
+      "specs": {
+        "Model": "MP-LIONEX-DUAL 6KW (LIONEX PV 9000 6KW IP65)",
+        "Type": "ON/OFF grid hybrid solar inverter, single phase",
+        "Rated Power": "6000 W (6KW)",
+        "Peak Power": "9000 W for 10s",
+        "Battery System Voltage": "48 VDC (range 40–60V)",
+        "Battery Type": "Lead-acid / Lithium (BMS over CAN)",
+        "Output Waveform": "Pure sine wave",
+        "Max PV Array Power": "9000 W",
+        "Max DC Voltage": "500 VDC",
+        "MPPT Voltage Range": "120 – 500 VDC",
+        "MPPT Trackers": "2 (15A / 15A, 1 string each)",
+        "Nominal DC Operating Voltage": "360 VDC",
+        "Max Charging Power": "6000 W",
+        "Max Charging Current": "125 A",
+        "Charging Curve": "3-stage adaptive with maintenance",
+        "AC Output Voltage": "220 / 230 / 240V (180–280V range)",
+        "AC Frequency": "50/60 Hz (45–55 / 55–65 Hz)",
+        "Rated Output Current": "26 A (max 27.2A)",
+        "Max Efficiency": "97.1%",
+        "MPPT Efficiency": "99.8%",
+        "DC Connection": "H4 / MC4",
+        "AC Connection": "Terminal block",
+        "Communication": "WiFi / USB / GPRS / RS485",
+        "Ingress Protection": "IP65",
+        "Display": "LED + LCD",
+        "Dimensions (W×H×D)": "480 × 420 × 215 mm",
+        "Net Weight": "30 kg",
+        "Operating Temperature": "-20°C – +60°C (derate above 45°C)",
+        "Cooling": "Natural (fan-less)"
+      },
+      "images": [
+        "images/products/must-lionex-dual-6kw-1.webp",
+        "images/products/must-lionex-dual-6kw-2.webp",
+        "images/products/must-lionex-dual-6kw-3.webp",
+        "images/products/must-lionex-dual-6kw-4.webp"
+      ],
+      "zoomImages": [
+        "images/products/must-lionex-dual-6kw-1-hd.webp",
+        "images/products/must-lionex-dual-6kw-2-hd.webp",
+        "images/products/must-lionex-dual-6kw-3-hd.webp",
+        "images/products/must-lionex-dual-6kw-4-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "slug": "must-power-optimum-dual-4kw-hybrid-solar-inverter",
+      "sku": "HRL-INV-040",
+      "brand": "MUST Power",
+      "category": "Inverters",
+      "stock": 5,
+      "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Tested before dispatch.",
+      "title": {
+        "en": "MUST Power OPTIMUM DUAL PV 5500 4KW Hybrid Solar Inverter (24V)",
+        "ur": "مسٹ پاور آپٹیمم ڈوئل PV 5500 4KW ہائبرڈ سولر انورٹر (24V)"
+      },
+      "price": 105000,
+      "oldPrice": 132000,
+      "summary": {
+        "en": "MUST Power OPTIMUM DUAL 4KW (4000W) hybrid inverter for 24V systems — a slim 10.6kg wall unit combining inverter, 100A MPPT solar charger and battery charger. Accepts up to 5500W of solar at 500VDC with a 90–430VDC MPPT range, delivers 8000W surge, and can run without a battery. Supports parallel operation of up to 3 units and lithium BMS over RS485.",
+        "ur": "مسٹ پاور آپٹیمم ڈوئل 4KW (4000W) ہائبرڈ انورٹر برائے 24V سسٹم — 10.6 کلوگرام کا پتلا وال ماؤنٹ یونٹ جو انورٹر، 100A MPPT سولر چارجر اور بیٹری چارجر ایک ساتھ ہے۔ 500VDC پر 5500W تک سولر اور 90–430VDC MPPT رینج، 8000W سرج، بیٹری کے بغیر بھی چلتا ہے۔ 3 یونٹس تک متوازی آپریشن اور RS485 پر لیتھیم BMS سپورٹ۔"
+      },
+      "features": {
+        "en": [
+          "Inverter + 100A MPPT solar charger + AC battery charger in one 10.6kg unit",
+          "4KW (4000VA / 4000W) pure sine wave output with 8000W surge",
+          "Runs without a battery — daytime solar directly, then grid or battery at night",
+          "500VDC max PV open-circuit voltage, 5500W array, 18A PV input",
+          "90–430VDC MPPT range for series strings of high-voltage panels",
+          "24V system with 27.4VDC float charge and 30VDC overcharge protection",
+          "Parallel operation with up to 3 units for growing loads",
+          "3-step charging for flooded/AGM/GEL/lead-acid, 4-step for lithium",
+          "BMS lithium communication plus AC/PV lithium activation function",
+          "Dual AC output for smart load management — lights and fans on a separate circuit",
+          "USB and RS485 monitoring; WiFi remote monitoring optional",
+          "10ms UPS transfer (VDE4105) or 20ms APL, 50/60Hz auto-sensing",
+          "Overload, short circuit and deep-discharge protection with cold start",
+          "CE-EMC + LVD and RoHS certified (EN61000, EN IEC62109, EN IEC62368)"
+        ],
+        "ur": [
+          "انورٹر + 100A MPPT سولر چارجر + AC بیٹری چارجر ایک ہی 10.6 کلوگرام یونٹ میں",
+          "4KW (4000VA / 4000W) پیور سائن ویو آؤٹ پٹ، 8000W سرج کے ساتھ",
+          "بیٹری کے بغیر چلتا ہے — دن میں سولر براہِ راست، رات کو گرڈ یا بیٹری",
+          "500VDC زیادہ سے زیادہ PV وولٹیج، 5500W سولر، 18A PV ان پٹ",
+          "ہائی وولٹیج پینلز کی سیریز کے لیے 90–430VDC MPPT رینج",
+          "24V سسٹم، 27.4VDC فلواٹ چارج اور 30VDC اوور چارج پروٹیکشن",
+          "بڑھتے لوڈ کے لیے 3 یونٹس تک متوازی آپریشن",
+          "فلڈڈ/AGM/GEL/لیڈ ایسڈ کے لیے 3 اسٹیپ، لیتھیم کے لیے 4 اسٹیپ چارجنگ",
+          "لیتھیم BMS کمیونیکیشن اور AC/PV لیتھیم ایکٹیویشن فنکشن",
+          "اسمارٹ لوڈ مینجمنٹ کے لیے ڈوئل AC آؤٹ پٹ — لائٹس اور پنکھے الگ سرکٹ پر",
+          "USB اور RS485 مانیٹرنگ؛ وائی فائی ریموٹ مانیٹرنگ آپشنل",
+          "10ms UPS ٹرانسفر (VDE4105) یا 20ms APL، 50/60Hz آٹو سینسنگ",
+          "اوور لوڈ، شارٹ سرکٹ اور ڈیپ ڈسچارج پروٹیکشن کے ساتھ کولڈ اسٹارٹ",
+          "CE-EMC + LVD اور RoHS سرٹیفائیڈ (EN61000، EN IEC62109، EN IEC62368)"
+        ]
+      },
+      "specs": {
+        "Model": "MP-OPTIMUM-DUAL PV 5500 (4KW)",
+        "Type": "ON/OFF grid hybrid solar inverter",
+        "Battery System Voltage": "24 VDC",
+        "Rated Power": "4000VA / 4000W",
+        "Surge Power": "8000 W",
+        "Output Waveform": "Pure sine wave",
+        "AC Voltage Regulation (Battery Mode)": "230VAC ±5% (setting)",
+        "Inverter Efficiency (Peak)": "90%",
+        "Transfer Time": "10ms (UPS / VDE4105) — 20ms (APL)",
+        "AC Input Voltage": "230VAC ±5%",
+        "AC Input Voltage Range": "170–280VAC (UPS) / 90–280VAC (APL) / 184–253VAC (VDE4105)",
+        "AC Input Frequency": "50Hz / 60Hz (auto sensing)",
+        "Floating Charge Voltage": "27.4 VDC",
+        "Overcharge Protection": "30 VDC",
+        "Max PV Open Circuit Voltage": "500 VDC",
+        "Max PV Input Current": "18 A",
+        "Max PV Array Power": "5500 W",
+        "MPPT Voltage Range": "90–430 VDC",
+        "Charging Algorithm": "3-step (Flooded, AGM / GEL / Lead) — 4-step (Li)",
+        "Max Solar Charge Current": "100 A",
+        "Max AC Charge Current": "80 A",
+        "Max Total Charge Current": "100 A",
+        "Parallel Operation": "Up to 3 units",
+        "Dimensions (W×H×D)": "322 × 486 × 134 mm",
+        "Net Weight": "10.6 kg",
+        "Operating Temperature": "0°C – 50°C",
+        "Humidity": "5% – 95% RH (non-condensing)",
+        "Certification": "CE-EMC + LVD, RoHS (EN IEC62109-1/-2)"
+      },
+      "images": [
+        "images/products/must-optimum-dual-4kw-1.webp",
+        "images/products/must-optimum-dual-4kw-2.webp"
+      ],
+      "zoomImages": [
+        "images/products/must-optimum-dual-4kw-1-hd.webp",
+        "images/products/must-optimum-dual-4kw-2-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "slug": "must-power-optimum-dual-6kw-hybrid-solar-inverter",
+      "sku": "HRL-INV-041",
+      "brand": "MUST Power",
+      "category": "Inverters",
+      "stock": 5,
+      "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Tested before dispatch.",
+      "title": {
+        "en": "MUST Power OPTIMUM DUAL PV 8500 6KW Hybrid Solar Inverter (48V)",
+        "ur": "مسٹ پاور آپٹیمم ڈوئل PV 8500 6KW ہائبرڈ سولر انورٹر (48V)"
+      },
+      "price": 135000,
+      "oldPrice": 158800,
+      "summary": {
+        "en": "MUST Power OPTIMUM DUAL 6KW (6000W) hybrid inverter for 48V systems — inverter, 120A MPPT solar charger and 100A AC charger in a slim 12.9kg wall unit. Takes up to 8500W of solar at 500VDC (27A PV input, 120–430VDC MPPT), delivers 12000W surge for inverter ACs, and runs dual outputs from solar, grid and battery. Supports parallel operation of up to 3 units.",
+        "ur": "مسٹ پاور آپٹیمم ڈوئل 6KW (6000W) ہائبرڈ انورٹر برائے 48V سسٹم — انورٹر، 120A MPPT سولر چارجر اور 100A AC چارجر 12.9 کلوگرام کے پتلے یونٹ میں۔ 500VDC پر 8500W سولر (27A PV، 120–430VDC MPPT)، انورٹر اے سی کے لیے 12000W سرج اور سولر، گرڈ و بیٹری سے ڈوئل آؤٹ پٹ۔ 3 یونٹس تک متوازی آپریشن۔"
+      },
+      "features": {
+        "en": [
+          "Inverter + 120A MPPT solar charger + 100A AC charger in one 12.9kg unit",
+          "6KW (6000VA / 6000W) pure sine wave output with a huge 12000W surge",
+          "Runs without a battery — daytime solar directly, then grid or battery at night",
+          "500VDC max PV open-circuit voltage, 8500W array, 27A PV input",
+          "120–430VDC MPPT range for series strings of 550W–700W panels",
+          "48V system with 54.8VDC float charge and 60VDC overcharge protection",
+          "Parallel operation with up to 3 units — scale to 18KW without replacing hardware",
+          "3-step charging for flooded/AGM/GEL/lead-acid, 4-step for lithium",
+          "BMS lithium communication plus AC/PV lithium activation function",
+          "Dual AC output for smart load management — lights and fans on a separate circuit",
+          "USB and RS485 monitoring; WiFi remote monitoring optional",
+          "10ms UPS transfer (VDE4105) or 20ms APL, 50/60Hz auto-sensing",
+          "Overload, short circuit and deep-discharge protection with cold start",
+          "CE-EMC + LVD and RoHS certified (EN61000, EN IEC62109, EN IEC62368)"
+        ],
+        "ur": [
+          "انورٹر + 120A MPPT سولر چارجر + 100A AC چارجر ایک ہی 12.9 کلوگرام یونٹ میں",
+          "6KW (6000VA / 6000W) پیور سائن ویو آؤٹ پٹ اور بھاری 12000W سرج",
+          "بیٹری کے بغیر چلتا ہے — دن میں سولر براہِ راست، رات کو گرڈ یا بیٹری",
+          "500VDC زیادہ سے زیادہ PV وولٹیج، 8500W سولر، 27A PV ان پٹ",
+          "550W–700W پینلز کی سیریز کے لیے 120–430VDC MPPT رینج",
+          "48V سسٹم، 54.8VDC فلواٹ چارج اور 60VDC اوور چارج پروٹیکشن",
+          "3 یونٹس تک متوازی آپریشن — ہارڈ ویئر بدلے بغیر 18KW تک",
+          "فلڈڈ/AGM/GEL/لیڈ ایسڈ کے لیے 3 اسٹیپ، لیتھیم کے لیے 4 اسٹیپ چارجنگ",
+          "لیتھیم BMS کمیونیکیشن اور AC/PV لیتھیم ایکٹیویشن فنکشن",
+          "اسمارٹ لوڈ مینجمنٹ کے لیے ڈوئل AC آؤٹ پٹ — لائٹس اور پنکھے الگ سرکٹ پر",
+          "USB اور RS485 مانیٹرنگ؛ وائی فائی ریموٹ مانیٹرنگ آپشنل",
+          "10ms UPS ٹرانسفر (VDE4105) یا 20ms APL، 50/60Hz آٹو سینسنگ",
+          "اوور لوڈ، شارٹ سرکٹ اور ڈیپ ڈسچارج پروٹیکشن کے ساتھ کولڈ اسٹارٹ",
+          "CE-EMC + LVD اور RoHS سرٹیفائیڈ (EN61000، EN IEC62109، EN IEC62368)"
+        ]
+      },
+      "specs": {
+        "Model": "MP-OPTIMUM-DUAL PV 8500 (6KW)",
+        "Type": "ON/OFF grid hybrid solar inverter",
+        "Battery System Voltage": "48 VDC",
+        "Rated Power": "6000VA / 6000W",
+        "Surge Power": "12000 W",
+        "Output Waveform": "Pure sine wave",
+        "AC Voltage Regulation (Battery Mode)": "230VAC ±5% (setting)",
+        "Inverter Efficiency (Peak)": "90%",
+        "Transfer Time": "10ms (UPS / VDE4105) — 20ms (APL)",
+        "AC Input Voltage": "230VAC ±5%",
+        "AC Input Voltage Range": "170–280VAC (UPS) / 90–280VAC (APL) / 184–253VAC (VDE4105)",
+        "AC Input Frequency": "50Hz / 60Hz (auto sensing)",
+        "Floating Charge Voltage": "54.8 VDC",
+        "Overcharge Protection": "60 VDC",
+        "Max PV Open Circuit Voltage": "500 VDC",
+        "Max PV Input Current": "27 A",
+        "Max PV Array Power": "8500 W",
+        "MPPT Voltage Range": "120–430 VDC",
+        "Charging Algorithm": "3-step (Flooded, AGM / GEL / Lead) — 4-step (Li)",
+        "Max Solar Charge Current": "120 A",
+        "Max AC Charge Current": "100 A",
+        "Max Total Charge Current": "120 A",
+        "Parallel Operation": "Up to 3 units",
+        "Dimensions (W×H×D)": "309 × 505 × 147 mm",
+        "Net Weight": "12.9 kg",
+        "Operating Temperature": "0°C – 50°C",
+        "Humidity": "5% – 95% RH (non-condensing)",
+        "Certification": "CE-EMC + LVD, RoHS (EN IEC62109-1/-2)"
+      },
+      "images": [
+        "images/products/must-optimum-dual-6kw-1.webp",
+        "images/products/must-optimum-dual-6kw-2.webp"
+      ],
+      "zoomImages": [
+        "images/products/must-optimum-dual-6kw-1-hd.webp",
+        "images/products/must-optimum-dual-6kw-2-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "slug": "must-power-maximus-48100-5-12kwh-lithium-battery",
+      "sku": "HRL-BAT-042",
+      "brand": "MUST Power",
+      "category": "Batteries",
+      "stock": 4,
+      "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Must be installed by a qualified installer on a compatible 48V/51.2V inverter to keep the warranty valid.",
+      "title": {
+        "en": "MUST Power MAXIMUS 48100 5.12kWh 51.2V 100Ah LiFePO4 Lithium Battery",
+        "ur": "مسٹ پاور میکنیمس 48100 5.12kWh 51.2V 100Ah لیتھیم بیٹری"
+      },
+      "price": 235000,
+      "summary": {
+        "en": "MUST Power MAXIMUS 48100 — a 5.12kWh LiFePO4 battery module (51.2V, 100Ah) built for 48V hybrid inverters, with 6000 cycles at 80% depth of discharge. Connects to your inverter over CAN or RS485 so the BMS controls charging, and stacks up to 15 modules in parallel for 76.8kWh. Mounts on a wall, stacked on the floor, or in an optional rack.",
+        "ur": "مسٹ پاور میکنیمس 48100 — 5.12kWh لیتھیم (LiFePO4) بیٹری ماڈیول (51.2V، 100Ah) جو 48V ہائبرڈ انورٹرز کے لیے بنایا گیا ہے، 80% ڈسچارج پر 6000 سائیکل۔ CAN یا RS485 کے ذریعے انورٹر سے جڑتی ہے اور BMS چارجنگ کنٹرول کرتا ہے۔ 15 ماڈیول تک متوازی (76.8kWh)۔ دیوار پر، فرش پر اسٹیک یا ریک میں نصب ہو سکتی ہے۔"
+      },
+      "features": {
+        "en": [
+          "5.12kWh usable-class LiFePO4 storage — 51.2V nominal, 100Ah",
+          "6000 charge cycles at 80% depth of discharge, 25°C",
+          "Built for 48V hybrid inverters — pairs with OPTIMUM 6KW and LIONEX 6KW",
+          "CAN 2.0, RS485 and RS232 communication so the BMS talks to the inverter",
+          "100A maximum continuous charge and discharge current",
+          "Stack up to 15 modules in parallel for 76.8kWh of storage",
+          "Three mounting options: wall-mounted, stacked (up to 5), or rack-mounted",
+          "Built-in WiFi smart BMS module with local LCD monitoring",
+          "LiFePO4 chemistry — thermally stable, no off-gassing, no maintenance",
+          "Charges at 0–45°C, discharges at −10–55°C for Pakistani summers",
+          "Over-charge, over-discharge, over-current, temperature and short-circuit protection",
+          "Holds over 90% charge after 28 days in storage",
+          "SPPC steel case, 625.5 × 442 × 177mm, 45kg net",
+          "CE-EMC, IEC62619 and UN38.3 certified"
+        ],
+        "ur": [
+          "5.12kWh لیتھیم (LiFePO4) اسٹوریج — 51.2V، 100Ah",
+          "80% ڈسچارج پر 6000 چارج سائیکل، 25°C",
+          "48V ہائبرڈ انورٹرز کے لیے — OPTIMUM 6KW اور LIONEX 6KW کے ساتھ",
+          "CAN 2.0، RS485 اور RS232 کمیونیکیشن — BMS انورٹر سے رابطہ کرتا ہے",
+          "100A زیادہ سے زیادہ مسلسل چارج اور ڈسچارج کرنٹ",
+          "15 ماڈیول تک متوازی — 76.8kWh اسٹوریج",
+          "تین طریقے: دیوار پر، فرش پر اسٹیک (5 تک) یا ریک میں",
+          "بلٹ اِن وائی فائی اسمارٹ BMS اور مقامی LCD مانیٹرنگ",
+          "لیتھیم آئرن فاسفیٹ — محفوظ، گیس خارج نہیں کرتی، دیکھ بھال نہیں چاہیے",
+          "0–45°C پر چارج، −10–55°C پر ڈسچارج — پاکستانی گرمی کے لیے",
+          "اوور چارج، اوور ڈسچارج، اوور کرنٹ، درجہ حرارت اور شارٹ سرکٹ تحفظ",
+          "28 دن اسٹوریج کے بعد بھی 90% سے زیادہ چارج برقرار",
+          "SPPC اسٹیل کیس، 625.5 × 442 × 177 ملی میٹر، 45 کلوگرام",
+          "CE-EMC، IEC62619 اور UN38.3 سرٹیفائیڈ"
+        ]
+      },
+      "specs": {
+        "Model": "MP-MAXIMUS-48100",
+        "Battery Type": "LiFePO4 (Lithium Iron Phosphate)",
+        "Nominal Voltage": "51.2 V",
+        "Nominal Capacity": "100 Ah",
+        "Nominal Energy": "5120 Wh (5.12 kWh)",
+        "Life Cycles": "6000 cycles @ 80% DOD, 25°C",
+        "Recommended Charge Voltage": "58.4 V",
+        "Recommended Charge Current": "20 A",
+        "End of Discharge Voltage": "44 V",
+        "Standard Charge / Discharge": "20 A / 50 A",
+        "Max Continuous Charge": "100 A",
+        "Max Continuous Discharge": "100 A",
+        "BMS Cut-Off (Charge / Discharge)": "58.4 V (3.65V/cell) / 44.0 V (2.75V/cell)",
+        "Charge Temperature": "0°C – 45°C",
+        "Discharge Temperature": "−10°C – 55°C",
+        "Storage Temperature": "−5°C – 35°C",
+        "Shipment Voltage": "≥ 51.2 V",
+        "Module Parallel": "Up to 15 units",
+        "Communication": "CAN 2.0 / RS232 / RS485",
+        "Case Material": "SPPC steel",
+        "Machine Dimensions (H×W×D)": "625.5 × 442 × 177 mm",
+        "Carton Box (W×H×D)": "688 × 557 × 227 mm",
+        "Wooden Box (W×H×D)": "696 × 565 × 335 mm",
+        "Net Weight": "45 kg",
+        "Gross Weight": "48 kg (carton) / 58 kg (wooden box)",
+        "Certification": "CE-EMC, IEC62619, UN38.3 / MSDS"
+      },
+      "images": [
+        "images/products/must-maximus-48100-1.webp",
+        "images/products/must-maximus-48100-2.webp",
+        "images/products/must-maximus-48100-3.webp"
+      ],
+      "zoomImages": [
+        "images/products/must-maximus-48100-1-hd.webp",
+        "images/products/must-maximus-48100-2-hd.webp",
+        "images/products/must-maximus-48100-3-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
         }
       ]
     }

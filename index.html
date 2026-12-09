@@ -26,9 +26,13 @@
 
 <meta name="theme-color" content="#0f172a">
 <meta name="format-detection" content="telephone=yes">
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="icon" href="/images/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="preload" as="image" href="/images/ecoflow-banner.webp?v=fd36bd6e" fetchpriority="high">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="image" href="/images/simtek-banner-hero.webp?v=0d7484e0" fetchpriority="high">
 
 <!-- Critical header CSS, inlined so the sticky header lays out correctly on first paint (and even if
      /styles.css is slow or fails to load). It sits BEFORE the stylesheet link on purpose: styles.css is the
@@ -36,60 +40,85 @@
      This is a copy of the header rules in styles.css ("4. Header", the header part of "16. Responsive", and
      .menu-btn-head in "22. Info & Navigation Sidebar Drawer"): if you change the header there, mirror it here. -->
 <style>
-.header-content{box-sizing:border-box;max-width:var(--maxw,1200px);margin:0 auto;padding:10px 14px 12px;display:flex;flex-direction:column;gap:10px}
-.header-top-row{display:flex;align-items:center;gap:10px;width:100%;min-width:0}
-.menu-btn-head{box-sizing:border-box;width:40px;height:40px;min-width:40px;padding:0;border-radius:11px;background:#fff;color:var(--ink,#0f172a);border:1.5px solid var(--line-2,#cbd5e1);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:0}
+/* Critical header CSS. These rules paint the header before styles.css arrives,
+   so they must match the NEW reference look - otherwise a slow connection
+   shows a black cart pill and a off-centre logo, then snaps. Colours are
+   inlined with a fallback because :root is not available yet. */
+.header-content{box-sizing:border-box;max-width:1280px;margin:0 auto;padding:8px 16px 0;display:flex;flex-direction:column;gap:0}
+.header-top-row{display:flex;align-items:center;gap:10px;width:100%;min-width:0;position:relative}
+.menu-btn-head{box-sizing:border-box;width:38px;height:38px;min-width:38px;padding:0;border-radius:8px;background:transparent;color:#1d1d1f;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:0}
 .menu-btn-head svg{width:18px;height:18px;display:block;flex-shrink:0}
-.brand-link{display:inline-flex;align-items:center;justify-content:flex-start;margin-right:auto;min-width:0;flex-shrink:1;line-height:0}
-html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
-.brand-logo-img{height:36px;width:auto;max-width:195px;display:block;object-fit:contain}
-.header-actions{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
-.lang-toggle{box-sizing:border-box;height:38px;min-width:44px;background:#fff;border:1.5px solid var(--line-2,#cbd5e1);border-radius:999px;padding:0 13px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;color:var(--ink,#0f172a);display:inline-flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0}
-.cart-btn-head{box-sizing:border-box;height:38px;background:var(--ink,#0f172a);color:#fff;border:none;padding:0 14px;border-radius:999px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1;white-space:nowrap;flex-shrink:0}
+/* Absolutely centred wordmark: the side clusters are different widths, so
+   flex centring would drift it a few px off true centre. */
+.brand-link{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;line-height:0;max-width:calc(100% - 116px)}
+html[dir="rtl"] .brand-link{left:auto;right:50%;transform:translateX(50%)}
+.brand-logo-img{height:32px;width:auto;max-width:100%;display:block;object-fit:contain}
+.header-actions{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.lang-toggle{box-sizing:border-box;height:34px;background:transparent;border:0;border-radius:8px;padding:0 9px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#3a3a3c;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0}
+.cart-btn-head{box-sizing:border-box;height:38px;background:transparent;color:#1d1d1f;border:0;padding:0 11px 0 9px;border-radius:999px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1;white-space:nowrap;flex-shrink:0;position:relative}
 .cart-btn-head svg{width:17px;height:17px;display:block;flex-shrink:0}
-.cart-count{box-sizing:border-box;background:var(--green,#25d366);color:#000;font-size:11px;font-weight:900;height:20px;min-width:22px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
-.search-bar{box-sizing:border-box;width:100%;max-width:none;height:42px;display:flex;align-items:center;gap:10px;padding:0 16px;border:1.5px solid var(--line-2,#cbd5e1);border-radius:999px;background:var(--bg,#f8fafc)}
-.search-icon{position:static;transform:none;width:16px;height:16px;color:#64748b;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;pointer-events:none;line-height:0}
+.cart-count{box-sizing:border-box;background:#c74800;color:#fff;font-size:11px;font-weight:800;height:18px;min-width:18px;padding:0 5px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.search-bar{box-sizing:border-box;width:100%;max-width:none;height:42px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid transparent;border-radius:8px;background:#f5f5f5;margin-bottom:8px}
+.search-icon{position:static;transform:none;width:16px;height:16px;color:#6b6b70;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;pointer-events:none;line-height:0}
 .search-icon svg{width:16px;height:16px;display:block}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.search-bar input{flex:1;width:100%;height:100%;padding:0;border:none;border-radius:0;background:transparent;font-family:inherit;font-size:13.5px;color:var(--ink,#0f172a)}
-@media (max-width:768px){
-  .header-content{padding:10px 12px 12px}
-  .header-top-row{gap:8px}
-  .brand-link{padding-right:6px}
-  html[dir="rtl"] .brand-link{padding-right:0;padding-left:6px}
-  .brand-logo-img{height:26px;max-width:100%}
-  .lang-toggle{height:36px;padding:0 11px;font-size:12.5px}
-  .cart-btn-head{height:36px;padding:0 12px;font-size:13px;gap:6px}
-  .search-bar{height:40px;padding:0 14px}
+.search-bar input{flex:1;width:100%;height:100%;padding:0;border:none;border-radius:0;background:transparent;font-family:inherit;font-size:14px;color:#1d1d1f}
+@media (max-width:760px){
+  .brand-logo-img{height:26px}
+  .search-bar{height:40px;margin-bottom:6px}
+  .cart-btn-head{padding:0 8px 0 6px;font-size:12px}
+  .cart-btn-head svg{width:18px;height:18px}
+  .lang-toggle{font-size:11px;padding:0 6px}
 }
-@media (max-width:480px){
-  .header-top-row{gap:6px}
-  .brand-logo-img{height:23px;max-width:132px}
-  .menu-btn-head{width:34px;height:34px;min-width:34px}
-  .header-actions{gap:5px}
-  .lang-toggle{height:34px;min-width:38px;padding:0 9px;font-size:12px}
-  .cart-btn-head{height:34px;padding:0 10px;font-size:12px;gap:5px}
+@media (max-width:600px){
+  .brand-link{max-width:calc(100% - 104px)}
+}
+@media (max-width:400px){
+  .cart-btn-head span[data-i18n="cart"]{display:none}
+  .brand-logo-img{height:24px}
 }
 </style>
 
-<link rel="stylesheet" href="/styles.css?v=6a25ce0b">
+<link rel="stylesheet" href="/styles.css?v=f87d5790">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://hallroadlahore.com/#organization",
+      "name": "Hall Road Lahore",
+      "legalName": "G Power & Electronics",
+      "url": "https://hallroadlahore.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://hallroadlahore.com/#logo",
+        "url": "https://hallroadlahore.com/images/logo.png",
+        "contentUrl": "https://hallroadlahore.com/images/logo.png",
+        "width": 600,
+        "height": 160,
+        "caption": "Hall Road Lahore"
+      },
+      "image": "https://hallroadlahore.com/images/og-cover.png",
+      "description": "Original solar inverters, lithium batteries, battery chargers and solar accessories direct from G Power & Electronics, Shop No. 1, Sarwar Centre, Hall Road, Lahore, with Cash on Delivery across Pakistan.",
+      "telephone": "+92-339-6202062",
+      "email": "gpower.pk1@gmail.com",
+      "address": { "@type": "PostalAddress", "streetAddress": "Shop No. 1, Sarwar Centre, Hall Road", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK" },
+      "sameAs": ["https://hallroadlahore.com/"]
+    },
+    {
       "@type": "Store",
       "@id": "https://hallroadlahore.com/#store",
       "name": "Hall Road Lahore",
       "legalName": "G Power & Electronics",
       "url": "https://hallroadlahore.com/",
-      "logo": "https://hallroadlahore.com/images/logo.svg",
+      "logo": "https://hallroadlahore.com/images/logo.png",
       "image": "https://hallroadlahore.com/images/og-cover.png",
       "description": "Original solar inverters, battery chargers and solar accessories direct from G Power & Electronics, Shop No. 1, Sarwar Centre, Hall Road, Lahore, with Cash on Delivery across Pakistan.",
       "telephone": "+92-339-6202062",
       "email": "gpower.pk1@gmail.com",
+      "parentOrganization": { "@id": "https://hallroadlahore.com/#organization" },
       "address": { "@type": "PostalAddress", "streetAddress": "Shop No. 1, Sarwar Centre, Hall Road", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK" },
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
@@ -152,7 +181,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
   ]
 }
 </script>
-<script type="application/ld+json" id="catalog-jsonld">{"@context":"https://schema.org","@type":"ItemList","@id":"https://hallroadlahore.com/#catalog","name":"Featured catalog","numberOfItems":36,"itemListElement":[{"@type":"ListItem","position":1,"name":"Simtek Flux Series PV9000 6KW Grid Sharing Solar Inverter (Battery Less)","url":"https://hallroadlahore.com/products/simtek-flux-series-pv9000-6kw-grid-sharing-solar-inverter.html"},{"@type":"ListItem","position":2,"name":"Simtek MPPT Plus Hybrid 120A Solar Charge Controller (170 VOC)","url":"https://hallroadlahore.com/products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html"},{"@type":"ListItem","position":3,"name":"Simtek MPPT Plus Hybrid 85A Solar Charge Controller (150 VOC)","url":"https://hallroadlahore.com/products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html"},{"@type":"ListItem","position":4,"name":"Simtek DC King 70A MPPT Solar Charge Controller (110 VOC)","url":"https://hallroadlahore.com/products/simtek-dc-king-70a-mppt-solar-charge-controller.html"},{"@type":"ListItem","position":5,"name":"Simtek Planet40 40A MPPT Solar Charge Controller (70 VOC)","url":"https://hallroadlahore.com/products/simtek-planet40-40a-mppt-solar-charge-controller.html"},{"@type":"ListItem","position":6,"name":"Simtek Fully Automatic Battery Charger 12V 30A (3-Stage)","url":"https://hallroadlahore.com/products/simtek-battery-charger-12v-30a.html"},{"@type":"ListItem","position":7,"name":"Simtek Digital Fully Automatic Battery Charger 12V 20A with Digital Meter","url":"https://hallroadlahore.com/products/simtek-digital-battery-charger-12v-20a.html"},{"@type":"ListItem","position":8,"name":"Simtek Battery Charger 12V 20A Fully Automatic (LED Indicators)","url":"https://hallroadlahore.com/products/simtek-battery-charger-12v-20a.html"},{"@type":"ListItem","position":9,"name":"Simko 3.2KW PV Inverter Black Panther - Direct Solar (2-4 Panels)","url":"https://hallroadlahore.com/products/simko-3-2kw-pv-inverter-black-panther.html"},{"@type":"ListItem","position":10,"name":"Energy 1.5KW PV Inverter - Direct Solar Without Battery (1-3 Panels)","url":"https://hallroadlahore.com/products/energy-1-5kw-pv-inverter-direct-solar-without-battery.html"},{"@type":"ListItem","position":11,"name":"Energy MPPT 80A Solar Charge Controller 12V/24V (98% Efficiency)","url":"https://hallroadlahore.com/products/energy-mppt-80a-solar-charge-controller.html"},{"@type":"ListItem","position":12,"name":"Alkaram Power Inverter 6000W - 12V DC to 220V AC with Display Screen","url":"https://hallroadlahore.com/products/alkaram-power-inverter-6000w-12v.html"},{"@type":"ListItem","position":13,"name":"Alkaram Power Inverter 4000W PI-4000W - 12V DC to 220V AC with Display","url":"https://hallroadlahore.com/products/alkaram-power-inverter-4000w-12v.html"},{"@type":"ListItem","position":14,"name":"Alkaram Power Inverter 3000W PI-3000W - 12V DC to 220V AC with Display","url":"https://hallroadlahore.com/products/alkaram-power-inverter-3000w-12v.html"},{"@type":"ListItem","position":15,"name":"Alkaram Power Inverter 2000W - 12V DC to 220V AC with Display","url":"https://hallroadlahore.com/products/alkaram-power-inverter-2000w-12v.html"},{"@type":"ListItem","position":16,"name":"EcoFlow RIVER 2 Portable Power Station","url":"https://hallroadlahore.com/products/ecoflow-river-2.html"},{"@type":"ListItem","position":17,"name":"EcoFlow RIVER 2 Max","url":"https://hallroadlahore.com/products/ecoflow-river-2-max.html"},{"@type":"ListItem","position":18,"name":"EcoFlow RIVER 2 Pro","url":"https://hallroadlahore.com/products/ecoflow-river-2-pro.html"},{"@type":"ListItem","position":19,"name":"EcoFlow DELTA 2","url":"https://hallroadlahore.com/products/ecoflow-delta-2.html"},{"@type":"ListItem","position":20,"name":"EcoFlow DELTA 2 Max","url":"https://hallroadlahore.com/products/ecoflow-delta-2-max.html"},{"@type":"ListItem","position":21,"name":"EcoFlow DELTA 2 Max Plus","url":"https://hallroadlahore.com/products/ecoflow-delta-2-max-plus.html"},{"@type":"ListItem","position":22,"name":"EcoFlow DELTA Pro","url":"https://hallroadlahore.com/products/ecoflow-delta-pro.html"},{"@type":"ListItem","position":23,"name":"EcoFlow DELTA Pro Extra Battery","url":"https://hallroadlahore.com/products/ecoflow-delta-pro-extra-battery.html"},{"@type":"ListItem","position":24,"name":"EcoFlow DELTA 2 Extra Battery","url":"https://hallroadlahore.com/products/ecoflow-delta-2-extra-battery.html"},{"@type":"ListItem","position":25,"name":"EcoFlow DELTA Max Extra Battery","url":"https://hallroadlahore.com/products/ecoflow-delta-max-extra-battery.html"},{"@type":"ListItem","position":26,"name":"EcoFlow GLACIER Portable Refrigerator","url":"https://hallroadlahore.com/products/ecoflow-glacier.html"},{"@type":"ListItem","position":27,"name":"EcoFlow WAVE 2 Portable Air Conditioner","url":"https://hallroadlahore.com/products/ecoflow-wave-2.html"},{"@type":"ListItem","position":28,"name":"EcoFlow WAVE 2 Add-on Battery","url":"https://hallroadlahore.com/products/ecoflow-wave-2-add-on-battery.html"},{"@type":"ListItem","position":29,"name":"EcoFlow RAPID Power Bank (25,000mAh)","url":"https://hallroadlahore.com/products/ecoflow-rapid-power-bank-25000.html"},{"@type":"ListItem","position":30,"name":"EcoFlow RAPID Power Bank (20,000mAh)","url":"https://hallroadlahore.com/products/ecoflow-rapid-power-bank-20000.html"},{"@type":"ListItem","position":31,"name":"EcoFlow RAPID Magnetic Power Bank (10,000mAh)","url":"https://hallroadlahore.com/products/ecoflow-rapid-power-bank-10000.html"},{"@type":"ListItem","position":32,"name":"EcoFlow RAPID Power Bank (10,000mAh, Cable)","url":"https://hallroadlahore.com/products/ecoflow-rapid-power-bank-10000-cable.html"},{"@type":"ListItem","position":33,"name":"EcoFlow 65W GaN Charger","url":"https://hallroadlahore.com/products/ecoflow-65w-gan-charger.html"},{"@type":"ListItem","position":34,"name":"Solar Panel Water Drain Clips - Stainless Steel","url":"https://hallroadlahore.com/products/solar-panel-water-drain-clip-stainless-steel-10pcs.html"},{"@type":"ListItem","position":35,"name":"Solar Panel Water Drain Clips - Plastic","url":"https://hallroadlahore.com/products/solar-panel-water-drain-clip-plastic-10pcs.html"},{"@type":"ListItem","position":36,"name":"Instant Electric Water Heater Tap - Digital Display","url":"https://hallroadlahore.com/products/instant-electric-water-heater-tap-digital-display.html"}]}</script>
+<script type="application/ld+json" id="catalog-jsonld">{"@context":"https://schema.org","@type":"ItemList","@id":"https://hallroadlahore.com/#catalog","name":"Featured catalog","numberOfItems":42,"itemListElement":[{"@type":"ListItem","position":1,"name":"Simtek Flux Series PV9000 6KW Grid Sharing Solar Inverter (Battery Less)","url":"https://hallroadlahore.com/products/simtek-flux-series-pv9000-6kw-grid-sharing-solar-inverter.html"},{"@type":"ListItem","position":2,"name":"Simtek MPPT Plus Hybrid 120A Solar Charge Controller (170 VOC)","url":"https://hallroadlahore.com/products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html"},{"@type":"ListItem","position":3,"name":"Simtek MPPT Plus Hybrid 85A Solar Charge Controller (150 VOC)","url":"https://hallroadlahore.com/products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html"},{"@type":"ListItem","position":4,"name":"Simtek DC King 70A MPPT Solar Charge Controller (110 VOC)","url":"https://hallroadlahore.com/products/simtek-dc-king-70a-mppt-solar-charge-controller.html"},{"@type":"ListItem","position":5,"name":"Simtek Planet40 40A MPPT Solar Charge Controller (70 VOC)","url":"https://hallroadlahore.com/products/simtek-planet40-40a-mppt-solar-charge-controller.html"},{"@type":"ListItem","position":6,"name":"Simtek Fully Automatic Battery Charger 12V 30A (3-Stage)","url":"https://hallroadlahore.com/products/simtek-battery-charger-12v-30a.html"},{"@type":"ListItem","position":7,"name":"Simtek Digital Fully Automatic Battery Charger 12V 20A with Digital Meter","url":"https://hallroadlahore.com/products/simtek-digital-battery-charger-12v-20a.html"},{"@type":"ListItem","position":8,"name":"Simtek Battery Charger 12V 20A Fully Automatic (LED Indicators)","url":"https://hallroadlahore.com/products/simtek-battery-charger-12v-20a.html"},{"@type":"ListItem","position":9,"name":"Simko 3.2KW PV Inverter Black Panther - Direct Solar (2-4 Panels)","url":"https://hallroadlahore.com/products/simko-3-2kw-pv-inverter-black-panther.html"},{"@type":"ListItem","position":10,"name":"Energy 1.5KW PV Inverter - Direct Solar Without Battery (1-3 Panels)","url":"https://hallroadlahore.com/products/energy-1-5kw-pv-inverter-direct-solar-without-battery.html"},{"@type":"ListItem","position":11,"name":"Energy MPPT 80A Solar Charge Controller 12V/24V (98% Efficiency)","url":"https://hallroadlahore.com/products/energy-mppt-80a-solar-charge-controller.html"},{"@type":"ListItem","position":12,"name":"Alkaram Power Inverter 6000W - 12V DC to 220V AC with Display Screen","url":"https://hallroadlahore.com/products/alkaram-power-inverter-6000w-12v.html"},{"@type":"ListItem","position":13,"name":"Alkaram Power Inverter 4000W PI-4000W - 12V DC to 220V AC with Display","url":"https://hallroadlahore.com/products/alkaram-power-inverter-4000w-12v.html"},{"@type":"ListItem","position":14,"name":"Alkaram Power Inverter 3000W PI-3000W - 12V DC to 220V AC with Display","url":"https://hallroadlahore.com/products/alkaram-power-inverter-3000w-12v.html"},{"@type":"ListItem","position":15,"name":"Alkaram Power Inverter 2000W - 12V DC to 220V AC with Display","url":"https://hallroadlahore.com/products/alkaram-power-inverter-2000w-12v.html"},{"@type":"ListItem","position":16,"name":"EcoFlow RIVER 2 Portable Power Station","url":"https://hallroadlahore.com/products/ecoflow-river-2.html"},{"@type":"ListItem","position":17,"name":"EcoFlow RIVER 2 Max","url":"https://hallroadlahore.com/products/ecoflow-river-2-max.html"},{"@type":"ListItem","position":18,"name":"EcoFlow RIVER 2 Pro","url":"https://hallroadlahore.com/products/ecoflow-river-2-pro.html"},{"@type":"ListItem","position":19,"name":"EcoFlow DELTA 2","url":"https://hallroadlahore.com/products/ecoflow-delta-2.html"},{"@type":"ListItem","position":20,"name":"EcoFlow DELTA 2 Max","url":"https://hallroadlahore.com/products/ecoflow-delta-2-max.html"},{"@type":"ListItem","position":21,"name":"EcoFlow DELTA 2 Max Plus","url":"https://hallroadlahore.com/products/ecoflow-delta-2-max-plus.html"},{"@type":"ListItem","position":22,"name":"EcoFlow DELTA Pro","url":"https://hallroadlahore.com/products/ecoflow-delta-pro.html"},{"@type":"ListItem","position":23,"name":"EcoFlow DELTA Pro Extra Battery","url":"https://hallroadlahore.com/products/ecoflow-delta-pro-extra-battery.html"},{"@type":"ListItem","position":24,"name":"EcoFlow DELTA 2 Extra Battery","url":"https://hallroadlahore.com/products/ecoflow-delta-2-extra-battery.html"},{"@type":"ListItem","position":25,"name":"EcoFlow DELTA Max Extra Battery","url":"https://hallroadlahore.com/products/ecoflow-delta-max-extra-battery.html"},{"@type":"ListItem","position":26,"name":"EcoFlow GLACIER Portable Refrigerator","url":"https://hallroadlahore.com/products/ecoflow-glacier.html"},{"@type":"ListItem","position":27,"name":"EcoFlow WAVE 2 Portable Air Conditioner","url":"https://hallroadlahore.com/products/ecoflow-wave-2.html"},{"@type":"ListItem","position":28,"name":"EcoFlow WAVE 2 Add-on Battery","url":"https://hallroadlahore.com/products/ecoflow-wave-2-add-on-battery.html"},{"@type":"ListItem","position":29,"name":"EcoFlow RAPID Power Bank (25,000mAh)","url":"https://hallroadlahore.com/products/ecoflow-rapid-power-bank-25000.html"},{"@type":"ListItem","position":30,"name":"EcoFlow RAPID Power Bank (20,000mAh)","url":"https://hallroadlahore.com/products/ecoflow-rapid-power-bank-20000.html"},{"@type":"ListItem","position":31,"name":"EcoFlow RAPID Magnetic Power Bank (10,000mAh)","url":"https://hallroadlahore.com/products/ecoflow-rapid-power-bank-10000.html"},{"@type":"ListItem","position":32,"name":"EcoFlow RAPID Power Bank (10,000mAh, Cable)","url":"https://hallroadlahore.com/products/ecoflow-rapid-power-bank-10000-cable.html"},{"@type":"ListItem","position":33,"name":"EcoFlow 65W GaN Charger","url":"https://hallroadlahore.com/products/ecoflow-65w-gan-charger.html"},{"@type":"ListItem","position":34,"name":"Solar Panel Water Drain Clips - Stainless Steel","url":"https://hallroadlahore.com/products/solar-panel-water-drain-clip-stainless-steel-10pcs.html"},{"@type":"ListItem","position":35,"name":"Solar Panel Water Drain Clips - Plastic","url":"https://hallroadlahore.com/products/solar-panel-water-drain-clip-plastic-10pcs.html"},{"@type":"ListItem","position":36,"name":"Instant Electric Water Heater Tap - Digital Display","url":"https://hallroadlahore.com/products/instant-electric-water-heater-tap-digital-display.html"},{"@type":"ListItem","position":37,"name":"MUST Power MAGNUM DUAL PV 4200 3.5KW Hybrid Solar Inverter (24V)","url":"https://hallroadlahore.com/products/must-power-magnum-dual-3-5kw-hybrid-solar-inverter.html"},{"@type":"ListItem","position":38,"name":"MUST Power MAGNUM DUAL PV 6200 5.5KW Hybrid Solar Inverter (48V)","url":"https://hallroadlahore.com/products/must-power-magnum-dual-5-5kw-hybrid-solar-inverter.html"},{"@type":"ListItem","position":39,"name":"MUST Power LIONEX DUAL PV 9000 6KW IP65 Hybrid Solar Inverter (48V)","url":"https://hallroadlahore.com/products/must-power-lionex-dual-6kw-ip65-hybrid-solar-inverter.html"},{"@type":"ListItem","position":40,"name":"MUST Power OPTIMUM DUAL PV 5500 4KW Hybrid Solar Inverter (24V)","url":"https://hallroadlahore.com/products/must-power-optimum-dual-4kw-hybrid-solar-inverter.html"},{"@type":"ListItem","position":41,"name":"MUST Power OPTIMUM DUAL PV 8500 6KW Hybrid Solar Inverter (48V)","url":"https://hallroadlahore.com/products/must-power-optimum-dual-6kw-hybrid-solar-inverter.html"},{"@type":"ListItem","position":42,"name":"MUST Power MAXIMUS 48100 5.12kWh 51.2V 100Ah LiFePO4 Lithium Battery","url":"https://hallroadlahore.com/products/must-power-maximus-48100-5-12kwh-lithium-battery.html"}]}</script>
 </head>
 <body>
 
@@ -171,7 +200,10 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       </button>
 
       <button class="brand-link" type="button" data-action="scroll-top" aria-label="Hall Road Lahore - back to top" style="background:none;border:none;padding:0;cursor:pointer;">
-        <img src="/images/logo.svg" alt="Hall Road Lahore" width="195" height="36" class="brand-logo-img">
+        <picture class="brand-logo-pic">
+          <source media="(max-width: 600px)" srcset="/images/logo-compact.svg" width="253" height="48">
+          <img src="/images/logo.svg" alt="Hall Road Lahore" width="373" height="48" class="brand-logo-img" decoding="async" fetchpriority="high">
+        </picture>
       </button>
 
       <div class="header-actions">
@@ -193,35 +225,226 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
   </div>
 </header>
 
-<!-- 3b. ECOFLOW BANNER — supplied artwork with a short caption on the empty left side -->
-<a class="brand-banner" href="/collections/ecoflow.html" aria-label="Shop EcoFlow portable power stations">
-  <img src="/images/ecoflow-banner.webp?v=fd36bd6e" alt="EcoFlow portable power stations on display" width="1797" height="937" fetchpriority="high" decoding="async">
-  <div class="brand-banner-caption">
-    <img class="brand-banner-logo" src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="520" height="301" decoding="async">
-  </div>
-</a>
+<!-- 3a. BRAND MOSAIC — Simtek leads at full width, then EcoFlow and MUST
+     split the row beneath it. Each tile is its own crop, made at the layout
+     aspect ratio, so nothing important gets cut by object-fit. -->
+<div class="brand-mosaic">
+  <a class="brand-banner brand-banner-hero" href="/collections/solar.html" aria-label="Shop Simtek MPPT controllers and battery chargers">
+    <img src="/images/simtek-banner-hero.webp?v=0d7484e0" alt="Simtek MPPT solar charge controllers and battery chargers" width="1400" height="490" fetchpriority="high" decoding="async">
+    <!-- Hero copy: the reference leads with a benefit headline and a button,
+         not just a photograph. Rendered as text rather than baked into the
+         image so it stays sharp at any width and translates to Urdu. -->
+    <div class="hero-copy">
+      <span class="hero-eyebrow">Simtek &middot; MPPT solar</span>
+      <span class="hero-title">Charge <em>up to 98%</em><br>efficiently</span>
+      <span class="hero-cta">Shop Simtek <span aria-hidden="true">&rarr;</span></span>
+    </div>
+    <div class="brand-banner-caption">
+      <img class="brand-banner-logo simtek-banner-logo" src="/images/brand/simtek-logo.webp" alt="Simtek" width="260" height="97" decoding="async">
+    </div>
+  </a>
 
-<!-- 3c. SIMTEK BANNER — official Simtek MPPT & battery chargers -->
-<a class="brand-banner" href="/collections/solar.html" aria-label="Shop Simtek MPPT controllers and battery chargers">
-  <img src="/images/simtek-banner.webp?v=ebb655df" alt="Simtek MPPT solar charge controllers and battery chargers" width="1600" height="589" decoding="async">
-  <div class="brand-banner-caption">
-    <img class="brand-banner-logo simtek-banner-logo" src="/images/brand/simtek-logo.webp" alt="Simtek" width="260" height="97" decoding="async">
+  <div class="brand-mosaic-split">
+    <a class="brand-banner brand-banner-tile" href="/collections/ecoflow.html" aria-label="Shop EcoFlow portable power stations">
+      <img src="/images/ecoflow-banner-tile.webp?v=20d615dd" alt="EcoFlow portable power stations on display" width="700" height="350" loading="lazy" decoding="async">
+      <div class="brand-banner-caption">
+        <img class="brand-banner-logo" src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="520" height="301" decoding="async">
+      </div>
+    </a>
+
+    <a class="brand-banner brand-banner-tile" href="/collections/inverters.html" aria-label="Shop MUST Power hybrid solar inverters and lithium batteries">
+      <img src="/images/must-banner-tile.webp?v=467a9020" alt="MUST Power hybrid solar inverters and MAXIMUS lithium battery" width="700" height="350" loading="lazy" decoding="async">
+      <div class="brand-banner-caption brand-banner-caption-must">
+        <span class="must-tile-title">MUST POWER</span>
+        <span class="must-tile-sub">Inverters &amp; lithium batteries</span>
+      </div>
+    </a>
   </div>
-</a>
+</div>
+
+<!-- 3b. CATEGORY TILES — the reference's "Shop By Categories" disc row.
+     Built by build.mjs from products.json so every disc points at a real
+     collection page and carries a live product count. -->
+<section class="cat-tiles-panel" aria-labelledby="catTilesHeading">
+  <div class="cat-tiles-head">
+    <h2 class="cat-tiles-title section-tab" id="catTilesHeading">Shop by category</h2>
+    <button class="cat-tiles-viewall" type="button" data-action="deals-view-all">View all</button>
+  </div>
+  <div class="cat-tiles" id="catTiles">
+<!-- SSR_CATTILES_START -->
+    <a class="cat-tile" href="/collections/inverters.html">
+      <span class="cat-tile-ring"><img src="/images/products/simtek-flux-pv9000-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">Inverters</span>
+      <span class="cat-tile-count" aria-hidden="true">12 items</span>
+    </a>
+    <a class="cat-tile" href="/collections/batteries.html">
+      <span class="cat-tile-ring"><img src="/images/products/must-maximus-48100-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">Lithium Batteries</span>
+      <span class="cat-tile-count" aria-hidden="true">1 item</span>
+    </a>
+    <a class="cat-tile" href="/collections/solar.html">
+      <span class="cat-tile-ring"><img src="/images/products/simtek-mppt-plus-120a-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">Solar &amp; MPPT</span>
+      <span class="cat-tile-count" aria-hidden="true">7 items</span>
+    </a>
+    <a class="cat-tile" href="/collections/chargers.html">
+      <span class="cat-tile-ring"><img src="/images/products/simtek-charger-12v-30a-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">Battery Chargers</span>
+      <span class="cat-tile-count" aria-hidden="true">3 items</span>
+    </a>
+    <a class="cat-tile" href="/collections/ecoflow.html">
+      <span class="cat-tile-ring"><img src="/images/products/ecoflow-river-2-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">EcoFlow Power</span>
+      <span class="cat-tile-count" aria-hidden="true">18 items</span>
+    </a>
+    <a class="cat-tile" href="/#WaterHeaters">
+      <span class="cat-tile-ring"><img src="/images/products/instant-electric-water-heater-tap-1-400.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+      <span class="cat-tile-name">Water Heaters</span>
+      <span class="cat-tile-count" aria-hidden="true">1 item</span>
+    </a>
+<!-- SSR_CATTILES_END -->
+  </div>
+</section>
+
+<!-- 3c. CONFIDENCE RIBBON — the reference's orange "Buy With Confidence"
+     band. The three claims are the ones the store can actually keep. -->
+<div class="confidence-band">
+  <div class="confidence-inner">
+    <span class="confidence-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+    </span>
+    <div class="confidence-text">
+      <div class="confidence-title">Buy with confidence</div>
+      <div class="confidence-sub">Best prices in Hall Road &middot; 7-day replacement policy &middot; Real shop, real warranty</div>
+    </div>
+    <div class="confidence-badge">
+      <b>100%</b>
+      <span>Original</span>
+    </div>
+  </div>
+</div>
+
+<!-- 3e. TOP DEALS SHELF — biggest genuine savings first. app.js re-renders it in the
+     current language; the SSR markup below is the English fallback and is hidden
+     by JS whenever a category filter or search is active. -->
+<section class="deals-shelf" id="dealsShelf" aria-labelledby="dealsHeading">
+  <div class="shelf-head">
+    <div>
+      <h2 class="shelf-title section-tab" id="dealsHeading">Today's Top Deals</h2>
+      <p class="shelf-sub">Biggest genuine savings across the store</p>
+    </div>
+    <button class="shelf-link" type="button" data-action="deals-view-all">View all <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="deals-rail" id="dealsRail">
+<!-- SSR_DEALS_START -->
+    <a class="deal-card" href="/products/ecoflow-delta-pro.html" aria-label="EcoFlow DELTA Pro, Rs. 471,500, save Rs. 117,900">
+      <span class="deal-save">Save Rs. 117,900</span>
+      <img class="deal-image" src="/images/products/ecoflow-delta-pro-1-400.webp" srcset="/images/products/ecoflow-delta-pro-1-400.webp 400w, /images/products/ecoflow-delta-pro-1.webp 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="EcoFlow DELTA Pro" width="400" height="400" loading="lazy" decoding="async">
+      <h3 class="deal-title">EcoFlow DELTA Pro</h3>
+      <div class="deal-price-box">
+        <span class="deal-old">Rs. 589,400</span>
+        <span class="deal-now">Rs. 471,500</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="deal-card" href="/products/ecoflow-delta-2-max-plus.html" aria-label="EcoFlow DELTA 2 Max Plus, Rs. 303,500, save Rs. 75,900">
+      <span class="deal-save">Save Rs. 75,900</span>
+      <img class="deal-image" src="/images/products/ecoflow-delta-2-max-plus-1-400.webp" srcset="/images/products/ecoflow-delta-2-max-plus-1-400.webp 400w, /images/products/ecoflow-delta-2-max-plus-1.webp 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="EcoFlow DELTA 2 Max Plus" width="400" height="400" loading="lazy" decoding="async">
+      <h3 class="deal-title">EcoFlow DELTA 2 Max Plus</h3>
+      <div class="deal-price-box">
+        <span class="deal-old">Rs. 379,400</span>
+        <span class="deal-now">Rs. 303,500</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="deal-card" href="/products/ecoflow-delta-2-max.html" aria-label="EcoFlow DELTA 2 Max, Rs. 240,500, save Rs. 60,200">
+      <span class="deal-save">Save Rs. 60,200</span>
+      <img class="deal-image" src="/images/products/ecoflow-delta-2-max-1-400.webp" srcset="/images/products/ecoflow-delta-2-max-1-400.webp 400w, /images/products/ecoflow-delta-2-max-1.webp 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="EcoFlow DELTA 2 Max" width="400" height="400" loading="lazy" decoding="async">
+      <h3 class="deal-title">EcoFlow DELTA 2 Max</h3>
+      <div class="deal-price-box">
+        <span class="deal-old">Rs. 300,700</span>
+        <span class="deal-now">Rs. 240,500</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="deal-card" href="/products/ecoflow-delta-pro-extra-battery.html" aria-label="EcoFlow DELTA Pro Extra Battery, Rs. 230,000, save Rs. 57,500">
+      <span class="deal-save">Save Rs. 57,500</span>
+      <img class="deal-image" src="/images/products/ecoflow-delta-pro-extra-battery-1-400.webp" srcset="/images/products/ecoflow-delta-pro-extra-battery-1-400.webp 400w, /images/products/ecoflow-delta-pro-extra-battery-1.webp 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="EcoFlow DELTA Pro Extra Battery" width="400" height="400" loading="lazy" decoding="async">
+      <h3 class="deal-title">EcoFlow DELTA Pro Extra Battery</h3>
+      <div class="deal-price-box">
+        <span class="deal-old">Rs. 287,500</span>
+        <span class="deal-now">Rs. 230,000</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="deal-card" href="/products/ecoflow-glacier.html" aria-label="EcoFlow GLACIER Portable Refrigerator, Rs. 167,000, save Rs. 41,800">
+      <span class="deal-save">Save Rs. 41,800</span>
+      <img class="deal-image" src="/images/products/ecoflow-glacier-1-400.webp" srcset="/images/products/ecoflow-glacier-1-400.webp 400w, /images/products/ecoflow-glacier-1.webp 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="EcoFlow GLACIER Portable Refrigerator" width="400" height="400" loading="lazy" decoding="async">
+      <h3 class="deal-title">EcoFlow GLACIER Portable Refrigerator</h3>
+      <div class="deal-price-box">
+        <span class="deal-old">Rs. 208,800</span>
+        <span class="deal-now">Rs. 167,000</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="deal-card" href="/products/must-power-optimum-dual-4kw-hybrid-solar-inverter.html" aria-label="MUST Power OPTIMUM DUAL PV 5500 4KW Hybrid Solar Inverter (24V), Rs. 105,000, save Rs. 27,000">
+      <span class="deal-save">Save Rs. 27,000</span>
+      <img class="deal-image" src="/images/products/must-optimum-dual-4kw-1-400.webp" srcset="/images/products/must-optimum-dual-4kw-1-400.webp 400w, /images/products/must-optimum-dual-4kw-1.webp 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="MUST Power OPTIMUM DUAL PV 5500 4KW Hybrid Solar Inverter (24V)" width="400" height="400" loading="lazy" decoding="async">
+      <h3 class="deal-title">MUST Power OPTIMUM DUAL PV 5500 4KW Hybrid Solar Inverter (24V)</h3>
+      <div class="deal-price-box">
+        <span class="deal-old">Rs. 132,000</span>
+        <span class="deal-now">Rs. 105,000</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="deal-card" href="/products/must-power-lionex-dual-6kw-ip65-hybrid-solar-inverter.html" aria-label="MUST Power LIONEX DUAL PV 9000 6KW IP65 Hybrid Solar Inverter (48V), Rs. 215,000, save Rs. 24,000">
+      <span class="deal-save">Save Rs. 24,000</span>
+      <img class="deal-image" src="/images/products/must-lionex-dual-6kw-1-400.webp" srcset="/images/products/must-lionex-dual-6kw-1-400.webp 400w, /images/products/must-lionex-dual-6kw-1.webp 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="MUST Power LIONEX DUAL PV 9000 6KW IP65 Hybrid Solar Inverter (48V)" width="400" height="400" loading="lazy" decoding="async">
+      <h3 class="deal-title">MUST Power LIONEX DUAL PV 9000 6KW IP65 Hybrid Solar Inverter (48V)</h3>
+      <div class="deal-price-box">
+        <span class="deal-old">Rs. 239,000</span>
+        <span class="deal-now">Rs. 215,000</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="deal-card" href="/products/ecoflow-wave-2.html" aria-label="EcoFlow WAVE 2 Portable Air Conditioner, Rs. 135,500, save Rs. 24,000">
+      <span class="deal-save">Save Rs. 24,000</span>
+      <img class="deal-image" src="/images/products/ecoflow-wave-2-1-400.webp" srcset="/images/products/ecoflow-wave-2-1-400.webp 400w, /images/products/ecoflow-wave-2-1.webp 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="EcoFlow WAVE 2 Portable Air Conditioner" width="400" height="400" loading="lazy" decoding="async">
+      <h3 class="deal-title">EcoFlow WAVE 2 Portable Air Conditioner</h3>
+      <div class="deal-price-box">
+        <span class="deal-old">Rs. 159,500</span>
+        <span class="deal-now">Rs. 135,500</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+<!-- SSR_DEALS_END -->
+  </div>
+</section>
 
 <!-- 4. CATEGORY TABS -->
-<div class="category-tabs-container" id="categoryTabs" role="group" aria-label="Filter by category"></div>
+<div class="category-tabs-container" id="categoryTabs" role="group" aria-label="Filter by category">
+<!-- SSR_CATTABS_START -->
+  <a class="cat-btn active" href="/" data-category="All" aria-current="page">All Products</a>
+  <a class="cat-btn" href="/collections/inverters.html" data-category="Inverters">Inverters</a>
+  <a class="cat-btn" href="/collections/batteries.html" data-category="Batteries">Lithium Batteries</a>
+  <a class="cat-btn" href="/collections/chargers.html" data-category="Chargers">Battery Chargers</a>
+  <a class="cat-btn" href="/collections/solar.html" data-category="Solar">Solar Accessories</a>
+  <a class="cat-btn" href="/#WaterHeaters" data-category="WaterHeaters">Water Heaters</a>
+  <a class="cat-btn" href="/collections/ecoflow.html" data-category="EcoFlow">EcoFlow Power</a>
+<!-- SSR_CATTABS_END -->
+</div>
 
 <!-- 5. PRODUCTS -->
 <main id="main" class="catalog-container">
   <h1 class="sr-only" id="catalogSeoTitle">Solar Inverters, MPPT Controllers &amp; Battery Chargers — Hall Road Lahore</h1>
   <div class="catalog-toolbar">
-    <h2 class="section-heading" id="catalogHeading">All Products</h2>
+    <h2 class="section-heading section-tab" id="catalogHeading">All Products</h2>
     <select id="sortSelect" class="sort-select" aria-label="Sort products"></select>
   </div>
   <div class="product-grid" id="productGrid">
 <!-- SSR_CATALOG_START -->
     <a class="product-card" href="/products/simtek-flux-series-pv9000-6kw-grid-sharing-solar-inverter.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 6.5k</span>
       <span class="product-brand-mark simtek"><img src="/images/brand/simtek-logo.webp" alt="Simtek" width="52" height="19" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/simtek-flux-pv9000-1-400.webp" srcset="/images/products/simtek-flux-pv9000-1-400.webp 400w, /images/products/simtek-flux-pv9000-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Simtek Flux Series PV9000 6KW Grid Sharing Solar Inverter (Battery Less)" width="400" height="400" decoding="async" fetchpriority="high">
       <div>
@@ -235,6 +458,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 5.8k</span>
       <span class="product-brand-mark simtek"><img src="/images/brand/simtek-logo.webp" alt="Simtek" width="52" height="19" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/simtek-mppt-plus-120a-1-400.webp" srcset="/images/products/simtek-mppt-plus-120a-1-400.webp 400w, /images/products/simtek-mppt-plus-120a-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Simtek MPPT Plus Hybrid 120A Solar Charge Controller (170 VOC)" width="400" height="400" decoding="async" fetchpriority="high">
       <div>
@@ -248,6 +472,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 4.2k</span>
       <span class="product-brand-mark simtek"><img src="/images/brand/simtek-logo.webp" alt="Simtek" width="52" height="19" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/simtek-mppt-plus-85a-1-400.webp" srcset="/images/products/simtek-mppt-plus-85a-1-400.webp 400w, /images/products/simtek-mppt-plus-85a-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Simtek MPPT Plus Hybrid 85A Solar Charge Controller (150 VOC)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -261,6 +486,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/simtek-dc-king-70a-mppt-solar-charge-controller.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 3.7k</span>
       <span class="product-brand-mark simtek"><img src="/images/brand/simtek-logo.webp" alt="Simtek" width="52" height="19" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/simtek-dc-king-70a-1-400.webp" srcset="/images/products/simtek-dc-king-70a-1-400.webp 400w, /images/products/simtek-dc-king-70a-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Simtek DC King 70A MPPT Solar Charge Controller (110 VOC)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -274,6 +500,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/simtek-planet40-40a-mppt-solar-charge-controller.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 2k</span>
       <span class="product-brand-mark simtek"><img src="/images/brand/simtek-logo.webp" alt="Simtek" width="52" height="19" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/simtek-planet40-1-400.webp" srcset="/images/products/simtek-planet40-1-400.webp 400w, /images/products/simtek-planet40-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Simtek Planet40 40A MPPT Solar Charge Controller (70 VOC)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -287,6 +514,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/simtek-battery-charger-12v-30a.html">
+      
       <span class="product-brand-mark simtek"><img src="/images/brand/simtek-logo.webp" alt="Simtek" width="52" height="19" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/simtek-charger-12v-30a-1-400.webp" srcset="/images/products/simtek-charger-12v-30a-1-400.webp 400w, /images/products/simtek-charger-12v-30a-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Simtek Fully Automatic Battery Charger 12V 30A (3-Stage)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -300,6 +528,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/simtek-digital-battery-charger-12v-20a.html">
+      
       <span class="product-brand-mark simtek"><img src="/images/brand/simtek-logo.webp" alt="Simtek" width="52" height="19" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/simtek-digital-charger-12v-20a-1-400.webp" srcset="/images/products/simtek-digital-charger-12v-20a-1-400.webp 400w, /images/products/simtek-digital-charger-12v-20a-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Simtek Digital Fully Automatic Battery Charger 12V 20A with Digital Meter" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -313,6 +542,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/simtek-battery-charger-12v-20a.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 1.1k</span>
       <span class="product-brand-mark simtek"><img src="/images/brand/simtek-logo.webp" alt="Simtek" width="52" height="19" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/simtek-charger-12v-20a-basic-1-400.webp" srcset="/images/products/simtek-charger-12v-20a-basic-1-400.webp 400w, /images/products/simtek-charger-12v-20a-basic-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Simtek Battery Charger 12V 20A Fully Automatic (LED Indicators)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -326,6 +556,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/simko-3-2kw-pv-inverter-black-panther.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 4.2k</span>
       <span class="product-brand-mark">Simko</span>
       <img class="product-image" src="/images/products/simko-3-2kw-pv-inverter-1-400.webp" srcset="/images/products/simko-3-2kw-pv-inverter-1-400.webp 400w, /images/products/simko-3-2kw-pv-inverter-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Simko 3.2KW PV Inverter Black Panther - Direct Solar (2-4 Panels)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -339,6 +570,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/energy-1-5kw-pv-inverter-direct-solar-without-battery.html">
+      
       <span class="product-brand-mark">Energy</span>
       <img class="product-image" src="/images/products/energy-1-5kw-pv-inverter-1-400.webp" srcset="/images/products/energy-1-5kw-pv-inverter-1-400.webp 400w, /images/products/energy-1-5kw-pv-inverter-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Energy 1.5KW PV Inverter - Direct Solar Without Battery (1-3 Panels)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -352,6 +584,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/energy-mppt-80a-solar-charge-controller.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 2.1k</span>
       
       <img class="product-image" src="/images/products/energy-mppt-80a-1-400.webp" srcset="/images/products/energy-mppt-80a-1-400.webp 400w, /images/products/energy-mppt-80a-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Energy MPPT 80A Solar Charge Controller 12V/24V (98% Efficiency)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -365,6 +598,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/alkaram-power-inverter-6000w-12v.html">
+      
       <span class="product-brand-mark">Alkaram</span>
       <img class="product-image" src="/images/products/alkaram-6000w-1-400.webp" srcset="/images/products/alkaram-6000w-1-400.webp 400w, /images/products/alkaram-6000w-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Alkaram Power Inverter 6000W - 12V DC to 220V AC with Display Screen" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -378,6 +612,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/alkaram-power-inverter-4000w-12v.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 1.6k</span>
       <span class="product-brand-mark">Alkaram</span>
       <img class="product-image" src="/images/products/alkaram-4000w-1-400.webp" srcset="/images/products/alkaram-4000w-1-400.webp 400w, /images/products/alkaram-4000w-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Alkaram Power Inverter 4000W PI-4000W - 12V DC to 220V AC with Display" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -391,6 +626,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/alkaram-power-inverter-3000w-12v.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 2.5k</span>
       <span class="product-brand-mark">Alkaram</span>
       <img class="product-image" src="/images/products/alkaram-3000w-1-400.webp" srcset="/images/products/alkaram-3000w-1-400.webp 400w, /images/products/alkaram-3000w-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Alkaram Power Inverter 3000W PI-3000W - 12V DC to 220V AC with Display" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -404,6 +640,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/alkaram-power-inverter-2000w-12v.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 901</span>
       <span class="product-brand-mark">Alkaram</span>
       <img class="product-image" src="/images/products/alkaram-2000w-1-400.webp" srcset="/images/products/alkaram-2000w-1-400.webp 400w, /images/products/alkaram-2000w-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Alkaram Power Inverter 2000W - 12V DC to 220V AC with Display" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -417,6 +654,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-river-2.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 7.3k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-river-2-1-400.webp" srcset="/images/products/ecoflow-river-2-1-400.webp 400w, /images/products/ecoflow-river-2-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow RIVER 2 Portable Power Station" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -430,6 +668,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-river-2-max.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 11k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-river-2-max-1-400.webp" srcset="/images/products/ecoflow-river-2-max-1-400.webp 400w, /images/products/ecoflow-river-2-max-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow RIVER 2 Max" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -443,6 +682,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-river-2-pro.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 16.5k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-river-2-pro-1-400.webp" srcset="/images/products/ecoflow-river-2-pro-1-400.webp 400w, /images/products/ecoflow-river-2-pro-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow RIVER 2 Pro" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -456,6 +696,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-delta-2.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 22.1k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-delta-2-1-400.webp" srcset="/images/products/ecoflow-delta-2-1-400.webp 400w, /images/products/ecoflow-delta-2-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow DELTA 2" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -469,6 +710,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-delta-2-max.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 60.2k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-delta-2-max-1-400.webp" srcset="/images/products/ecoflow-delta-2-max-1-400.webp 400w, /images/products/ecoflow-delta-2-max-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow DELTA 2 Max" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -482,6 +724,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-delta-2-max-plus.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 75.9k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-delta-2-max-plus-1-400.webp" srcset="/images/products/ecoflow-delta-2-max-plus-1-400.webp 400w, /images/products/ecoflow-delta-2-max-plus-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow DELTA 2 Max Plus" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -495,6 +738,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-delta-pro.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 117.9k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-delta-pro-1-400.webp" srcset="/images/products/ecoflow-delta-pro-1-400.webp 400w, /images/products/ecoflow-delta-pro-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow DELTA Pro" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -508,6 +752,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-delta-pro-extra-battery.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 57.5k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-delta-pro-extra-battery-1-400.webp" srcset="/images/products/ecoflow-delta-pro-extra-battery-1-400.webp 400w, /images/products/ecoflow-delta-pro-extra-battery-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow DELTA Pro Extra Battery" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -521,6 +766,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-delta-2-extra-battery.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 12.8k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-delta-2-extra-battery-1-400.webp" srcset="/images/products/ecoflow-delta-2-extra-battery-1-400.webp 400w, /images/products/ecoflow-delta-2-extra-battery-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow DELTA 2 Extra Battery" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -534,6 +780,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-delta-max-extra-battery.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 18.4k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-delta-max-extra-battery-1-400.webp" srcset="/images/products/ecoflow-delta-max-extra-battery-1-400.webp 400w, /images/products/ecoflow-delta-max-extra-battery-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow DELTA Max Extra Battery" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -547,6 +794,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-glacier.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 41.8k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-glacier-1-400.webp" srcset="/images/products/ecoflow-glacier-1-400.webp 400w, /images/products/ecoflow-glacier-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow GLACIER Portable Refrigerator" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -560,6 +808,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-wave-2.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 24k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-wave-2-1-400.webp" srcset="/images/products/ecoflow-wave-2-1-400.webp 400w, /images/products/ecoflow-wave-2-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow WAVE 2 Portable Air Conditioner" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -573,6 +822,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-wave-2-add-on-battery.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 14.7k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-wave-2-add-on-battery-3-400.webp" srcset="/images/products/ecoflow-wave-2-add-on-battery-3-400.webp 400w, /images/products/ecoflow-wave-2-add-on-battery-3.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow WAVE 2 Add-on Battery" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -586,6 +836,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-rapid-power-bank-25000.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 7.3k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-rapid-power-bank-25000-1-400.webp" srcset="/images/products/ecoflow-rapid-power-bank-25000-1-400.webp 400w, /images/products/ecoflow-rapid-power-bank-25000-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow RAPID Power Bank (25,000mAh)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -599,6 +850,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-rapid-power-bank-20000.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 5.8k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-rapid-power-bank-20000-1-400.webp" srcset="/images/products/ecoflow-rapid-power-bank-20000-1-400.webp 400w, /images/products/ecoflow-rapid-power-bank-20000-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow RAPID Power Bank (20,000mAh)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -612,6 +864,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-rapid-power-bank-10000.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 3.2k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-rapid-magnetic-10000-1-400.webp" srcset="/images/products/ecoflow-rapid-magnetic-10000-1-400.webp 400w, /images/products/ecoflow-rapid-magnetic-10000-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow RAPID Magnetic Power Bank (10,000mAh)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -625,6 +878,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-rapid-power-bank-10000-cable.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 3.6k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-rapid-power-bank-10000-cable-1-400.webp" srcset="/images/products/ecoflow-rapid-power-bank-10000-cable-1-400.webp 400w, /images/products/ecoflow-rapid-power-bank-10000-cable-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow RAPID Power Bank (10,000mAh, Cable)" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -638,6 +892,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/ecoflow-65w-gan-charger.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 2.3k</span>
       <span class="product-brand-mark eco"><img src="/images/brand/ecoflow-logo-white.webp" alt="EcoFlow" width="36" height="21" loading="lazy" decoding="async"></span>
       <img class="product-image" src="/images/products/ecoflow-65w-gan-charger-1-400.webp" srcset="/images/products/ecoflow-65w-gan-charger-1-400.webp 400w, /images/products/ecoflow-65w-gan-charger-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="EcoFlow 65W GaN Charger" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -651,6 +906,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/solar-panel-water-drain-clip-stainless-steel-10pcs.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 25</span>
       <span class="product-discount-mark">20% OFF</span>
       <img class="product-image" src="/images/products/solar-drain-clip-steel-3-400.webp" srcset="/images/products/solar-drain-clip-steel-3-400.webp 400w, /images/products/solar-drain-clip-steel-3.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Solar Panel Water Drain Clips - Stainless Steel" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -664,6 +920,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/solar-panel-water-drain-clip-plastic-10pcs.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 25</span>
       <span class="product-discount-mark">20% OFF</span>
       <img class="product-image" src="/images/products/solar-drain-clip-plastic-1-400.webp" srcset="/images/products/solar-drain-clip-plastic-1-400.webp 400w, /images/products/solar-drain-clip-plastic-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Solar Panel Water Drain Clips - Plastic" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -677,6 +934,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
       <span class="btn-add-cart">View Details</span>
     </a>
     <a class="product-card" href="/products/instant-electric-water-heater-tap-digital-display.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 1.1k</span>
       <span class="product-discount-mark">20% OFF</span>
       <img class="product-image" src="/images/products/instant-electric-water-heater-tap-1-400.webp" srcset="/images/products/instant-electric-water-heater-tap-1-400.webp 400w, /images/products/instant-electric-water-heater-tap-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="Instant Electric Water Heater Tap - Digital Display" width="400" height="400" decoding="async" loading="lazy">
       <div>
@@ -684,6 +942,90 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
         <div class="price-box">
           <span class="current-price">Rs. 4,499</span>
           <span class="old-price">Rs. 5,600</span>
+        </div>
+        <span class="stock-chip">In stock</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="product-card" href="/products/must-power-magnum-dual-3-5kw-hybrid-solar-inverter.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 20k</span>
+      <span class="product-brand-mark">MUST Power</span>
+      <img class="product-image" src="/images/products/must-magnum-dual-3-5kw-1-400.webp" srcset="/images/products/must-magnum-dual-3-5kw-1-400.webp 400w, /images/products/must-magnum-dual-3-5kw-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="MUST Power MAGNUM DUAL PV 4200 3.5KW Hybrid Solar Inverter (24V)" width="400" height="400" decoding="async" loading="lazy">
+      <div>
+        <h3 class="product-title">MUST Power MAGNUM DUAL PV 4200 3.5KW Hybrid Solar Inverter (24V)</h3>
+        <div class="price-box">
+          <span class="current-price">Rs. 80,000</span>
+          <span class="old-price">Rs. 100,000</span>
+        </div>
+        <span class="stock-chip">In stock</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="product-card" href="/products/must-power-magnum-dual-5-5kw-hybrid-solar-inverter.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 11k</span>
+      <span class="product-brand-mark">MUST Power</span>
+      <img class="product-image" src="/images/products/must-magnum-dual-5-5kw-1-400.webp" srcset="/images/products/must-magnum-dual-5-5kw-1-400.webp 400w, /images/products/must-magnum-dual-5-5kw-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="MUST Power MAGNUM DUAL PV 6200 5.5KW Hybrid Solar Inverter (48V)" width="400" height="400" decoding="async" loading="lazy">
+      <div>
+        <h3 class="product-title">MUST Power MAGNUM DUAL PV 6200 5.5KW Hybrid Solar Inverter (48V)</h3>
+        <div class="price-box">
+          <span class="current-price">Rs. 99,000</span>
+          <span class="old-price">Rs. 110,000</span>
+        </div>
+        <span class="stock-chip">In stock</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="product-card" href="/products/must-power-lionex-dual-6kw-ip65-hybrid-solar-inverter.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 24k</span>
+      <span class="product-brand-mark">MUST Power</span>
+      <img class="product-image" src="/images/products/must-lionex-dual-6kw-1-400.webp" srcset="/images/products/must-lionex-dual-6kw-1-400.webp 400w, /images/products/must-lionex-dual-6kw-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="MUST Power LIONEX DUAL PV 9000 6KW IP65 Hybrid Solar Inverter (48V)" width="400" height="400" decoding="async" loading="lazy">
+      <div>
+        <h3 class="product-title">MUST Power LIONEX DUAL PV 9000 6KW IP65 Hybrid Solar Inverter (48V)</h3>
+        <div class="price-box">
+          <span class="current-price">Rs. 215,000</span>
+          <span class="old-price">Rs. 239,000</span>
+        </div>
+        <span class="stock-chip">In stock</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="product-card" href="/products/must-power-optimum-dual-4kw-hybrid-solar-inverter.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 27k</span>
+      <span class="product-brand-mark">MUST Power</span>
+      <img class="product-image" src="/images/products/must-optimum-dual-4kw-1-400.webp" srcset="/images/products/must-optimum-dual-4kw-1-400.webp 400w, /images/products/must-optimum-dual-4kw-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="MUST Power OPTIMUM DUAL PV 5500 4KW Hybrid Solar Inverter (24V)" width="400" height="400" decoding="async" loading="lazy">
+      <div>
+        <h3 class="product-title">MUST Power OPTIMUM DUAL PV 5500 4KW Hybrid Solar Inverter (24V)</h3>
+        <div class="price-box">
+          <span class="current-price">Rs. 105,000</span>
+          <span class="old-price">Rs. 132,000</span>
+        </div>
+        <span class="stock-chip">In stock</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="product-card" href="/products/must-power-optimum-dual-6kw-hybrid-solar-inverter.html">
+      <span class="card-save-badge" aria-hidden="true">Save Rs. 23.8k</span>
+      <span class="product-brand-mark">MUST Power</span>
+      <img class="product-image" src="/images/products/must-optimum-dual-6kw-1-400.webp" srcset="/images/products/must-optimum-dual-6kw-1-400.webp 400w, /images/products/must-optimum-dual-6kw-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="MUST Power OPTIMUM DUAL PV 8500 6KW Hybrid Solar Inverter (48V)" width="400" height="400" decoding="async" loading="lazy">
+      <div>
+        <h3 class="product-title">MUST Power OPTIMUM DUAL PV 8500 6KW Hybrid Solar Inverter (48V)</h3>
+        <div class="price-box">
+          <span class="current-price">Rs. 135,000</span>
+          <span class="old-price">Rs. 158,800</span>
+        </div>
+        <span class="stock-chip">In stock</span>
+      </div>
+      <span class="btn-add-cart">View Details</span>
+    </a>
+    <a class="product-card" href="/products/must-power-maximus-48100-5-12kwh-lithium-battery.html">
+      
+      <span class="product-brand-mark">MUST Power</span>
+      <img class="product-image" src="/images/products/must-maximus-48100-1-400.webp" srcset="/images/products/must-maximus-48100-1-400.webp 400w, /images/products/must-maximus-48100-1.webp 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="MUST Power MAXIMUS 48100 5.12kWh 51.2V 100Ah LiFePO4 Lithium Battery" width="400" height="400" decoding="async" loading="lazy">
+      <div>
+        <h3 class="product-title">MUST Power MAXIMUS 48100 5.12kWh 51.2V 100Ah LiFePO4 Lithium Battery</h3>
+        <div class="price-box">
+          <span class="current-price">Rs. 235,000</span>
+          
         </div>
         <span class="stock-chip">In stock</span>
       </div>
@@ -805,12 +1147,16 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
     <div>
       <div class="sidebar-section-title">Shop by Category</div>
       <div class="sidebar-cat-list" id="sidebarCategories">
-        <button type="button" class="sidebar-cat-item active" data-sidebar-cat="All"><span>All Products</span><span class="sidebar-cat-count">36</span></button>
-        <button type="button" class="sidebar-cat-item" data-sidebar-cat="Inverters"><span>Inverters</span><span class="sidebar-cat-count">7</span></button>
+<!-- SSR_SIDEBAR_CATS_START -->
+        <a class="sidebar-cat-item sidebar-home" href="/" data-sidebar-home><span>Home</span><span class="sidebar-cat-count" aria-hidden="true">⌂</span></a>
+        <button type="button" class="sidebar-cat-item active" data-sidebar-cat="All"><span>All Products</span><span class="sidebar-cat-count">42</span></button>
+        <button type="button" class="sidebar-cat-item" data-sidebar-cat="Inverters"><span>Inverters</span><span class="sidebar-cat-count">12</span></button>
+        <button type="button" class="sidebar-cat-item" data-sidebar-cat="Batteries"><span>Lithium Batteries</span><span class="sidebar-cat-count">1</span></button>
         <button type="button" class="sidebar-cat-item" data-sidebar-cat="Chargers"><span>Battery Chargers</span><span class="sidebar-cat-count">3</span></button>
         <button type="button" class="sidebar-cat-item" data-sidebar-cat="Solar"><span>Solar Accessories</span><span class="sidebar-cat-count">7</span></button>
         <button type="button" class="sidebar-cat-item" data-sidebar-cat="WaterHeaters"><span>Water Heaters</span><span class="sidebar-cat-count">1</span></button>
         <button type="button" class="sidebar-cat-item" data-sidebar-cat="EcoFlow"><span>EcoFlow Power</span><span class="sidebar-cat-count">18</span></button>
+<!-- SSR_SIDEBAR_CATS_END -->
       </div>
     </div>
 
@@ -912,7 +1258,7 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
   <div class="cart-drawer-header">
     <h2 id="cartDrawerTitle" style="font-size:16px;font-weight:800;">Your Shopping Cart</h2>
     <button type="button" data-action="close-cart" aria-label="Close cart"
-            style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;">✕</button>
+            style="background:none;border:none;color:inherit;font-size:22px;cursor:pointer;line-height:1;">✕</button>
   </div>
   <div class="cart-drawer-body" id="cartDrawerItems"></div>
   <div class="cart-drawer-footer">
@@ -1072,7 +1418,15 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
   <div class="footer-grid">
     <div>
       <div class="footer-brand">Hall Road Lahore</div>
-      <p>G Power &amp; Electronics — Shop No. 1, Sarwar Centre, Hall Road, Lahore, Punjab, Pakistan.</p>
+      <p class="footer-addr">G Power &amp; Electronics — Shop No. 1, Sarwar Centre, Hall Road, Lahore, Punjab, Pakistan.</p>
+      <a class="footer-map" href="https://www.google.com/maps/search/?api=1&amp;query=Sarwar+Centre+Hall+Road+Lahore" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        View shop on Google Maps
+      </a>
+      <a class="footer-wa" href="https://wa.me/923396202062" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.87 9.87 0 004.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.04c-.24.68-1.4 1.3-1.93 1.34-.53.05-1.03.24-3.48-.72-2.95-1.16-4.8-4.2-4.95-4.4-.14-.2-1.17-1.56-1.17-2.98s.74-2.11 1-2.4c.26-.29.56-.36.75-.36l.54.01c.17 0 .4-.06.63.48.24.58.81 1.98.88 2.13.07.14.12.31.02.5-.1.2-.15.31-.29.48l-.44.5c-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+        0339 6202062
+      </a>
     </div>
     <div>
       <h3>Shop</h3>
@@ -1111,8 +1465,8 @@ html[dir="rtl"] .brand-link{margin-right:0;margin-left:auto}
   <p class="footer-legal">&copy; 2026 hallroadlahore.com. Prices in PKR and subject to change. Warranty terms are listed on each product page.</p>
 </footer>
 
-<script src="/site.config.js?v=5361795a" defer></script>
-<script src="/products.js?v=1bbf32d3" defer></script>
-<script src="/app.js?v=2cbbc2a6" defer></script>
+<script src="/site.config.js?v=6e586ccd" defer></script>
+<script src="/products.js?v=e151475d" defer></script>
+<script src="/app.js?v=009de91d" defer></script>
 </body>
 </html>

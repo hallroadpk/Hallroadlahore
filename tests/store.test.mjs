@@ -599,8 +599,16 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   ok('Homepage <title> is concise (<= 65 chars) and <h1> is present',
      rawHome.title.length <= 65 && !!rawHome.querySelector('main h1'),
      `title=${rawHome.title.length}ch`);
-  ok('EcoFlow banner links to its own collection page',
-     rawHome.querySelector('.brand-banner')?.getAttribute('href') === '/collections/ecoflow.html');
+  /* Brand mosaic: Simtek leads full-width, EcoFlow + MUST split the row below. */
+  const mosaicBanners = [...rawHome.querySelectorAll('.brand-mosaic .brand-banner')];
+  ok('Brand mosaic leads with Simtek, then EcoFlow and MUST tiles',
+     mosaicBanners.length === 3 &&
+     mosaicBanners[0].getAttribute('href') === '/collections/solar.html' &&
+     mosaicBanners[0].classList.contains('brand-banner-hero') &&
+     mosaicBanners[1].getAttribute('href') === '/collections/ecoflow.html' &&
+     mosaicBanners[2].getAttribute('href') === '/collections/inverters.html' &&
+     mosaicBanners.slice(1).every(b => b.classList.contains('brand-banner-tile')),
+     mosaicBanners.map(b => b.getAttribute('href')).join(' > '));
 
   const ecoCollection = new JSDOM(read('collections/ecoflow.html')).window.document;
   ok('EcoFlow collection page lists only EcoFlow products',
@@ -895,7 +903,10 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     const rel = u.replace('https://hallroadlahore.com/', '') || 'index.html';
     return fs.existsSync(path.join(ROOT, rel.endsWith('/') ? rel + 'index.html' : rel));
   });
-  ok('sitemap.xml has every product, collection and core page', locs.length === CATALOG.length + 15 && allExistOnDisk, `${locs.length} URLs`);
+  /* 16 non-product URLs = home + 5 collection pages (ecoflow, solar, inverters,
+     batteries, chargers) + track + solar calculator + 3 blog pages + about,
+     shipping, returns, privacy, terms. Bump this when a page is added. */
+  ok('sitemap.xml has every product, collection and core page', locs.length === CATALOG.length + 16 && allExistOnDisk, `${locs.length} URLs`);
 
   /* Escape closes #confirmModal */
   const cfmLive = boot(HTML);
@@ -1035,14 +1046,24 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   const idxDoc = new JSDOM(idxHtml).window.document;
   const pjsBytes = fs.statSync(path.join(ROOT, 'products.js')).size;
   const allScriptsDeferred = [...idxDoc.querySelectorAll('script[src]')].every(s => s.hasAttribute('defer'));
-  const hasHeroPreload = !!idxDoc.querySelector('link[rel="preload"][as="image"][href^="/images/ecoflow-banner.webp"]');
+  /* Simtek now leads the brand mosaic, so it is the LCP image. */
+  const hasHeroPreload = !!idxDoc.querySelector('link[rel="preload"][as="image"][href^="/images/simtek-banner-hero.webp"]');
   const lazyBrandBadges = idxDoc.querySelectorAll('.product-brand-mark img[loading="lazy"][decoding="async"]').length;
   const hasNoTiktokHtml = !/tiktok\.com/i.test(idxHtml) && !/tiktok\.com/i.test(read('about.html')) && !/tiktok\.com/i.test(read('products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html'));
   const cssPerf = read('styles.css');
+  /* products.js is JSON.stringify(catalog) + CATEGORIES plus the SSR markup share.
+     The budget scales with the catalog, otherwise adding a single product fails this
+     perf gate. The catalog averages ~2.0KB/product but the file also carries the item
+     list JSON-LD and the serialised catalog for the SSR cards, so the real ratio is
+     nearer 2.3KB. 2.5KB/product leaves ~10KB of headroom: a genuinely larger spec
+     table still fits, while runaway bloat (e.g. pasting whole manuals into specs)
+     trips the gate. Raise this only with a deliberate decision about payload size. */
+  const catalogCount = JSON.parse(read('products.json')).products.length;
+  const pjsBudget = 4000 + 2500 * catalogCount;
   ok('Performance optimizations (compact products.js, deferred scripts, LCP preload, async/lazy imgs, GPU keyframes, no TikTok)',
-     pjsBytes < 76000 && allScriptsDeferred && hasHeroPreload && lazyBrandBadges > 0 && hasNoTiktokHtml &&
+     pjsBytes < pjsBudget && allScriptsDeferred && hasHeroPreload && lazyBrandBadges > 0 && hasNoTiktokHtml &&
      cssPerf.includes('content-visibility: auto') && cssPerf.includes('@keyframes modalSpringIn'),
-     `products.js=${(pjsBytes/1024).toFixed(1)}KB defer=${allScriptsDeferred} preload=${hasHeroPreload} lazyBadges=${lazyBrandBadges}`);
+     `products.js=${(pjsBytes/1024).toFixed(1)}KB/${(pjsBudget/1024).toFixed(0)}KB budget defer=${allScriptsDeferred} preload=${hasHeroPreload} lazyBadges=${lazyBrandBadges}`);
 
   /* Two-finger inline pinch-to-zoom works directly on product photos (zoom in & out, capped at 2.5x) */
   const { w: pw, errs: pErrs } = boot(read('products/simtek-mppt-plus-hybrid-120a-solar-charge-controller.html'));
@@ -1077,7 +1098,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      CATALOG[0].sku === 'HRL-INV-036' &&
      chgColDoc.querySelectorAll('.charger-compare-table tbody tr').length === 3 &&
      chgPdpDoc.querySelector('.charger-compare-table tr.is-current')?.textContent.includes('30A') &&
-     chgPdpDoc.querySelectorAll('.quick-collection-bar .qc-pill').length === 6 &&
+     chgPdpDoc.querySelectorAll('.quick-collection-bar .qc-pill').length === 7 &&
      /^\/styles\.css\?v=[0-9a-f]{8}$/.test(idxCssHref) &&
      !aboutTxt.includes('Pay cash on delivery.'),
      `#1=${CATALOG[0].sku} chgRows=3 css=${idxCssHref}`);
@@ -1278,13 +1299,29 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      `boot=${pendingAtBoot} act=${activeAfterFirstTap} susp=${flaggedPendingOnSuspend} res=${resumedOnTouchend} mute=${mutedOnSecondTap} osc=${oscStarts} buf=${bufStarts}`);
 
   /* Homepage removes giant visible .catalog-intro above All Products while preserving sr-only <h1> & mobile logo gap */
+  /* The mobile logo used to be kept inside the header by clamping it to a
+     132px-wide box, which shrank the wordmark to ~11px letters. It is now a
+     <picture> that swaps in a genuinely narrower bolt+wordmark below 480px, so
+     the letters stay large. Assert the swap exists instead of the old clamp. */
+  /* The compact mark must swap in while the header still has the room for it.
+     At 601-760px the full lockup is 26px tall = 199px wide against ~236px of
+     free space between the hamburger and cart: tight but legible. Below 600px
+     that space collapses and the full lockup would either squeeze or slide
+     under a control, so the compact mark takes over. Asserting the breakpoint
+     loosely means the intent is pinned without pinning a magic number. */
+  const compactLogo = (() => {
+    const src = ad.querySelector('picture.brand-logo-pic source[srcset*="logo-compact"]');
+    if (!src) return false;
+    const m = /max-width:\s*(\d+)px/.exec(src.getAttribute('media') || '');
+    return !!m && Number(m[1]) >= 560 && Number(m[1]) <= 700;
+  })();
   const homeIntroRemoved = !ad.querySelector('main .catalog-intro') &&
     !!ad.querySelector('main h1.sr-only#catalogSeoTitle') &&
     HTML.includes('.sr-only{position:absolute;') &&
-    cssPerf.includes('max-width: 132px');
-  ok('Homepage removes bulky intro banner above All Products (keeps sr-only <h1> & mobile header logo gap)',
+    compactLogo;
+  ok('Homepage removes bulky intro banner above All Products (keeps sr-only <h1> & large mobile logo)',
      homeIntroRemoved,
-     `introGone=${!ad.querySelector('main .catalog-intro')} srH1=${!!ad.querySelector('main h1.sr-only#catalogSeoTitle')}`);
+     `introGone=${!ad.querySelector('main .catalog-intro')} srH1=${!!ad.querySelector('main h1.sr-only#catalogSeoTitle')} compactLogo=${compactLogo}`);
 
   /* Product page Write a Review (#write-review), exact-SKU pin, Q&A (#ask-question), XSS safety & Urdu RTL */
   const mppt85Html = fs.readFileSync('products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html', 'utf8');

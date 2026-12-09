@@ -38,6 +38,145 @@ There is **no runtime dependency and no build server**. Everything a visitor nee
 
 The 18 EcoFlow products were added from the EcoFlow Pakistan price list. The selling `price` is **`RRP + 5%`** (rounded up to the nearest Rs. 100), and `oldPrice` is the struck-through "was" price calculated so the saving shows **15% off** for models up to Rs. 150,000 and **20% off** above that. The dealer **`RDP`** and the old **`Retailer Price`** column are deliberately not published. All products currently have stock; EcoFlow items are set to 5 units with the same **7-day replacement** policy as the rest of the store. Each model has a photo gallery; the seven RAPID Magnetic 10,000mAh angles were supplied by the shop owner. Some gallery shots are representative of the model family — replace them with exact SKU photos when available.
 
+### MUST Power MAGNUM-DUAL 4.2KW / 6.2KW hybrid inverters (Dec 2026)
+
+Two hybrid inverters were added from the MUST Power MAGNUM-DUAL series datasheet
+(`MP-MAGNUM-DUAL 3.5KW` and `5.5KW`, sold as MAGNUM DUAL PV 4200 / PV 6200):
+
+| SKU | Model | Battery | Power | Price | Was | Discount |
+|---|---|---|---|---|---|---|
+| `HRL-INV-037` | MP-MAGNUM-DUAL 3.5KW | 24VDC | 3500VA/3500W | Rs. 80,000 | Rs. 100,000 | 20% |
+| `HRL-INV-038` | MP-MAGNUM-DUAL 5.5KW | 48VDC | 5500VA/5500W | Rs. 99,000 | Rs. 110,000 | 10% |
+
+Both are `category: "Inverters"`, so they inherit the **100% advance** payment rule
+and the 5-year warranty (2 years parts + 3 years service) recorded in each product's
+`warranty` field. The "was" prices sit at the top of the published market range
+(MUST Power Pakistan lists Rs. 105,000 / Rs. 125,000 MRP) and keep the discount at
+the honest 10/15/20% the test suite enforces — do not inflate them.
+
+Specs come from the official datasheet. `6kw`-class units are flagged as heavy cargo
+in `isHeavyCargoProduct()`; the MAGNUM units are only 7.2kg / 9.0kg, so they ship as
+normal courier parcels.
+
+### MUST Power LIONEX DUAL 6KW IP65 (Dec 2026)
+
+| SKU | Model | Battery | Power | PV | Price | Was | Discount |
+|---|---|---|---|---|---|---|---|
+| `HRL-INV-039` | MP-LIONEX-DUAL 6KW | 48VDC | 6000W / 9000W peak | 9000W, 120–500VDC, 2× MPPT | Rs. 215,000 | Rs. 239,000 | 10% |
+
+The fully-featured flagship of the MUST range and mechanically different from the
+MAGNUM units: **IP65 outdoor-rated**, **two MPPT trackers** (2 × 15A, one string
+each) across a **120–500VDC** window, **125A** charging and a **fan-less** natural
+cooling design. 30kg net, 480 × 420 × 215mm, H4/MC4 DC connectors.
+
+Priced from the published market: MUST Power's own site lists this at Rs 265,000 MRP
+(currently Rs 225,000) and other dealers quote Rs 220,000–245,000, so Rs 215,000
+under-cuts the market while still leaving margin. The Rs 239,000 "was" keeps the
+discount at the honest 10% the suite enforces.
+
+> **Batteries.** This is a 48V inverter, so it needs a 48V battery bank (or a
+> 51.2V LiFePO4 pack). The catalog has no battery category yet — add one before
+> promoting this model alongside batteries, or customers will have nowhere to go.
+
+### MUST Power OPTIMUM DUAL 4KW & 6KW (Dec 2026)
+
+| SKU | Model | Battery | Power | PV | Price | Was | Discount |
+|---|---|---|---|---|---|---|---|
+| `HRL-INV-040` | MP-OPTIMUM-DUAL PV 5500 | 24VDC | 4000VA/4000W (8000W surge) | 5500W, 500VDC, 100A MPPT | Rs. 105,000 | Rs. 132,000 | 20% |
+| `HRL-INV-041` | MP-OPTIMUM-DUAL PV 8500 | 48VDC | 6000VA/6000W (12000W surge) | 8500W, 500VDC, 120A MPPT | Rs. 135,000 | Rs. 158,800 | 15% |
+
+The slim wall-mount line between the MAGNUM and LIONEX series. Both support
+**parallel operation of up to 3 units** (18KW total), pentagon 500VDC PV input and a
+lithium BMS over RS485. Note the 4KW is 24V and the 6KW is 48V — the 4KW pairs with
+a 24V bank, the 6KW needs 48V.
+
+`oldPrice` is anchored to the market MRP (Rs 135,000 / Rs 160,000 on MUST Power's
+own site) and tuned so the badge shows an exact 20% / 15% — the 10/15/20 rule the
+test suite enforces. Do not inflate it.
+
+### MUST Power MAXIMUS 48100 lithium battery (Dec 2026)
+
+| SKU | Model | Format | Energy | Price |
+|---|---|---|---|---|
+| `HRL-BAT-042` | MP-MAXIMUS-48100 | 51.2V / 100Ah LiFePO4 | 5.12kWh | Rs. 235,000 |
+
+The first entry in the **Batteries** category. Until now every MUST hybrid in the
+catalog was battery-dependent with nowhere on the site to buy the battery — this
+closes that gap.
+
+Points worth keeping straight:
+
+- **This is a 48V/51.2V module.** It suits the OPTIMUM 6KW (`HRL-INV-041`) and
+  LIONEX 6KW (`HRL-INV-039`). It does **not** suit the OPTIMUM 4KW
+  (`HRL-INV-040`), which is 24V. Voltage is the first thing to check.
+- **No `oldPrice`.** The site has no confirmed MRP for this unit, so it shows no
+  discount badge rather than an invented one. Hall Road market range for a
+  5.12kWh LiFePO4 pack is roughly Rs 225,000–248,500 (August–December 2026);
+  Rs 235,000 sits mid-band. Add `oldPrice` only if a real MRP is confirmed.
+- 6000 cycles @ 80% DOD, 100A continuous charge/discharge, CAN 2.0 /
+  RS485 / RS232, up to 15 modules in parallel (76.8kWh), 45kg.
+- Warrantied like the inverters: 5 years total — 2 years parts + 3 years service.
+
+### Brand assets & Google indexing (Dec 2026)
+
+**The logo is vector text, not a font reference.** `tools/make-logo.py` converts
+every glyph to a path with fontTools. This is not cosmetic: an SVG loaded through
+`<img src>` renders in *secure static mode* and **cannot** fetch the page's
+`@font-face`, so the old logo's `font-family="Plus Jakarta Sans"` silently fell
+back to a system font. That is why it looked smeared on phones.
+
+Four files, each with one job:
+
+| File | Used for | Notes |
+|---|---|---|
+| `images/logo.svg` | header, desktop | 373×48, 6.0KB |
+| `images/logo-compact.svg` | header, ≤480px | 253×48 bolt + HALLROAD only |
+| `images/logo-inverse.svg` | footer dark panel | white ink |
+| `images/logo.png` | `Organization.logo` in schema | 600×160; **Google ignores SVG logos** |
+
+The phone header uses `<picture>` to swap in the compact mark. The old CSS
+clamped the full lockup into a 132px box, shrinking the letters to ~11px — the
+"logo is not visible and clear" complaint. Keep the width clamps out.
+
+**Why Google showed a generic globe instead of the favicon:**
+
+1. `Organization` schema was missing entirely — only `Store` and `WebSite`
+   existed. Both now declare `logo` as an `ImageObject` pointing at the PNG.
+2. There was no raster favicon at all, only `favicon.svg`. Google's favicon
+   crawler is unreliable with SVG. Added `favicon.ico` at the site root plus
+   48px and 32px PNGs and a web manifest.
+3. The old `apple-touch-icon.png` was a different mark from `favicon.svg`, so
+   the two disagreed. Both are now the same bolt.
+
+Raster icons are generated by the polygon rasteriser in this repo's tooling —
+no browser or `rsvg` needed. If you change the bolt, regenerate all of:
+`favicon.svg`, `favicon.ico`, `favicon-48.png`, `favicon-32.png`,
+`apple-touch-icon.png`, and `logo.png`.
+
+**Search snippets** (`Track Your Order | Hall Road Lahore` etc.) are correct
+`<title>` output from `build.mjs`. Their appearance is Google's choice.
+
+### Storefront interface (Dec 2026)
+
+Two merchandising patterns taken from the reference storefront (alladin.pk):
+
+1. **MUST Power brand banner** (`images/must-banner.webp`) sits under the EcoFlow and
+   Simtek banners on the homepage and links to `/collections/inverters.html`. It is
+   built from the MAGNUM studio shots plus the MAXXIMUS / OPTIMUM / LIONEX family
+   names from the printed MUST product catalogue. Regenerate by editing the artwork
+   and running `npm run build` (the `?v=` hash updates automatically).
+2. **"Today's Top Deals" shelf** — a short rail above the category tabs showing the
+   eight products with the largest real rupee saving. It is server-rendered (visible
+   without JS), re-rendered by `renderDealsShelf()` in `app.js` on load, language
+   switch and search, and **hidden whenever a category filter or search is active**
+   so no product appears twice on screen.
+3. **"Save Rs. X" pills** on every discounted product card, matching the reference
+   design. Positioned absolutely top-right so the brand mark stays directly before
+   the photo — an invariant the test suite enforces (`beforeImg=true`).
+
+> The saving shown is always `oldPrice - price` from `products.json`, so a shelf or
+> badge can never advertise a discount the catalog does not back.
+
 ### Adding real product photos
 
 Put your compressed photos in `images/products/` (e.g. `my-inverter-1.webp`), then point the product's `images` array at them in `products.json` and `npm run build`. The build only generates a placeholder when the file does **not** exist, so your photo wins. Compress first (e.g. squoosh.app → WebP, ~800px wide).

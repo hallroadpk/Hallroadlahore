@@ -133,8 +133,8 @@ window.SITE_CONFIG = {
       ur: "ہال روڈ ہول سیل سیل - انورٹرز، ایم پی پی ٹی کنٹرولرز اور بیٹری چارجرز پر %35 تک بچت"
     },
     ticker: {
-      en: ["G Power & Electronics — Shop No. 1, Sarwar Centre, Hall Road Lahore", "4% OFF on Full Advance via EasyPaisa / JazzCash", "24-Hour dispatch · 3-5 working days delivery (Rs. 499)", "Mon-Sat 9:00am to 5:00pm", "Easy COD + partial advance · 100% advance on Inverters & MPPT", "Official WhatsApp: 0339 6202062"],
-      ur: ["جی پاور اینڈ الیکٹرانکس — شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور", "ایزی پیسا / جاز کیش مکمل ایڈوانس پر %4 ڈسکاؤنٹ", "24 گھنٹے میں ڈسپیچ · 3-5 کاروباری دن ڈیلیوری (Rs. 499)", "پیر تا ہفتہ صبح 9 سے شام 5", "جزوی ایڈوانس کے ساتھ COD · انورٹرز اور MPPT پر مکمل ایڈوانس", "آفیشل واٹس ایپ: 0339 6202062"]
+      en: ["🔥 Hall Road Wholesale Sale — up to 35% off MPPT controllers, inverters & chargers", "G Power & Electronics — Shop No. 1, Sarwar Centre, Hall Road Lahore", "24-hour dispatch · 2-5 working days delivery (Rs. 499)", "4% OFF on Full Advance via EasyPaisa / JazzCash", "Mon-Sat 9:00am to 5:00pm", "Easy COD + partial advance · 100% advance on Inverters & MPPT", "Official WhatsApp: 0339 6202062"],
+      ur: ["🔥 ہال روڈ ہول سیل سیل — MPPT کنٹرولرز، انورٹرز اور چارجرز پر %35 تک بچت", "جی پاور اینڈ الیکٹرانکس — شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور", "24 گھنٹے میں ڈسپیچ · 2-5 کاروباری دن ڈیلیوری (Rs. 499)", "ایزی پیسا / جاز کیش مکمل ایڈوانس پر %4 ڈسکاؤنٹ", "پیر تا ہفتہ صبح 9 سے شام 5", "جزوی ایڈوانس کے ساتھ COD · انورٹرز اور MPPT پر مکمل ایڈوانس", "آفیشل واٹس ایپ: 0339 6202062"]
     },
     trust: {
       en: [
