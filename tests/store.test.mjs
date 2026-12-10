@@ -279,7 +279,7 @@ ok('Escape closes modal', !d.getElementById('pdpModal').classList.contains('open
 }
 ok('FAQ section on homepage (>=6 questions)', d.querySelectorAll('#faq details').length >= 6,
    d.querySelectorAll('#faq details').length + ' questions');
-ok('Cart shipping shows the flat nationwide fee (Rs. 499)', d.getElementById('cartShippingDisplay').textContent.indexOf('Rs. 499') !== -1,
+ok('Cart shipping shows the flat nationwide fee (Rs. 999)', d.getElementById('cartShippingDisplay').textContent.indexOf('Rs. 999') !== -1,
    d.getElementById('cartShippingDisplay').textContent);
 
 {
@@ -288,14 +288,14 @@ ok('Cart shipping shows the flat nationwide fee (Rs. 499)', d.getElementById('ca
   const COD_FIRST = CATALOG.find(p => p.id === 1) || FIRST;
   rw.eval(`HRL.setCart([{id:${COD_FIRST.id},variant:0,qty:1}]); HRL.saveCart(); HRL.updateCartUI(); HRL.openCheckoutModal();`);
   const regOpts = [...rd.querySelectorAll('#custRegion option')];
-  ok('Checkout has one flat nationwide delivery option at Rs. 499',
-     regOpts.length === 1 && regOpts[0].textContent.indexOf('Rs. 499') !== -1,
+  ok('Checkout has one flat nationwide delivery option at Rs. 999',
+     regOpts.length === 1 && regOpts[0].textContent.indexOf('Rs. 999') !== -1,
      regOpts.map(o => o.textContent).join(' | '));
   const firstTax = Math.round(COD_FIRST.price * 0.04);
-  const firstTotal = COD_FIRST.price + firstTax + 499;
+  const firstTotal = COD_FIRST.price + firstTax + 999;
   const sumText = rd.getElementById('orderSummary').textContent;
-  ok('Order summary adds Rs. 499 shipping, 4% estimated tax, thumbnail & Rs. 500 advance (<10k)',
-     sumText.indexOf('Rs. 499') !== -1 &&
+  ok('Order summary adds Rs. 999 shipping, 4% estimated tax, thumbnail & Rs. 500 advance (<10k)',
+     sumText.indexOf('Rs. 999') !== -1 &&
      sumText.indexOf('Estimated tax (4%)') !== -1 &&
      sumText.indexOf(money(firstTax)) !== -1 &&
      sumText.indexOf(money(firstTotal)) !== -1 &&
@@ -353,7 +353,7 @@ ok('Cart shipping shows the flat nationwide fee (Rs. 499)', d.getElementById('ca
   if (fullCardBtn) fullCardBtn.click();
   const discSum = rd.getElementById('orderSummary').textContent;
   const expectedDisc = Math.round(COD_FIRST.price * 0.04);
-  const expectedNetTotal = COD_FIRST.price + firstTax - expectedDisc + 499;
+  const expectedNetTotal = COD_FIRST.price + firstTax - expectedDisc + 999;
   ok('Selecting Full Advance card updates Order Summary & Complete Order CTA with 4% OFF',
      rd.getElementById('paymentMethod').value === 'full_advance' &&
      discSum.includes('4% OFF') && discSum.includes(money(expectedDisc)) &&
@@ -617,7 +617,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      !ecoCollection.querySelector('#productGrid'));
   const pg = new JSDOM(read(`products/${FIRST.slug}.html`)).window.document;
   ok('Product page shows delivery/warranty proof under the price',
-     !!pg.querySelector('.pdp-trust-strip') && pg.querySelector('.pdp-trust-strip').textContent.includes('Rs. 499'));
+     !!pg.querySelector('.pdp-trust-strip') && pg.querySelector('.pdp-trust-strip').textContent.includes('Rs. 999'));
   ok('Product page has a sticky mobile buy bar',
      !!pg.querySelector('.pdp-mobile-cta [data-action="add-from-page"]'));
 
@@ -1351,7 +1351,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     fad.getElementById('paymentMethod').value === 'full_advance' &&
     !!fad.getElementById('codUnavailNote') &&
     payHost.textContent.includes('4% Tax Waived') &&
-    fad.getElementById('checkoutSubmitTotal').textContent === faw.HRL.money(mpptSku.price + 499);
+    fad.getElementById('checkoutSubmitTotal').textContent === faw.HRL.money(mpptSku.price + 999);
   /* Tampering paymentMethod back to cod_advance on MPPT still submits as full_advance (tax waived) */
   let openedWa = '';
   faw.open = (u) => { openedWa = String(u || ''); return null; };
@@ -1365,7 +1365,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   const lastOrd = savedOrders[savedOrders.length - 1];
   const decodedWa = decodeURIComponent(openedWa);
   const enforcedFullSubmit = !!lastOrd && lastOrd.paymentId === 'full_advance' &&
-    lastOrd.grandTotal === mpptSku.price + 499 && lastOrd.codBalance === 0 &&
+    lastOrd.grandTotal === mpptSku.price + 999 && lastOrd.codBalance === 0 &&
     lastOrd.requiresFullAdvance === true && lastOrd.discountAmount === lastOrd.taxAmount &&
     decodedWa.includes('Tax Waived');
   /* Switching back to a COD-eligible charger restores both stacked payment cards */

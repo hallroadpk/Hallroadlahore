@@ -1834,7 +1834,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       shipBox.textContent = '';
       var shipLeft = el('div', {}, [
         el('div', { class: 'chk-ship-name', text: lang === 'ur' ? 'اسٹینڈرڈ ڈیلیوری (پورے پاکستان)' : 'Standard Delivery · ' + (ship.label || 'All Pakistan') }),
-        el('div', { class: 'chk-ship-sub', text: lang === 'ur' ? '3–5 کاروباری دن · 24 گھنٹوں میں ڈسپیچ (پیر تا ہفتہ)' : '3–5 business days · 24h dispatch (Mon–Sat)' }),
+        el('div', { class: 'chk-ship-sub', text: lang === 'ur' ? '2–5 کاروباری دن · 24 گھنٹوں میں ڈسپیچ (پیر تا ہفتہ)' : '2–5 business days · 24h dispatch (Mon–Sat)' }),
         fin.hasHeavyCargo ? el('div', {
           class: 'chk-ship-cargo',
           text: lang === 'ur'
@@ -3473,8 +3473,8 @@ function $(sel, root) { return (root || document).querySelector(sel); }
             html: '<div class="sidebar-section-title">Complete Store Information</div>' +
               '<div class="sidebar-info-cards" id="sidebarInfoCards">' +
                 '<details class="sidebar-info-card" open><summary>Shipping &amp; Delivery Charges</summary>' +
-                '<div class="sidebar-info-card-body"><p>Dispatched within 24 hours (Mon–Sat). Delivered in 3–5 business days nationwide.</p>' +
-                '<div class="sidebar-rate-row"><span>All Pakistan</span><strong>Rs. 499</strong></div>' +
+                '<div class="sidebar-info-card-body"><p>Dispatched within 24 hours (Mon–Sat). Delivered in 2–5 business days nationwide.</p>' +
+                '<div class="sidebar-rate-row"><span>All Pakistan</span><strong>Rs. 999</strong></div>' +
                 '<p style="font-size:12px;margin-top:6px;">4% estimated tax shown at checkout. Heavyweight parcels (large inverters &amp; EcoFlow power stations) may ship via Cargo Service (cargo fee on delivery).</p>' +
                 '<p><a href="/shipping.html">Full shipping details →</a></p></div></details>' +
                 '<details class="sidebar-info-card"><summary>Payment Methods &amp; Advance Rules</summary>' +

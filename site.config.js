@@ -79,10 +79,10 @@ window.SITE_CONFIG = {
   shipping: {
     freeShipping: false,
     rates: [
-      { id: "pakistan", en: "All Pakistan", ur: "پورے پاکستان", fee: 499 }
+      { id: "pakistan", en: "All Pakistan", ur: "پورے پاکستان", fee: 999 }
     ],
     processing: { en: "Dispatched within 24 hours (Mon-Sat)", ur: "24 گھنٹوں میں ڈسپیچ" },
-    delivery:   { en: "3-5 business days nationwide",         ur: "3-5 کاروباری دن" },
+    delivery:   { en: "2-5 business days nationwide",         ur: "2-5 کاروباری دن" },
     cargoNote:  {
       en: "Heavy parcels (large inverters & EcoFlow power stations/batteries) may ship via Cargo Service — cargo fee payable on delivery.",
       ur: "بھاری پارسل (بڑے انورٹرز اور EcoFlow پاور اسٹیشنز/بیٹریز) کارگو سروس سے بھیجے جاتے ہیں — کارگو چارجز ڈیلیوری پر ادا ہوں گے۔"
@@ -133,12 +133,12 @@ window.SITE_CONFIG = {
       ur: "ہال روڈ ہول سیل سیل - انورٹرز، ایم پی پی ٹی کنٹرولرز اور بیٹری چارجرز پر %35 تک بچت"
     },
     ticker: {
-      en: ["🔥 Hall Road Wholesale Sale — up to 35% off MPPT controllers, inverters & chargers", "G Power & Electronics — Shop No. 1, Sarwar Centre, Hall Road Lahore", "24-hour dispatch · 2-5 working days delivery (Rs. 499)", "4% OFF on Full Advance via EasyPaisa / JazzCash", "Mon-Sat 9:00am to 5:00pm", "Easy COD + partial advance · 100% advance on Inverters & MPPT", "Official WhatsApp: 0339 6202062"],
-      ur: ["🔥 ہال روڈ ہول سیل سیل — MPPT کنٹرولرز، انورٹرز اور چارجرز پر %35 تک بچت", "جی پاور اینڈ الیکٹرانکس — شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور", "24 گھنٹے میں ڈسپیچ · 2-5 کاروباری دن ڈیلیوری (Rs. 499)", "ایزی پیسا / جاز کیش مکمل ایڈوانس پر %4 ڈسکاؤنٹ", "پیر تا ہفتہ صبح 9 سے شام 5", "جزوی ایڈوانس کے ساتھ COD · انورٹرز اور MPPT پر مکمل ایڈوانس", "آفیشل واٹس ایپ: 0339 6202062"]
+      en: ["🔥 Hall Road Wholesale Sale — up to 35% off MPPT controllers, inverters & chargers", "G Power & Electronics — Shop No. 1, Sarwar Centre, Hall Road Lahore", "24-hour dispatch · 2-5 working days delivery (Rs. 999)", "4% OFF on Full Advance via EasyPaisa / JazzCash", "Mon-Sat 9:00am to 5:00pm", "Easy COD + partial advance · 100% advance on Inverters & MPPT", "Official WhatsApp: 0339 6202062"],
+      ur: ["🔥 ہال روڈ ہول سیل سیل — MPPT کنٹرولرز، انورٹرز اور چارجرز پر %35 تک بچت", "جی پاور اینڈ الیکٹرانکس — شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور", "24 گھنٹے میں ڈسپیچ · 2-5 کاروباری دن ڈیلیوری (Rs. 999)", "ایزی پیسا / جاز کیش مکمل ایڈوانس پر %4 ڈسکاؤنٹ", "پیر تا ہفتہ صبح 9 سے شام 5", "جزوی ایڈوانس کے ساتھ COD · انورٹرز اور MPPT پر مکمل ایڈوانس", "آفیشل واٹس ایپ: 0339 6202062"]
     },
     trust: {
       en: [
-        { icon: "truck",   title: "Rs. 499 Nationwide",  desc: "Flat courier fee across Pakistan + Cargo for heavy units." },
+        { icon: "truck",   title: "Rs. 999 Nationwide",  desc: "Flat courier fee across Pakistan + Cargo for heavy units." },
         { icon: "shield",  title: "Real Hall Road Shop", desc: "G Power & Electronics, Shop No. 1, Sarwar Centre." },
         { icon: "bolt",    title: "4% OFF Full Advance", desc: "Save 4% when paying 100% via EasyPaisa or JazzCash." },
         { icon: "chat",    title: "WhatsApp Support",    desc: "Verify stock & payment on 0339 6202062 before paying." }
@@ -219,7 +219,7 @@ window.SITE_CONFIG = {
     { category: "all",
       q: { en: "How long does delivery take across Pakistan?",
            ur: "پورے پاکستان میں ڈیلیوری میں کتنا وقت لگتا ہے؟" },
-      a: { en: "Lahore: same day or next working day. Punjab: 1–3 working days. Sindh, KPK & Balochistan: 3–5 working days. AJK & Gilgit-Baltistan: 4–7 working days. Flat Rs. 499 standard courier fee.",
-           ur: "لاہور: سیم ڈے یا اگلا کاروباری دن۔ پنجاب: 1–3 دن۔ سندھ، کے پی کے اور بلوچستان: 3–5 دن۔ آزاد کشمیر اور گلگت بلتستان: 4–7 دن۔ اسٹینڈرڈ کوریئر فیس صرف Rs. 499۔" } }
+      a: { en: "Lahore: same day or next working day. Punjab: 1–3 working days. Sindh, KPK & Balochistan: 3–5 working days. AJK & Gilgit-Baltistan: 4–5 working days. Flat Rs. 999 standard courier fee.",
+           ur: "لاہور: سیم ڈے یا اگلا کاروباری دن۔ پنجاب: 1–3 دن۔ سندھ، کے پی کے اور بلوچستان: 3–5 دن۔ آزاد کشمیر اور گلگت بلتستان: 4–5 دن۔ اسٹینڈرڈ کوریئر فیس صرف Rs. 999۔" } }
   ]
 };
