@@ -95,7 +95,15 @@ ok('Product cards are real <a> links to dedicated product pages',
 
 {
   const eco = CATALOG.filter(p => p.category === 'EcoFlow');
-  ok('Every product is in stock', CATALOG.every(p => p.stock > 0), `${CATALOG.filter(p => p.stock > 0).length}/${CATALOG.length}`);
+  /* Out-of-stock is a real catalog state now (OPTIMUM 4KW is sold out), so the
+     gate became: stock is set on every product, zero-stock items are only the
+     deliberately flagged ones, and at least one flagged item is actually out. */
+  const OUT_OF_STOCK = new Set(['must-power-optimum-dual-4kw-hybrid-solar-inverter']);
+  ok('Stock set everywhere; only deliberately flagged items are out of stock',
+     CATALOG.every(p => Number.isFinite(p.stock) && p.stock >= 0) &&
+     CATALOG.filter(p => p.stock === 0).every(p => OUT_OF_STOCK.has(p.slug)) &&
+     CATALOG.some(p => p.stock === 0),
+     `${CATALOG.filter(p => p.stock > 0).length}/${CATALOG.length} in stock`);
   ok('EcoFlow stock is set to 5 units', eco.every(p => p.stock === 5));
   ok('EcoFlow warranty matches the global 7-day policy',
      eco.every(p => p.warranty === '7 days shop replacement warranty.'));
