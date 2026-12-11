@@ -4,13 +4,18 @@
     ========================================================================== */
 
 /* ---------- 0. Self-hosted brand font (no third-party request) ---------- */
-/* Plus Jakarta Sans, latin subset, woff2. 900 reuses the 800 file (closest cut). */
-@font-face { font-family:'Plus Jakarta Sans'; font-style:normal; font-weight:400; font-display:swap; src:url('/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family:'Plus Jakarta Sans'; font-style:normal; font-weight:500; font-display:swap; src:url('/fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family:'Plus Jakarta Sans'; font-style:normal; font-weight:600; font-display:swap; src:url('/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family:'Plus Jakarta Sans'; font-style:normal; font-weight:700; font-display:swap; src:url('/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); }
-@font-face { font-family:'Plus Jakarta Sans'; font-style:normal; font-weight:800; font-display:swap; src:url('/fonts/plus-jakarta-sans-latin-800-normal.woff2') format('woff2'); }
-@font-face { font-family:'Plus Jakarta Sans'; font-style:normal; font-weight:900; font-display:swap; src:url('/fonts/plus-jakarta-sans-latin-800-normal.woff2') format('woff2'); }
+/* Inter, latin subset, woff2. 900 reuses the 800 file (closest cut). */
+@font-face { font-family:'Inter'; font-style:normal; font-weight:400; font-display:swap; src:url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family:'Inter'; font-style:normal; font-weight:500; font-display:swap; src:url('/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family:'Inter'; font-style:normal; font-weight:600; font-display:swap; src:url('/fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family:'Inter'; font-style:normal; font-weight:700; font-display:swap; src:url('/fonts/inter-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family:'Inter'; font-style:normal; font-weight:800; font-display:swap; src:url('/fonts/inter-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family:'Inter'; font-style:normal; font-weight:900; font-display:swap; src:url('/fonts/inter-latin-900-normal.woff2') format('woff2'); }
+@font-face { font-family:'Noto Sans Arabic'; font-style:normal; font-weight:400; font-display:swap; src:url('/fonts/noto-sans-arabic-arabic-400-normal.woff2') format('woff2'); }
+@font-face { font-family:'Noto Sans Arabic'; font-style:normal; font-weight:500; font-display:swap; src:url('/fonts/noto-sans-arabic-arabic-500-normal.woff2') format('woff2'); }
+@font-face { font-family:'Noto Sans Arabic'; font-style:normal; font-weight:700; font-display:swap; src:url('/fonts/noto-sans-arabic-arabic-700-normal.woff2') format('woff2'); }
+@font-face { font-family:'Noto Sans Arabic'; font-style:normal; font-weight:600; font-display:swap; src:url('/fonts/noto-sans-arabic-arabic-600-normal.woff2') format('woff2'); }
+@font-face { font-family:'Noto Sans Arabic'; font-style:normal; font-weight:800; font-display:swap; src:url('/fonts/noto-sans-arabic-arabic-800-normal.woff2') format('woff2'); }
 
 /* ---------- 1. Reset & base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,7 +87,7 @@ html {
   background: var(--page);
 }
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   background: var(--bg); color: var(--ink); line-height: 1.5;
   overflow-x: hidden; overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
@@ -211,7 +216,7 @@ header.site-header, header {
 .lang-toggle:hover { border-color: var(--green); }
 
 html[lang="ur"] body {
-  font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  font-family: 'Inter', 'Noto Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
 }
 html[dir="rtl"] .product-card { text-align: right; }
 html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
@@ -929,7 +934,7 @@ html[dir="rtl"] .info-sidebar { left: auto; right: 0; transform: translateX(100%
    (visual-only overrides; structure and behaviour stay the same)
    ============================================================ */
 :root { --maxw: 1200px; }
-body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif; }
+body { background: #fff; color: #1d1d1f; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
 
 /* Top utility strip: quiet, like the reference store */
 .top-ticker-wrapper { display: none; }
@@ -1335,7 +1340,7 @@ body { background: #fff; color: #1d1d1f; font-family: -apple-system, BlinkMacSys
 
 /* ------------------------------------------------------------- 24. Conversion polish */
 /* Use the self-hosted brand face consistently with the minimal skin. */
-body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
 
 /* Tiny proof strip directly under the price — answers shipping/returns doubts early. */
 .pdp-trust-strip {
@@ -1507,8 +1512,8 @@ html[dir="rtl"] .product-discount-mark { margin: 0 2px 6px 0; }
 .pdp-guide-table tbody tr:last-child td { border-bottom: 0; }
 .pdp-guide-table tbody tr:nth-child(even) td { background: #fcfcfd; }
 .pdp-guide-table td.ur-cell {
-  font-family: 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
-  text-align: right; line-height: 1.9; font-size: 13px;
+  font-family: 'Inter', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  text-align: right; line-height: 1.7; font-size: 13px;
 }
 .pdp-guide-list { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 7px; font-size: 13.5px; color: #1d1d1f; line-height: 1.5; }
 .pdp-guide-list:first-child { margin-top: 0; }

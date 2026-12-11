@@ -196,10 +196,10 @@ function placeholderSvg(p, index) {
   }
   if (line.trim()) lines.push(line.trim());
   const text = lines.slice(0, 3).map((l, i) =>
-    `<text x="400" y="${600 + i * 46}" font-size="34" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="'Plus Jakarta Sans',system-ui,sans-serif">${escapeXml(l)}</text>`
+    `<text x="400" y="${600 + i * 46}" font-size="34" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="'Inter',system-ui,sans-serif">${escapeXml(l)}</text>`
   ).join('');
   const badge = p.images.length > 1 && index > 0
-    ? `<text x="400" y="${600 + Math.min(lines.length,3) * 46 + 30}" font-size="24" font-weight="700" fill="#64748b" text-anchor="middle" font-family="'Plus Jakarta Sans',system-ui,sans-serif">View ${index + 1}</text>` : '';
+    ? `<text x="400" y="${600 + Math.min(lines.length,3) * 46 + 30}" font-size="24" font-weight="700" fill="#64748b" text-anchor="middle" font-family="'Inter',system-ui,sans-serif">View ${index + 1}</text>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="${escapeXml(name)}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -211,10 +211,10 @@ function placeholderSvg(p, index) {
     ${Array.from({length: 15}, (_, i) => `<line x1="${i*56}" y1="0" x2="${i*56}" y2="800"/><line x1="0" y1="${i*56}" x2="800" y2="${i*56}"/>`).join('')}
   </g>
   ${ART[p.category] || ART.Inverters}
-  <text x="400" y="130" font-size="26" font-weight="800" fill="#25d366" text-anchor="middle" letter-spacing="4" font-family="'Plus Jakarta Sans',system-ui,sans-serif">${escapeXml(p.brand.toUpperCase())}</text>
+  <text x="400" y="130" font-size="26" font-weight="800" fill="#25d366" text-anchor="middle" letter-spacing="4" font-family="'Inter',system-ui,sans-serif">${escapeXml(p.brand.toUpperCase())}</text>
   ${text}
   ${badge}
-  <text x="400" y="760" font-size="20" font-weight="700" fill="#94a3b8" text-anchor="middle" font-family="'Plus Jakarta Sans',system-ui,sans-serif">${escapeXml(p.sku)}</text>
+  <text x="400" y="760" font-size="20" font-weight="700" fill="#94a3b8" text-anchor="middle" font-family="'Inter',system-ui,sans-serif">${escapeXml(p.sku)}</text>
 </svg>`;
 }
 
