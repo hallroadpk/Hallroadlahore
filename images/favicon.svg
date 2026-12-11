@@ -2,15 +2,10 @@
   <title>Hall Road Lahore</title>
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2=".35" y2="1">
-      <stop offset="0" stop-color="#ED2E1C"/>
-      <stop offset=".18" stop-color="#F5660A"/>
-      <stop offset=".34" stop-color="#E9A20B"/>
-      <stop offset=".5" stop-color="#1E9E4E"/>
-      <stop offset=".66" stop-color="#0891B2"/>
-      <stop offset=".82" stop-color="#2563EB"/>
-      <stop offset="1" stop-color="#7C3AED"/>
+      <stop offset="0" stop-color="#FF9A4D"/>
+      <stop offset="1" stop-color="#FD6506"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="#242424"/>
+  <rect width="64" height="64" rx="15" fill="#1d1d1f"/>
   <path fill="url(#g)" d="M39 7 L16 37 h12.6 L22.4 57 L48 25.4 H34.6 z"/>
 </svg>
