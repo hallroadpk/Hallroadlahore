@@ -2555,8 +2555,8 @@
         "en": "MUST Power LIONEX DUAL PV 9000 6KW IP65 Hybrid Solar Inverter (48V)",
         "ur": "مسٹ پاور لائنیکس ڈوئل PV 9000 6KW IP65 ہائبرڈ سولر انورٹر (48V)"
       },
-      "price": 215000,
-      "oldPrice": 239000,
+      "price": 200000,
+      "oldPrice": 250000,
       "summary": {
         "en": "MUST Power LIONEX DUAL 6KW (6000W) outdoor-rated IP65 hybrid inverter for 48V systems, with dual MPPT trackers and a wide 120–500VDC PV window. Takes 9000W of solar, delivers 9000W peak for 10 seconds, charges at up to 125A, and supports both lead-acid and lithium (BMS) batteries. Fan-less and silent, it is built for rooftops where a conventional inverter would not survive.",
         "ur": "مسٹ پاور لائنیکس ڈوئل 6KW (6000W) آؤٹ ڈور IP65 ہائبرڈ انورٹر برائے 48V سسٹم، ڈوئل MPPT ٹریکرز اور 120–500VDC کا وسیع PV رینج۔ 9000W سولر لیتا ہے، 10 سیکنڈ کے لیے 9000W پیک دیتا ہے، 125A تک چارج کرتا ہے اور لیڈ ایسڈ و لیتھیم (BMS) بیٹریاں سپورٹ کرتا ہے۔ فین لیس اور خاموش — چھتوں کے لیے بہترین جہاں عام انورٹر نہیں ٹک سکتا۔"
@@ -2651,7 +2651,7 @@
       "sku": "HRL-INV-040",
       "brand": "MUST Power",
       "category": "Inverters",
-      "stock": 5,
+      "stock": 0,
       "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Tested before dispatch.",
       "title": {
         "en": "MUST Power OPTIMUM DUAL PV 5500 4KW Hybrid Solar Inverter (24V)",
@@ -2851,7 +2851,7 @@
         "en": "MUST Power MAXIMUS 48100 5.12kWh 51.2V 100Ah LiFePO4 Lithium Battery",
         "ur": "مسٹ پاور میکنیمس 48100 5.12kWh 51.2V 100Ah لیتھیم بیٹری"
       },
-      "price": 235000,
+      "price": 240000,
       "summary": {
         "en": "MUST Power MAXIMUS 48100 — a 5.12kWh LiFePO4 battery module (51.2V, 100Ah) built for 48V hybrid inverters, with 6000 cycles at 80% depth of discharge. Connects to your inverter over CAN or RS485 so the BMS controls charging, and stacks up to 15 modules in parallel for 76.8kWh. Mounts on a wall, stacked on the floor, or in an optional rack.",
         "ur": "مسٹ پاور میکنیمس 48100 — 5.12kWh لیتھیم (LiFePO4) بیٹری ماڈیول (51.2V، 100Ah) جو 48V ہائبرڈ انورٹرز کے لیے بنایا گیا ہے، 80% ڈسچارج پر 6000 سائیکل۔ CAN یا RS485 کے ذریعے انورٹر سے جڑتی ہے اور BMS چارجنگ کنٹرول کرتا ہے۔ 15 ماڈیول تک متوازی (76.8kWh)۔ دیوار پر، فرش پر اسٹیک یا ریک میں نصب ہو سکتی ہے۔"
@@ -2927,6 +2927,74 @@
         "images/products/must-maximus-48100-1-hd.webp",
         "images/products/must-maximus-48100-2-hd.webp",
         "images/products/must-maximus-48100-3-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "slug": "must-power-lithium-battery-2-56kwh-25-6v-100ah",
+      "sku": "HRL-BAT-043",
+      "brand": "MUST Power",
+      "category": "Batteries",
+      "stock": 5,
+      "warranty": "5 years total support at Hall Road Lahore — 2 years parts + 3 years service warranty (as per MUST Power warranty card in the box). Must be installed by a qualified installer on a compatible 24V system to keep the warranty valid.",
+      "title": {
+        "en": "MUST Power 2.56kWh 25.6V 100Ah LiFePO4 Lithium Battery (2.5kW)",
+        "ur": "مسٹ پاور 2.56kWh 25.6V 100Ah لیتھیم بیٹری (2.5kW)"
+      },
+      "price": 145000,
+      "summary": {
+        "en": "MUST Power 2.56kWh LiFePO4 battery module (25.6V, 100Ah) for 24V systems — the right size for a 1–3kW inverter carrying fans, lights, fridge and TV after sunset. 6000 cycles at 80% depth of discharge, smart BMS protection, and wall, stack or rack mounting. Half the storage of the 5.12kWh MAXIMUS 48100 at a budget-friendly price.",
+        "ur": "مسٹ پاور 2.56kWh لیتھیم (LiFePO4) بیٹری ماڈیول (25.6V، 100Ah) جو 24V سسٹمز کے لیے ہے — 1–3kW انورٹر کے لیے بہترین، جو رات کو پنکھے، لائٹ، فریج اور ٹیوی چلاتا ہے۔ 80% ڈسچارج پر 6000 سائیکل، اسمارٹ BMS تحفظ، اور دیوار پر، اسٹیک یا ریک میں نصب۔ 5.12kWh MAXIMUS 48100 کی آدھی اسٹوریج مناسب قیمت پر۔"
+      },
+      "features": {
+        "en": [
+          "2.56kWh LiFePO4 storage — 25.6V nominal, 100Ah (2.5kW class)",
+          "6000 charge cycles at 80% depth of discharge, 25°C",
+          "Built for 24V systems — pairs with MAGNUM DUAL 3.5KW and OPTIMUM DUAL 4KW (24V)",
+          "Smart BMS with over-charge, over-discharge, over-current, temperature and short-circuit protection",
+          "100A maximum continuous charge and discharge current",
+          "LiFePO4 chemistry — thermally stable, no off-gassing, zero maintenance",
+          "Charges at 0–45°C, discharges at −10–55°C for Pakistani summers",
+          "Holds over 90% charge after 28 days in storage",
+          "Compact steel case — wall-mounted, stacked or rack-mounted",
+          "CE certified and UN38.3 tested for safe transport"
+        ],
+        "ur": [
+          "2.56kWh لیتھیم (LiFePO4) اسٹوریج — 25.6V، 100Ah (2.5kW کلاس)",
+          "80% ڈسچارج پر 6000 چارج سائیکل، 25°C",
+          "24V سسٹمز کے لیے — MAGNUM DUAL 3.5KW اور OPTIMUM DUAL 4KW (24V) کے ساتھ",
+          "اسمارٹ BMS — اوور چارج، اوور ڈسچارج، اوور کرنٹ، درجہ حرارت اور شارٹ سرکٹ تحفظ",
+          "100A زیادہ سے زیادہ مسلسل چارج اور ڈسچارج کرنٹ",
+          "لیتھیم آئرن فاسفیٹ — گرمی میں محفوظ، گیس خارج نہیں ہوتی، دیکھ بھال نہیں چاہیے",
+          "0–45°C پر چارج، −10–55°C پر ڈسچارج — پاکستانی گرمی کے لیے",
+          "28 دن اسٹوریج کے بعد بھی 90% سے زیادہ چارج برقرار",
+          "کمپیکٹ اسٹیل کیس — دیوار پر، اسٹیک یا ریک میں نصب",
+          "CE سرٹیفائیڈ اور UN38.3 ٹیسٹڈ — محفوظ ٹرانسپورٹ"
+        ]
+      },
+      "specs": {
+        "Model": "MUST Power 2.56kWh 24V LiFePO4",
+        "Battery Type": "LiFePO4 Lithium Iron Phosphate",
+        "Nominal Voltage": "25.6V (24V system)",
+        "Nominal Capacity": "100Ah",
+        "Nominal Energy": "2.56kWh",
+        "Life Cycles": "6000 cycles at 80% DoD (25°C)",
+        "Max Continuous Charge": "100 A",
+        "Max Continuous Discharge": "100 A",
+        "Charge Temperature": "0°C to 45°C",
+        "Discharge Temperature": "-10°C to 55°C",
+        "Communication": "RS485 (BMS)",
+        "Mounting": "Wall-mounted, stacked or rack-mounted",
+        "Certification": "CE, UN38.3"
+      },
+      "images": [
+        "images/products/must-lithium-2-56kwh-1.webp"
       ],
       "variants": [
         {
