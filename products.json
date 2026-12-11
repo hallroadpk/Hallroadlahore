@@ -2994,13 +2994,20 @@
         "Certification": "CE, UN38.3"
       },
       "images": [
-        "images/products/must-lithium-2-56kwh-1.webp"
+        "images/products/must-maximus-48100-1.webp",
+        "images/products/must-maximus-48100-2.webp",
+        "images/products/must-maximus-48100-3.webp"
       ],
       "variants": [
         {
           "name": "Standard",
           "extraCost": 0
         }
+      ],
+      "zoomImages": [
+        "images/products/must-maximus-48100-1-hd.webp",
+        "images/products/must-maximus-48100-2-hd.webp",
+        "images/products/must-maximus-48100-3-hd.webp"
       ]
     }
   ]
