@@ -105,7 +105,7 @@ Aapka order *[Order ID]* dispatch ho chuka hai (G Power & Electronics, Hall Road
 
 • *Courier / Cargo:* [Courier Name]
 • *Tracking / Bilty No.:* [Tracking Number]
-• *Estimated Delivery:* 3–5 working days
+• *Estimated Delivery:* 2–5 working days
 • *Remaining COD (if any):* Rs. [COD Balance]
 
 Parcel receive karte waqt seal check kar lein. Kisi bhi maslay ki surat mein *0339 6202062* par rabta karein. Shukriya!

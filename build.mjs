@@ -776,7 +776,7 @@ ${siteHeader('shop')}
         </li>
         <li>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span><strong>Delivery:</strong> Rs. ${shippingFee.toLocaleString('en-PK')} nationwide &middot; 3–5 business days (24h dispatch Mon–Sat)</span>
+          <span><strong>Delivery:</strong> Rs. ${shippingFee.toLocaleString('en-PK')} nationwide &middot; 2–5 business days (24h dispatch Mon–Sat)</span>
         </li>
         ${isFullAdvanceProduct(p) ? `<li class="policy-alert">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -867,7 +867,7 @@ ${siteHeader('shop')}
       </div>
       <div class="detail-card">
         <h3>Delivery</h3>
-        <p>Rs. ${shippingFee.toLocaleString('en-PK')} nationwide courier (3–5 working days, dispatched in 24 hrs Mon–Sat).${isHeavyCargoProduct(p) ? ' Heavyweight parcels may dispatch via Cargo Service (charges payable on delivery).' : ''}</p>
+        <p>Rs. ${shippingFee.toLocaleString('en-PK')} nationwide courier (2–5 working days, dispatched in 24 hrs Mon–Sat).${isHeavyCargoProduct(p) ? ' Heavyweight parcels may dispatch via Cargo Service (charges payable on delivery).' : ''}</p>
         <p><a href="/shipping.html">Shipping &amp; cargo details</a></p>
       </div>
       <div class="detail-card">
