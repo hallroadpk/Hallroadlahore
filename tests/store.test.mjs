@@ -1267,6 +1267,24 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      pairAligned,
      `btn=${finalDecl(btnSel, 'margin')}/${finalDecl(btnSel, 'min-height')}/${finalDecl(btnSel, 'border-radius')} wa=${finalDecl(waSel, 'margin-left')}/${finalDecl(waSel, 'min-height')}/${finalDecl(waSel, 'border-radius')}`);
 
+  /* The ghost pill's RESTING text color must be dark. A restyle once flipped
+     the background to #fff but left color:#fff from the filled-pill era, so
+     "View Details" rendered white-on-white (invisible) on every card that
+     wasn't the drum-center row. Hover/drum rules may still go white. */
+  const restingBtnColor = (() => {
+    let val = null;
+    for (const m of cssCode.matchAll(btnSel)) {
+      const selectorPart = m[0].slice(0, m[0].indexOf('{'));
+      if (/:(hover|active|focus)/.test(selectorPart)) continue;
+      const v = declOf(m[0], 'color');
+      if (v !== null) val = v;
+    }
+    return val;
+  })();
+  ok('View Details pill resting text color is dark (never white-on-white)',
+     !!restingBtnColor && !/(^|#)fff|white|rgba?\(\s*255/.test(restingBtnColor),
+     `color=${restingBtnColor}`);
+
   /* Shop-by-category must be seamless: no grey disc, no ring, no panel tint and
      no hover panel behind the product. */
   const ringRule = (cssCode.match(/(^|\n)\.cat-tile-ring\s*\{[^}]*\}/) || [''])[0];

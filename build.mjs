@@ -727,6 +727,8 @@ ${siteHeader('shop')}
         ${p.oldPrice && p.oldPrice > p.price ? `<span class="pdp-save">Save Rs. ${(p.oldPrice - p.price).toLocaleString('en-PK')} (${baseDiscount(p)}%)</span>` : ''}
       </div>
 
+      <p class="pdp-advance-save"><span class="pdp-advance-save-tag">${advanceDiscountPct}% OFF</span> Pay full advance via EasyPaisa / JazzCash — the ${taxRatePct}% tax is <strong>waived</strong> automatically at checkout.</p>
+
       <div class="stock-line" data-stock="${p.stock}">
         ${p.stock > 0 ? `<span class="stock-dot in"></span> In stock - ${p.stock} available, dispatched within 24 hours`
                       : `<span class="stock-dot out"></span> Out of stock - message us on WhatsApp for availability`}
@@ -1097,8 +1099,10 @@ const ssrCards = products.map((p, i) => {
   const cardSaveBadge = cardSave
     ? `<span class="card-save-badge" aria-hidden="true">Save ${shortMoney(cardSave)}</span>`
     : '';
+  const cardNewBadge = p.isNew ? `<span class="card-new-badge" aria-hidden="true">NEW</span>` : '';
   return `    <a class="product-card" href="/products/${p.slug}.html">
       ${cardSaveBadge}
+      ${cardNewBadge}
       ${brandMark(p)}
       <img class="product-image" src="${toSrc(thumbSrc(p.images[0]))}" srcset="${toSrc(thumbSrc(p.images[0]))} 400w, ${toSrc(p.images[0])} 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="${escapeHtml(p.title.en)}" width="400" height="400" decoding="async"${i >= 2 ? ' loading="lazy"' : ' fetchpriority="high"'}>
       <div>

@@ -57,6 +57,74 @@
       'aria-hidden': 'true'
     });
   }
+  /* NEW flag for freshly added catalog items (p.isNew in products.json). */
+  function newBadgeNode(p) {
+    if (!p.isNew) return null;
+    return el('span', { class: 'card-new-badge', text: 'NEW', 'aria-hidden': 'true' });
+  }
+  /* Card star rating — real aggregate of the seeded verified reviews
+     (CFG.reviews) for this SKU. Products without reviews show nothing:
+     the rating is never invented. */
+  function productRating(p) {
+    if (!p || !p.sku || !Array.isArray(CFG.reviews)) return null;
+    var list = CFG.reviews.filter(function (r) {
+      return r && r.sku && String(r.sku).toUpperCase() === String(p.sku).toUpperCase();
+    });
+    if (!list.length) return null;
+    var sum = list.reduce(function (acc, r) { return acc + (Number(r.stars) || 5); }, 0);
+    return { avg: (sum / list.length), count: list.length };
+  }
+  function ratingNode(p) {
+    var rt = productRating(p);
+    if (!rt) return null;
+    var avgStr = rt.avg.toFixed(1);
+    return el('span', {
+      class: 'card-rating',
+      'aria-label': avgStr + ' out of 5 stars from ' + rt.count + ' review' + (rt.count === 1 ? '' : 's')
+    }, [
+      el('span', { class: 'card-rating-stars', 'aria-hidden': 'true', text: starText(Math.round(rt.avg)) }),
+      el('span', { text: avgStr }),
+      el('span', { class: 'card-rating-count', text: '(' + rt.count + ')' })
+    ]);
+  }
+  /* Hover / focus cycles the card through the product's gallery photos
+     (desktop only — touch never fires mouseenter). Restores the first photo
+     on leave so every card always starts in the same state. */
+  function attachCardGallery(card, p) {
+    if (!p.images || p.images.length < 2) return;
+    var media = card.querySelector('.product-image');
+    if (!media) return;
+    var firstSrc = imgSrc(thumbSrc(p.images[0]));
+    var firstSet = firstSrc + ' 400w, ' + imgSrc(p.images[0]) + ' 800w';
+    var timer = null;
+    var i = 0;
+    var preloaded = false;
+    function show(n) {
+      media.src = imgSrc(thumbSrc(p.images[n]));
+      media.setAttribute('srcset', imgSrc(thumbSrc(p.images[n])) + ' 400w, ' + imgSrc(p.images[n]) + ' 800w');
+    }
+    function start() {
+      if (timer) return;
+      if (!preloaded) {
+        preloaded = true;
+        p.images.forEach(function (u) { try { var pre = new Image(); pre.src = imgSrc(thumbSrc(u)); } catch (e) {} });
+      }
+      timer = setInterval(function () {
+        i = (i + 1) % p.images.length;
+        show(i);
+      }, 1100);
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      i = 0;
+      media.src = firstSrc;
+      media.setAttribute('srcset', firstSet);
+    }
+    card.addEventListener('mouseenter', start);
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('focusin', start);
+    card.addEventListener('focusout', stop);
+  }
 
   /* ------------------------------------------------------------------- i18n */
   var STRINGS = {
@@ -1435,10 +1503,12 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         'aria-label': p.title.en + ', ' + money(p.price)
       }, [
         saveBadgeNode(p),
+        newBadgeNode(p),
         brandMarkNode(p),
         cardImg,
         el('div', { class: 'product-card-meta' }, [
           el('h3', { class: 'product-title', text: lang === 'ur' && p.title.ur ? p.title.ur : p.title.en }),
+          ratingNode(p),
           el('div', { class: 'price-box' }, [
             el('span', { class: 'current-price', text: money(p.price) }),
             p.oldPrice ? el('span', { class: 'old-price', text: money(p.oldPrice) }) : null
@@ -1457,6 +1527,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         })
       ]);
       if (animate && idx < 12) card.style.animationDelay = Math.min(idx * 18, 140) + 'ms';
+      attachCardGallery(card, p);
       frag.appendChild(card);
     });
     grid.appendChild(frag);
@@ -2227,7 +2298,51 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     } catch (e) { return []; }
   }
   function saveLocalList(key, list) {
-    try { localStorage.setItem(key, JSON.stringify((list || []).slice(0, 30))); } catch (e) {}
+    try {
+      localStorage.setItem(key, JSON.stringify((list || []).slice(0, 30)));
+      return true;
+    } catch (e) { return false; }
+  }
+  /* ---------------------------------------------------------- recently viewed */
+  var RECENT_KEY = 'hallroad_recent_v1';
+  function trackRecentViewed(p) {
+    if (!p || !p.slug) return;
+    var list = readLocalList(RECENT_KEY).filter(function (x) { return typeof x === 'string' && x !== p.slug; });
+    list.unshift(p.slug);
+    saveLocalList(RECENT_KEY, list.slice(0, 8));
+  }
+  function renderRecentRail() {
+    var section = $('#recentSection');
+    var track = $('#recentTrack');
+    if (!section || !track) return;
+    var slugs = readLocalList(RECENT_KEY).filter(function (s) { return typeof s === 'string'; });
+    var items = slugs
+      .map(function (s) { return PRODUCTS.filter(function (x) { return x.slug === s; })[0]; })
+      .filter(Boolean);
+    if (items.length < 2) { section.hidden = true; return; }
+    var heading = $('#recentHeading');
+    if (heading) heading.textContent = lang === 'ur' ? 'حال ہی میں دیکھے گئے' : 'Recently viewed';
+    track.textContent = '';
+    items.forEach(function (p) {
+      track.appendChild(el('a', { class: 'recent-card', href: '/products/' + p.slug + '.html' }, [
+        img(imgSrc(thumbSrc(p.images[0])), p.title.en, { w: 400, h: 400, loading: 'lazy' }),
+        el('span', { class: 'recent-card-title', text: lang === 'ur' && p.title.ur ? p.title.ur : p.title.en }),
+        el('span', { class: 'recent-card-price', text: money(p.price) })
+      ]));
+    });
+    section.hidden = false;
+    var clearBtn = $('#recentClear');
+    if (clearBtn) {
+      clearBtn.hidden = false;
+      clearBtn.textContent = lang === 'ur' ? 'صاف کریں' : 'Clear';
+      if (!clearBtn.dataset.bound) {
+        clearBtn.dataset.bound = '1';
+        clearBtn.addEventListener('click', function () {
+          saveLocalList(RECENT_KEY, []);
+          section.hidden = true;
+        });
+      }
+    }
   }
   function communityWaUrl(text) {
     var num = (CFG.contact && CFG.contact.whatsapp) || '923396202062';
@@ -2295,6 +2410,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     ];
     if (entry.orderId) lines.push('Order ID: ' + entry.orderId);
     lines.push('Review: "' + entry.text + '"');
+    if (entry.photo) lines.push('Photo: attached with the online review form');
     if (entry.url) lines.push('Page: ' + entry.url);
     return lines.join('\n');
   }
@@ -2336,6 +2452,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         ]),
         (!skuFilter && entry.product) ? el('p', { class: 'pdp-pending-prod', text: entry.product + (entry.sku && entry.sku !== 'STORE' ? ' (' + entry.sku + ')' : '') }) : null,
         el('p', { class: 'pdp-review-quote', text: '“' + entry.text + '”' }),
+        entry.photo ? el('img', { class: 'pdp-review-photo', src: entry.photo, alt: lang === 'ur' ? 'ریویو کی تصویر' : 'Review photo', loading: 'lazy' }) : null,
         el('div', { class: 'pdp-review-foot' }, [
           el('strong', { text: entry.name + ' · ' + entry.city + (entry.orderId ? ' · #' + entry.orderId : '') }),
           el('div', { class: 'pdp-pending-acts' }, [
@@ -2494,6 +2611,52 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var errName = el('span', { class: 'pdp-comm-err' });
     var errCity = el('span', { class: 'pdp-comm-err' });
     var errText = el('span', { class: 'pdp-comm-err' });
+    /* Optional review photo: downscaled on-device to a JPEG data URL so it
+       fits the localStorage draft and travels with the submission payload. */
+    var photoData = '';
+    var photoInp = el('input', { id: prefix + 'Photo', type: 'file', accept: 'image/*', class: 'pdp-comm-input pdp-photo-input' });
+    var photoPreview = el('img', { class: 'pdp-photo-preview', alt: lang === 'ur' ? 'ریویو کی تصویر' : 'Review photo preview', hidden: true });
+    photoInp.addEventListener('change', function () {
+      var file = photoInp.files && photoInp.files[0];
+      photoData = '';
+      photoPreview.hidden = true;
+      photoPreview.removeAttribute('src');
+      if (!file) return;
+      if (file.type && file.type.indexOf('image/') !== 0) {
+        photoInp.value = '';
+        toast(lang === 'ur' ? 'براہ کرم ایک تصویر منتخب کریں۔' : 'Please choose an image file.');
+        return;
+      }
+      function adopt(url) {
+        photoData = url;
+        try { photoPreview.src = url; photoPreview.hidden = false; } catch (e) {}
+      }
+      try {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var src = String((ev.target && ev.target.result) || '');
+          try {
+            var im = new Image();
+            im.onload = function () {
+              try {
+                var maxSide = 900;
+                var scale = Math.min(1, maxSide / Math.max(im.width || 1, im.height || 1));
+                var c = document.createElement('canvas');
+                c.width = Math.max(1, Math.round((im.width || 1) * scale));
+                c.height = Math.max(1, Math.round((im.height || 1) * scale));
+                var ctx = c.getContext && c.getContext('2d');
+                if (!ctx) { adopt(src); return; }
+                ctx.drawImage(im, 0, 0, c.width, c.height);
+                adopt(c.toDataURL('image/jpeg', 0.75));
+              } catch (e) { adopt(src); }
+            };
+            im.onerror = function () { adopt(src); };
+            im.src = src;
+          } catch (e) { adopt(src); }
+        };
+        reader.readAsDataURL(file);
+      } catch (e) {}
+    });
 
     textInp.addEventListener('input', function () {
       counter.textContent = textInp.value.length + ' / 600';
@@ -2546,6 +2709,12 @@ function $(sel, root) { return (root || document).querySelector(sel); }
             counter
           ]),
           textInp, errText
+        ]),
+        el('div', { class: 'pdp-comm-field full pdp-photo-field' }, [
+          el('label', { for: prefix + 'Photo', text: lang === 'ur' ? 'تصویر شامل کریں (اختیاری)' : 'Add a photo (optional)' }),
+          photoInp,
+          el('span', { class: 'pdp-photo-hint', text: lang === 'ur' ? 'پروڈکٹ یا ڈلیوری کی تصویر — جے پی ای جے / پی این جی' : 'Of the product or delivery — JPG or PNG' }),
+          photoPreview
         ])
       ]),
       el('div', { class: 'pdp-comm-submit-row' }, [
@@ -2593,11 +2762,17 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         orderId: od,
         stars: chosenStars,
         text: tx,
+        photo: photoData || '',
         url: matchedProd ? ('https://hallroadlahore.com/products/' + matchedProd.slug + '.html') : 'https://hallroadlahore.com/'
       };
       var list = readLocalList(PENDING_REV_KEY);
       list.unshift(entry);
-      saveLocalList(PENDING_REV_KEY, list);
+      if (!saveLocalList(PENDING_REV_KEY, list) && entry.photo) {
+        /* Photo blew the storage quota — keep the text review, drop the image. */
+        entry.photo = '';
+        list[0] = entry;
+        saveLocalList(PENDING_REV_KEY, list);
+      }
       renderPendingReviews(pendingHostId, prod ? prod.sku : '');
 
       var posted = postToCommunityEndpoint('/reviews', entry);
@@ -2618,6 +2793,10 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       }
       toast(lang === 'ur' ? 'شکریہ! آپ کا ریویو محفوظ ہو گیا ہے۔' : 'Thank you! Review saved & ready to verify.');
       nameInp.value = ''; cityInp.value = ''; orderInp.value = ''; textInp.value = '';
+      photoData = '';
+      photoInp.value = '';
+      photoPreview.hidden = true;
+      photoPreview.removeAttribute('src');
       counter.textContent = '0 / 600';
       chosenStars = 5; paintStars(5);
     });
@@ -2865,6 +3044,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       host.appendChild(el('div', { class: 'review-card' }, [
         el('div', { class: 'stars', 'aria-label': r.stars + ' out of 5', text: starText(r.stars) }),
         el('p', { class: 'review-text', text: '“' + L(r) + '”' }),
+        r.photo ? el('img', { class: 'pdp-review-photo', src: r.photo, alt: 'Review photo', loading: 'lazy' }) : null,
         el('p', { class: 'review-author', text: '— ' + r.name + ', ' + r.city }),
         el('span', { class: 'review-verify', text: r.verified
           ? (lang === 'ur' ? 'تصدیق شدہ خریدار' : 'Verified purchase')
@@ -2932,6 +3112,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
           entry.exact ? el('span', { class: 'pdp-sku-pill', text: lang === 'ur' ? 'یہی پروڈکٹ' : 'This product' }) : null
         ]),
         el('p', { class: 'pdp-review-quote', text: '“' + L(r) + '”' }),
+        r.photo ? el('img', { class: 'pdp-review-photo', src: r.photo, alt: lang === 'ur' ? 'ریویو کی تصویر' : 'Review photo', loading: 'lazy' }) : null,
         el('div', { class: 'pdp-review-foot' }, [
           el('strong', { text: r.name + ' · ' + r.city }),
           r.verified ? el('span', { class: 'pdp-review-tag', text: lang === 'ur' ? 'تصدیق شدہ خریدار' : 'Verified buyer' }) : null
@@ -3626,7 +3807,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     renderPaymentOptions();
     if ($('#checkoutModal') && $('#checkoutModal').classList.contains('open')) renderOrderSummary();
     renderTicker(); renderPromo(); renderCategoryTabs(); renderProducts(); renderDealsShelf();
-    renderReviews(); renderPdpReviews(); renderTrust(); renderSidebar();
+    renderReviews(); renderPdpReviews(); renderTrust(); renderSidebar(); renderRecentRail();
     var h = $('#catalogHeading');
     if (h) {
       var c = CATEGORIES.filter(function (x) { return x.id === currentCategory; })[0];
@@ -3641,6 +3822,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var p = findProduct(id);
     if (!p) return false;
     modal = { productId: id, variantIndex: 0, sizeIndex: 0, qty: 1, imageIndex: 0 };
+    trackRecentViewed(p);
 
     $$('.pdp-thumb').forEach(function (b) {
       b.addEventListener('click', function () {

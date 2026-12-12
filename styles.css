@@ -2332,9 +2332,13 @@ header.site-header.is-scrolled,
 }
 .product-card:hover .product-image { transform: scale(1.035); }
 /* Card CTA follows the reference: outlined ghost pill that fills black on
-   hover. Solid-black-by-default was too heavy repeated 42 times down a page. */
+   hover. Solid-black-by-default was too heavy repeated 42 times down a page.
+   color MUST be reset here: the filled-pill era left color:#fff on the base
+   rule, so after the background flipped to #fff the label rendered white on
+   white on every non-center card. */
 .btn-add-cart {
   background: #fff; border: 1px solid var(--line-2); box-shadow: none;
+  color: var(--ink);
   transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
 }
 .product-card:hover .btn-add-cart,
@@ -2737,7 +2741,8 @@ html[dir="rtl"] .info-sidebar { border-right: 0; border-left: 1px solid rgba(255
 }
 .page-static main.catalog-container .product-card { text-decoration: none; color: inherit; }
 .page-static main.catalog-container .product-card:hover { text-decoration: none; }
-.page-static main.catalog-container .btn-add-cart { color: #ffffff; }
+/* Stale filled-era rule removed: static collection pages now follow the same
+   ghost-pill cascade (dark label at rest, white on hover / drum-center). */
 .mppt-compare-section {
   margin-top: 48px;
   padding: 24px;
@@ -4293,4 +4298,209 @@ h1, h2, h3, h4, h5, h6,
 .must-tile-title, .current-price, .btn-add-cart, .product-card .wa-quick,
 .cat-btn, .section-title {
   font-family: 'Space Grotesk', 'Inter', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ===================== HERO TRUST STRIP (under the mosaic) ==================
+   First-visitor reassurance: warranty, delivery terms, COD and the
+   verify-on-WhatsApp model, sitting between the hero and the category discs. */
+.hero-trust {
+  max-width: var(--maxw);
+  margin: 14px auto 4px;
+  padding: 0 16px;
+}
+.hero-trust-row {
+  display: flex;
+  gap: 10px 26px;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 13px 20px;
+  box-shadow: 0 1px 2px rgba(29, 29, 31, .05);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.hero-trust-row::-webkit-scrollbar { display: none; }
+.hero-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: max-content;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.hero-trust-item svg { flex-shrink: 0; color: var(--green); }
+.hero-trust-item strong { color: var(--ink); font-weight: 700; }
+@media (max-width: 760px) {
+  .hero-trust { margin: 10px auto 2px; padding: 0 10px; }
+  .hero-trust-row { justify-content: flex-start; gap: 8px 18px; padding: 11px 14px; border-radius: 10px; }
+  .hero-trust-item { font-size: 11.5px; }
+}
+
+/* ===================== CARD STAR RATING ==================
+   Real aggregate from the seeded verified reviews (CFG.reviews) — shown only
+   when the product actually has reviews, never invented. Bare selector on
+   purpose: the "no border/outline/radius on a product card" test scans rules
+   whose selector mentions .product-card. */
+.card-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: -2px 0 4px;
+}
+.card-rating-stars { color: #f59e0b; letter-spacing: .5px; font-size: 12px; }
+.card-rating-count { color: var(--muted-2); font-weight: 500; }
+
+/* ===================== NEW BADGE ==================
+   Marks products freshly added to the catalog (p.isNew). Sits under the save
+   badge on the right when a card carries both. */
+.card-new-badge {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  z-index: 3;
+  background: var(--ink);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  padding: 3px 7px;
+  border-radius: 4px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.card-save-badge ~ .card-new-badge { top: 34px; }
+html[dir="rtl"] .card-new-badge { right: auto; left: 9px; }
+html[dir="rtl"] .card-save-badge ~ .card-new-badge { right: auto; left: 9px; }
+@media (max-width: 760px) {
+  .card-new-badge { font-size: 9px; padding: 2px 6px; top: 7px; right: 8px; }
+}
+
+/* ===================== RECENTLY VIEWED RAIL ==================
+   localStorage-driven; the section ships hidden and app.js reveals it once
+   the visitor has opened at least two product pages. */
+.recent-rail {
+  max-width: var(--maxw);
+  margin: 26px auto 6px;
+  padding: 0 16px;
+}
+.recent-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.recent-rail-clear {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line-2);
+  padding: 0 0 1px;
+  cursor: pointer;
+}
+.recent-rail-clear:hover { color: var(--ink); border-color: var(--ink); }
+.recent-rail-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(150px, 180px);
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.recent-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+  padding: 10px;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow .18s ease;
+}
+.recent-card:hover { box-shadow: var(--shadow-md); }
+.recent-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #fff;
+}
+.recent-card-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 31px;
+}
+.recent-card-price { font-size: 13px; font-weight: 800; color: #e31d18; }
+@media (max-width: 760px) {
+  .recent-rail { padding: 0 10px; margin: 20px auto 4px; }
+  .recent-rail-track { grid-auto-columns: minmax(138px, 156px); gap: 10px; }
+}
+
+/* ===================== PDP ADVANCE-SAVING LINE ==================
+   Promotes the existing full-advance 4% discount from small print in the
+   trust strip to a highlighted line right under the price. */
+.pdp-advance-save {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 9px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #166534;
+  background: #ecfdf3;
+  border-radius: 8px;
+  padding: 8px 11px;
+}
+.pdp-advance-save-tag {
+  background: var(--green);
+  color: #06281a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.pdp-advance-save strong { color: #14532d; }
+
+/* ===================== REVIEW PHOTO ==================
+   Optional photo attached to a review submission; rendered as a thumbnail on
+   pending drafts and on published review cards. */
+.pdp-photo-field { gap: 4px; }
+.pdp-photo-input { font-size: 12px; padding: 7px 9px; }
+.pdp-photo-hint { font-size: 11px; color: var(--muted-2); }
+.pdp-photo-preview {
+  display: block;
+  margin-top: 6px;
+  max-height: 120px;
+  max-width: 220px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.pdp-review-photo {
+  display: block;
+  margin-top: 8px;
+  max-height: 190px;
+  max-width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  cursor: zoom-in;
 }
