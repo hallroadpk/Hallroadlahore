@@ -333,11 +333,11 @@ ok('Cart shipping shows the flat nationwide fee (Rs. 999)', d.getElementById('ca
   /* Tiered COD partial advance & mandatory 100% advance checks (with 4% tax + Rs. 499 shipping) */
   const t1 = rw.HRL.computeOrderFinancials(4499, 499, 'cod_advance', [{ id: 1, qty: 1 }]);
   const t2 = rw.HRL.computeOrderFinancials(11550, 499, 'cod_advance', [{ id: 6, qty: 1 }]);
-  const t3 = rw.HRL.computeOrderFinancials(32600, 499, 'cod_advance', [{ id: 32, qty: 1 }]);
+  const t3 = rw.HRL.computeOrderFinancials(32600, 499, 'cod_advance', [{ id: 16, qty: 1 }]);
   const t4 = rw.HRL.computeOrderFinancials(52000, 499, 'cod_advance', [{ id: 6, qty: 5 }]);
   const tInv = rw.HRL.computeOrderFinancials(36000, 499, 'cod_advance', [{ id: 36, qty: 1 }]);
   const tMppt = rw.HRL.computeOrderFinancials(8000, 499, 'cod_advance', [{ id: 2, qty: 1 }]);
-  const tEco = rw.HRL.computeOrderFinancials(41000, 499, 'cod_advance', [{ id: 18, qty: 1 }]);
+  const tEco = rw.HRL.computeOrderFinancials(41000, 499, 'cod_advance', [{ id: 21, qty: 1 }]);
   const tClips = rw.HRL.computeOrderFinancials(99, 499, 'cod_advance', [{ id: 16, qty: 1 }]);
   const tDisc = rw.HRL.computeOrderFinancials(36000, 499, 'full_advance', [{ id: 36, qty: 1 }]);
   ok('COD advance tiers + 4% tax: <10k=500, 10k-20k=1000, 20k-50k=3000, >=50k=full',
