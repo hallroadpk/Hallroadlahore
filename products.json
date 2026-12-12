@@ -1283,48 +1283,49 @@
       ]
     },
     {
-      "id": 18,
-      "slug": "ecoflow-river-2",
-      "sku": "HRL-EF-018",
+      "id": 44,
+      "slug": "ecoflow-river-3-max-plus",
+      "sku": "HRL-EF-044",
       "brand": "EcoFlow",
       "category": "EcoFlow",
       "stock": 5,
       "warranty": "7 days shop replacement warranty.",
       "title": {
-        "en": "EcoFlow RIVER 2 Portable Power Station",
-        "ur": "EcoFlow RIVER 2 پورٹیبل پاور اسٹیشن"
+        "en": "EcoFlow RIVER 3 Max Plus Portable Power Station (600W, 858Wh)",
+        "ur": "ایکو فلو ریور 3 میکس پلاس پورٹیبل پاور اسٹیشن (600W، 858Wh)"
       },
-      "price": 41000,
-      "oldPrice": 48300,
+      "price": 125999,
       "summary": {
-        "en": "Compact portable power station for phones, laptops and small appliances, with fast charging and multiple output ports.",
-        "ur": "فونز، لیپ ٹاپ اور چھوٹے آلات کے لیے کمپیکٹ پورٹیبل پاور اسٹیشن، تیز چارجنگ اور کئی آؤٹ پٹ پورٹس کے ساتھ۔"
+        "en": "Compact 858Wh power station with 600W output (1200W X-Boost) and 220W solar input — keeps routers, lights, fans and the TV running through load-shedding.",
+        "ur": "کومپیکٹ 858Wh پاور اسٹیشن، 600W آؤٹ پٹ (1200W X-Boost) اور 220W سولر ان پٹ — لوڈ شیڈنگ میں روٹر، لائٹ، پنکھا اور ٹیوی چلتے رہتے ہیں۔"
       },
       "features": {
         "en": [
-          "256Wh LiFePO4 battery",
-          "300W AC output",
-          "1 AC, 1 USB-A and 1 USB-C port",
-          "0–50% charge in 60 minutes"
+          "858Wh LiFePO4 battery with 600W rated AC output",
+          "1200W X-Boost runs small appliances beyond the rated load",
+          "220W max PV input for solar recharging",
+          "Lightweight portable body with carry handle",
+          "EcoFlow app monitoring over Wi-Fi",
+          "Runs router, lights, fans and a TV through outages"
         ],
         "ur": [
-          "256Wh LFP بیٹری",
-          "300W AC آؤٹ پٹ",
-          "1 AC، 1 USB-A اور 1 USB-C پورٹ",
-          "60 منٹ میں 0–50% چارج"
+          "858Wh لیتھیم (LiFePO4) بیٹری، 600W مسلسل AC آؤٹ پٹ",
+          "1200W X-Boost چھوٹے آلات چلانے کی صلاحیت",
+          "سولر چارجنگ کے لیے 220W زیادہ سے زیادہ PV ان پٹ",
+          "ہلکی پورٹیبل باڈی اور کیری ہینڈل",
+          "وائی فائی پر EcoFlow ایپ مانیٹرنگ",
+          "آؤٹیج میں روٹر، لائٹ، پنکھا اور ٹیوی چلاتا ہے"
         ]
       },
       "specs": {
-        "Capacity": "256Wh",
-        "AC Output": "300W",
-        "Ports": "1 AC / 1 USB-A / 1 USB-C",
-        "Charging": "0–50% in 60 min"
+        "Output": "600W",
+        "X-Boost": "1200W",
+        "Capacity": "858Wh",
+        "Battery": "LiFePO4",
+        "PV Input": "220W"
       },
       "images": [
-        "images/products/ecoflow-river-2-1.webp",
-        "images/products/ecoflow-river-2-2.webp",
-        "images/products/ecoflow-river-2-3.webp",
-        "images/products/ecoflow-river-2-4.webp"
+        "images/products/ecoflow-river-3-max-plus-1.webp"
       ],
       "variants": [
         {
@@ -1334,48 +1335,50 @@
       ]
     },
     {
-      "id": 19,
-      "slug": "ecoflow-river-2-max",
-      "sku": "HRL-EF-019",
+      "id": 45,
+      "slug": "ecoflow-delta-3-air-1000",
+      "sku": "HRL-EF-045",
       "brand": "EcoFlow",
       "category": "EcoFlow",
       "stock": 5,
       "warranty": "7 days shop replacement warranty.",
       "title": {
-        "en": "EcoFlow RIVER 2 Max",
-        "ur": "EcoFlow RIVER 2 Max پورٹیبل پاور اسٹیشن"
+        "en": "EcoFlow DELTA 3 Air 1000 Portable Power Station (UPS, 500W, 1060Wh)",
+        "ur": "ایکو فلو ڈیلٹا 3 ایئر 1000 پورٹیبل پاور اسٹیشن (یو پی ایس، 500W، 1060Wh)"
       },
-      "price": 62000,
-      "oldPrice": 73000,
+      "price": 131249,
       "summary": {
-        "en": "Mid-size RIVER 2 power station for home backup and outdoor use, fully charging in about an hour.",
-        "ur": "گھر کے بیک اپ اور آؤٹ ڈور استعمال کے لیے درمیانے سائز کا RIVER 2، تقریباً ایک گھنٹے میں مکمل چارج۔"
+        "en": "1060Wh home-backup station with UPS switchover — protects router, PC and fridge the moment the grid goes down.",
+        "ur": "1060Wh گھریلو بیک اپ اسٹیشن یو پی ایس سوئچ اوور کے ساتھ — بجلی جاتے ہی روٹر، پی سی اور فریج محفوظ رہتے ہیں۔"
       },
       "features": {
         "en": [
-          "512Wh LiFePO4 battery",
-          "500W AC output",
-          "1 AC, 1 USB-A and 1 USB-C port",
-          "0–100% charge in 60 minutes"
+          "1060Wh LiFePO4 capacity, 500W AC output",
+          "1000W X-Boost for small appliances",
+          "500W max solar input",
+          "UPS function — instant switchover for sensitive gear",
+          "2-year manufacturer warranty",
+          "Compact size for fridge, fans, lights and devices"
         ],
         "ur": [
-          "512Wh LFP بیٹری",
-          "500W AC آؤٹ پٹ",
-          "1 AC، 1 USB-A اور 1 USB-C پورٹ",
-          "60 منٹ میں 0–100% چارج"
+          "1060Wh لیتھیم (LiFePO4) صلاحیت، 500W AC آؤٹ پٹ",
+          "چھوٹے آلات کے لیے 1000W X-Boost",
+          "500W زیادہ سے زیادہ سولر ان پٹ",
+          "یو پی ایس فنکشن — نازک آلات کے لیے فوری سوئچ اوور",
+          "2 سالہ مینوفیکچرر وارنٹی",
+          "فریج، پنکھے، لائٹ اور آلات کے لیے کومپیکٹ سائز"
         ]
       },
       "specs": {
-        "Capacity": "512Wh",
-        "AC Output": "500W",
-        "Ports": "1 AC / 1 USB-A / 1 USB-C",
-        "Charging": "0–100% in 60 min"
+        "Output": "500W",
+        "X-Boost": "1000W",
+        "Capacity": "1060Wh",
+        "Battery": "LiFePO4",
+        "PV Input": "500W",
+        "Warranty": "2 years (manufacturer)"
       },
       "images": [
-        "images/products/ecoflow-river-2-max-1.webp",
-        "images/products/ecoflow-river-2-max-2.webp",
-        "images/products/ecoflow-river-2-max-3.webp",
-        "images/products/ecoflow-river-2-max-4.webp"
+        "images/products/ecoflow-delta-3-air-1000-1.webp"
       ],
       "variants": [
         {
@@ -1385,48 +1388,50 @@
       ]
     },
     {
-      "id": 20,
-      "slug": "ecoflow-river-2-pro",
-      "sku": "HRL-EF-020",
+      "id": 46,
+      "slug": "ecoflow-delta-3-air-2000",
+      "sku": "HRL-EF-046",
       "brand": "EcoFlow",
       "category": "EcoFlow",
       "stock": 5,
       "warranty": "7 days shop replacement warranty.",
       "title": {
-        "en": "EcoFlow RIVER 2 Pro",
-        "ur": "EcoFlow RIVER 2 Pro پورٹیبل پاور اسٹیشن"
+        "en": "EcoFlow DELTA 3 Air 2000 Portable Power Station (1000W, 1930Wh)",
+        "ur": "ایکو فلو ڈیلٹا 3 ایئر 2000 پورٹیبل پاور اسٹیشن (1000W، 1930Wh)"
       },
-      "price": 93500,
-      "oldPrice": 110000,
+      "price": 215249,
       "summary": {
-        "en": "Higher-capacity RIVER 2 model with more AC outlets for running several essentials during a power cut.",
-        "ur": "زیادہ گنجائش والا RIVER 2 ماڈل، بجلی گل ہونے پر کئی ضروری آلات چلانے کے لیے اضافی AC آؤٹ لیٹس۔"
+        "en": "1930Wh station with 1000W output and 1000W solar input — a full night of fridge, fans, lights and devices on one charge.",
+        "ur": "1930Wh اسٹیشن، 1000W آؤٹ پٹ اور 1000W سولر ان پٹ — ایک چارج پر پوری رات فریج، پنکھے، لائٹ اور آلات۔"
       },
       "features": {
         "en": [
-          "768Wh LiFePO4 battery",
-          "800W AC output",
-          "2 AC, 2 USB-A and 2 USB-C ports",
-          "0–100% charge in 70 minutes"
+          "1930Wh LiFePO4 capacity, 1000W AC output",
+          "1500W X-Boost runs a wider appliance mix",
+          "1000W max solar input",
+          "2-year manufacturer warranty",
+          "Covers fridge, fans, lights and devices overnight",
+          "EcoFlow app monitoring over Wi-Fi"
         ],
         "ur": [
-          "768Wh LFP بیٹری",
-          "800W AC آؤٹ پٹ",
-          "2 AC، 2 USB-A اور 2 USB-C پورٹس",
-          "70 منٹ میں 0–100% چارج"
+          "1930Wh لیتھیم (LiFePO4) صلاحیت، 1000W AC آؤٹ پٹ",
+          "1500W X-Boost ذیادہ آلات چلانے کے لیے",
+          "1000W زیادہ سے زیادہ سولر ان پٹ",
+          "2 سالہ مینوفیکچرر وارنٹی",
+          "پوری رات فریج، پنکھے، لائٹ اور آلات کے لیے کافی",
+          "وائی فائی پر EcoFlow ایپ مانیٹرنگ"
         ]
       },
       "specs": {
-        "Capacity": "768Wh",
-        "AC Output": "800W",
-        "Ports": "2 AC / 2 USB-A / 2 USB-C",
-        "Charging": "0–100% in 70 min"
+        "Output": "1000W",
+        "X-Boost": "1500W",
+        "Capacity": "1930Wh",
+        "Battery": "LiFePO4",
+        "PV Input": "1000W",
+        "Warranty": "2 years (manufacturer)"
       },
       "images": [
-        "images/products/ecoflow-river-2-pro-1.webp",
-        "images/products/ecoflow-river-2-pro-2.webp",
-        "images/products/ecoflow-river-2-pro-3.webp",
-        "images/products/ecoflow-river-2-pro-4.webp"
+        "images/products/ecoflow-delta-3-air-2000-1.webp"
       ],
       "variants": [
         {
@@ -1447,8 +1452,7 @@
         "en": "EcoFlow DELTA 2",
         "ur": "EcoFlow DELTA 2 پورٹیبل پاور اسٹیشن"
       },
-      "price": 125000,
-      "oldPrice": 147100,
+      "price": 170099,
       "summary": {
         "en": "A 1kWh home-backup power station with enough outlets for a fridge, fan, router and devices at the same time.",
         "ur": "1kWh گھریلو بیک اپ پاور اسٹیشن، فریج، پنکھا، روٹر اور آلات ایک ساتھ چلانے کے لیے کافی پورٹس۔"
@@ -1487,6 +1491,422 @@
       ]
     },
     {
+      "id": 26,
+      "slug": "ecoflow-delta-2-extra-battery",
+      "sku": "HRL-EF-026",
+      "brand": "EcoFlow",
+      "category": "EcoFlow",
+      "stock": 5,
+      "warranty": "7 days shop replacement warranty.",
+      "title": {
+        "en": "EcoFlow DELTA 2 Extra Battery",
+        "ur": "EcoFlow DELTA 2 اضافی بیٹری"
+      },
+      "price": 86099,
+      "summary": {
+        "en": "Extra 1024Wh battery that connects to a DELTA 2 power station for longer backup at home or on site.",
+        "ur": "DELTA 2 سے منسلک 1024Wh اضافی بیٹری، گھر یا سائٹ پر طویل بیک اپ کے لیے۔"
+      },
+      "features": {
+        "en": [
+          "1024Wh expansion battery",
+          "1800W power rating",
+          "Designed for DELTA 2",
+          "Doubles available runtime"
+        ],
+        "ur": [
+          "1024Wh اضافی بیٹری",
+          "1800W پاور ریٹنگ",
+          "DELTA 2 کے لیے موزوں",
+          "چلنے کا وقت دگنا کرتی ہے"
+        ]
+      },
+      "specs": {
+        "Capacity": "1024Wh",
+        "Power Rating": "1800W",
+        "Compatibility": "DELTA 2"
+      },
+      "images": [
+        "images/products/ecoflow-delta-2-extra-battery-1.webp",
+        "images/products/ecoflow-delta-2-extra-battery-2.webp",
+        "images/products/ecoflow-delta-2-extra-battery-3.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "slug": "ecoflow-delta-3-classic",
+      "sku": "HRL-EF-047",
+      "brand": "EcoFlow",
+      "category": "EcoFlow",
+      "stock": 5,
+      "warranty": "7 days shop replacement warranty.",
+      "title": {
+        "en": "EcoFlow DELTA 3 Classic Portable Power Station (1800W, 1024Wh)",
+        "ur": "ایکو فلو ڈیلٹا 3 کلاسک پورٹیبل پاور اسٹیشن (1800W، 1024Wh)"
+      },
+      "price": 162749,
+      "summary": {
+        "en": "The 1kWh workhorse: 1800W output, 2400W X-Boost and 4000 LFP cycles for everyday home backup.",
+        "ur": "1kWh روزمرہ بیک اپ: 1800W آؤٹ پٹ، 2400W X-Boost اور 4000 LFP سائیکل۔"
+      },
+      "features": {
+        "en": [
+          "1024Wh LiFePO4 battery, 1800W output",
+          "2400W X-Boost, 4000 charge cycles",
+          "500W max solar input",
+          "Runs fridge, microwave and power tools",
+          "Fast AC charging",
+          "EcoFlow app control and monitoring"
+        ],
+        "ur": [
+          "1024Wh لیتھیم (LiFePO4) بیٹری، 1800W آؤٹ پٹ",
+          "2400W X-Boost، 4000 چارج سائیکل",
+          "500W زیادہ سے زیادہ سولر ان پٹ",
+          "فریج، مائیکروویو اور پاور ٹولز چلاتا ہے",
+          "تیز AC چارجنگ",
+          "EcoFlow ایپ کنٹرول اور مانیٹرنگ"
+        ]
+      },
+      "specs": {
+        "Output": "1800W",
+        "X-Boost": "2400W",
+        "Capacity": "1024Wh",
+        "Battery": "LiFePO4",
+        "PV Input": "500W",
+        "Cycles": "4000"
+      },
+      "images": [
+        "images/products/ecoflow-delta-3-classic-1.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "slug": "ecoflow-delta-3-max",
+      "sku": "HRL-EF-048",
+      "brand": "EcoFlow",
+      "category": "EcoFlow",
+      "stock": 5,
+      "warranty": "7 days shop replacement warranty.",
+      "title": {
+        "en": "EcoFlow DELTA 3 Max Portable Power Station (2400W, 2048Wh)",
+        "ur": "ایکو فلو ڈیلٹا 3 میکس پورٹیبل پاور اسٹیشن (2400W، 2048Wh)"
+      },
+      "price": 262499,
+      "summary": {
+        "en": "Double-capacity 2048Wh station with 2400W output — whole-essential-load backup with 4000 LFP cycles.",
+        "ur": "ڈبل کیپیسٹی 2048Wh اسٹیشن، 2400W آؤٹ پٹ — پورے ضروری لوڈ کا بیک اپ، 4000 LFP سائیکل۔"
+      },
+      "features": {
+        "en": [
+          "2048Wh LiFePO4 battery, 2400W output",
+          "3400W X-Boost, 4000 charge cycles",
+          "500W max solar input",
+          "Handles ACs, heaters and power tools",
+          "Fast AC + solar charging",
+          "EcoFlow app control and monitoring"
+        ],
+        "ur": [
+          "2048Wh لیتھیم (LiFePO4) بیٹری، 2400W آؤٹ پٹ",
+          "3400W X-Boost، 4000 چارج سائیکل",
+          "500W زیادہ سے زیادہ سولر ان پٹ",
+          "ایسی، ہیٹر اور پاور ٹولز چلاتا ہے",
+          "تیز AC + سولر چارجنگ",
+          "EcoFlow ایپ کنٹرول اور مانیٹرنگ"
+        ]
+      },
+      "specs": {
+        "Output": "2400W",
+        "X-Boost": "3400W",
+        "Capacity": "2048Wh",
+        "Battery": "LiFePO4",
+        "PV Input": "500W",
+        "Cycles": "4000"
+      },
+      "images": [
+        "images/products/ecoflow-delta-3-max-1.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "slug": "ecoflow-delta-3-ultra",
+      "sku": "HRL-EF-049",
+      "brand": "EcoFlow",
+      "category": "EcoFlow",
+      "stock": 5,
+      "warranty": "7 days shop replacement warranty.",
+      "title": {
+        "en": "EcoFlow DELTA 3 Ultra Portable Power Station (3600W, 3072Wh)",
+        "ur": "ایکو فلو ڈیلٹا 3 الٹرا پورٹیبل پاور اسٹیشن (3600W، 3072Wh)"
+      },
+      "price": 419999,
+      "summary": {
+        "en": "Flagship 3072Wh station with 3600W output, 7200W surge and wheeled body — heavy backup that still moves.",
+        "ur": "فلیگ شپ 3072Wh اسٹیشن، 3600W آؤٹ پٹ، 7200W سرج اور وہیل باڈی — بھاری بیک اپ جو اٹھایا بھی جا سکے۔"
+      },
+      "features": {
+        "en": [
+          "3072Wh LiFePO4 battery, 3600W output",
+          "4600W X-Boost with 7200W surge",
+          "800W max solar input, 4000 cycles",
+          "Runs high-draw appliances for hours",
+          "Wheeled body with handle for easy moving",
+          "EcoFlow app control and monitoring"
+        ],
+        "ur": [
+          "3072Wh لیتھیم (LiFePO4) بیٹری، 3600W آؤٹ پٹ",
+          "4600W X-Boost، 7200W سرج",
+          "800W زیادہ سے زیادہ سولر ان پٹ، 4000 سائیکل",
+          "بھاری آلات گھنٹوں تک چلاتا ہے",
+          "ہینڈل اور وہیلز کے ساتھ آسانی سے ہٹایا جا سکتا ہے",
+          "EcoFlow ایپ کنٹرول اور مانیٹرنگ"
+        ]
+      },
+      "specs": {
+        "Output": "3600W",
+        "X-Boost": "4600W",
+        "Surge": "7200W",
+        "Capacity": "3072Wh",
+        "Battery": "LiFePO4",
+        "PV Input": "800W",
+        "Cycles": "4000"
+      },
+      "images": [
+        "images/products/ecoflow-delta-3-ultra-1.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "slug": "ecoflow-delta-3-ups",
+      "sku": "HRL-EF-050",
+      "brand": "EcoFlow",
+      "category": "EcoFlow",
+      "stock": 5,
+      "warranty": "7 days shop replacement warranty.",
+      "title": {
+        "en": "EcoFlow DELTA 3 Portable Power Station (UPS, 1800W, 1024Wh)",
+        "ur": "ایکو فلو ڈیلٹا 3 پورٹیبل پاور اسٹیشن (یو پی ایس، 1800W، 1024Wh)"
+      },
+      "price": 178499,
+      "summary": {
+        "en": "UPS-grade 1024Wh backup with 1800W output and instant switchover — protection for router, PC and fridge.",
+        "ur": "یو پی ایس گریڈ 1024Wh بیک اپ، 1800W آؤٹ پٹ اور فوری سوئچ اوور — روٹر، پی سی اور فریج کی حفاظت۔"
+      },
+      "features": {
+        "en": [
+          "1024Wh LiFePO4 battery, 1800W output",
+          "2200W X-Boost, 4000 charge cycles",
+          "500W max solar input",
+          "UPS function with instant switchover",
+          "Fast AC + solar charging",
+          "EcoFlow app control and monitoring"
+        ],
+        "ur": [
+          "1024Wh لیتھیم (LiFePO4) بیٹری، 1800W آؤٹ پٹ",
+          "2200W X-Boost، 4000 چارج سائیکل",
+          "500W زیادہ سے زیادہ سولر ان پٹ",
+          "یو پی ایس فنکشن، فوری سوئچ اوور",
+          "تیز AC + سولر چارجنگ",
+          "EcoFlow ایپ کنٹرول اور مانیٹرنگ"
+        ]
+      },
+      "specs": {
+        "Output": "1800W",
+        "X-Boost": "2200W",
+        "Capacity": "1024Wh",
+        "Battery": "LiFePO4",
+        "PV Input": "500W",
+        "Cycles": "4000"
+      },
+      "images": [
+        "images/products/ecoflow-delta-3-ups-1.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "slug": "ecoflow-delta-3-plus",
+      "sku": "HRL-EF-051",
+      "brand": "EcoFlow",
+      "category": "EcoFlow",
+      "stock": 5,
+      "warranty": "7 days shop replacement warranty.",
+      "title": {
+        "en": "EcoFlow DELTA 3 Plus Portable Power Station (UPS, 1800W, 1024Wh)",
+        "ur": "ایکو فلو ڈیلٹا 3 پلاس پورٹیبل پاور اسٹیشن (یو پی ایس، 1800W، 1024Wh)"
+      },
+      "price": 200759,
+      "summary": {
+        "en": "Premium 1024Wh UPS station with 1000W solar input — twice the solar recharge of the standard DELTA 3.",
+        "ur": "پریمیم 1024Wh یو پی ایس اسٹیشن، 1000W سولر ان پٹ — معیاری ڈیلٹا 3 سے دگنا سولر چارج۔"
+      },
+      "features": {
+        "en": [
+          "1024Wh LiFePO4 battery, 1800W output",
+          "2400W X-Boost, 4000 charge cycles",
+          "1000W max solar input — double the standard DELTA 3",
+          "UPS function with instant switchover",
+          "Fast AC + solar charging",
+          "EcoFlow app control and monitoring"
+        ],
+        "ur": [
+          "1024Wh لیتھیم (LiFePO4) بیٹری، 1800W آؤٹ پٹ",
+          "2400W X-Boost، 4000 چارج سائیکل",
+          "1000W زیادہ سے زیادہ سولر ان پٹ — معیاری ڈیلٹا 3 سے دگنا",
+          "یو پی ایس فنکشن، فوری سوئچ اوور",
+          "تیز AC + سولر چارجنگ",
+          "EcoFlow ایپ کنٹرول اور مانیٹرنگ"
+        ]
+      },
+      "specs": {
+        "Output": "1800W",
+        "X-Boost": "2400W",
+        "Capacity": "1024Wh",
+        "Battery": "LiFePO4",
+        "PV Input": "1000W",
+        "Cycles": "4000"
+      },
+      "images": [
+        "images/products/ecoflow-delta-3-plus-1.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "slug": "ecoflow-delta-3-extra-battery",
+      "sku": "HRL-EF-052",
+      "brand": "EcoFlow",
+      "category": "EcoFlow",
+      "stock": 5,
+      "warranty": "7 days shop replacement warranty.",
+      "title": {
+        "en": "EcoFlow DELTA 3 Extra Battery (1024Wh LiFePO4)",
+        "ur": "ایکو فلو ڈیلٹا 3 ایکسٹرا بیٹری (1024Wh لیتھیم)"
+      },
+      "price": 87675,
+      "summary": {
+        "en": "Add 1024Wh to your DELTA 3 system — same LFP cells, same 4000 cycles, double the runtime.",
+        "ur": "اپنے ڈیلٹا 3 سسٹم میں 1024Wh شامل کریں — وہی LFP سیلز، وہی 4000 سائیکل، دگنا رن ٹائم۔"
+      },
+      "features": {
+        "en": [
+          "1024Wh LiFePO4 capacity — doubles DELTA 3 storage",
+          "4000 charge cycles matching the main unit",
+          "Plug-and-play pairing with your DELTA 3 system",
+          "LFP chemistry — safe, no maintenance",
+          "Stacks neatly with the main unit",
+          "Charge level visible in the EcoFlow app"
+        ],
+        "ur": [
+          "1024Wh لیتھیم (LiFePO4) صلاحیت — ڈیلٹا 3 اسٹوریج دگنی",
+          "مرکزی یونٹ جیسا 4000 چارج سائیکل",
+          "اپنے ڈیلٹا 3 سسٹم کے ساتھ پلگ اینڈ پلے جوڑ",
+          "LFP کیمسٹری — محفوظ، دیکھ بھال نہیں",
+          "مرکزی یونٹ کے ساتھ منظم اسٹیک",
+          "EcoFlow ایپ میں چارج لیول نظر آتا ہے"
+        ]
+      },
+      "specs": {
+        "Capacity": "1024Wh",
+        "Battery Type": "LiFePO4",
+        "Cycles": "4000",
+        "Compatibility": "EcoFlow DELTA 3 system"
+      },
+      "images": [
+        "images/products/ecoflow-delta-3-extra-battery-1.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "slug": "ecoflow-e3000",
+      "sku": "HRL-EF-053",
+      "brand": "EcoFlow",
+      "category": "EcoFlow",
+      "stock": 5,
+      "warranty": "7 days shop replacement warranty.",
+      "title": {
+        "en": "EcoFlow E3000 Portable Power Station (2400W, 2048Wh)",
+        "ur": "ایکو فلو E3000 پورٹیبل پاور اسٹیشن (2400W، 2048Wh)"
+      },
+      "price": 278249,
+      "summary": {
+        "en": "2048Wh station with 2400W output, 3000W X-Boost and 1000W solar input — serious backup for the whole essentials load.",
+        "ur": "2048Wh اسٹیشن، 2400W آؤٹ پٹ، 3000W X-Boost اور 1000W سولر ان پٹ — پورے ضروری لوڈ کا مضبوط بیک اپ۔"
+      },
+      "features": {
+        "en": [
+          "2048Wh battery capacity, 2400W output",
+          "3000W X-Boost for heavy appliances",
+          "1000W max solar input",
+          "Covers fridge, lights, fans and router all day",
+          "Fast AC charging",
+          "EcoFlow app control and monitoring"
+        ],
+        "ur": [
+          "2048Wh بیٹری کیپیسٹی، 2400W آؤٹ پٹ",
+          "بھاری آلات کے لیے 3000W X-Boost",
+          "1000W زیادہ سے زیادہ سولر ان پٹ",
+          "پورا دن فریج، لائٹ، پنکھے اور روٹر",
+          "تیز AC چارجنگ",
+          "EcoFlow ایپ کنٹرول اور مانیٹرنگ"
+        ]
+      },
+      "specs": {
+        "Output": "2400W",
+        "X-Boost": "3000W",
+        "Capacity": "2048Wh",
+        "PV Input": "1000W"
+      },
+      "images": [
+        "images/products/ecoflow-e3000-1.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
+    },
+    {
       "id": 22,
       "slug": "ecoflow-delta-2-max",
       "sku": "HRL-EF-022",
@@ -1498,8 +1918,7 @@
         "en": "EcoFlow DELTA 2 Max",
         "ur": "EcoFlow DELTA 2 Max پورٹیبل پاور اسٹیشن"
       },
-      "price": 240500,
-      "oldPrice": 300700,
+      "price": 278249,
       "summary": {
         "en": "A 2kWh power station with six AC outlets for whole-room backup and heavy home appliances.",
         "ur": "2kWh پاور اسٹیشن، چھ AC آؤٹ لیٹس کے ساتھ پورے کمرے کے بیک اپ اور بھاری آلات کے لیے۔"
@@ -1538,99 +1957,48 @@
       ]
     },
     {
-      "id": 23,
-      "slug": "ecoflow-delta-2-max-plus",
-      "sku": "HRL-EF-023",
+      "id": 54,
+      "slug": "ecoflow-delta-2-max-extra-battery",
+      "sku": "HRL-EF-054",
       "brand": "EcoFlow",
       "category": "EcoFlow",
       "stock": 5,
       "warranty": "7 days shop replacement warranty.",
       "title": {
-        "en": "EcoFlow DELTA 2 Max Plus",
-        "ur": "EcoFlow DELTA 2 Max Plus پورٹیبل پاور اسٹیشن"
+        "en": "EcoFlow DELTA 2 Max Extra Battery (2048Wh LiFePO4)",
+        "ur": "ایکو فلو ڈیلٹا 2 میکس ایکسٹرا بیٹری (2048Wh لیتھیم)"
       },
-      "price": 303500,
-      "oldPrice": 379400,
+      "price": 173249,
       "summary": {
-        "en": "Extended DELTA 2 Max configuration for longer runtimes and larger home-backup setups.",
-        "ur": "طویل بیک اپ اور بڑے گھریلو سسٹمز کے لیے DELTA 2 Max کی توسیع شدہ کنفیگریشن۔"
+        "en": "Double your DELTA 2 Max to 4096Wh with this 2048Wh LFP extra battery — 3000 cycles, plug-and-play.",
+        "ur": "اس 2048Wh LFP ایکسٹرا بیٹری سے اپنا ڈیلٹا 2 میکس 4096Wh کریں — 3000 سائیکل، پلگ اینڈ پلے۔"
       },
       "features": {
         "en": [
-          "2048Wh LiFePO4 battery",
-          "2400W AC output",
-          "6 AC, 2 USB-A and 2 USB-C ports",
-          "0–100% charge in 80 minutes"
+          "2048Wh LiFePO4 capacity for DELTA 2 Max",
+          "3000 charge cycles",
+          "Doubles total storage when paired",
+          "LFP chemistry — long life, low maintenance",
+          "Plug-and-play pairing with the main unit",
+          "Charge level visible in the EcoFlow app"
         ],
         "ur": [
-          "2048Wh LFP بیٹری",
-          "2400W AC آؤٹ پٹ",
-          "6 AC، 2 USB-A اور 2 USB-C پورٹس",
-          "80 منٹ میں 0–100% چارج"
+          "ڈیلٹا 2 میکس کے لیے 2048Wh لیتھیم (LiFePO4) صلاحیت",
+          "3000 چارج سائیکل",
+          "جوڑنے پر کل اسٹوریج دگنی",
+          "LFP کیمسٹری — لمبی عمر، کم دیکھ بھال",
+          "مرکزی یونٹ کے ساتھ پلگ اینڈ پلے جوڑ",
+          "EcoFlow ایپ میں چارج لیول نظر آتا ہے"
         ]
       },
       "specs": {
         "Capacity": "2048Wh",
-        "AC Output": "2400W",
-        "Ports": "6 AC / 2 USB-A / 2 USB-C",
-        "Charging": "0–100% in 80 min"
+        "Battery Type": "LiFePO4",
+        "Cycles": "3000",
+        "Compatibility": "EcoFlow DELTA 2 Max"
       },
       "images": [
-        "images/products/ecoflow-delta-2-max-plus-1.webp",
-        "images/products/ecoflow-delta-2-max-plus-2.webp",
-        "images/products/ecoflow-delta-2-max-plus-3.webp",
-        "images/products/ecoflow-delta-2-max-plus-4.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 24,
-      "slug": "ecoflow-delta-pro",
-      "sku": "HRL-EF-024",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow DELTA Pro",
-        "ur": "EcoFlow DELTA Pro پورٹیبل پاور اسٹیشن"
-      },
-      "price": 471500,
-      "oldPrice": 589400,
-      "summary": {
-        "en": "A large portable home battery for whole-home backup, expansion with extra batteries and off-grid setups.",
-        "ur": "پورے گھر کے بیک اپ، اضافی بیٹریوں اور آف گرڈ سسٹمز کے لیے بڑی پورٹیبل ہوم بیٹری۔"
-      },
-      "features": {
-        "en": [
-          "3600Wh LiFePO4 battery",
-          "3600W AC output",
-          "6 AC, 2 USB-A and 2 USB-C ports",
-          "0–100% charge in 90 minutes"
-        ],
-        "ur": [
-          "3600Wh LFP بیٹری",
-          "3600W AC آؤٹ پٹ",
-          "6 AC، 2 USB-A اور 2 USB-C پورٹس",
-          "90 منٹ میں 0–100% چارج"
-        ]
-      },
-      "specs": {
-        "Capacity": "3600Wh",
-        "AC Output": "3600W",
-        "Ports": "6 AC / 2 USB-A / 2 USB-C",
-        "Charging": "0–100% in 90 min"
-      },
-      "images": [
-        "images/products/ecoflow-delta-pro-1.webp",
-        "images/products/ecoflow-delta-pro-2.webp",
-        "images/products/ecoflow-delta-pro-3.webp",
-        "images/products/ecoflow-delta-pro-4.webp"
+        "images/products/ecoflow-delta-2-max-extra-battery-1.webp"
       ],
       "variants": [
         {
@@ -1651,8 +2019,7 @@
         "en": "EcoFlow DELTA Pro Extra Battery",
         "ur": "EcoFlow DELTA Pro اضافی بیٹری"
       },
-      "price": 230000,
-      "oldPrice": 287500,
+      "price": 383249,
       "summary": {
         "en": "Add this smart extra battery to a DELTA Pro to increase capacity for longer outages and heavier loads.",
         "ur": "طویل بجلی گل ہونے اور زیادہ لوڈ کے لیے DELTA Pro میں یہ اضافی بیٹری لگا کر گنجائش بڑھائیں۔"
@@ -1680,508 +2047,6 @@
         "images/products/ecoflow-delta-pro-extra-battery-1.webp",
         "images/products/ecoflow-delta-pro-extra-battery-2.webp",
         "images/products/ecoflow-delta-pro-extra-battery-3.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 26,
-      "slug": "ecoflow-delta-2-extra-battery",
-      "sku": "HRL-EF-026",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow DELTA 2 Extra Battery",
-        "ur": "EcoFlow DELTA 2 اضافی بیٹری"
-      },
-      "price": 72500,
-      "oldPrice": 85300,
-      "summary": {
-        "en": "Extra 1024Wh battery that connects to a DELTA 2 power station for longer backup at home or on site.",
-        "ur": "DELTA 2 سے منسلک 1024Wh اضافی بیٹری، گھر یا سائٹ پر طویل بیک اپ کے لیے۔"
-      },
-      "features": {
-        "en": [
-          "1024Wh expansion battery",
-          "1800W power rating",
-          "Designed for DELTA 2",
-          "Doubles available runtime"
-        ],
-        "ur": [
-          "1024Wh اضافی بیٹری",
-          "1800W پاور ریٹنگ",
-          "DELTA 2 کے لیے موزوں",
-          "چلنے کا وقت دگنا کرتی ہے"
-        ]
-      },
-      "specs": {
-        "Capacity": "1024Wh",
-        "Power Rating": "1800W",
-        "Compatibility": "DELTA 2"
-      },
-      "images": [
-        "images/products/ecoflow-delta-2-extra-battery-1.webp",
-        "images/products/ecoflow-delta-2-extra-battery-2.webp",
-        "images/products/ecoflow-delta-2-extra-battery-3.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 27,
-      "slug": "ecoflow-delta-max-extra-battery",
-      "sku": "HRL-EF-027",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow DELTA Max Extra Battery",
-        "ur": "EcoFlow DELTA Max اضافی بیٹری"
-      },
-      "price": 104000,
-      "oldPrice": 122400,
-      "summary": {
-        "en": "A 2016Wh expansion battery for the DELTA Max series when one unit is not enough for the load.",
-        "ur": "جب ایک یونٹ لوڈ کے لیے کافی نہ ہو تو DELTA Max سیریز کے لیے 2016Wh اضافی بیٹری۔"
-      },
-      "features": {
-        "en": [
-          "2016Wh expansion battery",
-          "2400W power rating",
-          "Designed for DELTA Max series",
-          "Expands capacity for heavy backups"
-        ],
-        "ur": [
-          "2016Wh اضافی بیٹری",
-          "2400W پاور ریٹنگ",
-          "DELTA Max سیریز کے لیے موزوں",
-          "بھاری بیک اپ کے لیے گنجائش بڑھاتی ہے"
-        ]
-      },
-      "specs": {
-        "Capacity": "2016Wh",
-        "Power Rating": "2400W",
-        "Compatibility": "DELTA Max series"
-      },
-      "images": [
-        "images/products/ecoflow-delta-max-extra-battery-1.webp",
-        "images/products/ecoflow-delta-max-extra-battery-2.webp",
-        "images/products/ecoflow-delta-max-extra-battery-3.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 28,
-      "slug": "ecoflow-glacier",
-      "sku": "HRL-EF-028",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow GLACIER Portable Refrigerator",
-        "ur": "EcoFlow GLACIER پورٹیبل ریفریجریٹر"
-      },
-      "price": 167000,
-      "oldPrice": 208800,
-      "summary": {
-        "en": "A dual-zone 40-litre portable fridge with an ice maker for road trips, camping and outdoor catering.",
-        "ur": "سفر، کیمپنگ اور آؤٹ ڈور کیٹرنگ کے لیے 40 لیٹر ڈوئل زون پورٹیبل فریج، آئس میکر کے ساتھ۔"
-      },
-      "features": {
-        "en": [
-          "40L portable refrigerator",
-          "Cooling from -20°C to 20°C",
-          "Dual-zone temperature control",
-          "Built-in ice maker"
-        ],
-        "ur": [
-          "40 لیٹر پورٹیبل ریفریجریٹر",
-          "-20°C سے 20°C تک کولنگ",
-          "ڈوئل زون درجہ حرارت کنٹرول",
-          "بلٹ ان آئس میکر"
-        ]
-      },
-      "specs": {
-        "Type": "Portable refrigerator",
-        "Capacity": "40L",
-        "Temperature Range": "-20°C to 20°C",
-        "Features": "Dual zone, ice maker"
-      },
-      "images": [
-        "images/products/ecoflow-glacier-1.webp",
-        "images/products/ecoflow-glacier-2.webp",
-        "images/products/ecoflow-glacier-3.webp",
-        "images/products/ecoflow-glacier-4.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 29,
-      "slug": "ecoflow-wave-2",
-      "sku": "HRL-EF-029",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow WAVE 2 Portable Air Conditioner",
-        "ur": "EcoFlow WAVE 2 پورٹیبل ایئر کنڈیشنر"
-      },
-      "price": 135500,
-      "oldPrice": 159500,
-      "summary": {
-        "en": "A portable 5100 BTU unit that cools or heats a room, tent or van without a fixed AC installation.",
-        "ur": "کمرے، خیمے یا وین کو ٹھنڈا یا گرم کرنے کے لیے 5100 BTU پورٹیبل یونٹ، بغیر مستقل انسٹالیشن کے۔"
-      },
-      "features": {
-        "en": [
-          "5100 BTU portable air conditioner",
-          "Cooling and heating in one unit",
-          "No permanent installation needed",
-          "Can run on an add-on battery"
-        ],
-        "ur": [
-          "5100 BTU پورٹیبل ایئر کنڈیشنر",
-          "ایک ہی یونٹ میں کولنگ اور ہیٹنگ",
-          "مستقل انسٹالیشن کی ضرورت نہیں",
-          "اضافی بیٹری پر چل سکتا ہے"
-        ]
-      },
-      "specs": {
-        "Type": "Portable air conditioner",
-        "Cooling": "5100 BTU",
-        "Functions": "Heating and cooling"
-      },
-      "images": [
-        "images/products/ecoflow-wave-2-1.webp",
-        "images/products/ecoflow-wave-2-2.webp",
-        "images/products/ecoflow-wave-2-3.webp",
-        "images/products/ecoflow-wave-2-4.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 30,
-      "slug": "ecoflow-wave-2-add-on-battery",
-      "sku": "HRL-EF-030",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow WAVE 2 Add-on Battery",
-        "ur": "EcoFlow WAVE 2 اضافی بیٹری"
-      },
-      "price": 83000,
-      "oldPrice": 97700,
-      "summary": {
-        "en": "Run the WAVE 2 air conditioner without a mains socket using this 1159Wh add-on battery.",
-        "ur": "اس 1159Wh اضافی بیٹری سے WAVE 2 ایئر کنڈیشنر کو بغیر بجلی کے ساکٹ کے چلائیں۔"
-      },
-      "features": {
-        "en": [
-          "1159Wh add-on battery",
-          "Designed for WAVE 2",
-          "Cordless cooling and heating",
-          "Ideal for camping and outdoor use"
-        ],
-        "ur": [
-          "1159Wh اضافی بیٹری",
-          "WAVE 2 کے لیے موزوں",
-          "بغیر تار کے کولنگ اور ہیٹنگ",
-          "کیمپنگ اور آؤٹ ڈور استعمال کے لیے مثالی"
-        ]
-      },
-      "specs": {
-        "Capacity": "1159Wh",
-        "Compatibility": "WAVE 2"
-      },
-      "images": [
-        "images/products/ecoflow-wave-2-add-on-battery-3.webp",
-        "images/products/ecoflow-wave-2-add-on-battery-4.webp",
-        "images/products/ecoflow-wave-2-add-on-battery-2.webp",
-        "images/products/ecoflow-wave-2-add-on-battery-1.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 31,
-      "slug": "ecoflow-rapid-power-bank-25000",
-      "sku": "HRL-EF-031",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow RAPID Power Bank (25,000mAh)",
-        "ur": "EcoFlow RAPID پاور بینک (25,000mAh)"
-      },
-      "price": 41000,
-      "oldPrice": 48300,
-      "summary": {
-        "en": "A large-capacity RAPID power bank for charging multiple devices, including laptops, on the move.",
-        "ur": "سفر کے دوران لیپ ٹاپ سمیت کئی آلات چارج کرنے کے لیے بڑی گنجائش والا RAPID پاور بینک۔"
-      },
-      "features": {
-        "en": [
-          "25,000mAh capacity",
-          "170W fast charging",
-          "2 USB-C and 1 USB-A ports",
-          "Charges laptops and phones quickly"
-        ],
-        "ur": [
-          "25,000mAh گنجائش",
-          "170W فاسٹ چارجنگ",
-          "2 USB-C اور 1 USB-A پورٹ",
-          "لیپ ٹاپ اور فونز تیزی سے چارج کرتا ہے"
-        ]
-      },
-      "specs": {
-        "Capacity": "25000mAh",
-        "Output": "170W",
-        "Ports": "2 USB-C / 1 USB-A"
-      },
-      "images": [
-        "images/products/ecoflow-rapid-power-bank-25000-1.webp",
-        "images/products/ecoflow-rapid-power-bank-25000-2.webp",
-        "images/products/ecoflow-rapid-power-bank-25000-3.webp",
-        "images/products/ecoflow-rapid-power-bank-25000-4.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 32,
-      "slug": "ecoflow-rapid-power-bank-20000",
-      "sku": "HRL-EF-032",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow RAPID Power Bank (20,000mAh)",
-        "ur": "EcoFlow RAPID پاور بینک (20,000mAh)"
-      },
-      "price": 32600,
-      "oldPrice": 38400,
-      "summary": {
-        "en": "A 20,000mAh fast-charging power bank with enough capacity for several phone charges and a laptop top-up.",
-        "ur": "20,000mAh فاسٹ چارجنگ پاور بینک، کئی بار فون چارج کرنے اور لیپ ٹاپ سپورٹ کے لیے۔"
-      },
-      "features": {
-        "en": [
-          "20,000mAh capacity",
-          "100W fast charging",
-          "2 USB-C and 1 USB-A ports",
-          "Multiple-device charging on the go"
-        ],
-        "ur": [
-          "20,000mAh گنجائش",
-          "100W فاسٹ چارجنگ",
-          "2 USB-C اور 1 USB-A پورٹ",
-          "سفر میں کئی آلات ایک ساتھ چارج"
-        ]
-      },
-      "specs": {
-        "Capacity": "20000mAh",
-        "Output": "100W",
-        "Ports": "2 USB-C / 1 USB-A"
-      },
-      "images": [
-        "images/products/ecoflow-rapid-power-bank-20000-1.webp",
-        "images/products/ecoflow-rapid-power-bank-20000-2.webp",
-        "images/products/ecoflow-rapid-power-bank-20000-3.webp",
-        "images/products/ecoflow-rapid-power-bank-20000-4.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 33,
-      "slug": "ecoflow-rapid-power-bank-10000",
-      "sku": "HRL-EF-033",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow RAPID Magnetic Power Bank (10,000mAh)",
-        "ur": "EcoFlow RAPID مقناطیسی پاور بینک (10,000mAh)"
-      },
-      "price": 17900,
-      "oldPrice": 21100,
-      "summary": {
-        "en": "Magnetic 10,000mAh power bank with Qi2 15W wireless charging, 65W wired output and EcoFlow app connectivity.",
-        "ur": "Qi2 15W وائرلیس چارجنگ، 65W وائرڈ آؤٹ پٹ اور EcoFlow ایپ کنیکٹیویٹی کے ساتھ مقناطیسی 10,000mAh پاور بینک۔"
-      },
-      "features": {
-        "en": [
-          "10,000mAh capacity",
-          "Qi2 15W wireless charging",
-          "65W wired fast charging",
-          "258g, EcoFlow app connectable"
-        ],
-        "ur": [
-          "10,000mAh گنجائش",
-          "Qi2 15W وائرلیس چارجنگ",
-          "65W وائرڈ فاسٹ چارجنگ",
-          "258g، EcoFlow ایپ سے منسلک"
-        ]
-      },
-      "specs": {
-        "Capacity": "10000mAh",
-        "Wireless Charging": "Qi2 15W",
-        "Wired Output": "65W",
-        "Weight": "258 g"
-      },
-      "images": [
-        "images/products/ecoflow-rapid-magnetic-10000-1.webp",
-        "images/products/ecoflow-rapid-magnetic-10000-2.webp",
-        "images/products/ecoflow-rapid-magnetic-10000-3.webp",
-        "images/products/ecoflow-rapid-magnetic-10000-4.webp",
-        "images/products/ecoflow-rapid-magnetic-10000-5.webp",
-        "images/products/ecoflow-rapid-magnetic-10000-6.webp",
-        "images/products/ecoflow-rapid-magnetic-10000-7.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 34,
-      "slug": "ecoflow-rapid-power-bank-10000-cable",
-      "sku": "HRL-EF-034",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow RAPID Power Bank (10,000mAh, Cable)",
-        "ur": "EcoFlow RAPID پاور بینک (10,000mAh، کیبل)"
-      },
-      "price": 20000,
-      "oldPrice": 23600,
-      "summary": {
-        "en": "A 10,000mAh power bank with an integrated USB-C cable, so there is one less cable to carry.",
-        "ur": "10,000mAh پاور بینک جس میں USB-C کیبل پہلے سے لگی ہے، اضافی کیبل لے جانے کی ضرورت نہیں۔"
-      },
-      "features": {
-        "en": [
-          "10,000mAh capacity",
-          "30W fast charging",
-          "Built-in USB-C cable",
-          "1 USB-C port"
-        ],
-        "ur": [
-          "10,000mAh گنجائش",
-          "30W فاسٹ چارجنگ",
-          "بلٹ ان USB-C کیبل",
-          "1 USB-C پورٹ"
-        ]
-      },
-      "specs": {
-        "Capacity": "10000mAh",
-        "Output": "30W",
-        "Ports": "1 USB-C with built-in cable"
-      },
-      "images": [
-        "images/products/ecoflow-rapid-power-bank-10000-cable-1.webp",
-        "images/products/ecoflow-rapid-power-bank-10000-cable-2.webp",
-        "images/products/ecoflow-rapid-power-bank-10000-cable-3.webp",
-        "images/products/ecoflow-rapid-power-bank-10000-cable-4.webp"
-      ],
-      "variants": [
-        {
-          "name": "Standard",
-          "extraCost": 0
-        }
-      ]
-    },
-    {
-      "id": 35,
-      "slug": "ecoflow-65w-gan-charger",
-      "sku": "HRL-EF-035",
-      "brand": "EcoFlow",
-      "category": "EcoFlow",
-      "stock": 5,
-      "warranty": "7 days shop replacement warranty.",
-      "title": {
-        "en": "EcoFlow 65W GaN Charger",
-        "ur": "EcoFlow 65W GaN چارجر"
-      },
-      "price": 12600,
-      "oldPrice": 14900,
-      "summary": {
-        "en": "A compact 65W GaN wall charger with three ports for charging a phone, tablet and laptop together.",
-        "ur": "تین پورٹس والا کمپیکٹ 65W GaN چارجر، فون، ٹیبلٹ اور لیپ ٹاپ ایک ساتھ چارج کرنے کے لیے۔"
-      },
-      "features": {
-        "en": [
-          "65W GaN charger",
-          "2 USB-C and 1 USB-A ports",
-          "Compact travel-friendly design",
-          "Charges phones and laptops"
-        ],
-        "ur": [
-          "65W GaN چارجر",
-          "2 USB-C اور 1 USB-A پورٹ",
-          "کمپیکٹ سفری ڈیزائن",
-          "فون اور لیپ ٹاپ چارج کرتا ہے"
-        ]
-      },
-      "specs": {
-        "Power": "65W",
-        "Ports": "2 USB-C / 1 USB-A",
-        "Technology": "GaN"
-      },
-      "images": [
-        "images/products/ecoflow-65w-gan-charger-1.webp",
-        "images/products/ecoflow-65w-gan-charger-2.webp",
-        "images/products/ecoflow-65w-gan-charger-3.webp",
-        "images/products/ecoflow-65w-gan-charger-4.webp"
       ],
       "variants": [
         {
