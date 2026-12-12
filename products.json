@@ -2874,6 +2874,62 @@
         "images/products/must-maximus-48100-2-hd.webp",
         "images/products/must-maximus-48100-3-hd.webp"
       ]
+    },
+    {
+      "id": 55,
+      "slug": "itel-power-tank-500w-aio-1000wh-battery",
+      "sku": "HRL-BAT-055",
+      "brand": "itel",
+      "category": "Batteries",
+      "stock": 5,
+      "warranty": "1 year official itel warranty.",
+      "title": {
+        "en": "itel Power Tank 500W AIO Power Station (1000Wh LiFePO4, 400W Solar Input)",
+        "ur": "آئی ٹیل پاور ٹینک 500W AIO پاور اسٹیشن (1000Wh لیتھیم فاسفیٹ، 400W سولر ان پٹ)"
+      },
+      "price": 72999,
+      "summary": {
+        "en": "All-in-one 1000Wh LiFePO4 power station: 500W pure sine wave inverter + 400W MPPT solar controller in one box. Runs fans, TV, lights, laptop and router through load-shedding, charges from grid or solar in about 2 hours, switchover under 20ms.",
+        "ur": "ایک ہی باکس میں 1000Wh لیتھیم فاسفیٹ پاور اسٹیشن: 500W پیور سائن ویو انورٹر + 400W MPPT سولر کنٹرلر۔ لوڈ شیڈنگ میں پنکھا، ٹیوی، لائٹ، لیپ ٹاپ اور روٹر، گرڈ یا سولر سے تقریباً 2 گھنٹے میں فل چارج، آؤٹیج میں 20 ملی سیکنڈ میں سوئچ۔"
+      },
+      "features": {
+        "en": [
+          "3-in-1 design: 500W pure sine wave inverter + 1000Wh LiFePO4 battery + 400W MPPT solar charge controller",
+          "Industrial-grade LiFePO4 cells — 6000+ charge cycles, 8–10 year lifespan",
+          "500W continuous output (1000W surge) runs lights, TVs, fans, laptops and routers",
+          "Grid + solar dual charging up to 400W PV — full charge in about 2 hours",
+          "UPS-grade switchover under 20ms keeps routers and workstations running through outages"
+        ],
+        "ur": [
+          "3 ان 1 ڈیزائن: 500W پیور سائن ویو انورٹر + 1000Wh لیتھیم فاسفیٹ بیٹری + 400W MPPT سولر چارج کنٹرلر",
+          "انڈسٹری گریڈ لیتھیم فاسفیٹ سیلز — 6000+ چارج سائیکل، 8 تا 10 سال کی عمر",
+          "500W مسلسل آؤٹ پٹ (1000W سرچ) — لائٹیں، ٹیوی، پنکھے، لیپ ٹاپ اور روٹر چلاتا ہے",
+          "گرڈ + سولر دوگنا چارجنگ تا 400W PV — تقریباً 2 گھنٹے میں فل چارج",
+          "20 ملی سیکنڈ سے کم میں UPS سوئچ اوور — آؤٹیج میں روٹر اور ورک اسٹیشن چلتے رہتے ہیں"
+        ]
+      },
+      "specs": {
+        "Capacity": "1000Wh",
+        "Battery": "LiFePO4 (industrial-grade)",
+        "Output": "500W pure sine wave",
+        "Surge": "1000W",
+        "Solar Input": "400W MPPT (11–60V)",
+        "Grid Input": "90–300V",
+        "UPS Switchover": "<20ms",
+        "Cycle Life": "6000+ cycles",
+        "Dimensions": "40 × 25 × 30 cm",
+        "Weight": "~12 kg"
+      },
+      "images": [
+        "images/products/itel-power-tank-500w-aio-1000wh-battery-1.webp",
+        "images/products/itel-power-tank-500w-aio-1000wh-battery-2.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ]
     }
   ]
 }
