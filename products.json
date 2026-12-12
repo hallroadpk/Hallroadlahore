@@ -2929,7 +2929,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "isNew": true
     }
   ]
 }
