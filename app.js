@@ -76,7 +76,16 @@
   }
   function ratingNode(p) {
     var rt = productRating(p);
-    if (!rt) return null;
+    /* Always return a row: unrated products get an aria-hidden empty state with
+       the identical box height, so prices across a grid row never shift by the
+       presence (or absence) of stars. */
+    if (!rt) {
+      return el('span', { class: 'card-rating is-empty', 'aria-hidden': 'true' }, [
+        el('span', { class: 'card-rating-stars', text: '★★★★★' }),
+        el('span', { text: '0.0' }),
+        el('span', { class: 'card-rating-count', text: '(0)' })
+      ]);
+    }
     var avgStr = rt.avg.toFixed(1);
     return el('span', {
       class: 'card-rating',
@@ -87,6 +96,26 @@
       el('span', { class: 'card-rating-count', text: '(' + rt.count + ')' })
     ]);
   }
+  /* Collection pages ship static SSR cards without the JS-built rating row.
+     Add it (or the empty spacer) so ratings match the homepage and every
+     price in a row sits on the same baseline. Idempotent via the guard. */
+  function hydrateCardRatings() {
+    var cards = document.querySelectorAll('.product-card');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.querySelector('.card-rating')) continue;
+      var href = card.getAttribute('href') || '';
+      var slug = href.indexOf('/products/') === 0 ? href.split('/').pop().replace(/\.html$/, '') : '';
+      var p = null;
+      for (var j = 0; j < PRODUCTS.length; j++) {
+        if (PRODUCTS[j].slug === slug) { p = PRODUCTS[j]; break; }
+      }
+      var h3 = card.querySelector('h3');
+      if (!p || !h3 || !h3.parentNode) continue;
+      h3.parentNode.insertBefore(ratingNode(p), h3.nextSibling);
+    }
+  }
+
   /* Hover / focus cycles the card through the product's gallery photos
      (desktop only — touch never fires mouseenter). Restores the first photo
      on leave so every card always starts in the same state. */
@@ -156,7 +185,8 @@
       ecoflowTitle: 'Power that goes where you do',
       ecoflowText: 'Portable stations, extra batteries, air conditioners and chargers — all in one place.',
       ecoflowCta: 'Shop all EcoFlow →',
-      ecoflowNote: '18 products · up to 20% off'
+      ecoflowNote: '18 products · up to 20% off',
+      readMore: 'Read more', readLess: 'Read less'
     },
     ur: {
       addToCart: 'کارٹ میں شامل کریں', viewDetails: 'تفصیلات دیکھیں', cart: 'کارٹ', menu: 'مینو اور معلومات', total: 'کل رقم',
@@ -186,7 +216,8 @@
       ecoflowTitle: 'طاقت جو آپ کے ساتھ چلے',
       ecoflowText: 'پورٹیبل پاور اسٹیشنز، اضافی بیٹریاں، ایئر کنڈیشنر اور چارجرز — سب ایک جگہ۔',
       ecoflowCta: 'تمام ایکو فلو دیکھیں →',
-      ecoflowNote: '18 پروڈکٹس · 20% تک چھوٹ'
+      ecoflowNote: '18 پروڈکٹس · 20% تک چھوٹ',
+      readMore: 'مزید پڑھیں', readLess: 'کم پڑھیں'
     }
   };
 
@@ -3808,10 +3839,58 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     if ($('#checkoutModal') && $('#checkoutModal').classList.contains('open')) renderOrderSummary();
     renderTicker(); renderPromo(); renderCategoryTabs(); renderProducts(); renderDealsShelf();
     renderReviews(); renderPdpReviews(); renderTrust(); renderSidebar(); renderRecentRail();
+    hydrateCardRatings();
     var h = $('#catalogHeading');
     if (h) {
       var c = CATEGORIES.filter(function (x) { return x.id === currentCategory; })[0];
       h.textContent = currentCategory === 'All' ? (lang === 'ur' ? 'تمام پروڈکٹس' : 'All Products') : (c ? L(c) : h.textContent);
+    }
+  }
+
+  /* Long collection intros push the product grid ~400px down on a phone.
+     When the copy really overflows, collapse it behind a Read more control
+     (scoped to ≤760px by CSS; desktop never shows the control). */
+  function initCatalogIntro() {
+    var intros = document.querySelectorAll('.catalog-intro');
+    for (var i = 0; i < intros.length; i++) {
+      (function (box) {
+        if (box.dataset.introBound) return;
+        var sub = box.querySelector('.catalog-seo-sub');
+        if (!sub) return;
+        box.dataset.introBound = '1';
+        if (sub.scrollHeight <= 160) return;
+        box.classList.add('is-collapsible');
+        var btn = el('button', { type: 'button', class: 'intro-more' });
+        btn.textContent = t('readMore');
+        btn.addEventListener('click', function () {
+          var open = box.classList.toggle('is-expanded');
+          btn.textContent = open ? t('readLess') : t('readMore');
+        });
+        box.appendChild(btn);
+      })(intros[i]);
+    }
+  }
+
+  /* The trust strip scrolls horizontally on phones; fade its trailing edge
+     until the user reaches the end so the overflow reads as "swipe me". */
+  function initTrustScrollHint() {
+    var row = document.querySelector('.hero-trust-row');
+    if (!row || row.dataset.hintBound) return;
+    row.dataset.hintBound = '1';
+    var sec = row.closest('.hero-trust') || row;
+    var update = function () {
+      var more = row.scrollWidth - row.scrollLeft - row.clientWidth > 4;
+      sec.classList.toggle('has-more', more);
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    /* Re-check once the page and web fonts settle: at init the row can still
+       be wider than its final laid-out width (or vice versa), which would
+       leave the fade stuck on or off. */
+    window.addEventListener('load', update);
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(update).catch(function () {});
     }
   }
 
@@ -5030,6 +5109,8 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       });
     }
     initStaticPage();
+    initCatalogIntro();
+    initTrustScrollHint();
     initCommunityControls();
     /* Single unified render pass (avoids rebuilding all 36 cards & 8 sections twice on boot). */
     applyLanguage(lang);
