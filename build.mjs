@@ -119,33 +119,33 @@ function baseDiscount(p) {
 const ART = {
   Inverters: `
     <rect x="180" y="230" width="440" height="300" rx="22" fill="#1e293b"/>
-    <rect x="215" y="265" width="200" height="120" rx="10" fill="#0f172a"/>
+    <rect x="215" y="265" width="200" height="120" rx="10" fill="#1d1d1f"/>
     <text x="315" y="345" font-size="52" font-weight="800" fill="#25d366" text-anchor="middle" font-family="monospace">220V</text>
-    <rect x="450" y="265" width="140" height="16" rx="8" fill="#334155"/>
-    <rect x="450" y="297" width="140" height="16" rx="8" fill="#334155"/>
-    <rect x="450" y="329" width="140" height="16" rx="8" fill="#334155"/>
-    <circle cx="245" cy="450" r="26" fill="#ef4444"/><circle cx="330" cy="450" r="26" fill="#0f172a"/>
-    <rect x="400" y="420" width="190" height="60" rx="10" fill="#0f172a"/>
+    <rect x="450" y="265" width="140" height="16" rx="8" fill="#3a3a3c"/>
+    <rect x="450" y="297" width="140" height="16" rx="8" fill="#3a3a3c"/>
+    <rect x="450" y="329" width="140" height="16" rx="8" fill="#3a3a3c"/>
+    <circle cx="245" cy="450" r="26" fill="#ef4444"/><circle cx="330" cy="450" r="26" fill="#1d1d1f"/>
+    <rect x="400" y="420" width="190" height="60" rx="10" fill="#1d1d1f"/>
     <text x="495" y="460" font-size="26" font-weight="800" fill="#94a3b8" text-anchor="middle" font-family="monospace">PURE SINE</text>`,
   Batteries: `
     <rect x="250" y="210" width="300" height="400" rx="26" fill="#1e293b"/>
-    <rect x="278" y="238" width="244" height="90" rx="12" fill="#0f172a"/>
+    <rect x="278" y="238" width="244" height="90" rx="12" fill="#1d1d1f"/>
     <rect x="300" y="262" width="60" height="18" rx="9" fill="#ef4444"/>
-    <rect x="300" y="292" width="130" height="14" rx="7" fill="#334155"/>
-    <g fill="#334155">
+    <rect x="300" y="292" width="130" height="14" rx="7" fill="#3a3a3c"/>
+    <g fill="#3a3a3c">
       <rect x="278" y="356" width="244" height="14" rx="7"/><rect x="278" y="386" width="244" height="14" rx="7"/>
       <rect x="278" y="416" width="180" height="14" rx="7"/>
     </g>
     <text x="400" y="500" font-size="40" font-weight="800" fill="#25d366" text-anchor="middle" font-family="monospace">51.2V</text>
     <text x="400" y="546" font-size="26" font-weight="800" fill="#94a3b8" text-anchor="middle" font-family="monospace">LiFePO4</text>
-    <rect x="286" y="610" width="46" height="26" rx="6" fill="#ef4444"/><rect x="468" y="610" width="46" height="26" rx="6" fill="#0f172a"/>`,
+    <rect x="286" y="610" width="46" height="26" rx="6" fill="#ef4444"/><rect x="468" y="610" width="46" height="26" rx="6" fill="#1d1d1f"/>`,
   Chargers: `
     <rect x="230" y="250" width="340" height="240" rx="20" fill="#1e293b"/>
-    <rect x="270" y="290" width="260" height="90" rx="10" fill="#0f172a"/>
-    <circle cx="330" cy="335" r="18" fill="#25d366"/><circle cx="400" cy="335" r="18" fill="#ffc107"/><circle cx="470" cy="335" r="18" fill="#334155"/>
-    <path d="M400 490 C400 560 300 560 300 620" stroke="#0f172a" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <rect x="270" y="290" width="260" height="90" rx="10" fill="#1d1d1f"/>
+    <circle cx="330" cy="335" r="18" fill="#25d366"/><circle cx="400" cy="335" r="18" fill="#ffc107"/><circle cx="470" cy="335" r="18" fill="#3a3a3c"/>
+    <path d="M400 490 C400 560 300 560 300 620" stroke="#1d1d1f" stroke-width="18" fill="none" stroke-linecap="round"/>
     <path d="M440 490 C440 570 540 570 540 620" stroke="#ef4444" stroke-width="18" fill="none" stroke-linecap="round"/>
-    <rect x="262" y="612" width="76" height="34" rx="8" fill="#0f172a"/><rect x="502" y="612" width="76" height="34" rx="8" fill="#ef4444"/>`,
+    <rect x="262" y="612" width="76" height="34" rx="8" fill="#1d1d1f"/><rect x="502" y="612" width="76" height="34" rx="8" fill="#ef4444"/>`,
   Solar: `
     <g transform="rotate(-12 400 380)">
       <rect x="180" y="240" width="440" height="280" rx="10" fill="#1e3a8a"/>
@@ -155,33 +155,33 @@ const ART = {
         <rect x="196" y="428" width="132" height="76" rx="4"/><rect x="336" y="428" width="132" height="76" rx="4"/><rect x="476" y="428" width="128" height="76" rx="4"/>
       </g>
       <rect x="168" y="520" width="464" height="26" rx="8" fill="#94a3b8"/>
-      <rect x="240" y="508" width="54" height="52" rx="8" fill="#0f172a"/>
-      <rect x="500" y="508" width="54" height="52" rx="8" fill="#0f172a"/>
+      <rect x="240" y="508" width="54" height="52" rx="8" fill="#1d1d1f"/>
+      <rect x="500" y="508" width="54" height="52" rx="8" fill="#1d1d1f"/>
     </g>`,
   Bundles: `
     <rect x="240" y="220" width="320" height="200" rx="16" fill="#1e293b"/>
-    <rect x="270" y="250" width="260" height="40" rx="8" fill="#0f172a"/>
+    <rect x="270" y="250" width="260" height="40" rx="8" fill="#1d1d1f"/>
     <text x="400" y="275" font-size="18" font-weight="800" fill="#25d366" text-anchor="middle" font-family="monospace">BUNDLE SAVE</text>
-    <rect x="270" y="300" width="120" height="90" rx="10" fill="#334155"/><rect x="410" y="300" width="120" height="90" rx="10" fill="#334155"/>
+    <rect x="270" y="300" width="120" height="90" rx="10" fill="#3a3a3c"/><rect x="410" y="300" width="120" height="90" rx="10" fill="#3a3a3c"/>
     <text x="330" y="345" font-size="12" font-weight="800" fill="#e2e8f0" text-anchor="middle">INVERTER</text>
     <text x="470" y="345" font-size="12" font-weight="800" fill="#e2e8f0" text-anchor="middle">CLIPS</text>
     <rect x="340" y="360" width="40" height="6" rx="3" fill="#25d366"/>`,
   WaterHeaters: `
     <rect x="330" y="200" width="140" height="120" rx="16" fill="#1e293b"/>
-    <rect x="356" y="228" width="88" height="52" rx="8" fill="#0f172a"/>
+    <rect x="356" y="228" width="88" height="52" rx="8" fill="#1d1d1f"/>
     <text x="400" y="266" font-size="30" font-weight="800" fill="#ef4444" text-anchor="middle" font-family="monospace">60°C</text>
     <path d="M400 320 L400 400 Q400 440 440 440 L500 440 Q540 440 540 480 L540 520" stroke="#94a3b8" stroke-width="34" fill="none" stroke-linecap="round"/>
-    <rect x="500" y="516" width="80" height="40" rx="12" fill="#64748b"/>
+    <rect x="500" y="516" width="80" height="40" rx="12" fill="#6b6b70"/>
     <path d="M540 570 Q534 600 540 630" stroke="#00c6ff" stroke-width="10" fill="none" stroke-linecap="round"/>
     <circle cx="400" cy="470" r="30" fill="#1e293b"/><rect x="378" y="462" width="44" height="16" rx="8" fill="#25d366"/>`,
   EcoFlow: `
     <rect x="200" y="250" width="400" height="260" rx="26" fill="#1e293b"/>
-    <rect x="228" y="278" width="344" height="120" rx="14" fill="#0f172a"/>
-    <rect x="252" y="300" width="150" height="74" rx="8" fill="#111827" stroke="#334155" stroke-width="4"/>
+    <rect x="228" y="278" width="344" height="120" rx="14" fill="#1d1d1f"/>
+    <rect x="252" y="300" width="150" height="74" rx="8" fill="#111827" stroke="#3a3a3c" stroke-width="4"/>
     <text x="327" y="350" font-size="34" font-weight="800" fill="#25d366" text-anchor="middle" font-family="monospace">99%</text>
-    <rect x="430" y="302" width="120" height="22" rx="6" fill="#334155"/><rect x="430" y="338" width="120" height="22" rx="6" fill="#334155"/>
-    <circle cx="262" cy="450" r="16" fill="#ef4444"/><circle cx="318" cy="450" r="16" fill="#0f172a"/><circle cx="374" cy="450" r="16" fill="#0f172a"/>
-    <rect x="430" y="432" width="130" height="36" rx="8" fill="#0f172a"/>
+    <rect x="430" y="302" width="120" height="22" rx="6" fill="#3a3a3c"/><rect x="430" y="338" width="120" height="22" rx="6" fill="#3a3a3c"/>
+    <circle cx="262" cy="450" r="16" fill="#ef4444"/><circle cx="318" cy="450" r="16" fill="#1d1d1f"/><circle cx="374" cy="450" r="16" fill="#1d1d1f"/>
+    <rect x="430" y="432" width="130" height="36" rx="8" fill="#1d1d1f"/>
     <text x="400" y="556" font-size="22" font-weight="800" fill="#25d366" text-anchor="middle" letter-spacing="5" font-family="monospace">POWER STATION</text>`
 };
 
@@ -196,10 +196,10 @@ function placeholderSvg(p, index) {
   }
   if (line.trim()) lines.push(line.trim());
   const text = lines.slice(0, 3).map((l, i) =>
-    `<text x="400" y="${600 + i * 46}" font-size="34" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="'Inter',system-ui,sans-serif">${escapeXml(l)}</text>`
+    `<text x="400" y="${600 + i * 46}" font-size="34" font-weight="800" fill="#1d1d1f" text-anchor="middle" font-family="'Inter',system-ui,sans-serif">${escapeXml(l)}</text>`
   ).join('');
   const badge = p.images.length > 1 && index > 0
-    ? `<text x="400" y="${600 + Math.min(lines.length,3) * 46 + 30}" font-size="24" font-weight="700" fill="#64748b" text-anchor="middle" font-family="'Inter',system-ui,sans-serif">View ${index + 1}</text>` : '';
+    ? `<text x="400" y="${600 + Math.min(lines.length,3) * 46 + 30}" font-size="24" font-weight="700" fill="#6b6b70" text-anchor="middle" font-family="'Inter',system-ui,sans-serif">View ${index + 1}</text>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="${escapeXml(name)}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -207,7 +207,7 @@ function placeholderSvg(p, index) {
     </linearGradient>
   </defs>
   <rect width="800" height="800" fill="url(#bg)"/>
-  <g opacity="0.05" stroke="#0f172a" stroke-width="1">
+  <g opacity="0.05" stroke="#1d1d1f" stroke-width="1">
     ${Array.from({length: 15}, (_, i) => `<line x1="${i*56}" y1="0" x2="${i*56}" y2="800"/><line x1="0" y1="${i*56}" x2="800" y2="${i*56}"/>`).join('')}
   </g>
   ${ART[p.category] || ART.Inverters}
@@ -356,7 +356,7 @@ function head({ title, description, canonical, image, jsonLd, lang = 'en', extra
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${image}">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#1d1d1f">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
 <link rel="icon" href="/images/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
@@ -383,6 +383,7 @@ function brandLogo(inverse = false) {
 
 function siteHeader(active) {
   return `<a class="skip-link" href="#main">Skip to content</a>
+<div class="top-ticker-wrapper"><div class="ticker-move-container"><div class="ticker-single-line" id="tickerA"></div><div class="ticker-single-line" id="tickerB" aria-hidden="true"></div></div></div>
 <header class="site-header">
   <div class="header-content">
     <div class="header-top-row">
