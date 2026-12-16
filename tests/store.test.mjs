@@ -200,6 +200,11 @@ ok('Swiping right in quick view moves to the previous photo and dot', activeDot(
   if (soloP) {
     const sp = boot(read(`products/${soloP.slug}.html`));
     ok('Single-photo product still shows exactly one dot', sp.w.document.querySelectorAll('#pdpDots .pdp-dot').length === 1);
+  } else {
+    /* No single-photo SKUs remain: every product must ship gallery variety. */
+    ok('Every catalog product ships a multi-photo gallery (min 2 images)',
+       CATALOG.length > 0 && CATALOG.every(p => Array.isArray(p.images) && p.images.length >= 2),
+       `min=${Math.min(...CATALOG.map(p => p.images.length))}`);
   }
 }
 

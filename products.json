@@ -1325,7 +1325,9 @@
         "PV Input": "220W"
       },
       "images": [
-        "images/products/ecoflow-river-3-max-plus-1.webp"
+        "images/products/ecoflow-river-3-max-plus-1.webp",
+        "images/products/ecoflow-river-3-max-plus-2.webp",
+        "images/products/ecoflow-river-3-max-plus-3.webp"
       ],
       "variants": [
         {
@@ -1378,7 +1380,9 @@
         "Warranty": "2 years (manufacturer)"
       },
       "images": [
-        "images/products/ecoflow-delta-3-air-1000-1.webp"
+        "images/products/ecoflow-delta-3-air-1000-1.webp",
+        "images/products/ecoflow-delta-3-air-1000-2.webp",
+        "images/products/ecoflow-delta-3-air-1000-3.webp"
       ],
       "variants": [
         {
@@ -1431,7 +1435,10 @@
         "Warranty": "2 years (manufacturer)"
       },
       "images": [
-        "images/products/ecoflow-delta-3-air-2000-1.webp"
+        "images/products/ecoflow-delta-3-air-2000-1.webp",
+        "images/products/ecoflow-delta-3-air-2000-2.webp",
+        "images/products/ecoflow-delta-3-air-2000-3.webp",
+        "images/products/ecoflow-delta-3-air-2000-4.webp"
       ],
       "variants": [
         {
@@ -1582,7 +1589,9 @@
         "Cycles": "4000"
       },
       "images": [
-        "images/products/ecoflow-delta-3-classic-1.webp"
+        "images/products/ecoflow-delta-3-classic-1.webp",
+        "images/products/ecoflow-delta-3-classic-2.webp",
+        "images/products/ecoflow-delta-3-classic-3.webp"
       ],
       "variants": [
         {
@@ -1635,7 +1644,10 @@
         "Cycles": "4000"
       },
       "images": [
-        "images/products/ecoflow-delta-3-max-1.webp"
+        "images/products/ecoflow-delta-3-max-1.webp",
+        "images/products/ecoflow-delta-3-max-2.webp",
+        "images/products/ecoflow-delta-3-max-3.webp",
+        "images/products/ecoflow-delta-3-max-4.webp"
       ],
       "variants": [
         {
@@ -1689,7 +1701,10 @@
         "Cycles": "4000"
       },
       "images": [
-        "images/products/ecoflow-delta-3-ultra-1.webp"
+        "images/products/ecoflow-delta-3-ultra-1.webp",
+        "images/products/ecoflow-delta-3-ultra-2.webp",
+        "images/products/ecoflow-delta-3-ultra-3.webp",
+        "images/products/ecoflow-delta-3-ultra-4.webp"
       ],
       "variants": [
         {
@@ -1742,7 +1757,9 @@
         "Cycles": "4000"
       },
       "images": [
-        "images/products/ecoflow-delta-3-ups-1.webp"
+        "images/products/ecoflow-delta-3-ups-1.webp",
+        "images/products/ecoflow-delta-3-ups-2.webp",
+        "images/products/ecoflow-delta-3-ups-3.webp"
       ],
       "variants": [
         {
@@ -1795,7 +1812,10 @@
         "Cycles": "4000"
       },
       "images": [
-        "images/products/ecoflow-delta-3-plus-1.webp"
+        "images/products/ecoflow-delta-3-plus-1.webp",
+        "images/products/ecoflow-delta-3-plus-2.webp",
+        "images/products/ecoflow-delta-3-plus-3.webp",
+        "images/products/ecoflow-delta-3-plus-4.webp"
       ],
       "variants": [
         {
@@ -1846,7 +1866,9 @@
         "Compatibility": "EcoFlow DELTA 3 system"
       },
       "images": [
-        "images/products/ecoflow-delta-3-extra-battery-1.webp"
+        "images/products/ecoflow-delta-3-extra-battery-1.webp",
+        "images/products/ecoflow-delta-3-extra-battery-2.webp",
+        "images/products/ecoflow-delta-3-extra-battery-3.webp"
       ],
       "variants": [
         {
@@ -1897,7 +1919,9 @@
         "PV Input": "1000W"
       },
       "images": [
-        "images/products/ecoflow-e3000-1.webp"
+        "images/products/ecoflow-e3000-1.webp",
+        "images/products/ecoflow-e3000-2.webp",
+        "images/products/ecoflow-e3000-3.webp"
       ],
       "variants": [
         {
@@ -1998,7 +2022,10 @@
         "Compatibility": "EcoFlow DELTA 2 Max"
       },
       "images": [
-        "images/products/ecoflow-delta-2-max-extra-battery-1.webp"
+        "images/products/ecoflow-delta-2-max-extra-battery-1.webp",
+        "images/products/ecoflow-delta-2-max-extra-battery-2.webp",
+        "images/products/ecoflow-delta-2-max-extra-battery-3.webp",
+        "images/products/ecoflow-delta-2-max-extra-battery-4.webp"
       ],
       "variants": [
         {
