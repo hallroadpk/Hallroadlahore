@@ -4405,7 +4405,11 @@ h1, h2, h3, h4, h5, h6,
 .card-rating-count { color: var(--muted-2); font-weight: 500; }
 /* Unrated products keep the row (same box height, content hidden) so every
    price in a grid row sits on the same baseline as its rated neighbours. */
-.card-rating.is-empty { visibility: hidden; }
+/* Unrated cards keep an honest, visible placeholder row: grey stars + (0),
+   aria-hidden in markup so it never claims a rating that doesn't exist. */
+.card-rating.is-empty { visibility: visible; }
+.card-rating.is-empty .card-rating-stars { color: #c7c7cc; }
+.card-rating.is-empty span { color: #aeaeb2; }
 
 /* ===================== NEW BADGE ==================
    Marks products freshly added to the catalog (p.isNew). Sits under the save
@@ -4554,4 +4558,29 @@ html[dir="rtl"] .card-save-badge ~ .card-new-badge { right: auto; left: 9px; }
   border-radius: 8px;
   object-fit: cover;
   cursor: zoom-in;
+}
+
+/* ---- Collection-page title leak fix ----------------------------------
+   `.page-static h3` (specificity 0-1-1) was beating `.product-title` on
+   collection pages (body.page-static carries that class), rendering card
+   titles at 16px — so a 3-line title grew past min-height 57px and pushed
+   the price row 12px out of alignment. Pin card titles to the card type
+   scale at (0-2-0) so every grid row stays aligned; home is unaffected. */
+.product-card .product-title {
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: 57px;
+  margin: 0 0 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 768px) {
+  .product-card .product-title {
+    font-size: 11.5px;
+    line-height: 1.4;
+    min-height: 49px;
+    margin-bottom: 6px;
+  }
 }

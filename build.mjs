@@ -372,6 +372,7 @@ function head({ title, description, canonical, image, jsonLd, lang = 'en', extra
 <link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" as="image" href="/images/logo.svg" fetchpriority="high">
 <link rel="manifest" href="/site.webmanifest">
 ${extraHead ? extraHead + '\n' : ''}${FONT}
 ${PAGE_CSS}
