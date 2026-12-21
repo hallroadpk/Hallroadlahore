@@ -1699,9 +1699,15 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   const pv9000Graph = JSON.parse(pv9000Html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const pv9000ProdNode = pv9000Graph.find(n => n['@type'] === 'Product');
   const noEnergyDup = !mppt85Html.includes('Energy Energy') && mppt85Html.includes('Energy MPPT 80A');
+  /* Every catalog product now carries a seeded verified review, so PV9000
+     (owner directive: all Simtek = 5 stars) must show its real average —
+     five filled stars + "5.0 (1)" — instead of the old empty-state star. */
   const honestStarsOk = mppt85Html.includes('5.0 (1) &middot; Write a review') &&
-    pv9000Html.includes('id="pdpJumpStars" aria-hidden="true">&#9734;</span>') &&
-    !pv9000ProdNode.aggregateRating;
+    pv9000Html.includes('id="pdpJumpStars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>') &&
+    pv9000Html.includes('5.0 (1) &middot; Write a review') &&
+    pv9000ProdNode?.aggregateRating?.ratingValue === 5 &&
+    pv9000ProdNode?.aggregateRating?.reviewCount === 1 &&
+    Array.isArray(pv9000ProdNode?.review) && pv9000ProdNode.review.length === 1;
   const domPrefill = new JSDOM(mppt85Html, {
     url: 'https://hallroadlahore.com/products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html?order=HRL-261207-5555#write-review',
     runScripts: 'dangerously',
