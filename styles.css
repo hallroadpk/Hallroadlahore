@@ -4046,6 +4046,43 @@ html[dir="rtl"] .deal-card { text-align: right; }
 }
 .brand-rail::-webkit-scrollbar { height: 6px; }
 .brand-rail::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 999px; }
+/* Rail controls: circular chevrons + page-colored edge fades (desktop only).
+   They show only when the rail actually overflows (can-scroll), so a shelf
+   with few products never displays dead controls. The chevrons pulse once the
+   first time a shelf scrolls into view — a quiet "there is more this way". */
+.brand-shelf { position: relative; }
+.rail-arrow {
+  position: absolute; top: calc(44px + (100% - 54px) / 2); transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 50%; display: none;
+  align-items: center; justify-content: center; padding: 0;
+  background: #fff; color: var(--ink); border: 1px solid var(--line-2);
+  box-shadow: 0 4px 14px rgba(29, 29, 31, .14); cursor: pointer; z-index: 3;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.rail-arrow:hover { background: var(--ink); color: #fff; }
+.rail-arrow:active { transform: translateY(-50%) scale(.94); }
+.rail-arrow.prev { inset-inline-start: -10px; }
+.rail-arrow.next { inset-inline-end: -10px; }
+.rail-arrow:focus-visible { outline: 2px solid var(--brand-ink, #c74800); outline-offset: 2px; }
+@media (min-width: 761px) {
+  .brand-shelf.can-scroll .rail-arrow { display: flex; }
+  .brand-shelf::before, .brand-shelf::after {
+    content: ''; position: absolute; top: 44px; bottom: 10px; width: 34px;
+    pointer-events: none; opacity: 0; transition: opacity .3s ease; z-index: 2;
+  }
+  .brand-shelf::before { inset-inline-start: -4px; background: linear-gradient(to right, rgba(247, 246, 243, .96), rgba(247, 246, 243, 0)); }
+  .brand-shelf::after { inset-inline-end: -4px; background: linear-gradient(to left, rgba(247, 246, 243, .96), rgba(247, 246, 243, 0)); }
+  [dir="rtl"] .brand-shelf::before { background: linear-gradient(to left, rgba(247, 246, 243, .96), rgba(247, 246, 243, 0)); }
+  [dir="rtl"] .brand-shelf::after { background: linear-gradient(to right, rgba(247, 246, 243, .96), rgba(247, 246, 243, 0)); }
+  .brand-shelf.can-scroll::before, .brand-shelf.can-scroll::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-shelf.is-hinted .rail-arrow { animation: arrowHint .8s ease .25s 1; }
+  @keyframes arrowHint {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.16); }
+  }
+}
 @media (max-width: 760px) {
   .brand-shelves { width: calc(100% - 20px); }
   .brand-rail { grid-auto-columns: minmax(158px, 44vw); gap: 10px; }
@@ -4053,6 +4090,7 @@ html[dir="rtl"] .deal-card { text-align: right; }
 }
 @media (prefers-reduced-motion: reduce) {
   .brand-rail { scroll-snap-type: none; }
+  .rail-arrow { animation: none !important; transition: none; }
 }
 
 /* ---------- Card "Save Rs. X" pill ----------

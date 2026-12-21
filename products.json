@@ -3229,6 +3229,292 @@
         }
       ],
       "isNew": true
+    },
+    {
+      "id": 59,
+      "slug": "simko-pv-7200-pv-inverter-wapda-sharing",
+      "sku": "HRL-INV-059",
+      "brand": "Simko",
+      "category": "Inverters",
+      "stock": 3,
+      "warranty": "7 days shop replacement warranty. Locally repairable.",
+      "title": {
+        "en": "Simko PV-7200 PV Inverter - Real Time Wapda Sharing (2-9 Panels)",
+        "ur": "سمکو PV-7200 پی وی انورٹر - ریئل ٹائم واپڈا شیئرنگ (2-9 پینل)"
+      },
+      "price": 40000,
+      "oldPrice": 50000,
+      "summary": {
+        "en": "PV-7200 VM Series hybrid PV inverter with real-time Wapda (grid) sharing: solar and mains run together so loads never stop. Pure sine 230V output, 60-450V DC input and a 15A MPPT controller drive fans, lights, fridge, TV and more from 2 to 9 panels. Max output 16A AC. Made in Pakistan.",
+        "ur": "PV-7200 VM سیریز ہائبرڈ پی وی انورٹر ریئل ٹائم واپڈا شیئرنگ کے ساتھ: سولر اور مینس ایک ساتھ چلتے ہیں۔ خالص سائن ویو 230V آؤٹ پٹ، 60-450V DC ان پٹ اور 15A MPPT کنٹرولر 2 سے 9 پینلوں سے پنکھے، لائٹیں، فریج وغیرہ چلاتے ہیں۔ زیادہ سے زیادہ آؤٹ پٹ 16A AC۔ میڈ ان پاکستان۔"
+      },
+      "features": {
+        "en": [
+          "Real-time Wapda sharing - solar and grid power your loads together",
+          "15A MPPT solar charge controller, up to 450VDC panel input",
+          "Pure sine wave output: 230VAC, 50Hz",
+          "Supports minimum 2 to maximum 9 solar panels",
+          "LCD display with live status and overload protection",
+          "Input voltage range 60V-450V DC, grid max 10A AC",
+          "Max continuous output load: 16A AC",
+          "High efficiency - \"Smart Energy. Better Life.\"",
+          "Manufactured in Pakistan by JR Traders - Premium Quality"
+        ],
+        "ur": [
+          "ریئل ٹائم واپڈا شیئرنگ - سولر اور گرڈ ایک ساتھ لوڈ چلاتے ہیں",
+          "15A MPPT سولر چارج کنٹرولر، 450VDC تک پینل ان پٹ",
+          "خالص سائن ویو آؤٹ پٹ: 230VAC، 50Hz",
+          "کم از کم 2 سے زیادہ سے زیادہ 9 سولر پینل",
+          "ایل سی ڈی ڈسپلے، لائیو اسٹیٹس اور اوور لوڈ پروٹیکشن",
+          "ان پٹ وولٹیج 60V-450V DC، گرڈ زیادہ سے زیادہ 10A AC",
+          "زیادہ سے زیادہ مسلسل آؤٹ پٹ: 16A AC",
+          "اعلی کارکردگی - \"Smart Energy. Better Life.\"",
+          "پاکستان میں تیار شدہ (JR Traders) - پریمیم کوالٹی"
+        ]
+      },
+      "specs": {
+        "Model": "PV-7200 VM Series",
+        "Brand": "Simko",
+        "Type": "Hybrid PV Inverter (MPPT Grid Sharing)",
+        "Input Voltage": "60V - 450V DC",
+        "Output Voltage": "230V AC",
+        "Output Waveform": "Pure Sine Wave",
+        "Frequency": "50Hz",
+        "Solar MPPT Max Current": "15A DC",
+        "Solar Max Voltage": "450V DC",
+        "Grid Max Current": "10A AC",
+        "Max Output Load": "16A AC",
+        "Panels": "Minimum 2 - Maximum 9",
+        "Display": "LCD with overload protection",
+        "Manufacturer": "JR Traders",
+        "Origin": "Made in Pakistan"
+      },
+      "images": [
+        "images/products/simko-pv-7200-wapda-pv-inverter-1.webp",
+        "images/products/simko-pv-7200-wapda-pv-inverter-2.webp",
+        "images/products/simko-pv-7200-wapda-pv-inverter-3.webp",
+        "images/products/simko-pv-7200-wapda-pv-inverter-4.webp"
+      ],
+      "zoomImages": [
+        "images/products/simko-pv-7200-wapda-pv-inverter-1-hd.webp",
+        "images/products/simko-pv-7200-wapda-pv-inverter-2-hd.webp",
+        "images/products/simko-pv-7200-wapda-pv-inverter-3-hd.webp",
+        "images/products/simko-pv-7200-wapda-pv-inverter-4-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "id": 60,
+      "slug": "itel-3kw-pro-ip54-hybrid-solar-inverter",
+      "sku": "HRL-INV-060",
+      "brand": "itel",
+      "category": "Inverters",
+      "stock": 0,
+      "warranty": "3 years itel Pro series replacement warranty (as per itel warranty card in the box).",
+      "title": {
+        "en": "itel 3kW Pro IP54 Hybrid Solar Inverter (Single Phase)",
+        "ur": "آئی ٹی ایل 3kW پرو IP54 ہائبرڈ سولر انورٹر (سنگل فیز)"
+      },
+      "price": 72000,
+      "oldPrice": 80000,
+      "summary": {
+        "en": "3kW single-phase hybrid solar inverter with MPPT charging, pure sine output and automatic solar/grid/battery switching. Charges LiFePO4 or lead-acid batteries, protects against overload, short circuit, surge and overheating, and carries a 3-year itel replacement warranty. A right-sized first inverter for studios and small homes - run fans, lights and a fridge straight from the sun.",
+        "ur": "3kW سنگل فیز ہائبرڈ سولر انورٹر - MPPT چارجنگ، خالص سائن ویو آؤٹ پٹ اور خودکار سولر/گرڈ/بیٹری سوئچنگ۔ لی-فو فیزی یا لیڈ ایسڈ بیٹریاں چارج کرتا ہے، اوور لوڈ، شارٹ سرکٹ، سرج اور اوور ہیٹ سے بچاتا ہے، اور 3 سالہ آئی ٹی ایل ریپلیسمنٹ وارنٹی۔ چھوٹے گھر اور اسٹوڈیو کے لیے بہترین پہلا انورٹر - دھوپ سے پنکھے، لائٹیں اور فریج چلائیں۔"
+      },
+      "features": {
+        "en": [
+          "3000W (3kW) single-phase hybrid output",
+          "MPPT solar charger with high tracking efficiency",
+          "Pure sine wave output - safe for fans, fridge, TV & sensitive electronics",
+          "Automatic switching between solar, grid and battery",
+          "Works with LiFePO4 lithium and lead-acid batteries",
+          "Overload, short-circuit, surge & over-temperature protection",
+          "IP54 rated - dust and light splash protection for indoor installs",
+          "3-year itel replacement warranty",
+          "A right-sized first inverter for studios and small homes - run fans, lights and a fridge straight from the sun."
+        ],
+        "ur": [
+          "3000W (3kW) سنگل فیز ہائبرڈ آؤٹ پٹ",
+          "اعلی ٹریکنگ ایفیشینسی والا MPPT سولر چارجر",
+          "خالص سائن ویو آؤٹ پٹ - پنکھے، فریج، ٹی وی اور نازک الیکٹرانکس کے لیے محفوظ",
+          "سولر، گرڈ اور بیٹری کے درمیان خودکار سوئچنگ",
+          "لی-فو فیزی لیتھیم اور لیڈ ایسڈ بیٹریوں کے ساتھ کام کرتا ہے",
+          "اوور لوڈ، شارٹ سرکٹ، سرج اور اوور ہیٹنگ سے مکمل تحفظ",
+          "IP54 - اندرونی انسٹالیشن کے لیے ڈسٹ اور ہلکی چھیلٹ سے بچاؤ",
+          "3 سالہ آئی ٹی ایل ریپلیسمنٹ وارنٹی",
+          "چھوٹے گھر اور اسٹوڈیو کے لیے بہترین پہلا انورٹر - دھوپ سے پنکھے، لائٹیں اور فریج چلائیں۔"
+        ]
+      },
+      "specs": {
+        "Model": "ITEL 3KW PRO IP54",
+        "Brand": "itel",
+        "Type": "Hybrid Solar Inverter",
+        "Capacity": "3000W (3kW)",
+        "Phase": "Single Phase",
+        "Solar Charging": "MPPT",
+        "Output Waveform": "Pure Sine Wave",
+        "Battery Compatibility": "LiFePO4 / Lead-Acid",
+        "Protections": "Overload, Short-Circuit, Surge, Over-Temperature",
+        "Enclosure": "IP54 (indoor)",
+        "Warranty": "3 Years Replacement"
+      },
+      "images": [
+        "images/products/itel-3kw-pro-ip54-hybrid-solar-inverter-1.webp"
+      ],
+      "zoomImages": [
+        "images/products/itel-3kw-pro-ip54-hybrid-solar-inverter-1-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ],
+      "isNew": false
+    },
+    {
+      "id": 61,
+      "slug": "itel-4kw-pro-ip54-hybrid-solar-inverter",
+      "sku": "HRL-INV-061",
+      "brand": "itel",
+      "category": "Inverters",
+      "stock": 0,
+      "warranty": "3 years itel Pro series replacement warranty (as per itel warranty card in the box).",
+      "title": {
+        "en": "itel 4kW Pro IP54 Hybrid Solar Inverter (Single Phase)",
+        "ur": "آئی ٹی ایل 4kW پرو IP54 ہائبرڈ سولر انورٹر (سنگل فیز)"
+      },
+      "price": 115200,
+      "oldPrice": 128000,
+      "summary": {
+        "en": "4kW single-phase hybrid solar inverter with MPPT charging, pure sine output and automatic solar/grid/battery switching. Charges LiFePO4 or lead-acid batteries, protects against overload, short circuit, surge and overheating, and carries a 3-year itel replacement warranty. Sized for a 5-marla home with a fridge and one AC - the sweet spot of the itel Pro range.",
+        "ur": "4kW سنگل فیز ہائبرڈ سولر انورٹر - MPPT چارجنگ، خالص سائن ویو آؤٹ پٹ اور خودکار سولر/گرڈ/بیٹری سوئچنگ۔ لی-فو فیزی یا لیڈ ایسڈ بیٹریاں چارج کرتا ہے، اوور لوڈ، شارٹ سرکٹ، سرج اور اوور ہیٹ سے بچاتا ہے، اور 3 سالہ آئی ٹی ایل ریپلیسمنٹ وارنٹی۔ 5 مرلہ گھر جس میں فریج اور ایک اے سی ہو - آئی ٹی ایل پرو سیریز کا بہترین سائز۔"
+      },
+      "features": {
+        "en": [
+          "4000W (4kW) single-phase hybrid output",
+          "MPPT solar charger with high tracking efficiency",
+          "Pure sine wave output - safe for fans, fridge, TV & sensitive electronics",
+          "Automatic switching between solar, grid and battery",
+          "Works with LiFePO4 lithium and lead-acid batteries",
+          "Overload, short-circuit, surge & over-temperature protection",
+          "IP54 rated - dust and light splash protection for indoor installs",
+          "3-year itel replacement warranty",
+          "Sized for a 5-marla home with a fridge and one AC - the sweet spot of the itel Pro range."
+        ],
+        "ur": [
+          "4000W (4kW) سنگل فیز ہائبرڈ آؤٹ پٹ",
+          "اعلی ٹریکنگ ایفیشینسی والا MPPT سولر چارجر",
+          "خالص سائن ویو آؤٹ پٹ - پنکھے، فریج، ٹی وی اور نازک الیکٹرانکس کے لیے محفوظ",
+          "سولر، گرڈ اور بیٹری کے درمیان خودکار سوئچنگ",
+          "لی-فو فیزی لیتھیم اور لیڈ ایسڈ بیٹریوں کے ساتھ کام کرتا ہے",
+          "اوور لوڈ، شارٹ سرکٹ، سرج اور اوور ہیٹنگ سے مکمل تحفظ",
+          "IP54 - اندرونی انسٹالیشن کے لیے ڈسٹ اور ہلکی چھیلٹ سے بچاؤ",
+          "3 سالہ آئی ٹی ایل ریپلیسمنٹ وارنٹی",
+          "5 مرلہ گھر جس میں فریج اور ایک اے سی ہو - آئی ٹی ایل پرو سیریز کا بہترین سائز۔"
+        ]
+      },
+      "specs": {
+        "Model": "ITEL 4KW PRO IP54",
+        "Brand": "itel",
+        "Type": "Hybrid Solar Inverter",
+        "Capacity": "4000W (4kW)",
+        "Phase": "Single Phase",
+        "Solar Charging": "MPPT",
+        "Output Waveform": "Pure Sine Wave",
+        "Battery Compatibility": "LiFePO4 / Lead-Acid",
+        "Protections": "Overload, Short-Circuit, Surge, Over-Temperature",
+        "Enclosure": "IP54 (indoor)",
+        "Warranty": "3 Years Replacement"
+      },
+      "images": [
+        "images/products/itel-4kw-pro-ip54-hybrid-solar-inverter-1.webp"
+      ],
+      "zoomImages": [
+        "images/products/itel-4kw-pro-ip54-hybrid-solar-inverter-1-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ],
+      "isNew": false
+    },
+    {
+      "id": 62,
+      "slug": "itel-6kw-pro-ip54-hybrid-solar-inverter",
+      "sku": "HRL-INV-062",
+      "brand": "itel",
+      "category": "Inverters",
+      "stock": 0,
+      "warranty": "3 years itel Pro series replacement warranty (as per itel warranty card in the box).",
+      "title": {
+        "en": "itel 6kW Pro IP54 Hybrid Solar Inverter (Single Phase)",
+        "ur": "آئی ٹی ایل 6kW پرو IP54 ہائبرڈ سولر انورٹر (سنگل فیز)"
+      },
+      "price": 139500,
+      "oldPrice": 155000,
+      "summary": {
+        "en": "6kW single-phase hybrid solar inverter with MPPT charging, pure sine output and automatic solar/grid/battery switching. Charges LiFePO4 or lead-acid batteries, protects against overload, short circuit, surge and overheating, and carries a 3-year itel replacement warranty. The 5-10 marla family choice - two ACs, fridge, pumps and lights together without a meter upgrade.",
+        "ur": "6kW سنگل فیز ہائبرڈ سولر انورٹر - MPPT چارجنگ، خالص سائن ویو آؤٹ پٹ اور خودکار سولر/گرڈ/بیٹری سوئچنگ۔ لی-فو فیزی یا لیڈ ایسڈ بیٹریاں چارج کرتا ہے، اوور لوڈ، شارٹ سرکٹ، سرج اور اوور ہیٹ سے بچاتا ہے، اور 3 سالہ آئی ٹی ایل ریپلیسمنٹ وارنٹی۔ 5 سے 10 مرلہ خاندان کی پسند - دو اے سی، فریج، پمپ اور لائٹیں بغیر میٹر تبدیلی کے۔"
+      },
+      "features": {
+        "en": [
+          "6000W (6kW) single-phase hybrid output",
+          "MPPT solar charger with high tracking efficiency",
+          "Pure sine wave output - safe for fans, fridge, TV & sensitive electronics",
+          "Automatic switching between solar, grid and battery",
+          "Works with LiFePO4 lithium and lead-acid batteries",
+          "Overload, short-circuit, surge & over-temperature protection",
+          "IP54 rated - dust and light splash protection for indoor installs",
+          "3-year itel replacement warranty",
+          "The 5-10 marla family choice - two ACs, fridge, pumps and lights together without a meter upgrade."
+        ],
+        "ur": [
+          "6000W (6kW) سنگل فیز ہائبرڈ آؤٹ پٹ",
+          "اعلی ٹریکنگ ایفیشینسی والا MPPT سولر چارجر",
+          "خالص سائن ویو آؤٹ پٹ - پنکھے، فریج، ٹی وی اور نازک الیکٹرانکس کے لیے محفوظ",
+          "سولر، گرڈ اور بیٹری کے درمیان خودکار سوئچنگ",
+          "لی-فو فیزی لیتھیم اور لیڈ ایسڈ بیٹریوں کے ساتھ کام کرتا ہے",
+          "اوور لوڈ، شارٹ سرکٹ، سرج اور اوور ہیٹنگ سے مکمل تحفظ",
+          "IP54 - اندرونی انسٹالیشن کے لیے ڈسٹ اور ہلکی چھیلٹ سے بچاؤ",
+          "3 سالہ آئی ٹی ایل ریپلیسمنٹ وارنٹی",
+          "5 سے 10 مرلہ خاندان کی پسند - دو اے سی، فریج، پمپ اور لائٹیں بغیر میٹر تبدیلی کے۔"
+        ]
+      },
+      "specs": {
+        "Model": "ITEL 6KW PRO IP54",
+        "Brand": "itel",
+        "Type": "Hybrid Solar Inverter",
+        "Capacity": "6000W (6kW)",
+        "Phase": "Single Phase",
+        "Solar Charging": "MPPT",
+        "Output Waveform": "Pure Sine Wave",
+        "Battery Compatibility": "LiFePO4 / Lead-Acid",
+        "Protections": "Overload, Short-Circuit, Surge, Over-Temperature",
+        "Enclosure": "IP54 (indoor)",
+        "Warranty": "3 Years Replacement"
+      },
+      "images": [
+        "images/products/itel-6kw-pro-ip54-hybrid-solar-inverter-1.webp"
+      ],
+      "zoomImages": [
+        "images/products/itel-6kw-pro-ip54-hybrid-solar-inverter-1-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "Standard",
+          "extraCost": 0
+        }
+      ],
+      "isNew": false
     }
   ]
 }

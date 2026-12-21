@@ -98,7 +98,13 @@ ok('Product cards are real <a> links to dedicated product pages',
   /* Out-of-stock is a real catalog state now (OPTIMUM 4KW is sold out), so the
      gate became: stock is set on every product, zero-stock items are only the
      deliberately flagged ones, and at least one flagged item is actually out. */
-  const OUT_OF_STOCK = new Set(['must-power-optimum-dual-4kw-hybrid-solar-inverter']);
+  const OUT_OF_STOCK = new Set([
+    'must-power-optimum-dual-4kw-hybrid-solar-inverter',
+    /* itel Pro inverter listings are published ahead of stock (owner request) */
+    'itel-3kw-pro-ip54-hybrid-solar-inverter',
+    'itel-4kw-pro-ip54-hybrid-solar-inverter',
+    'itel-6kw-pro-ip54-hybrid-solar-inverter'
+  ]);
   ok('Stock set everywhere; only deliberately flagged items are out of stock',
      CATALOG.every(p => Number.isFinite(p.stock) && p.stock >= 0) &&
      CATALOG.filter(p => p.stock === 0).every(p => OUT_OF_STOCK.has(p.slug)) &&
@@ -917,12 +923,13 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     const rel = u.replace('https://hallroadlahore.com/', '') || 'index.html';
     return fs.existsSync(path.join(ROOT, rel.endsWith('/') ? rel + 'index.html' : rel));
   });
-  /* 22 non-product URLs = home + 5 category collection pages (ecoflow, solar,
-     inverters, batteries, chargers) + 6 brand collection pages (tomzn, simtek,
-     must-power, alkaram, energy, g-power) + track + solar calculator + 3 blog
-     pages + about, shipping, returns, privacy, terms. Bump this when a page is
-     added (brand pages are generated from collectionDefs in build.mjs). */
-  ok('sitemap.xml has every product, collection and core page', locs.length === CATALOG.length + 22 && allExistOnDisk, `${locs.length} URLs`);
+  /* 24 non-product URLs = home + 5 category collection pages (ecoflow, solar,
+     inverters, batteries, chargers) + 8 brand collection pages (tomzn, simtek,
+     simko, must-power, itel, alkaram, energy, g-power) + track + solar
+     calculator + 3 blog pages + about, shipping, returns, privacy, terms.
+     Bump this when a page is added (brand pages are generated from
+     collectionDefs in build.mjs). */
+  ok('sitemap.xml has every product, collection and core page', locs.length === CATALOG.length + 24 && allExistOnDisk, `${locs.length} URLs`);
 
   /* Escape closes #confirmModal */
   const cfmLive = boot(HTML);

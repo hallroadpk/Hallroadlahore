@@ -1056,6 +1056,20 @@ const collectionDefs = [
     title: 'G Power Home & Solar Essentials',
     description: `G Power & Electronics store-brand essentials: instant electric water heater tap with digital display and stainless steel / plastic solar panel water drain clips from Hall Road Lahore. Rs. ${shippingFee} courier delivery.`,
     intro: 'Our own shop-brand smalls — the instant water heater tap with digital display and the stainless or plastic solar panel water drain clips that keep panel frames dry.'
+  },
+  {
+    slug: 'simko',
+    brand: 'Simko',
+    title: 'Simko PV Inverters (Black Panther & PV-7200)',
+    description: `Original Simko PV inverters from Hall Road Lahore — the 3.2KW Black Panther direct-solar inverter (2-4 panels) and the PV-7200 VM Series with real-time Wapda sharing (2-9 panels). Rs. ${shippingFee} courier delivery, COD with partial advance or ${advanceDiscountPct}% OFF full advance.`,
+    intro: 'Made-in-Pakistan Simko PV inverters that run fans, lights, fridge and TV straight from solar — the Black Panther for small daytime setups and the PV-7200 for whole-room loads with real-time grid sharing.'
+  },
+  {
+    slug: 'itel',
+    brand: 'itel',
+    title: 'itel Pro Hybrid Solar Inverters (3kW - 6kW)',
+    description: `itel Pro IP54 hybrid solar inverters — 3kW, 4kW and 6kW single-phase units with MPPT charging, pure sine output and 3-year replacement warranty from Hall Road Lahore. Rs. ${shippingFee} courier delivery, COD with partial advance.`,
+    intro: 'The itel Pro IP54 range: MPPT hybrid inverters sized from studios to 10-marla homes, with automatic solar/grid/battery switching and lithium or lead-acid battery support. Message us on WhatsApp for current stock before ordering.'
   }
 ];
 for (const c of collectionDefs) {
@@ -1215,8 +1229,10 @@ indexHtml = indexHtml.replace(
 const BRAND_SHELVES = [
   { brand: 'TOMZN', href: '/collections/tomzn.html' },
   { brand: 'Simtek', href: '/collections/simtek.html' },
+  { brand: 'Simko', href: '/collections/simko.html' },
   { brand: 'MUST Power', href: '/collections/must-power.html' },
   { brand: 'EcoFlow', href: '/collections/ecoflow.html' },
+  { brand: 'itel', href: '/collections/itel.html' },
   { brand: 'Alkaram', href: '/collections/alkaram.html' },
   { brand: 'Energy', href: '/collections/energy.html' },
   { brand: 'G Power', href: '/collections/g-power.html' }
