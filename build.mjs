@@ -1012,10 +1012,56 @@ const collectionDefs = [
     title: 'Simtek Automatic Battery Chargers (12V 20A & 30A)',
     description: `Original Simtek 12V 20A LED, 12V 20A Digital Display, and 12V 30A 3-stage fully automatic battery chargers from G Power & Electronics, Hall Road Lahore. Rs. ${shippingFee} delivery, Cash on Delivery (partial advance) or ${advanceDiscountPct}% OFF full advance.`,
     intro: 'Genuine Simtek switch-mode automatic battery chargers with full-charge auto cut-off and official 3-month Simtek warranty. Ideal for car, UPS, tubular and AGM 12V batteries — compare all 3 models below.'
+  },
+  /* Brand collections — one /collections page per company, fed by the homepage
+     "Shop by brand" rails. Filtered by p.brand in the generation loop below. */
+  {
+    slug: 'tomzn',
+    brand: 'TOMZN',
+    title: 'TOMZN Smart WiFi Protectors & Breakers',
+    description: `Original TOMZN TOB9SD-VAP 40A, TOB9S-VAP 63A and TOVA-63T 63A WiFi smart VA protectors and circuit breakers with Tuya app control, kWh energy metering and voltage / leakage protection from Hall Road Lahore. Rs. ${shippingFee} courier delivery, COD with partial advance or ${advanceDiscountPct}% OFF full advance.`,
+    intro: 'DIN-rail WiFi protectors that guard your fridge, AC and whole circuits from over-voltage, under-voltage, overcurrent and leakage — with live V/A/kWh readings and TuyaSmart / Smart Life app control from anywhere.'
+  },
+  {
+    slug: 'simtek',
+    brand: 'Simtek',
+    title: 'Simtek MPPT Controllers, Inverters & Chargers',
+    description: `Original Simtek Planet40 40A, DC King 70A and MPPT Plus Hybrid 85A / 120A solar charge controllers, the Flux Series PV9000 grid-sharing inverter and 12V 20A / 30A automatic battery chargers from Hall Road Lahore. Rs. ${shippingFee} courier delivery, COD with partial advance or ${advanceDiscountPct}% OFF full advance.`,
+    intro: 'The full Simtek bench-tested range in one place: MPPT controllers from 40A to 120A, the battery-less Flux PV9000 grid-sharing inverter and the 3-stage automatic 12V battery chargers. Every unit is tested before dispatch.'
+  },
+  {
+    slug: 'must-power',
+    brand: 'MUST Power',
+    title: 'MUST Power Hybrid Inverters & Lithium Batteries',
+    description: `MUST Power MAGNUM DUAL, OPTIMUM DUAL and LIONEX DUAL hybrid solar inverters (3.5KW to 6KW) plus MAXIMUS 48100 5.12kWh and 2.56kWh LiFePO4 lithium batteries from Hall Road Lahore. Rs. ${shippingFee} courier delivery, 100% advance required.`,
+    intro: 'Pure sine wave hybrid inverters with dual MPPT and built-in MPPT solar chargers, paired with the MAXIMUS LiFePO4 battery bank — 6000 cycles, CAN/RS485 BMS, up to 15 modules in parallel.'
+  },
+  {
+    slug: 'alkaram',
+    brand: 'Alkaram',
+    title: 'Alkaram Power Inverters (12V DC to 220V AC)',
+    description: `Alkaram 2000W, 3000W, 4000W and 6000W 12V DC to 220V AC power inverters with digital display from Hall Road Lahore. Rs. ${shippingFee} courier delivery, COD with partial advance.`,
+    intro: 'Reliable 12V battery inverters for fans, lights, TVs and small appliances — four sizes from 2000W to 6000W, each with a digital display and backed by a 6-month shop replacement warranty.'
+  },
+  {
+    slug: 'energy',
+    brand: 'Energy',
+    title: 'Energy PV Inverters & MPPT Controllers',
+    description: `Energy 1.5KW direct-solar PV inverter (works without a battery) and Energy MPPT 80A 12V/24V solar charge controller with 98% efficiency from Hall Road Lahore. Rs. ${shippingFee} courier delivery, COD with partial advance.`,
+    intro: 'Two focused products: a battery-less 1.5KW direct-solar inverter for daytime loads and a high-efficiency 80A MPPT controller for 12V/24V panels.'
+  },
+  {
+    slug: 'g-power',
+    brand: 'G Power',
+    title: 'G Power Home & Solar Essentials',
+    description: `G Power & Electronics store-brand essentials: instant electric water heater tap with digital display and stainless steel / plastic solar panel water drain clips from Hall Road Lahore. Rs. ${shippingFee} courier delivery.`,
+    intro: 'Our own shop-brand smalls — the instant water heater tap with digital display and the stainless or plastic solar panel water drain clips that keep panel frames dry.'
   }
 ];
 for (const c of collectionDefs) {
-  const list = products.filter(x => x.category === c.category);
+  /* category collections filter by product type; brand collections filter by
+     the manufacturer (added for the homepage "Shop by brand" rails). */
+  const list = c.brand ? products.filter(x => x.brand === c.brand) : products.filter(x => x.category === c.category);
   const loc = `${SITE}/collections/${c.slug}.html`;
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
@@ -1158,8 +1204,50 @@ const ssrDeals = products
     </a>`)
   .join('\n');
 indexHtml = indexHtml.replace(
-  /(<div class="deals-rail" id="dealsRail">)[\s\S]*?(<\/div>\s*<\/section>\s*<\!-- 4\. CATEGORY TABS)/,
+  /(<div class="deals-rail" id="dealsRail">)[\s\S]*?(<\/div>\s*<\/section>)/,
   (m, a, b) => `${a}\n<!-- SSR_DEALS_START -->\n${ssrDeals}\n<!-- SSR_DEALS_END -->\n  ${b}`
+);
+/* 3e-ter. Brand shelves - one swipeable rail per company, server-rendered so
+   the section works without JS. app.js re-renders the rails on boot / language
+   switch and hides the whole block while a category filter or search is active
+   (same rule as the deals shelf). Each rail links to the brand's own
+   /collections page - add a brand here when its catalog reaches 2+ products. */
+const BRAND_SHELVES = [
+  { brand: 'TOMZN', href: '/collections/tomzn.html' },
+  { brand: 'Simtek', href: '/collections/simtek.html' },
+  { brand: 'MUST Power', href: '/collections/must-power.html' },
+  { brand: 'EcoFlow', href: '/collections/ecoflow.html' },
+  { brand: 'Alkaram', href: '/collections/alkaram.html' },
+  { brand: 'Energy', href: '/collections/energy.html' },
+  { brand: 'G Power', href: '/collections/g-power.html' }
+];
+const ssrBrandShelves = BRAND_SHELVES.map(b => {
+  const list = products.filter(p => p.brand === b.brand);
+  if (!list.length) return '';
+  const shown = list.slice(0, 8);
+  const cards = shown.map(p => {
+    const save = dealSaving(p);
+    const saveLine = save ? `        <span class="deal-save">Save Rs. ${save.toLocaleString('en-PK')}</span>\n` : '';
+    return `      <a class="deal-card" href="/products/${p.slug}.html" aria-label="${escapeHtml(p.title.en)}, Rs. ${p.price.toLocaleString('en-PK')}${save ? `, save Rs. ${save.toLocaleString('en-PK')}` : ''}">
+${saveLine}        <img class="deal-image" src="${toSrc(thumbSrc(p.images[0]))}" srcset="${toSrc(thumbSrc(p.images[0]))} 400w, ${toSrc(p.images[0])} 800w" sizes="(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px" alt="${escapeHtml(p.title.en)}" width="400" height="400" loading="lazy" decoding="async">
+        <h3 class="deal-title">${escapeHtml(p.title.en)}</h3>
+        <div class="deal-price-box">${p.oldPrice && p.oldPrice > p.price ? `<span class="deal-old">Rs. ${Number(p.oldPrice).toLocaleString('en-PK')}</span>` : ''}<span class="deal-now">Rs. ${p.price.toLocaleString('en-PK')}</span></div>
+        <span class="btn-add-cart">View Details</span>
+      </a>`;
+  }).join('\n');
+  return `  <div class="brand-shelf" data-brand="${escapeHtml(b.brand)}">
+    <div class="brand-shelf-head">
+      <h3 class="brand-shelf-title">${escapeHtml(b.brand)} <span class="brand-shelf-count">${list.length} items</span></h3>
+      <a class="shelf-link" href="${b.href}">View all <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="brand-rail">
+${cards}
+    </div>
+  </div>`;
+}).join('\n');
+indexHtml = indexHtml.replace(
+  /(<!-- SSR_BRANDS_START -->)[\s\S]*?(<!-- SSR_BRANDS_END -->)/,
+  (m, a, b) => `${a}\n${ssrBrandShelves}\n${b}`
 );
 const CATEGORIES_PRESENT = () => {
   const counts = {};
@@ -1202,7 +1290,8 @@ const CAT_TILE_DEFS = [
   { id: 'Solar', href: '/collections/solar.html', label: 'Solar & MPPT' },
   { id: 'Chargers', href: '/collections/chargers.html', label: 'Battery Chargers' },
   { id: 'EcoFlow', href: '/collections/ecoflow.html', label: 'EcoFlow Power' },
-  { id: 'WaterHeaters', href: '/#WaterHeaters', label: 'Water Heaters' }
+  { id: 'WaterHeaters', href: '/#WaterHeaters', label: 'Water Heaters' },
+  { id: 'VoltageProtectors', href: '/#VoltageProtectors', label: 'Voltage Protectors' }
 ];
 const ssrCatTiles = CAT_TILE_DEFS.map(def => {
   const group = products.filter(p => p.category === def.id);

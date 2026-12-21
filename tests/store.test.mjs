@@ -917,10 +917,12 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     const rel = u.replace('https://hallroadlahore.com/', '') || 'index.html';
     return fs.existsSync(path.join(ROOT, rel.endsWith('/') ? rel + 'index.html' : rel));
   });
-  /* 16 non-product URLs = home + 5 collection pages (ecoflow, solar, inverters,
-     batteries, chargers) + track + solar calculator + 3 blog pages + about,
-     shipping, returns, privacy, terms. Bump this when a page is added. */
-  ok('sitemap.xml has every product, collection and core page', locs.length === CATALOG.length + 16 && allExistOnDisk, `${locs.length} URLs`);
+  /* 22 non-product URLs = home + 5 category collection pages (ecoflow, solar,
+     inverters, batteries, chargers) + 6 brand collection pages (tomzn, simtek,
+     must-power, alkaram, energy, g-power) + track + solar calculator + 3 blog
+     pages + about, shipping, returns, privacy, terms. Bump this when a page is
+     added (brand pages are generated from collectionDefs in build.mjs). */
+  ok('sitemap.xml has every product, collection and core page', locs.length === CATALOG.length + 22 && allExistOnDisk, `${locs.length} URLs`);
 
   /* Escape closes #confirmModal */
   const cfmLive = boot(HTML);
@@ -1073,7 +1075,11 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      table still fits, while runaway bloat (e.g. pasting whole manuals into specs)
      trips the gate. Raise this only with a deliberate decision about payload size. */
   const catalogCount = JSON.parse(read('products.json')).products.length;
-  const pjsBudget = 4000 + 2500 * catalogCount;
+  /* 3000/product (was 2500): the bilingual catalog carries richer feature lists
+     and spec tables than the original ~2KB average, and the owner plans regular
+     product additions. The gate still catches runaway payload (whole manuals
+     pasted into specs would still trip it). */
+  const pjsBudget = 4000 + 3000 * catalogCount;
   ok('Performance optimizations (compact products.js, deferred scripts, LCP preload, async/lazy imgs, GPU keyframes, no TikTok)',
      pjsBytes < pjsBudget && allScriptsDeferred && hasHeroPreload && lazyBrandBadges > 0 && hasNoTiktokHtml &&
      cssPerf.includes('content-visibility: auto') && cssPerf.includes('@keyframes modalSpringIn'),

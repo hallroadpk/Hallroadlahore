@@ -35,6 +35,11 @@
       "id": "EcoFlow",
       "en": "EcoFlow Power",
       "ur": "ایکو فلو پاور"
+    },
+    {
+      "id": "VoltageProtectors",
+      "en": "Voltage Protectors",
+      "ur": "وولٹیج پروٹیکٹرز"
     }
   ],
   "products": [
@@ -2954,6 +2959,272 @@
       "variants": [
         {
           "name": "Standard",
+          "extraCost": 0
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "id": 56,
+      "slug": "tomzn-tob9sd-vap-40a-wifi-va-protector",
+      "sku": "HRL-PRV-056",
+      "brand": "TOMZN",
+      "category": "VoltageProtectors",
+      "stock": 10,
+      "warranty": "7 days shop replacement warranty. Tested before dispatch.",
+      "title": {
+        "en": "TOMZN TOB9SD-VAP 40A 10-in-1 WiFi Smart VA Protector with Energy Meter & Tuya App",
+        "ur": "ٹومزن TOB9SD-VAP 40A 10-این-1 وائی فائی اسمارٹ وی اے پروٹیکٹر — انرجی میٹر اور ٹیویا ایپ کے ساتھ"
+      },
+      "price": 4999,
+      "oldPrice": 5555,
+      "summary": {
+        "en": "The TOMZN TOB9SD-VAP is a 10-in-1 WiFi smart VA protector and kWh energy meter that mounts on a 35 mm DIN rail like a circuit breaker. It protects your full load — fridge, AC, TV, washing machine, water pump or solar/UPS setup — from over-voltage, under-voltage, overcurrent and overload, then reconnects automatically once the grid is safe. The LED shows live voltage, current and power while the meter logs consumption. Control it from the TuyaSmart / Smart Life app or by voice with Alexa & Google Assistant. Rated 1–40 A (50 A max fault), 50–11000 W overload cut-off, 90–300 V 50/60 Hz, CE & IEC60947-1.",
+        "ur": "ٹومزن TOB9SD-VAP ایک 10-این-1 وائی فائی اسمارٹ وی اے پروٹیکٹر اور kWh انرجی میٹر ہے جو سرکٹ بریکر کی طرح 35 مم DIN ریل پر لگتا ہے۔ یہ آپ کے پورے لوڈ — فریج، اے سی، ٹی وی، واشنگ مشین، واتر پمپ یا سولر/یو ایس سیٹ اپ — کو اوور/انڈر وولٹیج، اوور کرنٹ اور اوور لوڈ سے بچا کر گرڈ محفوظ ہوتے ہی خودکار دوبارہ کنکشن کرتا ہے۔ LED پر وولٹیج، کرنٹ اور پاور زیرِ مشاہدہ رہتی ہے اور میٹر کھپٹ ریکارڈ کرتا ہے۔ TuyaSmart / Smart Life ایپ یا Alexa / Google Assistant سے آواز سے کنٹرل کریں۔ ریٹڈ 1–40A (50A زیادہ سے زیادہ فالٹ)، 50–11000W اوور لوڈ کٹ آف، 90–300V 50/60Hz، CE اور IEC60947-1."
+      },
+      "features": {
+        "en": [
+          "10-in-1 protection: over/under voltage, overcurrent, overload (kW), countdown, timing, reclosing, circulate, inching & WiFi control",
+          "Over-voltage trip adjustable 85–300 V AC — cuts the load the moment the grid spikes",
+          "Under-voltage trip adjustable 85–220 V AC — saves appliances from brown-outs",
+          "Overcurrent trip: rated current 1–40 A adjustable, faults up to 50 A",
+          "Overload cut-off adjustable 50–11000 W",
+          "Auto reclosing — reconnects after the grid stabilises (settable delay & attempts)",
+          "3-line LED display: voltage, current, power + ON/OFF & WiFi indicators",
+          "Built-in kWh energy meter with consumption statistics in the app",
+          "WiFi 2.4 GHz via TuyaSmart / Smart Life apps — no hub, remote ON/OFF from anywhere",
+          "Live app data: voltage, current, power, power factor, frequency, kWh & status",
+          "Works with Amazon Alexa & Google Assistant voice control",
+          "Countdown delay-on — restores power after a set time, shields compressors from short cycling",
+          "Timing schedule auto ON/OFF; Circulate mode cycles the load periodically",
+          "Inching mode — momentary pulse output for interlock / gating",
+          "35 mm DIN-rail module — installs like a breaker; N/L in and N/L out screw terminals",
+          "90–300 V, 50/60 Hz wide range for fluctuating grids — original TOMZN, CE, IEC60947-1"
+        ],
+        "ur": [
+          "10-این-1 تحفظ: اوور/انڈر وولٹیج، اوور کرنٹ، اوور لوڈ (kW)، کاؤنٹ ڈاؤن، ٹائمنگ، ریکلوزنگ، سرکیولیٹ، انچنگ اور وائی فائی کنٹرول",
+          "اوور وولٹیج ٹرپ ایڈجسٹ ایبل 85–300V AC — گرڈ اسپک پر لوڈ فوراً کٹتا ہے",
+          "انڈر وولٹیج ٹرپ ایڈجسٹ ایبل 85–220V AC — کم وولٹیج سے آلات کی حفاظت",
+          "اوور کرنٹ ٹرپ: ریٹڈ کرنٹ 1–40A ایڈجسٹ ایبل، 50A تک فالٹ",
+          "اوور لوڈ کٹ آف 50–11000W ایڈجسٹ ایبل",
+          "آٹو ریکلوزنگ — گرڈ سٹیبل ہوتے ہی خودکار دوبارہ کنکشن (ڈلے کے ساتھ)",
+          "تین لائن LED ڈسپلے: وولٹیج، کرنٹ، پاور + ON/OFF اور وائی فائی اینڈیکیٹرز",
+          "بلٹ ان kWh میٹر — ایپ میں کھپٹ کے اعداد و شمار",
+          "وائی فائی 2.4 GHz — TuyaSmart / Smart Life ایپ، ہب کی ضرورت نہیں، کہیں سے بھی آن/آف",
+          "لائیو ایپ ڈیٹا: وولٹیج، کرنٹ، پاور، پاور فیکٹر، فریکوینسی، kWh اور اسٹیٹس",
+          "Amazon Alexa اور Google Assistant آواز کنٹرول کے ساتھ",
+          "کاؤنٹ ڈاؤن ڈلے آن — مقررہ وقت بعد بجلی بحال، کمپریسر کو شارٹ سائیکلنگ سے بچائے",
+          "ٹائمنگ شیڈول خودکار آن/آف؛ سرکیولیٹ موڈ لوڈ کو باری باری چلاتا ہے",
+          "انچنگ موڈ — انٹرلاک / گیٹنگ کے لیے پلار پلز آؤٹ پٹ",
+          "35mm DIN ریل ماڈیول — بریکر کی طرح لگتا ہے؛ N/L ان اور N/L آؤٹ اسکرو ٹرمینلز",
+          "90–300V، 50/60Hz وائیڈ رینج — اصل TOMZN، CE، IEC60947-1"
+        ]
+      },
+      "specs": {
+        "Model": "TOB9SD-VAP",
+        "Brand": "TOMZN Electric Co., Ltd.",
+        "Type": "WiFi VA protector + kWh meter (DIN rail)",
+        "Rated Current": "1 – 40 A (adjustable)",
+        "Max Fault Current": "50 A",
+        "Over-Current Protection": "1 – 50 A (adjustable)",
+        "Over-Voltage Protection": "85 – 300 V AC (adjustable)",
+        "Under-Voltage Protection": "85 – 220 V AC (adjustable)",
+        "Overload Protection": "50 – 11000 W (adjustable)",
+        "Working Voltage": "90 – 300 V AC, 50/60 Hz",
+        "Display": "3-line LED: V, A, W/kW + ON/OFF & WiFi indicators",
+        "Energy Metering": "kWh active-energy meter with app statistics",
+        "Connectivity": "WiFi 2.4 GHz (Tuya) — TuyaSmart / Smart Life",
+        "Voice Assistants": "Amazon Alexa, Google Assistant",
+        "Smart Functions": "Countdown, timing, reclosing, circulate, inching",
+        "Mounting": "35 mm DIN rail (modular)",
+        "Terminals": "Power in: N, L — Load out: N, L (screw)",
+        "Standard": "IEC60947-1, CE",
+        "Manufacturer": "TOMZN ELECTRIC CO., LTD."
+      },
+      "images": [
+        "images/products/tomzn-tob9sd-vap-1.webp",
+        "images/products/tomzn-tob9sd-vap-2.webp",
+        "images/products/tomzn-tob9sd-vap-3.webp",
+        "images/products/tomzn-tob9sd-vap-4.webp",
+        "images/products/tomzn-tob9sd-vap-5.webp",
+        "images/products/tomzn-tob9sd-vap-6.webp",
+        "images/products/tomzn-tob9sd-vap-7.webp",
+        "images/products/tomzn-tob9sd-vap-8.webp",
+        "images/products/tomzn-tob9sd-vap-9.webp"
+      ],
+      "zoomImages": [
+        "images/products/tomzn-tob9sd-vap-1-hd.webp",
+        "images/products/tomzn-tob9sd-vap-2-hd.webp",
+        "images/products/tomzn-tob9sd-vap-3-hd.webp",
+        "images/products/tomzn-tob9sd-vap-4-hd.webp",
+        "images/products/tomzn-tob9sd-vap-5-hd.webp",
+        "images/products/tomzn-tob9sd-vap-6-hd.webp",
+        "images/products/tomzn-tob9sd-vap-7-hd.webp",
+        "images/products/tomzn-tob9sd-vap-8-hd.webp",
+        "images/products/tomzn-tob9sd-vap-9-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "TOB9SD-VAP (40A)",
+          "extraCost": 0
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "id": 57,
+      "slug": "tomzn-tob9s-vap-63a-wifi-smart-breaker",
+      "sku": "HRL-PRV-057",
+      "brand": "TOMZN",
+      "category": "VoltageProtectors",
+      "stock": 10,
+      "warranty": "7 days shop replacement warranty. Tested before dispatch.",
+      "title": {
+        "en": "TOMZN TOB9S-VAP 63A 8-in-1 WiFi Smart Breaker with Energy Meter & Tuya App",
+        "ur": "ٹومزن TOB9S-VAP 63A 8-این-1 وائی فائی اسمارٹ بریکر — انرجی میٹر اور ٹیویا ایپ کے ساتھ"
+      },
+      "price": 3499,
+      "oldPrice": 3900,
+      "summary": {
+        "en": "The TOMZN TOB9S-VAP is an 8-in-1 WiFi smart breaker and energy meter for 63 A circuits. Remote ON/OFF, schedules and cycle timing from the TuyaSmart / Smart Life app, live voltage, current, power and kWh tracking, plus settable over-current (1-63 A), over-voltage (220-260 V), under-voltage (76-240 V) and over-power (1-26 kW) protection that auto-cuts unstable grid power. Works with Alexa & Google Assistant, fits a 35 mm DIN rail, AC 90-300 V 50/60 Hz.",
+        "ur": "ٹومزن TOB9S-VAP 63A سرکٹ کے لیے 8-این-1 وائی فائی اسمارٹ بریکر اور انرجی میٹر ہے۔ TuyaSmart / Smart Life ایپ سے ریموٹ آن/آف، شیڈول اور سائیکل ٹائمنگ، وولٹیج، کرنٹ، پاور اور kWh کی ریئل ٹائم ترقی، اور ایڈجسٹ ایبل اوور کرنٹ (1-63A)، اوور وولٹیج (220-260V)، انڈر وولٹیج (76-240V) اور اوور پاور (1-26kW) پروٹیکشن جو غیر مستحکم گرڈ پر خودکار کٹ جاتی ہے۔ Alexa اور Google Assistant کے ساتھ، 35mm DIN ریل، AC 90-300V 50/60Hz۔"
+      },
+      "features": {
+        "en": [
+          "8-in-1 control: remote ON/OFF, schedule/timer, cycle timing, energy metering, voltmeter, ammeter, power meter & relay status memory",
+          "Rated current adjustable 1-63 A with settable over-current trip (1-63 A)",
+          "Over-voltage protection settable 220-260 V; under-voltage protection 76-240 V — auto-cuts unsafe grid power",
+          "Over-power (overload) protection settable 1-26 kW",
+          "Real-time energy monitoring — voltage, current, active power and kWh with daily / monthly / yearly statistics in the app",
+          "WiFi 2.4 GHz via TuyaSmart & Smart Life apps — control from anywhere (not compatible with 5 GHz networks)",
+          "Works with Amazon Alexa & Google Assistant voice control",
+          "Countdown, schedule and loop-timing modes; relay last-state memory restores the ON/OFF state after an outage",
+          "Wide AC 90-300 V 50/60 Hz working range; 35 mm DIN-rail modular fit (1P+N, L+N input only)",
+          "Mechanical life 100,000+ operations, -25 to 70 °C — original TOMZN, CE marked"
+        ],
+        "ur": [
+          "8-این-1 کنٹرول: ریموٹ آن/آف، شیڈول/ٹائمر، سائیکل ٹائمنگ، انرجی میٹرنگ، وولٹ میٹر، ایمپری میٹر، پاور میٹر اور ریلے اسٹیٹس میموری",
+          "ریٹڈ کرنٹ 1-63A ایڈجسٹ ایبل، اوور کرنٹ ٹرپ (1-63A) سیٹ کی جا سکتی ہے",
+          "اوور وولٹیج پروٹیکشن 220-260V؛ انڈر وولٹیج 76-240V — غیر محفوظ گرڈ پر خودکار کٹ",
+          "اوور پاور (اوور لوڈ) پروٹیکشن 1-26kW تک ایڈجسٹ ایبل",
+          "ریئل ٹائم انرجی مانیٹرنگ — وولٹیج، کرنٹ، ایکٹو پاور اور kWh روزانہ ماہانہ سالانہ اعداد و شمار کے ساتھ",
+          "وائی فائی 2.4GHz — TuyaSmart اور Smart Life ایپس، کہیں سے بھی کنٹرل (5GHz نیٹ ورک سے مطابقت نہیں)",
+          "Amazon Alexa اور Google Assistant آواز کنٹرول کے ساتھ",
+          "کاؤنٹ ڈاؤن، شیڈول اور لوپ ٹائمنگ موڈز؛ آؤٹیج کے بعد ریلے لاسٹ اسٹیٹس میموری بحال",
+          "وائیڈ AC 90-300V 50/60Hz؛ 35mm DIN ریل ماڈیولر (1P+N، صرف L+N ان پٹ)",
+          "میکنیکل لائف 100,000+ آپریشنز، -25 تا 70°C — اصل TOMZN، CE مارکڈ"
+        ]
+      },
+      "specs": {
+        "Model": "TOB9S-VAP",
+        "Brand": "TOMZN Electric Co., Ltd.",
+        "Type": "8-in-1 WiFi smart breaker + energy meter",
+        "Rated Current": "1 - 63 A (adjustable)",
+        "Working Voltage": "AC 90 - 300 V, 50/60 Hz",
+        "Over-Current Protection": "1 - 63 A (settable)",
+        "Over-Voltage Protection": "220 - 260 V (settable)",
+        "Under-Voltage Protection": "76 - 240 V (settable)",
+        "Over-Power Protection": "1 - 26 kW (settable)",
+        "Connectivity": "WiFi 2.4 GHz (Tuya) — TuyaSmart / Smart Life",
+        "Voice Assistants": "Amazon Alexa, Google Assistant",
+        "Energy Metering": "V, A, W, kWh with app statistics",
+        "Mounting": "35 mm DIN rail (1P+N, L+N input)",
+        "Mechanical Life": "100,000+ operations",
+        "Working Temperature": "-25 °C to 70 °C",
+        "Standard": "CE"
+      },
+      "images": [
+        "images/products/tomzn-tob9s-vap-1.webp",
+        "images/products/tomzn-tob9s-vap-2.webp",
+        "images/products/tomzn-tob9s-vap-3.webp"
+      ],
+      "zoomImages": [
+        "images/products/tomzn-tob9s-vap-1-hd.webp",
+        "images/products/tomzn-tob9s-vap-2-hd.webp",
+        "images/products/tomzn-tob9s-vap-3-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "TOB9S-VAP (63A)",
+          "extraCost": 0
+        }
+      ],
+      "isNew": true
+    },
+    {
+      "id": 58,
+      "slug": "tomzn-tova-63t-63a-smart-wifi-breaker",
+      "sku": "HRL-PRV-058",
+      "brand": "TOMZN",
+      "category": "VoltageProtectors",
+      "stock": 10,
+      "warranty": "7 days shop replacement warranty. Tested before dispatch.",
+      "title": {
+        "en": "TOMZN TOVA-63T 14-in-1 Smart WiFi Circuit Breaker 63A with Energy Meter & Leakage Protection",
+        "ur": "ٹومزن TOVA-63T 14-این-1 اسمارٹ وائی فائی سرکٹ بریکر 63A — انرجی میٹر اور لیکیج پروٹیکشن کے ساتھ"
+      },
+      "price": 4999,
+      "oldPrice": 5555,
+      "summary": {
+        "en": "The TOMZN TOVA-63T is a 14-in-1 smart WiFi circuit breaker rated 63 A with a color LCD and built-in leakage (earth-fault) protection — a step beyond normal voltage protectors. Monitor voltage, current and kWh live, control ON/OFF and schedules from the TuyaSmart / Smart Life app, and rely on over/under-voltage, overcurrent, overload and leakage cut-offs to protect the whole circuit. Alexa & Google Assistant voice control, last-state memory after outages, 35 mm DIN-rail mount.",
+        "ur": "ٹومزن TOVA-63T 63A ریٹڈ 14-این-1 اسمارٹ وائی فائی سرکٹ بریکر ہے جس میں کلر LCD اور بلٹ ان لیکیج (ارتھ فالٹ) پروٹیکشن ہے — عام وولٹیج پروٹیکٹر سے ایک قدم آگے۔ وولٹیج، کرنٹ اور kWh ریئل ٹائم دیکھیں، TuyaSmart / Smart Life ایپ سے آن/آف اور شیڈول کنٹرل کریں، اور اوور/انڈر وولٹیج، اوور کرنٹ، اوور لوڈ اور لیکیج کٹ آف سے پورے سرکٹ کی حفاظت کریں۔ Alexa اور Google Assistant آواز کنٹرول، آؤٹیج کے بعد لاسٹ اسٹیٹس میموری، 35mm DIN ریل ماونٹ۔"
+      },
+      "features": {
+        "en": [
+          "14-in-1 smart breaker: app control, energy metering, timer/schedule, voltage, current and leakage protection",
+          "63 A rated current for whole-room or heavy circuit protection",
+          "Leakage (earth-fault) protection — cuts power on current leakage for added shock/fire safety",
+          "Over/under-voltage and overcurrent protection with live readings on the color LCD (V, A, kWh)",
+          "Built-in energy statistics — track consumption and running cost from your phone",
+          "WiFi 2.4 GHz TuyaSmart / Smart Life app: ON/OFF, schedules and history from anywhere",
+          "Works with Amazon Alexa & Google Assistant voice control",
+          "Last-state memory — restores the previous ON/OFF state automatically after a power outage",
+          "Countdown timer and weekly scheduling from the app",
+          "DIN-rail modular design fits the distribution board like a breaker — original TOMZN, CE marked"
+        ],
+        "ur": [
+          "14-این-1 اسمارٹ بریکر: ایپ کنٹرول، انرجی میٹرنگ، ٹائمر/شیڈول، وولٹیج، کرنٹ اور لیکیج پروٹیکشن",
+          "63A ریٹڈ کرنٹ — پورے کمرے یا بھاری سرکٹ کی حفاظت کے لیے",
+          "لیکیج (ارتھ فالٹ) پروٹیکشن — کرنٹ لیکیج پر بجلی کاٹ کر شاک/آگ سے حفاظت",
+          "اوور/انڈر وولٹیج اور اوور کرنٹ پروٹیکشن — کلر LCD پر ریئل ٹائم ریڈنگز (V, A, kWh)",
+          "بلٹ ان انرجی اسٹیٹسٹکس — فون سے کھپٹ اور لاگت دیکھیں",
+          "وائی فائی 2.4GHz TuyaSmart / Smart Life ایپ: کہیں سے بھی آن/آف، شیڈول اور ہسٹری",
+          "Amazon Alexa اور Google Assistant آواز کنٹرول کے ساتھ",
+          "لاسٹ اسٹیٹس میموری — بجلی آؤٹیج کے بعد پرانا آن/آف اسٹیٹس خودکار بحال",
+          "ایپ سے کاؤنٹ ڈاؤن ٹائمر اور ویکلی شیڈولنگ",
+          "DIN ریل ماڈیولر ڈیزائن — ڈسٹری بیشن بورڈ میں بریکر کی طرح لگتا ہے — اصل TOMZN، CE مارکڈ"
+        ]
+      },
+      "specs": {
+        "Model": "TOVA-63T",
+        "Brand": "TOMZN Electric Co., Ltd.",
+        "Type": "14-in-1 smart WiFi circuit breaker with leakage protection",
+        "Rated Current": "63 A",
+        "Display": "Color LCD: voltage, current, energy (kWh)",
+        "Protections": "Over/under-voltage, overcurrent, overload, leakage (earth-fault)",
+        "Connectivity": "WiFi 2.4 GHz (Tuya) — TuyaSmart / Smart Life",
+        "Voice Assistants": "Amazon Alexa, Google Assistant",
+        "Functions": "App ON/OFF, timer, schedule, energy statistics, last-state memory",
+        "Mounting": "35 mm DIN rail (distribution board)",
+        "Standard": "CE"
+      },
+      "images": [
+        "images/products/tomzn-tova-63t-1.webp",
+        "images/products/tomzn-tova-63t-2.webp",
+        "images/products/tomzn-tova-63t-3.webp",
+        "images/products/tomzn-tova-63t-4.webp",
+        "images/products/tomzn-tova-63t-5.webp"
+      ],
+      "zoomImages": [
+        "images/products/tomzn-tova-63t-1-hd.webp",
+        "images/products/tomzn-tova-63t-2-hd.webp",
+        "images/products/tomzn-tova-63t-3-hd.webp",
+        "images/products/tomzn-tova-63t-4-hd.webp",
+        "images/products/tomzn-tova-63t-5-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "TOVA-63T (63A)",
           "extraCost": 0
         }
       ],
