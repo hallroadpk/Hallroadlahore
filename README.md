@@ -186,6 +186,31 @@ replace them with your own counter photos when you have them. The products.js
 size gate moved from 2500 to 3000 bytes/product to fit the richer bilingual
 entries.
 
+### itel & Simko listings, rail controls (Dec 2026)
+
+**Two brands joined the catalog**, taking the homepage to **9 brand rails**
+(order: TOMZN, Simtek, Simko, MUST Power, EcoFlow, itel, Alkaram, Energy,
+G Power) and **13 collection pages** (sitemap now 48 products + 24 URLs):
+
+| SKU | Product | Price | Was | Stock |
+|---|---|---|---|---|
+| `HRL-INV-059` | Simko PV-7200 PV Inverter, Real Time Wapda Sharing (2-9 panels) | Rs. 40,000 | Rs. 50,000 (20%) | 3 |
+| `HRL-INV-060` | itel 3kW Pro IP54 Hybrid Solar Inverter | Rs. 72,000 | Rs. 80,000 (10%) | **0 — out of stock** |
+| `HRL-INV-061` | itel 4kW Pro IP54 Hybrid Solar Inverter | Rs. 115,200 | Rs. 128,000 (10%) | **0 — out of stock** |
+| `HRL-INV-062` | itel 6kW Pro IP54 Hybrid Solar Inverter | Rs. 139,500 | Rs. 155,000 (10%) | **0 — out of stock** |
+
+- Simko PV-7200 specs come straight from the box panel (PV-7200 VM Series,
+  60-450VDC input, pure sine 230V, 15A MPPT, 16A max output, JR Traders);
+  the 4 photos are the owner's counter shots, auto-oriented and converted.
+- The itel Pro listings are published ahead of stock (owner request) — they
+  show the real out-of-stock state and their slugs are whitelisted in
+  `tests/store.test.mjs` (`OUT_OF_STOCK`). Prices track Dec 2026 PK dealer
+  listings; itel Pro IP54 carries a 3-year replacement warranty.
+- **Rail controls**: each brand rail now has circular ‹ › buttons (desktop,
+  only when the rail actually overflows) plus page-colored edge fades and a
+  one-time chevron pulse when the shelf first scrolls into view — reduced
+  motion users get none of it. RTL flips both the buttons and the fades.
+
 ### Brand assets & Google indexing (Dec 2026)
 
 **The logo is vector text, not a font reference.** `tools/make-logo.py` converts

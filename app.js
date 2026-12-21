@@ -1630,6 +1630,60 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     rail.appendChild(frag);
   }
 
+  /* Circular prev/next controls for the brand rails. The rails already swipe
+     with a finger or trackpad; desktop pointer users get explicit buttons that
+     appear only when the rail overflows, and the chevrons pulse once the first
+     time a shelf scrolls into view so the rail reads as "more this way". */
+  function ensureRailArrows(shelf) {
+    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var labels = {
+      prev: lang === 'ur' ? 'پچھلے پروڈکٹس کی طرف سکرول کریں' : 'Scroll to previous products',
+      next: lang === 'ur' ? 'اگلے پروڈکٹس کی طرف سکرول کریں' : 'Scroll to next products'
+    };
+    ['prev', 'next'].forEach(function (side) {
+      var b = shelf.querySelector('.rail-arrow.' + side);
+      if (!b) {
+        b = el('button', {
+          type: 'button', class: 'rail-arrow ' + side,
+          html: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="' + (side === 'prev' ? '15 18 9 12 15 6' : '9 18 15 12 9 6') + '"/></svg>'
+        });
+        b.addEventListener('click', function () {
+          var rail = shelf.querySelector('.brand-rail');
+          if (!rail) return;
+          var dist = Math.max(220, Math.round((rail.clientWidth || 320) * 0.85));
+          var sign = document.documentElement.dir === 'rtl' ? -1 : 1;
+          var step = (side === 'prev' ? -dist : dist) * sign;
+          if (!reduced && typeof rail.scrollBy === 'function') {
+            try { rail.scrollBy({ left: step, behavior: 'smooth' }); return; } catch (e) { /* fall through */ }
+          }
+          rail.scrollLeft += step;
+        });
+        shelf.appendChild(b);
+      }
+      b.setAttribute('aria-label', labels[side]);
+    });
+    var sync = function () {
+      var rail = shelf.querySelector('.brand-rail');
+      shelf.classList.toggle('can-scroll', !!rail && (rail.scrollWidth - rail.clientWidth) > 8);
+    };
+    shelf._railSync = sync;
+    sync();
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(sync).observe(shelf); } catch (e) { /* older DOM */ }
+    }
+    if (!reduced && !shelf._railHinted && 'IntersectionObserver' in window) {
+      shelf._railHinted = true;
+      try {
+        var io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) { shelf.classList.add('is-hinted'); io.disconnect(); break; }
+          }
+        }, { threshold: 0.3 });
+        io.observe(shelf);
+      } catch (e) { /* hint is decorative only */ }
+    }
+  }
+
   function renderBrandShelves() {
     var sec = $('#brandShelves');
     if (!sec) return;
@@ -1671,6 +1725,8 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         }, kids));
       });
       rail.appendChild(frag);
+      ensureRailArrows(shelf);
+      if (shelf._railSync) shelf._railSync();
     });
   }
 
