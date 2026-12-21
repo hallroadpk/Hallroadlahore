@@ -211,6 +211,24 @@ G Power) and **13 collection pages** (sitemap now 48 products + 24 URLs):
   one-time chevron pulse when the shelf first scrolls into view — reduced
   motion users get none of it. RTL flips both the buttons and the fades.
 
+### Site-wide audit (Dec 2026)
+
+A full audit pass over the generated site, all green:
+
+- **Links**: every internal `href`/`src`/`srcset` in all 72 HTML files
+  resolves (crawl also verified all 72 sitemap URLs + key assets return 200).
+- **Data**: 48 products — unique slugs/SKUs, flagship-first order with
+  tail-append invariant, discounts all ∈ {10,15,20}, EN/UR feature-bullet
+  parity, every image has its `.webp` + `-400` sibling, `zoomImages` exist.
+- **Structure**: homepage order deals → brand shelves → tabs → grid, 9 rails
+  in owner-defined order, no duplicate ids, CSS braces balanced, JSON-LD
+  parses on sampled pages, robots.txt + Sitemap present.
+- **Bug fixed**: the brand-rail `ResizeObserver` was re-bound on every
+  re-render (filter/search/language switch) — now bound once per shelf.
+- **5 regression tests added** (suite now **172**): 9-shelf order, rails hold
+  cards, prev/next swipe controls with aria labels, SSR_BRANDS markers filled
+  by the build, and the red *Out of stock* chip visible on flagged cards.
+
 ### Brand assets & Google indexing (Dec 2026)
 
 **The logo is vector text, not a font reference.** `tools/make-logo.py` converts

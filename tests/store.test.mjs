@@ -123,6 +123,35 @@ const presentCats = ['All', ...new Set(CATALOG.map(p => p.category))];
 ok('Category tabs only show populated categories', d.querySelectorAll('#categoryTabs .cat-btn').length === presentCats.length,
    'tabs=' + d.querySelectorAll('#categoryTabs .cat-btn').length + ' expected=' + presentCats.length);
 
+/* ---------------- 1b. brand shelves: rails, SSR, swipe controls, OOS chips ---------------- */
+{
+  const shelves = [...d.querySelectorAll('#brandShelves .brand-shelf')];
+  ok('Homepage renders 9 brand shelves in owner-defined order',
+     shelves.length === 9 &&
+     shelves.map(s => s.getAttribute('data-brand')).join('|') ===
+       'TOMZN|Simtek|Simko|MUST Power|EcoFlow|itel|Alkaram|Energy|G Power',
+     shelves.length + ' shelves: ' + shelves.map(s => s.getAttribute('data-brand')).join(', '));
+  ok('Every brand shelf rail holds at least one product card',
+     shelves.length > 0 && shelves.every(s => s.querySelectorAll('.brand-rail .deal-card').length > 0));
+  ok('Every brand shelf has prev/next swipe controls with aria labels',
+     shelves.every(s => {
+       const arrows = s.querySelectorAll('.rail-arrow');
+       return arrows.length === 2 &&
+         [...arrows].every(a => (a.getAttribute('aria-label') || '').length > 5);
+     }));
+  /* Server-rendered by build.mjs: the section must contain brand cards even
+     before app.js runs (SSR_BRANDS markers bracket the generated markup). */
+  const ss = HTML.indexOf('SSR_BRANDS_START'), se = HTML.indexOf('SSR_BRANDS_END');
+  ok('Brand shelves ship server-rendered between SSR_BRANDS markers',
+     ss !== -1 && se > ss && HTML.slice(ss, se).includes('data-brand="TOMZN"') &&
+     HTML.slice(ss, se).includes('class="deal-card"'));
+  /* Out-of-stock state must be visible on the card, not just in data. */
+  const oosCard = d.querySelector('#productGrid .product-card[aria-label*="itel 3kW"]');
+  ok('Out-of-stock itel card shows the red Out of stock chip',
+     !!oosCard && !!oosCard.querySelector('.stock-chip.out') &&
+     oosCard.querySelector('.stock-chip.out').textContent.trim() === 'Out of stock');
+}
+
 /* ---------------- 2. cart add / badge / total ---------------- */
 w.eval(`HRL.openProductModal(${FIRST.id}); HRL.changeQty(1); HRL.addFromModal();`);
 ok('Cart badge = 2 after adding qty 2', d.getElementById('cartBadge').textContent === '2', 'badge=' + d.getElementById('cartBadge').textContent);
