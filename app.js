@@ -1668,11 +1668,15 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     };
     shelf._railSync = sync;
     sync();
+    /* Bind observers once per shelf: renderBrandShelves re-runs on filter,
+       search and language switch, and stacking a fresh ResizeObserver on every
+       pass would leak observers against the same element. */
+    if (shelf._railObserved) return;
+    shelf._railObserved = true;
     if (window.ResizeObserver) {
       try { new ResizeObserver(sync).observe(shelf); } catch (e) { /* older DOM */ }
     }
-    if (!reduced && !shelf._railHinted && 'IntersectionObserver' in window) {
-      shelf._railHinted = true;
+    if (!reduced && 'IntersectionObserver' in window) {
       try {
         var io = new IntersectionObserver(function (entries) {
           for (var i = 0; i < entries.length; i++) {
