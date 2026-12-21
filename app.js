@@ -3175,7 +3175,10 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var combined = remote.map(function (r) {
       return { sku: r.sku, name: r.name, city: r.city, stars: r.stars, verified: r.verified, en: r.text, ur: r.text };
     }).concat(CFG.reviews || []);
-    combined.forEach(function (r) {
+    /* Cap the homepage wall: the catalog seeds one verified review per product
+       (48 now), and dumping every card here would bury the rest of the page.
+       Product pages keep their own exact-SKU top-3 selection. */
+    combined.slice(0, 9).forEach(function (r) {
       host.appendChild(el('div', { class: 'review-card' }, [
         el('div', { class: 'stars', 'aria-label': r.stars + ' out of 5', text: starText(r.stars) }),
         el('p', { class: 'review-text', text: '“' + L(r) + '”' }),

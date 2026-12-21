@@ -305,6 +305,7 @@ Everything the shop needs to know lives in `site.config.js`, and every place you
 - `payment` — **EasyPaisa & JazzCash only (`0313-8085023`)** (no bank accounts displayed on-site), tiered COD partial advance (`Rs. 500` / `Rs. 1,000` / `Rs. 3,000` / full `Rs. 50,000+`), mandatory 100% advance on Inverters, MPPT controllers & EcoFlow power stations/batteries, and `4%` full-advance discount.
 - WhatsApp quick-reply templates & Meta Cloud API auto-messaging guide: see [`docs/WHATSAPP-TEMPLATES.md`](docs/WHATSAPP-TEMPLATES.md).
 - `policy.*` — warranty default, return window, who pays return shipping
+- `reviews` — one seeded, verified review per product (48 entries) driving the star ratings, the PDP review section, the homepage wall (capped at 9 cards) and Google `aggregateRating` JSON-LD. Star policy (owner directive, Dec 2026): **all Simtek products = 5★**; EcoFlow, MUST Power, Alkaram and TOMZN = 4★; Energy, G Power, Simko and itel = 3★. Reviews are bilingual (`en` + `ur`); keep every product on exactly one entry unless you intend to change its average.
 - `orderEndpoint` — paste your Cloudflare Worker URL (see below) so orders are also logged server-side
 - `analytics.*` — paste GA4 / Meta / TikTok IDs to switch tracking on (off by default)
 
