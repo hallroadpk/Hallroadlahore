@@ -3998,6 +3998,63 @@ html[dir="rtl"] .deal-card { text-align: right; }
   .deal-card:hover { transform: none; }
 }
 
+/* ---------- Brand shelves: one swipeable rail per company ----------
+   Unlike the deals shelf (which becomes a grid on desktop), these rails stay
+   horizontal at every width: the owner wants each company's products to be
+   swiped right-to-left with a finger or trackpad. Cards reuse the deal-card
+   geometry so the rails read as one card language across the homepage. */
+.brand-shelves {
+  max-width: calc(var(--container-max, 1180px) + 32px);
+  width: calc(100% - 32px);
+  margin: 6px auto 18px;
+}
+.brand-shelves[hidden] { display: none; }
+.brand-shelf { margin: 0 0 20px; }
+.brand-shelf:last-child { margin-bottom: 4px; }
+.brand-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 2px 10px;
+}
+.brand-shelf-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.brand-shelf-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-2);
+}
+.brand-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(184px, 212px);
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.brand-rail::-webkit-scrollbar { height: 6px; }
+.brand-rail::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 999px; }
+@media (max-width: 760px) {
+  .brand-shelves { width: calc(100% - 20px); }
+  .brand-rail { grid-auto-columns: minmax(158px, 44vw); gap: 10px; }
+  .brand-shelf-title { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-rail { scroll-snap-type: none; }
+}
+
 /* ---------- Card "Save Rs. X" pill ----------
    The reference storefront prints the rupee saving on every discounted card.
    Absolutely positioned at the top-right so it stays clear of the brand mark
@@ -4077,13 +4134,14 @@ html[dir="rtl"] .card-save-badge { right: auto; left: 10px; }
 .cat-tiles::-webkit-scrollbar { display: none; }
 @media (min-width: 761px) {
   .cat-tiles {
-    grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr));
     grid-auto-columns: auto; overflow-x: visible; gap: 6px;
   }
 }
-/* Six categories, six tracks - at every width. This used to declare 8 columns
+/* Seven categories, seven tracks - at every width. This used to declare 8 columns
    for 6 tiles above 1100px, so the row stopped short of the right gutter and
-   the strip looked misaligned against the shelf above and below it. */
+   the strip looked misaligned against the shelf above and below it. The test
+   suite asserts one track per rendered tile, so keep these in step. */
 @media (min-width: 1100px) {
   .cat-tiles { gap: 10px; }
 }

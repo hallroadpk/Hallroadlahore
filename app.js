@@ -1630,6 +1630,50 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     rail.appendChild(frag);
   }
 
+  function renderBrandShelves() {
+    var sec = $('#brandShelves');
+    if (!sec) return;
+    var filtered = currentCategory !== 'All' || !!searchTerm;
+    sec.hidden = filtered;
+    if (filtered) return;
+    var h = $('#brandShelvesHeading');
+    if (h) h.textContent = lang === 'ur' ? 'برانڈ کے حساب سے خریدیں' : 'Shop by brand';
+    var sub = sec.querySelector('.shelf-sub');
+    if (sub) sub.textContent = lang === 'ur' ? 'ہر کمپنی کی اصل اسٹاک جو ہم لاتے ہیں' : 'Original stock from every company we carry';
+    $$('.brand-shelf', sec).forEach(function (shelf) {
+      var brand = shelf.getAttribute('data-brand');
+      var list = PRODUCTS.filter(function (p) { return p.brand === brand; });
+      var count = shelf.querySelector('.brand-shelf-count');
+      if (count) count.textContent = list.length + (lang === 'ur' ? ' آئٹمز' : (list.length === 1 ? ' item' : ' items'));
+      var viewAll = shelf.querySelector('.shelf-link');
+      if (viewAll) viewAll.innerHTML = (lang === 'ur' ? 'سب دیکھیں' : 'View all') + ' <span aria-hidden="true">→</span>';
+      var rail = shelf.querySelector('.brand-rail');
+      if (!rail) return;
+      rail.textContent = '';
+      var frag = document.createDocumentFragment();
+      list.slice(0, 8).forEach(function (p) {
+        var save = dealSaving(p);
+        var cardImg = img(imgSrc(thumbSrc(p.images[0])), p.title.en, { class: 'deal-image', w: 400, h: 400 });
+        cardImg.setAttribute('srcset', imgSrc(thumbSrc(p.images[0])) + ' 400w, ' + imgSrc(p.images[0]) + ' 800w');
+        cardImg.setAttribute('sizes', '(max-width: 760px) 44vw, (max-width: 1050px) 30vw, 220px');
+        var priceBox = el('div', { class: 'deal-price-box' }, []);
+        if (p.oldPrice && p.oldPrice > p.price) priceBox.appendChild(el('span', { class: 'deal-old', text: money(p.oldPrice) }));
+        priceBox.appendChild(el('span', { class: 'deal-now', text: money(p.price) }));
+        var kids = [];
+        if (save) kids.push(el('span', { class: 'deal-save', text: (lang === 'ur' ? 'بچت ' : 'Save ') + money(save) }));
+        kids.push(cardImg);
+        kids.push(el('h3', { class: 'deal-title', text: lang === 'ur' && p.title.ur ? p.title.ur : p.title.en }));
+        kids.push(priceBox);
+        kids.push(el('span', { class: 'btn-add-cart', text: lang === 'ur' ? 'تفصیل دیکھیں' : 'View Details' }));
+        frag.appendChild(el('a', {
+          class: 'deal-card', href: '/products/' + p.slug + '.html',
+          'aria-label': p.title.en + ', ' + money(p.price) + (save ? ', save ' + money(save) : '')
+        }, kids));
+      });
+      rail.appendChild(frag);
+    });
+  }
+
   function filterCategory(cat, btn) {
     currentCategory = cat;
     $$('.cat-btn').forEach(function (b) {
@@ -1646,7 +1690,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       h.textContent = cat === 'All' ? (lang === 'ur' ? 'تمام پروڈکٹس' : 'All Products') : L(c);
     }
     renderProducts(true);
-    renderDealsShelf();
+    renderDealsShelf(); renderBrandShelves();
     try {
       if ($('#productGrid') && window.history && history.replaceState) {
         history.replaceState(null, '', cat === 'All' ? location.pathname + location.search : '#' + cat);
@@ -1658,7 +1702,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     searchTimer = setTimeout(function () {
       searchTerm = ($('#searchInput') || {}).value || '';
       renderProducts();
-      renderDealsShelf();
+      renderDealsShelf(); renderBrandShelves();
     }, 180);
   }
 
@@ -3453,10 +3497,31 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       host.parentNode.insertBefore(noteWrap, host.nextSibling);
     }
   }
+  /* Message for the floating WhatsApp bubble: on a product page it is about
+     THAT product (title + live URL, so the shop knows exactly what is being
+     asked); every other page gets the localized store greeting. */
+  function waFloatMessage() {
+    var h = document.body.classList.contains('page-product') ? document.querySelector('h1.pdp-title') : null;
+    var nm = h ? (h.textContent || '').trim() : '';
+    if (nm) {
+      return lang === 'ur'
+        ? 'السلام علیکم! میں "' + nm + '" کے بارے میں معلومات چاہتا ہوں۔ کیا یہ موجود ہے؟ ' + location.href
+        : 'Hi! I am interested in "' + nm + '". Is it in stock? ' + location.href;
+    }
+    return lang === 'ur'
+      ? 'السلام علیکم! آپ کے پروڈکٹس کے بارے میں معلومات چاہیے۔'
+      : 'Hello HallRoadLahore.com, I have a question about your products.';
+  }
   function renderWhatsappLinks() {
     var num = (CFG.contact && CFG.contact.whatsapp) || '923396202062';
     $$('[data-whatsapp]').forEach(function (a) {
-      a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(a.dataset.whatsapp);
+      var isFab = a.classList.contains('whatsapp-float-btn');
+      var msg = isFab ? waFloatMessage() : a.dataset.whatsapp;
+      if (isFab) {
+        a.dataset.whatsapp = msg;
+        a.setAttribute('aria-label', lang === 'ur' ? 'واٹس ایپ پر ہم سے بات کریں' : 'Chat with us on WhatsApp');
+      }
+      a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
     });
   }
   function renderPhoneLinks() {
@@ -3628,7 +3693,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
 
     if (!$('.whatsapp-float-btn')) {
       var num = (CFG.contact && CFG.contact.whatsapp) || '923396202062';
-      var waMsg = 'Hello HallRoadLahore.com, I have a question about your products.';
+      var waMsg = waFloatMessage();
       var waBtn = el('a', {
         class: 'whatsapp-float-btn',
         href: 'https://wa.me/' + num + '?text=' + encodeURIComponent(waMsg),
@@ -3837,7 +3902,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }
     renderPaymentOptions();
     if ($('#checkoutModal') && $('#checkoutModal').classList.contains('open')) renderOrderSummary();
-    renderTicker(); renderPromo(); renderCategoryTabs(); renderProducts(); renderDealsShelf();
+    renderTicker(); renderPromo(); renderCategoryTabs(); renderProducts(); renderDealsShelf(); renderBrandShelves();
     renderReviews(); renderPdpReviews(); renderTrust(); renderSidebar(); renderRecentRail();
     hydrateCardRatings();
     var h = $('#catalogHeading');
