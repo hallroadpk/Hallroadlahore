@@ -56,7 +56,7 @@
         "ur": "سمٹیک فلکس سیریز PV9000 6KW گرڈ شیئرنگ سولر انورٹر (بغیر بیٹری)"
       },
       "price": 36000,
-      "oldPrice": 42500,
+      "oldPrice": 45800,
       "summary": {
         "en": "Powerful 6KW (6000W) battery-less pure sine wave solar inverter with real-time grid sharing and built-in auto changeover (PV to Grid). Dual AC output for smart load (L1) and heavy load (L2), 90–430 VDC PV input, supports 700W+ solar panels, factory-installed anti-dust kit and >98% MPPT efficiency — ideal for homes and offices without battery investment.",
         "ur": "طاقتور 6KW (6000W) بغیر بیٹری پیور سائن ویو سولر انورٹر، ریئل ٹائم گرڈ شیئرنگ اور بلٹ ان آٹو چینج اوور (PV تا گرڈ) کے ساتھ۔ اسمارٹ لوڈ (L1) اور ہیوی لوڈ (L2) کے لیے ڈوئل AC آؤٹ پٹ، 90–430 VDC PV ان پٹ، 700W+ سولر پینلز سپورٹ، فیکٹری انسٹالڈ اینٹی ڈسٹ کٹ اور 98% سے زیادہ MPPT کارکردگی — گھروں اور دفاتر کے لیے بہترین۔"
@@ -392,7 +392,7 @@
         "ur": "سیمٹیک MPPT پلس ہائبرڈ 120A سولر چارج کنٹرولر (170 VOC)"
       },
       "price": 23300,
-      "oldPrice": 29100,
+      "oldPrice": 31100,
       "summary": {
         "en": "Simtek's most powerful MPPT Plus Hybrid: 170 VOC, 120A output, automatic 12V/24V detection and dual LCD & LED display for large solar arrays.",
         "ur": "سیمٹیک کا سب سے طاقتور MPPT پلس ہائبرڈ: 170 VOC، 120A آؤٹ پٹ، خودکار 12V/24V ڈیٹیکشن اور ڈوئل LCD و LED ڈسپلے۔"
@@ -463,7 +463,7 @@
         "ur": "سیمٹیک MPPT پلس ہائبرڈ 85A سولر چارج کنٹرولر (150 VOC)"
       },
       "price": 16800,
-      "oldPrice": 21000,
+      "oldPrice": 22400,
       "summary": {
         "en": "Simtek's MPPT Plus Hybrid flagship: 150 VOC, 85A output, automatic 12V/24V detection and a dual LCD & LED display for larger solar setups.",
         "ur": "سیمٹیک کا فلیگ شپ MPPT پلس ہائبرڈ: 150 VOC، 85A آؤٹ پٹ، خودکار 12V/24V ڈیٹیکشن اور ڈوئل LCD و LED ڈسپلے۔"
@@ -534,7 +534,7 @@
         "ur": "سیمٹیک ڈی کِنگ 70A MPPT سولر چارج کنٹرولر (110 VOC)"
       },
       "price": 14700,
-      "oldPrice": 18400,
+      "oldPrice": 19600,
       "summary": {
         "en": "ECO Series high-efficiency MPPT controller, 110 VOC, 70A output, for 12V and 24V battery systems. Runs DC loads up to 50A without a battery, with low-battery cutoff.",
         "ur": "ای سی او سیریز کا موثر MPPT کنٹرولر، 110 VOC، 70A آؤٹ پٹ، 12V اور 24V بیٹری سسٹم کے لیے۔ بیٹری کے بغیر 50A تک DC لوڈ چلا سکتا ہے۔"
@@ -610,7 +610,7 @@
         "ur": "سمٹیک Planet40 40A MPPT سولر چارج کنٹرولر (70 VOC)"
       },
       "price": 8000,
-      "oldPrice": 10000,
+      "oldPrice": 10650,
       "summary": {
         "en": "Economical high-efficiency MPPT solar charge controller, 40A output, 70V VOC, for 12V battery systems. Can run DC loads up to 20A without a battery.",
         "ur": "کفایتی اور موثر MPPT سولر چارج کنٹرولر، 40A آؤٹ پٹ، 70V VOC، 12V بیٹری سسٹم کے لیے۔ بیٹری کے بغیر 20A تک DC لوڈ چلا سکتا ہے۔"
@@ -738,7 +738,8 @@
           "name": "Default (12V 30A)",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 13600
     },
     {
       "id": 5,
@@ -808,7 +809,8 @@
           "name": "Default (12V 20A)",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 9400
     },
     {
       "id": 8,
@@ -823,7 +825,7 @@
         "ur": "سیمٹیک بیٹری چارجر 12V 20A مکمل خودکار"
       },
       "price": 6750,
-      "oldPrice": 7900,
+      "oldPrice": 8450,
       "summary": {
         "en": "Fully automatic 12V 20A charger for all lead-acid batteries. Wide 80V-245V AC input, LED status indicators, full protection - the dependable everyday charger.",
         "ur": "تمام لیڈ ایسڈ بیٹریز کے لیے مکمل خودکار 12V 20A چارجر۔ 80V-245V AC ان پٹ، LED انڈیکیٹرز، مکمل پروٹیکشن۔"
@@ -885,7 +887,7 @@
         "ur": "سمکو 3.2KW پی وی انورٹر بلیک پینتھر - ڈائریکٹ سولر"
       },
       "price": 17000,
-      "oldPrice": 21200,
+      "oldPrice": 22700,
       "summary": {
         "en": "Powerful 3.2KW direct solar inverter for 2-4 x 585W panels. 80-210V DC input, 230V 8.5A AC output, max PV 2000W. Dual thermally-controlled fans, overload/short-circuit protection and real-time display. Runs fans, lights, fridge, TV, washing machine without battery.",
         "ur": "طاقتور 3.2KW ڈائریکٹ سولر انورٹر، 2-4 x 585W پینل، 80-210V DC ان پٹ، 230V آؤٹ پٹ۔ پنکھے، لائٹس، فریج، ٹی وی بغیر بیٹری چلائے۔"
@@ -991,7 +993,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 13500
     },
     {
       "id": 14,
@@ -1006,7 +1009,7 @@
         "ur": "انرجی MPPT 80A سولر چارج کنٹرولر 12V/24V"
       },
       "price": 8500,
-      "oldPrice": 10600,
+      "oldPrice": 11350,
       "summary": {
         "en": "Advanced MPPT 80A controller with up to 98% conversion efficiency. Supports 12V/24V auto, 100V VOC, up to 2400W (24V). Works with lead-acid, tubular and AGM batteries. 3-stage smart charging plus batteryless output.",
         "ur": "جدید MPPT 80A کنٹرولر، 98% کارکردگی، 12V/24V آٹو، 100V VOC، 2400W تک۔ تمام بیٹری اقسام کے ساتھ۔"
@@ -1110,7 +1113,8 @@
           "name": "Default",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 27100
     },
     {
       "id": 11,
@@ -1125,7 +1129,7 @@
         "ur": "الکرم پاور انورٹر 4000W PI-4000W"
       },
       "price": 13999,
-      "oldPrice": 15600,
+      "oldPrice": 16399,
       "summary": {
         "en": "Alkaram 4000W inverter with display screen, USB and Type-C - heavy-duty 12V to 220V conversion for bigger home backup setups.",
         "ur": "الکرم 4000W انورٹر، ڈسپلے اسکرین، USB اور ٹائپ-سی کے ساتھ - بڑے گھریلو بیک اپ کے لیے۔"
@@ -1184,7 +1188,7 @@
         "ur": "الکرم پاور انورٹر 3000W PI-3000W"
       },
       "price": 9999,
-      "oldPrice": 12500,
+      "oldPrice": 13350,
       "summary": {
         "en": "Alkaram 3000W modified sine wave inverter with digital display and USB - runs fans, lights, TVs, laptops, routers and hand tools from a 12V battery or solar setup. (Use pure sine wave for inverter fridges or ACs.)",
         "ur": "الکرم 3000W انورٹر، ڈیجیٹل ڈسپلے اور USB کے ساتھ - 12V بیٹری سے پنکھے، لائٹس، ٹی وی، لیپ ٹاپ، راؤٹر اور ٹولز چلائیں۔ (انورٹر فریج یا اے سی کے لیے پیور سائن ویو استعمال کریں۔)"
@@ -1243,7 +1247,7 @@
         "ur": "الکرم پاور انورٹر 2000W - 12V ڈی سی سے 220V اے سی"
       },
       "price": 4999,
-      "oldPrice": 5900,
+      "oldPrice": 6349,
       "summary": {
         "en": "Compact Alkaram 2000W modified sine wave inverter, 12V DC to 220V AC with digital display and dual USB - ideal for fans, lights, TV and charging.",
         "ur": "کمپیکٹ الکرم 2000W انورٹر، 12V ڈی سی سے 220V اے سی، ڈیجیٹل ڈسپلے اور ڈوئل USB - پنکھے، لائٹس، ٹی وی کے لیے۔"
@@ -1339,7 +1343,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 155600
     },
     {
       "id": 45,
@@ -1394,7 +1399,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 162100
     },
     {
       "id": 46,
@@ -1450,7 +1456,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 265900
     },
     {
       "id": 21,
@@ -1500,7 +1507,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 210100
     },
     {
       "id": 26,
@@ -1548,7 +1556,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 106400
     },
     {
       "id": 47,
@@ -1603,7 +1612,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 201000
     },
     {
       "id": 48,
@@ -1659,7 +1669,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 324300
     },
     {
       "id": 49,
@@ -1716,7 +1727,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 518800
     },
     {
       "id": 50,
@@ -1771,7 +1783,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 220500
     },
     {
       "id": 51,
@@ -1827,7 +1840,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 248000
     },
     {
       "id": 52,
@@ -1880,7 +1894,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 108300
     },
     {
       "id": 53,
@@ -1933,7 +1948,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 343700
     },
     {
       "id": 22,
@@ -1983,7 +1999,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 343700
     },
     {
       "id": 54,
@@ -2037,7 +2054,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 214000
     },
     {
       "id": 25,
@@ -2085,7 +2103,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 473400
     },
     {
       "id": 16,
@@ -2251,7 +2270,7 @@
         "ur": "انسٹنٹ الیکٹرک واٹر ہیٹر ٹیپ - ڈیجیٹل ڈسپلے"
       },
       "price": 4499,
-      "oldPrice": 5600,
+      "oldPrice": 6000,
       "summary": {
         "en": "Instant hot water within 3 seconds for kitchens and bathrooms. 3000W heating element with a digital LED temperature display. Available with or without a handheld shower set.",
         "ur": "رسوئی اور باتھ روم کے لیے 3 سیکنڈ میں گرم پانی۔ 3000W ہیٹنگ ایلیمینٹ اور ڈیجیٹل LED ٹمپریچر ڈسپلے۔ شاور سیٹ کے ساتھ یا بغیر دستیاب۔"
@@ -2311,7 +2330,7 @@
         "ur": "مسٹ پاور میگنم ڈوئل PV 4200 3.5KW ہائبرڈ سولر انورٹر (24V)"
       },
       "price": 80000,
-      "oldPrice": 100000,
+      "oldPrice": 106700,
       "summary": {
         "en": "Genuine MUST Power MAGNUM-DUAL 3.5KW hybrid inverter: pure sine wave inverter, 100A MPPT solar charger and battery charger in one 7.2kg unit. Runs without a battery, takes 4200W of solar at up to 450VDC, and powers dual outputs from a 24V bank — ideal for a 3–4 fan home.",
         "ur": "اصل مسٹ پاور میگنم ڈوئل 3.5KW ہائبرڈ انورٹر: پیور سائن ویو انورٹر، 100A MPPT سولر چارجر اور بیٹری چارجر ایک ہی 7.2 کلوگرام یونٹ میں۔ بیٹری کے بغیر چلتا ہے، 450VDC تک 4200W سولر لیتا ہے اور 24V بینک سے ڈوئل آؤٹ پٹ دیتا ہے — 3 سے 4 پنکھوں والے گھر کے لیے بہترین۔"
@@ -2382,7 +2401,7 @@
         "ur": "مسٹ پاور میگنم ڈوئل PV 6200 5.5KW ہائبرڈ سولر انورٹر (48V)"
       },
       "price": 99000,
-      "oldPrice": 110000,
+      "oldPrice": 115500,
       "summary": {
         "en": "Genuine MUST Power MAGNUM-DUAL 5.5KW hybrid inverter for 48V systems: pure sine wave inverter, 100A MPPT solar charger and 100A AC charger in one 9kg unit. Takes 6200W of solar at up to 450VDC, delivers 11000W surge for inverter ACs, and runs dual outputs from solar, grid and battery.",
         "ur": "اصل مسٹ پاور میگنم ڈوئل 5.5KW ہائبرڈ انورٹر برائے 48V سسٹم: پیور سائن ویو انورٹر، 100A MPPT سولر چارجر اور 100A AC چارجر ایک ہی 9 کلوگرام یونٹ میں۔ 450VDC تک 6200W سولر لیتا ہے، انورٹر اے سی کے لیے 11000W سرج دیتا ہے اور سولر، گرڈ اور بیٹری سے ڈوئل آؤٹ پٹ چلاتا ہے۔"
@@ -2453,7 +2472,7 @@
         "ur": "مسٹ پاور لائنیکس ڈوئل PV 9000 6KW IP65 ہائبرڈ سولر انورٹر (48V)"
       },
       "price": 200000,
-      "oldPrice": 250000,
+      "oldPrice": 266700,
       "summary": {
         "en": "MUST Power LIONEX DUAL 6KW (6000W) outdoor-rated IP65 hybrid inverter for 48V systems, with dual MPPT trackers and a wide 120–500VDC PV window. Takes 9000W of solar, delivers 9000W peak for 10 seconds, charges at up to 125A, and supports both lead-acid and lithium (BMS) batteries. Fan-less and silent, it is built for rooftops where a conventional inverter would not survive.",
         "ur": "مسٹ پاور لائنیکس ڈوئل 6KW (6000W) آؤٹ ڈور IP65 ہائبرڈ انورٹر برائے 48V سسٹم، ڈوئل MPPT ٹریکرز اور 120–500VDC کا وسیع PV رینج۔ 9000W سولر لیتا ہے، 10 سیکنڈ کے لیے 9000W پیک دیتا ہے، 125A تک چارج کرتا ہے اور لیڈ ایسڈ و لیتھیم (BMS) بیٹریاں سپورٹ کرتا ہے۔ فین لیس اور خاموش — چھتوں کے لیے بہترین جہاں عام انورٹر نہیں ٹک سکتا۔"
@@ -2555,7 +2574,7 @@
         "ur": "مسٹ پاور آپٹیمم ڈوئل PV 5500 4KW ہائبرڈ سولر انورٹر (24V)"
       },
       "price": 105000,
-      "oldPrice": 132000,
+      "oldPrice": 140000,
       "summary": {
         "en": "MUST Power OPTIMUM DUAL 4KW (4000W) hybrid inverter for 24V systems — a slim 10.6kg wall unit combining inverter, 100A MPPT solar charger and battery charger. Accepts up to 5500W of solar at 500VDC with a 90–430VDC MPPT range, delivers 8000W surge, and can run without a battery. Supports parallel operation of up to 3 units and lithium BMS over RS485.",
         "ur": "مسٹ پاور آپٹیمم ڈوئل 4KW (4000W) ہائبرڈ انورٹر برائے 24V سسٹم — 10.6 کلوگرام کا پتلا وال ماؤنٹ یونٹ جو انورٹر، 100A MPPT سولر چارجر اور بیٹری چارجر ایک ساتھ ہے۔ 500VDC پر 5500W تک سولر اور 90–430VDC MPPT رینج، 8000W سرج، بیٹری کے بغیر بھی چلتا ہے۔ 3 یونٹس تک متوازی آپریشن اور RS485 پر لیتھیم BMS سپورٹ۔"
@@ -2652,7 +2671,7 @@
         "ur": "مسٹ پاور آپٹیمم ڈوئل PV 8500 6KW ہائبرڈ سولر انورٹر (48V)"
       },
       "price": 135000,
-      "oldPrice": 158800,
+      "oldPrice": 170700,
       "summary": {
         "en": "MUST Power OPTIMUM DUAL 6KW (6000W) hybrid inverter for 48V systems — inverter, 120A MPPT solar charger and 100A AC charger in a slim 12.9kg wall unit. Takes up to 8500W of solar at 500VDC (27A PV input, 120–430VDC MPPT), delivers 12000W surge for inverter ACs, and runs dual outputs from solar, grid and battery. Supports parallel operation of up to 3 units.",
         "ur": "مسٹ پاور آپٹیمم ڈوئل 6KW (6000W) ہائبرڈ انورٹر برائے 48V سسٹم — انورٹر، 120A MPPT سولر چارجر اور 100A AC چارجر 12.9 کلوگرام کے پتلے یونٹ میں۔ 500VDC پر 8500W سولر (27A PV، 120–430VDC MPPT)، انورٹر اے سی کے لیے 12000W سرج اور سولر، گرڈ و بیٹری سے ڈوئل آؤٹ پٹ۔ 3 یونٹس تک متوازی آپریشن۔"
@@ -2830,7 +2849,8 @@
           "name": "Standard",
           "extraCost": 0
         }
-      ]
+      ],
+      "oldPrice": 282400
     },
     {
       "id": 43,
@@ -2876,7 +2896,7 @@
         ]
       },
       "specs": {
-        "Model": "MUST Power 2.56kWh 24V LiFePO4",
+        "Model": "LP16-24100 (25.6V 100Ah / 2560Wh)",
         "Battery Type": "LiFePO4 Lithium Iron Phosphate",
         "Nominal Voltage": "25.6V (24V system)",
         "Nominal Capacity": "100Ah",
@@ -2891,9 +2911,7 @@
         "Certification": "CE, UN38.3"
       },
       "images": [
-        "images/products/must-maximus-48100-1.webp",
-        "images/products/must-maximus-48100-2.webp",
-        "images/products/must-maximus-48100-3.webp"
+        "images/products/must-lp16-24100-1.webp"
       ],
       "variants": [
         {
@@ -2902,10 +2920,9 @@
         }
       ],
       "zoomImages": [
-        "images/products/must-maximus-48100-1-hd.webp",
-        "images/products/must-maximus-48100-2-hd.webp",
-        "images/products/must-maximus-48100-3-hd.webp"
-      ]
+        "images/products/must-lp16-24100-1-hd.webp"
+      ],
+      "oldPrice": 170600
     },
     {
       "id": 55,
@@ -2962,7 +2979,8 @@
           "extraCost": 0
         }
       ],
-      "isNew": true
+      "isNew": true,
+      "oldPrice": 85900
     },
     {
       "id": 56,
@@ -2977,7 +2995,7 @@
         "ur": "ٹومزن TOB9SD-VAP 40A 10-این-1 وائی فائی اسمارٹ وی اے پروٹیکٹر — انرجی میٹر اور ٹیویا ایپ کے ساتھ"
       },
       "price": 4999,
-      "oldPrice": 5555,
+      "oldPrice": 5829,
       "summary": {
         "en": "The TOMZN TOB9SD-VAP is a 10-in-1 WiFi smart VA protector and kWh energy meter that mounts on a 35 mm DIN rail like a circuit breaker. It protects your full load — fridge, AC, TV, washing machine, water pump or solar/UPS setup — from over-voltage, under-voltage, overcurrent and overload, then reconnects automatically once the grid is safe. The LED shows live voltage, current and power while the meter logs consumption. Control it from the TuyaSmart / Smart Life app or by voice with Alexa & Google Assistant. Rated 1–40 A (50 A max fault), 50–11000 W overload cut-off, 90–300 V 50/60 Hz, CE & IEC60947-1.",
         "ur": "ٹومزن TOB9SD-VAP ایک 10-این-1 وائی فائی اسمارٹ وی اے پروٹیکٹر اور kWh انرجی میٹر ہے جو سرکٹ بریکر کی طرح 35 مم DIN ریل پر لگتا ہے۔ یہ آپ کے پورے لوڈ — فریج، اے سی، ٹی وی، واشنگ مشین، واتر پمپ یا سولر/یو ایس سیٹ اپ — کو اوور/انڈر وولٹیج، اوور کرنٹ اور اوور لوڈ سے بچا کر گرڈ محفوظ ہوتے ہی خودکار دوبارہ کنکشن کرتا ہے۔ LED پر وولٹیج، کرنٹ اور پاور زیرِ مشاہدہ رہتی ہے اور میٹر کھپٹ ریکارڈ کرتا ہے۔ TuyaSmart / Smart Life ایپ یا Alexa / Google Assistant سے آواز سے کنٹرل کریں۔ ریٹڈ 1–40A (50A زیادہ سے زیادہ فالٹ)، 50–11000W اوور لوڈ کٹ آف، 90–300V 50/60Hz، CE اور IEC60947-1."
@@ -3084,7 +3102,7 @@
         "ur": "ٹومزن TOB9S-VAP 63A 8-این-1 وائی فائی اسمارٹ بریکر — انرجی میٹر اور ٹیویا ایپ کے ساتھ"
       },
       "price": 3499,
-      "oldPrice": 3900,
+      "oldPrice": 4099,
       "summary": {
         "en": "The TOMZN TOB9S-VAP is an 8-in-1 WiFi smart breaker and energy meter for 63 A circuits. Remote ON/OFF, schedules and cycle timing from the TuyaSmart / Smart Life app, live voltage, current, power and kWh tracking, plus settable over-current (1-63 A), over-voltage (220-260 V), under-voltage (76-240 V) and over-power (1-26 kW) protection that auto-cuts unstable grid power. Works with Alexa & Google Assistant, fits a 35 mm DIN rail, AC 90-300 V 50/60 Hz.",
         "ur": "ٹومزن TOB9S-VAP 63A سرکٹ کے لیے 8-این-1 وائی فائی اسمارٹ بریکر اور انرجی میٹر ہے۔ TuyaSmart / Smart Life ایپ سے ریموٹ آن/آف، شیڈول اور سائیکل ٹائمنگ، وولٹیج، کرنٹ، پاور اور kWh کی ریئل ٹائم ترقی، اور ایڈجسٹ ایبل اوور کرنٹ (1-63A)، اوور وولٹیج (220-260V)، انڈر وولٹیج (76-240V) اور اوور پاور (1-26kW) پروٹیکشن جو غیر مستحکم گرڈ پر خودکار کٹ جاتی ہے۔ Alexa اور Google Assistant کے ساتھ، 35mm DIN ریل، AC 90-300V 50/60Hz۔"
@@ -3164,7 +3182,7 @@
         "ur": "ٹومزن TOVA-63T 14-این-1 اسمارٹ وائی فائی سرکٹ بریکر 63A — انرجی میٹر اور لیکیج پروٹیکشن کے ساتھ"
       },
       "price": 4999,
-      "oldPrice": 5555,
+      "oldPrice": 5829,
       "summary": {
         "en": "The TOMZN TOVA-63T is a 14-in-1 smart WiFi circuit breaker rated 63 A with a color LCD and built-in leakage (earth-fault) protection — a step beyond normal voltage protectors. Monitor voltage, current and kWh live, control ON/OFF and schedules from the TuyaSmart / Smart Life app, and rely on over/under-voltage, overcurrent, overload and leakage cut-offs to protect the whole circuit. Alexa & Google Assistant voice control, last-state memory after outages, 35 mm DIN-rail mount.",
         "ur": "ٹومزن TOVA-63T 63A ریٹڈ 14-این-1 اسمارٹ وائی فائی سرکٹ بریکر ہے جس میں کلر LCD اور بلٹ ان لیکیج (ارتھ فالٹ) پروٹیکشن ہے — عام وولٹیج پروٹیکٹر سے ایک قدم آگے۔ وولٹیج، کرنٹ اور kWh ریئل ٹائم دیکھیں، TuyaSmart / Smart Life ایپ سے آن/آف اور شیڈول کنٹرل کریں، اور اوور/انڈر وولٹیج، اوور کرنٹ، اوور لوڈ اور لیکیج کٹ آف سے پورے سرکٹ کی حفاظت کریں۔ Alexa اور Google Assistant آواز کنٹرول، آؤٹیج کے بعد لاسٹ اسٹیٹس میموری، 35mm DIN ریل ماونٹ۔"
@@ -3243,7 +3261,7 @@
         "ur": "سمکو PV-7200 پی وی انورٹر - ریئل ٹائم واپڈا شیئرنگ (2-9 پینل)"
       },
       "price": 40000,
-      "oldPrice": 50000,
+      "oldPrice": 53300,
       "summary": {
         "en": "PV-7200 VM Series hybrid PV inverter with real-time Wapda (grid) sharing: solar and mains run together so loads never stop. Pure sine 230V output, 60-450V DC input and a 15A MPPT controller drive fans, lights, fridge, TV and more from 2 to 9 panels. Max output 16A AC. Made in Pakistan.",
         "ur": "PV-7200 VM سیریز ہائبرڈ پی وی انورٹر ریئل ٹائم واپڈا شیئرنگ کے ساتھ: سولر اور مینس ایک ساتھ چلتے ہیں۔ خالص سائن ویو 230V آؤٹ پٹ، 60-450V DC ان پٹ اور 15A MPPT کنٹرولر 2 سے 9 پینلوں سے پنکھے، لائٹیں، فریج وغیرہ چلاتے ہیں۔ زیادہ سے زیادہ آؤٹ پٹ 16A AC۔ میڈ ان پاکستان۔"
@@ -3324,7 +3342,7 @@
         "ur": "آئی ٹی ایل 3kW پرو IP54 ہائبرڈ سولر انورٹر (سنگل فیز)"
       },
       "price": 72000,
-      "oldPrice": 80000,
+      "oldPrice": 84000,
       "summary": {
         "en": "3kW single-phase hybrid solar inverter with MPPT charging, pure sine output and automatic solar/grid/battery switching. Charges LiFePO4 or lead-acid batteries, protects against overload, short circuit, surge and overheating, and carries a 3-year itel replacement warranty. A right-sized first inverter for studios and small homes - run fans, lights and a fridge straight from the sun.",
         "ur": "3kW سنگل فیز ہائبرڈ سولر انورٹر - MPPT چارجنگ، خالص سائن ویو آؤٹ پٹ اور خودکار سولر/گرڈ/بیٹری سوئچنگ۔ لی-فو فیزی یا لیڈ ایسڈ بیٹریاں چارج کرتا ہے، اوور لوڈ، شارٹ سرکٹ، سرج اور اوور ہیٹ سے بچاتا ہے، اور 3 سالہ آئی ٹی ایل ریپلیسمنٹ وارنٹی۔ چھوٹے گھر اور اسٹوڈیو کے لیے بہترین پہلا انورٹر - دھوپ سے پنکھے، لائٹیں اور فریج چلائیں۔"
@@ -3393,7 +3411,7 @@
         "ur": "آئی ٹی ایل 4kW پرو IP54 ہائبرڈ سولر انورٹر (سنگل فیز)"
       },
       "price": 115200,
-      "oldPrice": 128000,
+      "oldPrice": 134400,
       "summary": {
         "en": "4kW single-phase hybrid solar inverter with MPPT charging, pure sine output and automatic solar/grid/battery switching. Charges LiFePO4 or lead-acid batteries, protects against overload, short circuit, surge and overheating, and carries a 3-year itel replacement warranty. Sized for a 5-marla home with a fridge and one AC - the sweet spot of the itel Pro range.",
         "ur": "4kW سنگل فیز ہائبرڈ سولر انورٹر - MPPT چارجنگ، خالص سائن ویو آؤٹ پٹ اور خودکار سولر/گرڈ/بیٹری سوئچنگ۔ لی-فو فیزی یا لیڈ ایسڈ بیٹریاں چارج کرتا ہے، اوور لوڈ، شارٹ سرکٹ، سرج اور اوور ہیٹ سے بچاتا ہے، اور 3 سالہ آئی ٹی ایل ریپلیسمنٹ وارنٹی۔ 5 مرلہ گھر جس میں فریج اور ایک اے سی ہو - آئی ٹی ایل پرو سیریز کا بہترین سائز۔"
@@ -3462,7 +3480,7 @@
         "ur": "آئی ٹی ایل 6kW پرو IP54 ہائبرڈ سولر انورٹر (سنگل فیز)"
       },
       "price": 139500,
-      "oldPrice": 155000,
+      "oldPrice": 162700,
       "summary": {
         "en": "6kW single-phase hybrid solar inverter with MPPT charging, pure sine output and automatic solar/grid/battery switching. Charges LiFePO4 or lead-acid batteries, protects against overload, short circuit, surge and overheating, and carries a 3-year itel replacement warranty. The 5-10 marla family choice - two ACs, fridge, pumps and lights together without a meter upgrade.",
         "ur": "6kW سنگل فیز ہائبرڈ سولر انورٹر - MPPT چارجنگ، خالص سائن ویو آؤٹ پٹ اور خودکار سولر/گرڈ/بیٹری سوئچنگ۔ لی-فو فیزی یا لیڈ ایسڈ بیٹریاں چارج کرتا ہے، اوور لوڈ، شارٹ سرکٹ، سرج اور اوور ہیٹ سے بچاتا ہے، اور 3 سالہ آئی ٹی ایل ریپلیسمنٹ وارنٹی۔ 5 سے 10 مرلہ خاندان کی پسند - دو اے سی، فریج، پمپ اور لائٹیں بغیر میٹر تبدیلی کے۔"

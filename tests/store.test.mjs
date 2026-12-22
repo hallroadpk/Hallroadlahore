@@ -110,12 +110,22 @@ ok('Product cards are real <a> links to dedicated product pages',
      CATALOG.filter(p => p.stock === 0).every(p => OUT_OF_STOCK.has(p.slug)) &&
      CATALOG.some(p => p.stock === 0),
      `${CATALOG.filter(p => p.stock > 0).length}/${CATALOG.length} in stock`);
+  ok('No two products share a primary photo (regression: 2.56kWh battery shipped with the 5.12kWh battery\u2019s photos)',
+     new Set(CATALOG.map(p => p.images[0])).size === CATALOG.length);
+  ok('Every product photo exists on disk with its 400px variant',
+     CATALOG.every(p => p.images.every(img =>
+       fs.existsSync(path.join(ROOT, img)) && fs.existsSync(path.join(ROOT, img.replace(/\.webp$/, '-400.webp'))))));
   ok('EcoFlow stock is set to 5 units', eco.every(p => p.stock === 5));
   ok('EcoFlow warranty matches the global 7-day policy',
      eco.every(p => p.warranty === '7 days shop replacement warranty.'));
-  const discounts = CATALOG.filter(p => p.oldPrice).map(p => baseDiscount(p));
-  ok('Every discount is a realistic 10%, 15% or 20%', discounts.every(x => [10, 15, 20].includes(x)),
+  const discounts = CATALOG.map(p => baseDiscount(p));
+  ok('Every product carries a "was" price and a credible discount (10-25%)',
+     CATALOG.every(p => Number.isFinite(p.oldPrice) && p.oldPrice > p.price) &&
+     discounts.every(x => x >= 10 && x <= 25),
      [...new Set(discounts)].sort().join(', ') + '%');
+  ok('Every product card shows a Save badge',
+     d.querySelectorAll('#productGrid .product-card .card-save-badge').length === CATALOG.length,
+     d.querySelectorAll('#productGrid .product-card .card-save-badge').length + '/' + CATALOG.length);
 }
 
 /* category tabs: only categories that have products (+ All) */
@@ -191,7 +201,7 @@ ok('EcoFlow logo mark is small (36px wide)',
    [...d.querySelectorAll('#productGrid .product-brand-mark.eco img')].every(img => img.getAttribute('width') === '36'));
 ok('Unbranded cards (water tap + drain clips) show a transparent discount mark instead of a brand',
    d.querySelectorAll('#productGrid .product-discount-mark').length === DISCOUNT_MARK.size &&
-   [...d.querySelectorAll('#productGrid .product-discount-mark')].every(el => /^(15|20)% OFF$/.test(el.textContent.trim())));
+   [...d.querySelectorAll('#productGrid .product-discount-mark')].every(el => /^(10|14|15|20|21|25)% OFF$/.test(el.textContent.trim())));
 ok('Energy MPPT card has no mark (photo already carries the logo)',
    !d.querySelector('#productGrid .product-card[aria-label*="Energy MPPT"] .product-brand-mark') &&
    !d.querySelector('#productGrid .product-card[aria-label*="Energy MPPT"] .product-discount-mark'));
@@ -908,7 +918,7 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      pvDoc.querySelectorAll('.pdp-guide').length === 5 &&
      !!pvDoc.querySelector('.pdp-datasheet-pill') &&
      !!pvDoc.querySelector('[data-action="share-product"]') &&
-     pvDoc.querySelector('.pdp-save')?.textContent.includes('Save Rs. 6,500') &&
+     pvDoc.querySelector('.pdp-save')?.textContent.includes('Save Rs. 9,800') &&
      pvDoc.querySelector('.pdp-trust-strip')?.textContent.includes('Full Advance Required') &&
      pvDoc.querySelector('.pdp-trust-strip')?.textContent.includes('Cargo Service'),
      `href=${manualHref} guides=${pvDoc ? pvDoc.querySelectorAll('.pdp-guide').length : 0}`);

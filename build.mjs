@@ -90,11 +90,31 @@ for (const p of products) {
       errors.push(`${p.slug}: manual file not found: ${p.manual.url}`);
     }
   }
+  if (!p.oldPrice) warnings.push(`${p.slug}: no oldPrice - the card shows no Save badge (every product should carry a real "was" price)`);
   if (p.oldPrice && p.oldPrice <= p.price) warnings.push(`${p.slug}: oldPrice ${p.oldPrice} is not above price ${p.price}`);
   const maxDisc = Math.max(...p.variants.map(v => discount(p, v)));
   const minDisc = Math.min(...p.variants.map(v => discount(p, v)));
   if (maxDisc > 55) warnings.push(`${p.slug}: advertised discount up to ${maxDisc}% - make sure the "was" price is a price you really sold at`);
   if (maxDisc - minDisc > 12) warnings.push(`${p.slug}: discount varies ${minDisc}%-${maxDisc}% across variants - cards/PDP show the base variant (${discount(p, p.variants[0])}%), quick view recomputes per variant`);
+}
+
+/* Two different products sharing the same primary photo is almost always a
+   copy-paste data error (the 2.56kWh battery shipped with the 5.12kWh
+   battery's photos). Warn loudly instead of silently publishing the wrong
+   product picture - the owner must supply a photo for the second model. */
+{
+  const photoOwners = new Map();
+  for (const p of products) {
+    for (const img of (p.images || []).slice(0, 1)) {
+      if (!photoOwners.has(img)) photoOwners.set(img, []);
+      photoOwners.get(img).push(p.slug);
+    }
+  }
+  for (const [img, owners] of photoOwners) {
+    if (owners.length > 1) {
+      warnings.push(`shared primary photo ${img} used by ${owners.join(', ')} - each model needs its own photo`);
+    }
+  }
 }
 
 function discount(p, v) {
@@ -1087,14 +1107,23 @@ for (const c of collectionDefs) {
       }
     ]
   });
-  const cards = list.map(x => `
-      <a class="product-card" href="/products/${x.slug}.html" aria-label="${escapeHtml(x.title.en)}, Rs. ${x.price.toLocaleString('en-PK')}">
+  const cards = list.map(x => {
+    const cardSave = (Number(x.oldPrice) > Number(x.price)) ? Number(x.oldPrice) - Number(x.price) : 0;
+    const cardSaveBadge = cardSave
+      ? `<span class="card-save-badge" aria-hidden="true">Save ${shortMoney(cardSave)}</span>`
+      : '';
+    const cardNewBadge = x.isNew ? `<span class="card-new-badge" aria-hidden="true">NEW</span>` : '';
+    return `
+      <a class="product-card" href="/products/${x.slug}.html" aria-label="${escapeHtml(x.title.en)}, Rs. ${x.price.toLocaleString('en-PK')}${cardSave ? `, save Rs. ${cardSave.toLocaleString('en-PK')}` : ''}">
+        ${cardSaveBadge}
+        ${cardNewBadge}
         ${brandMark(x)}
         <img class="product-image" src="${toSrc(thumbSrc(x.images[0]))}" srcset="${toSrc(thumbSrc(x.images[0]))} 400w, ${toSrc(x.images[0])} 800w" sizes="(max-width: 760px) 45vw, (max-width: 1050px) 30vw, 260px" alt="${escapeHtml(x.title.en)}" width="400" height="400" loading="lazy" decoding="async">
         <h3 class="product-title">${escapeHtml(x.title.en)}</h3>
         <div class="price-box"><span class="current-price">Rs. ${x.price.toLocaleString('en-PK')}</span>${x.oldPrice && x.oldPrice > x.price ? `<span class="old-price">Rs. ${x.oldPrice.toLocaleString('en-PK')}</span>` : ''}</div>
         <span class="btn-add-cart">View Details</span>
-      </a>`).join('\n      ');
+      </a>`;
+  }).join('\n      ');
   const extraSection = c.slug === 'solar' ? `
   <section class="mppt-compare-section" aria-labelledby="mpptCompareHeading">
     <div class="mppt-compare-head">
