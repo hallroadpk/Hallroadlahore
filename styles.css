@@ -91,7 +91,9 @@ html {
 }
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  background: var(--bg); color: var(--ink); line-height: 1.5;
+  /* Same surface as <html> (var(--page)): a different body tone showed as a
+     1px seam / different overscroll colour at the bottom of the page. */
+  background: var(--page); color: var(--ink); line-height: 1.5;
   overflow-x: hidden; overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }

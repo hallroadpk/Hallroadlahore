@@ -129,12 +129,12 @@ window.SITE_CONFIG = {
     defaultLanguage: "en",
     enableLanguageToggle: true,
     promo: {
-      en: "HALL ROAD WHOLESALE SALE - Save up to 35% on MPPT Controllers, Inverters & Battery Chargers",
-      ur: "ہال روڈ ہول سیل سیل - انورٹرز، ایم پی پی ٹی کنٹرولرز اور بیٹری چارجرز پر %35 تک بچت"
+      en: "HALL ROAD WHOLESALE SALE - Save up to 25% storewide on solar, inverters, batteries & chargers",
+      ur: "ہال روڈ ہول سیل سیل - سولر، انورٹرز، بیٹریز اور چارجرز پر %25 تک بچت"
     },
     ticker: {
-      en: ["🔥 Hall Road Wholesale Sale — up to 35% off MPPT controllers, inverters & chargers", "G Power & Electronics — Shop No. 1, Sarwar Centre, Hall Road Lahore", "24-hour dispatch · 2-5 working days delivery (Rs. 999)", "4% OFF on Full Advance via EasyPaisa / JazzCash", "Mon-Sat 9:00am to 5:00pm", "Easy COD + partial advance · 100% advance on Inverters & MPPT", "Official WhatsApp: 0339 6202062"],
-      ur: ["🔥 ہال روڈ ہول سیل سیل — MPPT کنٹرولرز، انورٹرز اور چارجرز پر %35 تک بچت", "جی پاور اینڈ الیکٹرانکس — شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور", "24 گھنٹے میں ڈسپیچ · 2-5 کاروباری دن ڈیلیوری (Rs. 999)", "ایزی پیسا / جاز کیش مکمل ایڈوانس پر %4 ڈسکاؤنٹ", "پیر تا ہفتہ صبح 9 سے شام 5", "جزوی ایڈوانس کے ساتھ COD · انورٹرز اور MPPT پر مکمل ایڈوانس", "آفیشل واٹس ایپ: 0339 6202062"]
+      en: ["🔥 Hall Road Wholesale Sale — up to 25% off storewide", "G Power & Electronics — Shop No. 1, Sarwar Centre, Hall Road Lahore", "24-hour dispatch · 2-5 working days delivery (Rs. 999)", "4% OFF on Full Advance via EasyPaisa / JazzCash", "Mon-Sat 9:00am to 5:00pm", "Easy COD + partial advance · 100% advance on Inverters & MPPT", "Official WhatsApp: 0339 6202062"],
+      ur: ["🔥 ہال روڈ ہول سیل سیل — پورے اسٹور پر %25 تک بچت", "جی پاور اینڈ الیکٹرانکس — شاپ نمبر 1، سرور سینٹر، ہال روڈ لاہور", "24 گھنٹے میں ڈسپیچ · 2-5 کاروباری دن ڈیلیوری (Rs. 999)", "ایزی پیسا / جاز کیش مکمل ایڈوانس پر %4 ڈسکاؤنٹ", "پیر تا ہفتہ صبح 9 سے شام 5", "جزوی ایڈوانس کے ساتھ COD · انورٹرز اور MPPT پر مکمل ایڈوانس", "آفیشل واٹس ایپ: 0339 6202062"]
     },
     trust: {
       en: [
@@ -144,7 +144,7 @@ window.SITE_CONFIG = {
         { icon: "chat",    title: "WhatsApp Support",    desc: "Verify stock & payment on 0339 6202062 before paying." }
       ],
       ur: [
-        { icon: "truck",  title: "Rs. 499 ملک بھر میں", desc: "پورے پاکستان میں کوریئر + بھاری آلات کے لیے کارگو سروس۔" },
+        { icon: "truck",  title: "Rs. 999 ملک بھر میں", desc: "پورے پاکستان میں کوریئر + بھاری آلات کے لیے کارگو سروس۔" },
         { icon: "shield", title: "اصلی ہال روڈ شاپ",      desc: "جی پاور اینڈ الیکٹرانکس، شاپ نمبر 1، سرور سینٹر۔" },
         { icon: "bolt",   title: "ایڈوانس پر %4 بچت",    desc: "ایزی پیسا یا جاز کیش سے مکمل ایڈوانس پر %4 ڈسکاؤنٹ۔" },
         { icon: "chat",   title: "واٹس ایپ سپورٹ",       desc: "اسٹاک اور ادائیگی کی تصدیق صرف 0339 6202062 پر کریں۔" }
@@ -166,8 +166,8 @@ window.SITE_CONFIG = {
       en: "Running the Simko Black Panther on 3 panels without battery. Daytime fans and lights run free, but do not expect much more than that for the price.",
       ur: "سمکو بلیک پینتھر بغیر بیٹری کے3 پینلوں پر چل رہا ہے۔ دن کے وقت پنکھے اور لائٹیں فری چلتی ہیں، لیکن قیمت کے لیے اس سے زیادہ متوقع نہیں ہونا چاہیے۔" },
     { sku: "HRL-SOL-007", name: "Sana M.", city: "Peshawar", stars: 5, verified: true,
-      en: "Genuine Simtek MPPT Plus Hybrid 120A Solar Charge Controller Charge with the warranty card in the box. Delivered in 2 days and everything works perfectly.",
-      ur: "باکس میں وارنٹی کارڈ کے ساتھ اصل Simtek MPPT Plus Hybrid 120A Solar Charge Controller Charge۔ 2 دن میں ڈیلیوری اور سب کچھ بالکل درست چل رہا ہے۔" },
+      en: "Genuine Simtek MPPT Plus Hybrid 120A Solar Charge Controller with the warranty card in the box. Delivered in 2 days and everything works perfectly.",
+      ur: "باکس میں وارنٹی کارڈ کے ساتھ اصل Simtek MPPT Plus Hybrid 120A Solar Charge Controller۔ 2 دن میں ڈیلیوری اور سب کچھ بالکل درست چل رہا ہے۔" },
     { sku: "HRL-INV-011", name: "Ayesha L.", city: "Bahawalpur", stars: 4, verified: true,
       en: "Happy with my Alkaram Power Inverter 4000W PI-4000W. Genuine product, fair Hall Road rate. Took a day longer than expected to arrive, otherwise perfect.",
       ur: "Alkaram Power Inverter 4000W PI-4000W سے مطمئن ہوں۔ اصل پروڈکٹ، مناسب ہال روڈ ریٹ۔ ڈیلیوری ایک دن لیٹ آئی، ورنہ سب کچھ بالکل ٹھیک۔" },
@@ -181,11 +181,11 @@ window.SITE_CONFIG = {
       en: "Bought the Alkaram 3000W inverter from G Power. Delivered to Faisalabad in 2 days on COD and runs fans, lights and TV effortlessly.",
       ur: "جی پاور سے الکرم 3000W انورٹر منگوایا۔ فیصل آباد 2 دن میں COD پر پہنچ گیا اور پنکھے، لائٹس اور ٹی وی بہترین چلا رہا ہے۔" },
     { sku: "HRL-SOL-014", name: "Faisal N.", city: "Quetta", stars: 3, verified: true,
-      en: "Received my Energy MPPT 80A Solar Charge Controller Controller and it runs fine on daily loads. Average experience overall — nothing bad, nothing exceptional.",
-      ur: "Energy MPPT 80A Solar Charge Controller Controller موصول ہوا اور روزمرہ لوڈ پر چل رہا ہے۔ مجموعی طور پر اوسط تجربہ — نہ کچھ برہ، نہ کچھ خاص۔" },
+      en: "Received my Energy MPPT 80A Solar Charge Controller and it runs fine on daily loads. Average experience overall — nothing bad, nothing exceptional.",
+      ur: "Energy MPPT 80A Solar Charge Controller موصول ہوا اور روزمرہ لوڈ پر چل رہا ہے۔ مجموعی طور پر اوسط تجربہ — نہ کچھ برہ، نہ کچھ خاص۔" },
     { sku: "HRL-SOL-003", name: "Bilal A.", city: "Sargodha", stars: 5, verified: true,
-      en: "Bought the Simtek DC King 70A MPPT Solar Charge Controller Solar Charge from G Power. Cheaper than every online seller I compared, and the unit is 100% original.",
-      ur: "G Power سے Simtek DC King 70A MPPT Solar Charge Controller Solar Charge خریدا۔ جتنے بھی آن لائن فروخت کنندگان چیک کیے ان سے کم قیمت ملی اور یونٹ بالکل اوریجنل ہے۔" },
+      en: "Bought the Simtek DC King 70A MPPT Solar Charge Controller from G Power. Cheaper than every online seller I compared, and the unit is 100% original.",
+      ur: "G Power سے Simtek DC King 70A MPPT Solar Charge Controller خریدا۔ جتنے بھی آن لائن فروخت کنندگان چیک کیے ان سے کم قیمت ملی اور یونٹ بالکل اوریجنل ہے۔" },
     { sku: "HRL-INV-009", name: "Danish P.", city: "Faisalabad", stars: 4, verified: true,
       en: "The Alkaram Power Inverter 2000W does exactly what it promises. Support answered my WhatsApp questions quickly — four stars only because I have not tested it through a full summer yet.",
       ur: "Alkaram Power Inverter 2000W بالکل وہی کام کرتا ہے جو بتایا گیا تھا۔ واٹس ایپ پر سوالات کے جلد جواب ملے۔ چار ستارے صرف اس لیے کیونکہ ابھی پوری گرمی میں ٹیسٹ نہیں کیا۔" },
@@ -193,8 +193,8 @@ window.SITE_CONFIG = {
       en: "The stainless drain clips do stop the mud line under the panels. Simple product, does the job — average-to-good for the money.",
       ur: "اسٹینلیس ڈرین کلپس پینلز کے نیچے مٹی کی لکیر روک دیتے ہیں۔ سادہ پروڈکٹ، کام ہو جاتا ہے — پیسے کے لحاظ سے اوسط سے اچھا۔" },
     { sku: "HRL-SOL-002", name: "Hassan K.", city: "Multan", stars: 5, verified: true,
-      en: "Original sealed Simtek Planet40 40A MPPT Solar Charge Controller Charge — tested in front of me at the shop before dispatch. Best wholesale rate I found on Hall Road.",
-      ur: "اوریجنل سیلڈ Simtek Planet40 40A MPPT Solar Charge Controller Charge — بھجوانے سے پہلے دکان پر ہمارے سامنے ٹیسٹ کیا۔ ہال روڈ پر سب سے اچھا ہول سیل ریٹ ملا۔" },
+      en: "Original sealed Simtek Planet40 40A MPPT Solar Charge Controller — tested in front of me at the shop before dispatch. Best wholesale rate I found on Hall Road.",
+      ur: "اوریجنل سیلڈ Simtek Planet40 40A MPPT Solar Charge Controller — بھجوانے سے پہلے دکان پر ہمارے سامنے ٹیسٹ کیا۔ ہال روڈ پر سب سے اچھا ہول سیل ریٹ ملا۔" },
     { sku: "HRL-EF-044", name: "Maryam J.", city: "Gujranwala", stars: 4, verified: true,
       en: "Good value on the EcoFlow RIVER 3 Max Plus Portable Power Station. Installed and running fine on my setup. Would like to see a slightly better manual in the box.",
       ur: "EcoFlow RIVER 3 Max Plus Portable Power Station کا پیسہ وصل ہے۔ سیٹ اپ پر لگا کر چلا رہا ہوں، سب ٹھیک ہے۔ باکس میں مینوال تھوڑا بہتر ہو سکتا تھا۔" },
