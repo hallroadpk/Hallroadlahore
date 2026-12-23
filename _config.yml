@@ -1,0 +1,12 @@
+# GitHub Pages: keep internal notes and tooling off the public website.
+# (They stay in the repository. docs/*.pdf manuals are still published.)
+exclude:
+  - README.md
+  - DOMAIN-RECOVERY.md
+  - docs/WHATSAPP-TEMPLATES.md
+  - functions
+  - tests
+  - tools/make-logo.py
+  - build.mjs
+  - package.json
+  - package-lock.json

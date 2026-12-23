@@ -721,7 +721,6 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   /* Counter badge, sticky mobile bar live price, verified shop card, store reviews & HD zoom image */
   const imgCountAfterNext = zd.getElementById('pdpImgCount')?.textContent || '';
   const hasShopCard = !!zd.querySelector('.pdp-shop-card a[href*="google.com/maps"]');
-  const reviewCards = zd.querySelectorAll('#pdpReviewsGrid .pdp-review-card').length;
   const mobilePriceBefore = zd.getElementById('pdpMobilePrice')?.textContent || '';
   const vPills = zd.querySelectorAll('#variantPills .variant-pill');
   let mobilePriceUpdated = mobilePriceBefore === money(FIRST.price);
@@ -730,10 +729,10 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     mobilePriceUpdated = mobilePriceUpdated &&
       zd.getElementById('pdpMobilePrice')?.textContent === money(FIRST.price + FIRST.variants[1].extraCost);
   }
-  ok('Product page renders 1/N photo counter, live sticky mobile price, Hall Road shop Map card & 3 verified reviews',
+  ok('Product page renders 1/N photo counter, live sticky mobile price & Hall Road shop Map card',
      (FIRST.images.length <= 1 || imgCountAfterNext === `2 / ${FIRST.images.length}`) &&
-     mobilePriceUpdated && hasShopCard && reviewCards === 3,
-     `count="${imgCountAfterNext}" reviews=${reviewCards}`);
+     mobilePriceUpdated && hasShopCard,
+     `count="${imgCountAfterNext}"`);
 
   /* PV9000 HD zoom asset check (loads 1254px -hd.webp inside zoom lightbox only) */
   const pvZoomRef = CATALOG.find(p => p.sku === 'HRL-INV-036');
@@ -1601,6 +1600,8 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   });
   const w85 = dom85.window, d85 = w85.document;
   w85.eval(fs.readFileSync('site.config.js', 'utf8'));
+  /* Test-only review: the shipped config holds real customer reviews or none. */
+  w85.SITE_CONFIG.reviews = [{ sku: 'HRL-SOL-004', name: 'Test', city: 'Test', stars: 4, verified: false, en: 'Test review', ur: 'ٹیسٹ ریویو' }];
   w85.eval(fs.readFileSync('products.js', 'utf8'));
   w85.eval(fs.readFileSync('app.js', 'utf8'));
   d85.dispatchEvent(new w85.Event('DOMContentLoaded'));
@@ -1625,7 +1626,8 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
     revWaDecoded.includes('HRL-SOL-004') &&
     revWaDecoded.includes('(4/5)') &&
     revWaDecoded.includes('HRL-261207-9999') &&
-    d85.querySelectorAll('#pdpReviewsGrid .pdp-review-card').length === 3;
+    d85.querySelectorAll('#pdpReviewsGrid .pdp-review-card').length === 1 &&
+    d85.getElementById('pdpJumpReviewText').textContent.startsWith('4.0 (1)') && !d85.querySelector('.pdp-review-tag');
   /* Submit a customer question */
   d85.getElementById('openQaFormBtn').click();
   d85.getElementById('pdpQaName').value = 'Hamza';
@@ -1703,21 +1705,39 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   /* Rich JSON-LD (real exact-SKU reviews only + FAQPage), honest jump stars, ?order= prefill & no "Energy Energy" */
   const mppt85LdMatch = mppt85Html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   const mppt85Graph = mppt85LdMatch ? JSON.parse(mppt85LdMatch[1])['@graph'] : [];
-  const mppt85ProdNode = mppt85Graph.find(n => n['@type'] === 'Product');
   const mppt85FaqNode = mppt85Graph.find(n => n['@type'] === 'FAQPage');
-  const pv9000Html = fs.readFileSync('products/simtek-flux-series-pv9000-6kw-grid-sharing-solar-inverter.html', 'utf8');
-  const pv9000Graph = JSON.parse(pv9000Html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-  const pv9000ProdNode = pv9000Graph.find(n => n['@type'] === 'Product');
   const noEnergyDup = !mppt85Html.includes('Energy Energy') && mppt85Html.includes('Energy MPPT 80A');
-  /* Every catalog product now carries a seeded verified review, so PV9000
-     (owner directive: all Simtek = 5 stars) must show its real average —
-     five filled stars + "5.0 (1)" — instead of the old empty-state star. */
-  const honestStarsOk = mppt85Html.includes('5.0 (1) &middot; Write a review') &&
-    pv9000Html.includes('id="pdpJumpStars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>') &&
-    pv9000Html.includes('5.0 (1) &middot; Write a review') &&
-    pv9000ProdNode?.aggregateRating?.ratingValue === 5 &&
-    pv9000ProdNode?.aggregateRating?.reviewCount === 1 &&
-    Array.isArray(pv9000ProdNode?.review) && pv9000ProdNode.review.length === 1;
+  /* Ratings on the pages and in Google's structured data must equal what the config holds. */
+  const cfgWin = new JSDOM('', { runScripts: 'outside-only' }).window;
+  cfgWin.eval(fs.readFileSync('site.config.js', 'utf8'));
+  const cfgReviews = cfgWin.SITE_CONFIG.reviews;
+  const ratingMismatch = CATALOG.filter(p => {
+    const html = fs.readFileSync(`products/${p.slug}.html`, 'utf8');
+    const node = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(n => n['@type'] === 'Product');
+    const n = cfgReviews.filter(r => r.sku === p.sku).length;
+    return (node.aggregateRating?.reviewCount || 0) !== n || (node.review || []).length !== n;
+  }).map(p => p.sku);
+  ok('Ratings sent to Google match the configured reviews exactly, on every product', ratingMismatch.length === 0,
+     `reviews=${cfgReviews.length} mismatched=${ratingMismatch.join() || 'none'}`);
+  ok('Configured reviews are not copied between products or buyers',
+     new Set(cfgReviews.map(r => r.en.trim().toLowerCase())).size === cfgReviews.length);
+
+  /* With no reviews: no stars or "(0)" on cards, but the review form and Q&A stay available. */
+  const bootEmpty = (file, url) => {
+    const dom = new JSDOM(fs.readFileSync(file, 'utf8'), { url: 'https://hallroadlahore.com' + url, runScripts: 'outside-only', beforeParse(win) { win.scrollTo = () => {}; } });
+    dom.window.eval(fs.readFileSync('site.config.js', 'utf8')); dom.window.SITE_CONFIG.reviews = [];
+    for (const f of ['products.js', 'app.js']) dom.window.eval(fs.readFileSync(f, 'utf8'));
+    dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+    return dom.window.document;
+  };
+  const eHome = bootEmpty('index.html', '/'), eCol = bootEmpty('collections/inverters.html', '/collections/inverters.html');
+  const ePdp = bootEmpty('products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html', '/products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html');
+  ok('With no reviews the site claims none, and the review form and Q&A still work',
+     !eHome.querySelector('.card-rating') && !eCol.querySelector('.card-rating') &&
+     !eHome.querySelector('.review-card') && !!eHome.querySelector('#reviewGrid .review-empty') &&
+     !ePdp.getElementById('pdpReviewsBlock').hidden && !!ePdp.querySelector('#pdpReviewsGrid .review-empty') &&
+     !ePdp.getElementById('pdpQaBlock').hidden && ePdp.querySelectorAll('.pdp-qa-q').length > 0 &&
+     ePdp.getElementById('pdpJumpReviewText').textContent === 'Write a review');
   const domPrefill = new JSDOM(mppt85Html, {
     url: 'https://hallroadlahore.com/products/simtek-mppt-plus-hybrid-85a-solar-charge-controller.html?order=HRL-261207-5555#write-review',
     runScripts: 'dangerously',
@@ -1728,14 +1748,11 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
   domPrefill.window.eval(fs.readFileSync('app.js', 'utf8'));
   domPrefill.window.document.dispatchEvent(new domPrefill.window.Event('DOMContentLoaded'));
   const prefilledOrder = (domPrefill.window.document.getElementById('pdpRevOrder') || {}).value === 'HRL-261207-5555';
-  ok('Verified-only JSON-LD Review/FAQPage schema, honest star jump link, ?order= prefill & deduped model table',
-     noEnergyDup && honestStarsOk && prefilledOrder &&
-     mppt85ProdNode?.aggregateRating?.reviewCount === 1 &&
-     mppt85ProdNode?.aggregateRating?.ratingValue === 5 &&
-     Array.isArray(mppt85ProdNode?.review) && mppt85ProdNode.review.length === 1 &&
+  ok('JSON-LD FAQPage schema, ?order= prefill & deduped model table',
+     noEnergyDup && prefilledOrder &&
      Array.isArray(mppt85FaqNode?.mainEntity) && mppt85FaqNode.mainEntity.length >= 2 &&
      !!ad.getElementById('homePendingQa'),
-     `noDup=${noEnergyDup} stars=${honestStarsOk} prefill=${prefilledOrder} revCount=${mppt85ProdNode?.aggregateRating?.reviewCount} faq=${mppt85FaqNode?.mainEntity?.length}`);
+     `noDup=${noEnergyDup} prefill=${prefilledOrder} faq=${mppt85FaqNode?.mainEntity?.length}`);
 }
 
 /* ---------------- Mobile tab bar, category sheet & search panel ---------------- */
