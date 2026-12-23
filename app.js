@@ -186,7 +186,10 @@
       ecoflowText: 'Portable stations, extra batteries, air conditioners and chargers — all in one place.',
       ecoflowCta: 'Shop all EcoFlow →',
       ecoflowNote: '18 products · up to 20% off',
-      readMore: 'Read more', readLess: 'Read less'
+      readMore: 'Read more', readLess: 'Read less',
+      navLabel: 'Quick navigation', navHome: 'Home', navCategories: 'Categories', navSearch: 'Search', navTrack: 'Track Order',
+      shopByCategory: 'Shop by category', searchProducts: 'Search products', browseCategories: 'Or browse a category',
+      resultsOne: '1 product', resultsMany: '%n products', askWhatsapp: 'Ask us on WhatsApp'
     },
     ur: {
       addToCart: 'کارٹ میں شامل کریں', viewDetails: 'تفصیلات دیکھیں', cart: 'کارٹ', menu: 'مینو اور معلومات', total: 'کل رقم',
@@ -217,7 +220,10 @@
       ecoflowText: 'پورٹیبل پاور اسٹیشنز، اضافی بیٹریاں، ایئر کنڈیشنر اور چارجرز — سب ایک جگہ۔',
       ecoflowCta: 'تمام ایکو فلو دیکھیں →',
       ecoflowNote: '18 پروڈکٹس · 20% تک چھوٹ',
-      readMore: 'مزید پڑھیں', readLess: 'کم پڑھیں'
+      readMore: 'مزید پڑھیں', readLess: 'کم پڑھیں',
+      navLabel: 'فوری نیویگیشن', navHome: 'ہوم', navCategories: 'کیٹیگریز', navSearch: 'تلاش', navTrack: 'آرڈر ٹریک',
+      shopByCategory: 'کیٹیگری کے لحاظ سے خریدیں', searchProducts: 'پروڈکٹس تلاش کریں', browseCategories: 'یا کیٹیگری منتخب کریں',
+      resultsOne: '1 پروڈکٹ', resultsMany: '%n پروڈکٹس', askWhatsapp: 'واٹس ایپ پر پوچھیں'
     }
   };
 
@@ -426,6 +432,8 @@ function $(sel, root) { return (root || document).querySelector(sel); }
   function updateCartUI() {
     var badge = $('#cartBadge');
     if (badge) badge.textContent = String(cartCount());
+    var tabBadge = $('#tabCartCount');
+    if (tabBadge) { tabBadge.textContent = String(cartCount()); tabBadge.hidden = !cart.length; }
     var totalEl = $('#cartTotalDisplay');
     if (totalEl) totalEl.textContent = money(cartTotal());
     var ship = $('#cartShippingDisplay');
@@ -485,7 +493,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
   function anyOverlayOpen() {
-    return $$('.pdp-overlay.open, .cart-drawer.open, .info-sidebar.open, .modal-overlay.open, .img-zoom-overlay.open').length > 0;
+    return $$('.pdp-overlay.open, .cart-drawer.open, .info-sidebar.open, .modal-overlay.open, .nav-sheet.open, .img-zoom-overlay.open').length > 0;
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
@@ -504,7 +512,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       var sb = $('#infoSidebar'); if (sb && sb.classList.contains('open')) { toggleSidebar(false); return; }
     }
     if (e.key === 'Tab') {
-      var open = $$('.pdp-overlay.open, .modal-overlay.open').pop() ||
+      var open = $$('.pdp-overlay.open, .modal-overlay.open, .nav-sheet.open').pop() ||
                  ($('#cartDrawer') && $('#cartDrawer').classList.contains('open') ? $('#cartDrawer') : null) ||
                  ($('#infoSidebar') && $('#infoSidebar').classList.contains('open') ? $('#infoSidebar') : null);
       if (!open) return;
@@ -1504,18 +1512,28 @@ function $(sel, root) { return (root || document).querySelector(sel); }
   var searchTerm = '';
   var searchTimer = null;
 
+  /* One matcher for the homepage grid and the search panel. Every word must
+     match somewhere, in any order, and "6 kw" is treated the same as "6kw". */
+  function searchNorm(x) {
+    return String(x || '').toLowerCase().replace(/(\d)\s+(?=(?:kwh|kw|kva|va|ah|w|v|a)\b)/g, '$1').trim();
+  }
+  function matchesSearch(p, query) {
+    var words = searchNorm(query).split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    var cat = CATEGORIES.filter(function (c) { return c.id === p.category; })[0] || {};
+    var hay = searchNorm([p.title.en, p.title.ur || '', p.brand, p.sku, cat.en || '', cat.ur || '', L(p.summary),
+               (L(p.features) || []).join(' '),
+               Object.keys(p.specs || {}).join(' '),
+               Object.values(p.specs || {}).join(' ')].join(' '));
+    return words.every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
   function renderProducts(animate) {
     var grid = $('#productGrid');
     if (!grid) return;
     var list = applySort(PRODUCTS.filter(function (p) {
       if (currentCategory !== 'All' && p.category !== currentCategory) return false;
-      if (!searchTerm) return true;
-      var q = searchTerm.toLowerCase();
-      var hay = [p.title.en, p.title.ur || '', p.brand, p.sku, L(p.summary),
-                 (L(p.features) || []).join(' '),
-                 Object.keys(p.specs || {}).join(' '),
-                 Object.values(p.specs || {}).join(' ')].join(' ').toLowerCase();
-      return hay.indexOf(q) !== -1;
+      return matchesSearch(p, searchTerm);
     }));
     grid.textContent = '';
     if (!list.length) { grid.appendChild(el('p', { class: 'empty-state', text: t('noResults') })); return; }
@@ -3881,6 +3899,193 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     }
   }
 
+  /* =========================================================================
+   * MOBILE TAB BAR (Home / Categories / Search / Track Order / Cart), plus the
+   * category sheet and search panel it opens. Built here so every page gets
+   * the same bar. Product pages are the exception: they already carry the
+   * sticky Add to Cart bar, so there Search lives in the header instead.
+   * ========================================================================= */
+  var CATEGORY_PAGES = {
+    Inverters: '/collections/inverters.html', Batteries: '/collections/batteries.html', Chargers: '/collections/chargers.html',
+    Solar: '/collections/solar.html', EcoFlow: '/collections/ecoflow.html'
+  };
+  function navIcon(paths, size) {
+    return '<svg viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  }
+  var NAV_ICONS = {
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    categories: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.8-4.8"/>',
+    track: '<path d="M1.5 5h13v11h-13zM14.5 9h4l4 4v3h-8z"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/>',
+    cart: '<circle cx="9" cy="20.5" r="1.2"/><circle cx="19" cy="20.5" r="1.2"/><path d="M1.5 2h3.6l2.6 12.6a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6.2"/>'
+  };
+  function isHomePage() { return !!$('#productGrid'); }
+
+  function navSheet(id, titleId, card) {
+    return el('div', {
+      class: 'nav-sheet', id: id, role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId, 'aria-hidden': 'true'
+    }, [card]);
+  }
+  function navSheetClose(labelKey) {
+    return el('button', { type: 'button', class: 'nav-sheet-close', 'data-action': 'close-nav-sheet', 'data-i18n': labelKey, text: '✕' });
+  }
+
+  function ensureMobileNav() {
+    if ($('#searchPanel')) return;
+
+    document.body.appendChild(navSheet('categorySheet', 'categorySheetTitle', el('div', { class: 'nav-sheet-card' }, [
+      el('div', { class: 'nav-sheet-head' }, [
+        el('h2', { id: 'categorySheetTitle', class: 'nav-sheet-title', 'data-i18n': 'shopByCategory' }),
+        navSheetClose()
+      ]),
+      el('div', { class: 'nav-cat-grid', id: 'categorySheetGrid' })
+    ])));
+
+    var input = el('input', {
+      type: 'search', id: 'panelSearchInput', autocomplete: 'off', enterkeyhint: 'search', maxlength: '80',
+      oninput: renderSearchPanel
+    });
+    var results = el('div', { class: 'nav-search-body', id: 'panelSearchBody' });
+    /* Scrolling the results puts the phone keyboard away so they can be seen. */
+    results.addEventListener('touchmove', function () { input.blur(); }, { passive: true });
+    document.body.appendChild(navSheet('searchPanel', 'searchPanelTitle', el('div', { class: 'nav-sheet-card' }, [
+      el('h2', { id: 'searchPanelTitle', class: 'sr-only', 'data-i18n': 'searchProducts' }),
+      el('form', {
+        class: 'nav-search-form', role: 'search',
+        onsubmit: function (e) { e.preventDefault(); input.blur(); }
+      }, [
+        el('label', { class: 'nav-search-field' }, [el('span', { html: navIcon(NAV_ICONS.search, 18) }), input]),
+        navSheetClose('closeDialog')
+      ]),
+      el('p', { class: 'nav-search-status', id: 'panelSearchStatus', role: 'status' }),
+      results
+    ])));
+
+    var actions = $('.header-actions');
+    if (actions && !$('#searchInput')) {
+      actions.insertBefore(el('button', {
+        type: 'button', class: 'search-btn-head', id: 'headerSearchBtn', 'data-action': 'open-search', html: navIcon(NAV_ICONS.search, 19)
+      }), actions.firstChild);
+    }
+
+    if (document.body.classList.contains('page-product')) return;
+    var path = location.pathname;
+    var tab = function (tag, icon, key, current, attrs) {
+      attrs.class = 'tab-item' + (current ? ' active' : '');
+      if (tag === 'button') attrs.type = 'button';
+      if (current && tag === 'a') attrs['aria-current'] = 'page';
+      return el(tag, attrs, [
+        el('span', { class: 'tab-icon', html: navIcon(NAV_ICONS[icon]) }),
+        el('span', { class: 'tab-label', 'data-i18n': key })
+      ]);
+    };
+    var cartTab = tab('button', 'cart', 'cart', false, { 'data-action': 'open-cart' });
+    cartTab.firstChild.appendChild(el('span', { class: 'tab-count', id: 'tabCartCount', hidden: true }));
+    document.body.appendChild(el('nav', { class: 'tab-bar', id: 'tabBar' }, [
+      tab('a', 'home', 'navHome', isHomePage(), { href: '/', 'data-action': 'nav-home' }),
+      tab('button', 'categories', 'navCategories', path.indexOf('/collections/') === 0, { 'data-action': 'open-categories' }),
+      tab('button', 'search', 'navSearch', false, { 'data-action': 'open-search' }),
+      tab('a', 'track', 'navTrack', path === '/track.html' || path === '/track', { href: '/track.html' }),
+      cartTab
+    ]));
+    document.body.classList.add('has-tab-bar');
+  }
+
+  /* On the homepage, categories without a page of their own filter the grid in place. */
+  function categoryLink(c, cls, children) {
+    var page = c.id === 'All' ? null : CATEGORY_PAGES[c.id];
+    return el('a', {
+      class: cls, href: page || (c.id === 'All' ? '/' : '/#' + c.id),
+      onclick: function (e) {
+        $$('.nav-sheet.open').forEach(closeOverlay);
+        if (page || !isHomePage()) return;
+        e.preventDefault();
+        clearHomeSearch();
+        filterCategory(c.id);
+        var target = $('#catalogHeading') || $('#main');
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, children);
+  }
+  function clearHomeSearch() {
+    clearTimeout(searchTimer);
+    searchTerm = '';
+    var box = $('#searchInput'); if (box) box.value = '';
+  }
+  function goHomeTop() {
+    if (currentCategory !== 'All' || searchTerm) { clearHomeSearch(); filterCategory('All'); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderSearchPanel() {
+    var input = $('#panelSearchInput'), body = $('#panelSearchBody'), status = $('#panelSearchStatus');
+    if (!input || !body) return;
+    var q = input.value.trim();
+    body.textContent = '';
+    body.scrollTop = 0;
+    if (!q) {
+      status.textContent = t('browseCategories');
+      body.appendChild(el('div', { class: 'nav-search-chips' }, presentCategories().map(function (c) {
+        return categoryLink(c, 'nav-search-chip', [el('span', { text: L(c) })]);
+      })));
+      return;
+    }
+    /* Products named after the query come before ones that only mention it in their specs. */
+    var words = searchNorm(q).split(/\s+/);
+    var named = [], mentioned = [];
+    PRODUCTS.forEach(function (p) {
+      if (!matchesSearch(p, q)) return;
+      var name = searchNorm(p.title.en + ' ' + (p.title.ur || '') + ' ' + p.brand);
+      (words.every(function (w) { return name.indexOf(w) !== -1; }) ? named : mentioned).push(p);
+    });
+    var list = named.concat(mentioned);
+    status.textContent = !list.length ? t('noResults') : list.length === 1 ? t('resultsOne') : t('resultsMany').replace('%n', list.length);
+    if (!list.length) {
+      var num = (CFG.contact && CFG.contact.whatsapp) || '923396202062';
+      body.appendChild(el('a', {
+        class: 'nav-search-ask', target: '_blank', rel: 'noopener', text: t('askWhatsapp'),
+        href: 'https://wa.me/' + num + '?text=' + encodeURIComponent('Assalam o Alaikum! Do you have this: ' + q + ' (hallroadlahore.com)')
+      }));
+      return;
+    }
+    list.forEach(function (p) {
+      body.appendChild(el('a', { class: 'nav-search-item', href: '/products/' + p.slug + '.html' }, [
+        img(imgSrc(thumbSrc(p.images[0])), '', { w: 60, h: 60 }),
+        el('span', { class: 'nav-search-text' }, [
+          el('span', { class: 'nav-search-name', text: lang === 'ur' && p.title.ur ? p.title.ur : p.title.en }),
+          el('span', { class: 'nav-search-price' }, [
+            el('strong', { text: money(p.price) }),
+            p.stock > 0 ? null : el('span', { class: 'nav-search-out', text: t('outStock') })
+          ])
+        ])
+      ]));
+    });
+  }
+
+  /* Text and lists that depend on the language; data-i18n labels are filled by applyLanguage. */
+  function renderMobileNav() {
+    var bar = $('#tabBar'); if (bar) bar.setAttribute('aria-label', t('navLabel'));
+    var sBtn = $('#headerSearchBtn'); if (sBtn) sBtn.setAttribute('aria-label', t('searchProducts'));
+    $$('.nav-sheet-close').forEach(function (b) { b.setAttribute('aria-label', t('closeDialog')); });
+    var input = $('#panelSearchInput');
+    if (input) { input.placeholder = t('searchPlaceholder'); input.setAttribute('aria-label', t('searchProducts')); }
+    var grid = $('#categorySheetGrid');
+    if (grid) {
+      grid.textContent = '';
+      presentCategories().forEach(function (c) {
+        var group = PRODUCTS.filter(function (p) { return c.id === 'All' || p.category === c.id; });
+        grid.appendChild(categoryLink(c, 'nav-cat', [
+          c.id === 'All'
+            ? el('span', { class: 'nav-cat-all', html: navIcon(NAV_ICONS.categories, 30) })
+            : img(imgSrc(thumbSrc(group[0].images[0])), '', { w: 72, h: 72 }),
+          el('span', { class: 'nav-cat-name', text: L(c) }),
+          el('span', { class: 'nav-cat-count', text: group.length === 1 ? t('resultsOne') : t('resultsMany').replace('%n', group.length) })
+        ]));
+      });
+    }
+    renderSearchPanel();
+  }
+
   function renderSidebar() {
     ensureSidebar();
     var catHost = $('#sidebarCategories');
@@ -3966,7 +4171,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     renderPaymentOptions();
     if ($('#checkoutModal') && $('#checkoutModal').classList.contains('open')) renderOrderSummary();
     renderTicker(); renderPromo(); renderCategoryTabs(); renderProducts(); renderDealsShelf(); renderBrandShelves();
-    renderReviews(); renderPdpReviews(); renderTrust(); renderSidebar(); renderRecentRail();
+    renderReviews(); renderPdpReviews(); renderTrust(); renderSidebar(); renderMobileNav(); renderRecentRail();
     hydrateCardRatings();
     var h = $('#catalogHeading');
     if (h) {
@@ -4304,6 +4509,10 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       var a = trigger.dataset.action;
       if (a === 'open-cart') { e.preventDefault(); toggleCartDrawer(true); }
       else if (a === 'close-cart') { e.preventDefault(); toggleCartDrawer(false); }
+      else if (a === 'open-search') { e.preventDefault(); openOverlay($('#searchPanel')); }
+      else if (a === 'open-categories') { e.preventDefault(); openOverlay($('#categorySheet')); }
+      else if (a === 'close-nav-sheet') { e.preventDefault(); closeOverlay(trigger.closest('.nav-sheet')); }
+      else if (a === 'nav-home') { if (isHomePage()) { e.preventDefault(); goHomeTop(); } }
       else if (a === 'open-sidebar') { e.preventDefault(); toggleSidebar(true); }
       else if (a === 'close-sidebar') { e.preventDefault(); toggleSidebar(false); }
       else if (a === 'toggle-lang') { e.preventDefault(); applyLanguage(lang === 'ur' ? 'en' : 'ur'); }
@@ -4360,7 +4569,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     if (sbOverlay) sbOverlay.addEventListener('click', function () { toggleSidebar(false); });
 
     /* Close a modal when the backdrop itself is clicked. */
-    $$('.pdp-overlay, .modal-overlay').forEach(function (o) {
+    $$('.pdp-overlay, .modal-overlay, .nav-sheet').forEach(function (o) {
       o.addEventListener('mousedown', function (e) { if (e.target === o) closeOverlay(o); });
     });
 
@@ -5221,6 +5430,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
 
     ensureCartAndCheckout();
     ensureSidebar();
+    ensureMobileNav();
     initSort();
     renderWhatsappLinks(); renderPhoneLinks();
     updateCartUI();

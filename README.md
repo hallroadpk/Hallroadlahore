@@ -211,6 +211,22 @@ G Power) and **13 collection pages** (sitemap now 48 products + 24 URLs):
   one-time chevron pulse when the shelf first scrolls into view — reduced
   motion users get none of it. RTL flips both the buttons and the fades.
 
+### Mobile tab bar & site-wide search (Dec 2026)
+
+Phones (≤760px) get a fixed bottom bar: **Home · Categories · Search · Track
+Order · Cart**. `ensureMobileNav()` in `app.js` creates it on every page that
+loads `app.js`.
+
+- **Product pages have no tab bar**: they already carry the sticky Add to Cart
+  bar. They get a search icon in the header instead.
+- **Search panel** works on every one of those pages (search used to exist only
+  on the homepage). Words match in any order, and `6 kw` finds `6kw`. The
+  homepage search box uses the same matcher (`matchesSearch()`).
+- **Category sheet** reads `products.json`, so new categories show up by
+  themselves. When a category gets its own `/collections/` page, add it to
+  `CATEGORY_PAGES` in `app.js`.
+- There is no Login tab because the store has no customer accounts.
+
 ### Site-wide audit (Dec 2026)
 
 A full audit pass over the generated site, all green:

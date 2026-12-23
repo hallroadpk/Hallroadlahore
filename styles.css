@@ -2634,6 +2634,7 @@ ul.pdp-trust-strip.pdp-policy-list,
   box-shadow: 18px 0 48px rgba(29, 29, 31, .18);
 }
 .cart-drawer-header {
+  color: #fff; /* the header is dark; without this the title and close button inherit near-black */
   background: linear-gradient(135deg, rgba(29, 29, 31, .94) 0%, rgba(30, 41, 59, .92) 100%);
   border-bottom: 1px solid rgba(255, 255, 255, .12);
 }
@@ -4682,3 +4683,147 @@ html[dir="rtl"] .card-save-badge ~ .card-new-badge { right: auto; left: 9px; }
     margin-bottom: 6px;
   }
 }
+
+/* ===================== MOBILE TAB BAR, CATEGORY SHEET, SEARCH PANEL ==================
+   Markup comes from ensureMobileNav() in app.js. The bar is phone-only and is
+   never created on product pages, which keep their sticky Add to Cart bar. */
+.tab-bar { display: none; }
+#catalogHeading { scroll-margin-top: 130px; }
+.search-btn-head {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--ink); cursor: pointer; flex-shrink: 0;
+}
+.search-btn-head:hover { background: var(--bg); }
+
+@media (max-width: 760px) {
+  body.has-tab-bar {
+    --tab-bar-h: calc(58px + env(safe-area-inset-bottom));
+    padding-bottom: var(--tab-bar-h);
+  }
+  .tab-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 400;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: var(--tab-bar-h); padding-bottom: env(safe-area-inset-bottom);
+    background: #fff; border-top: 1px solid var(--line-2);
+  }
+  .tab-bar .tab-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-width: 0; padding: 0; border: 0; background: none; color: var(--ink-2);
+    font-family: inherit; text-decoration: none; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab-bar .tab-item:active { background: var(--bg); }
+  .tab-bar .tab-item.active { color: var(--brand-ink); }
+  .tab-bar .tab-item:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: -3px; border-radius: 8px; }
+  .tab-icon { position: relative; display: block; height: 22px; }
+  .tab-icon svg { display: block; }
+  .tab-label { font-size: 11px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  .tab-count {
+    position: absolute; top: -6px; inset-inline-start: 13px; min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 999px; background: var(--brand-ink); color: #fff; box-shadow: 0 0 0 2px #fff;
+    font-size: 10px; font-weight: 800; line-height: 17px; text-align: center;
+  }
+  .tab-count[hidden] { display: none; }
+
+  /* Floating controls ride above the bar. */
+  .has-tab-bar .whatsapp-float-btn { bottom: calc(var(--tab-bar-h) + 14px); right: 14px; width: 52px; height: 52px; }
+  .has-tab-bar .back-to-top { bottom: calc(var(--tab-bar-h) + 76px); right: 18px; }
+  .has-tab-bar .toast-stack { bottom: calc(var(--tab-bar-h) + 78px); }
+
+  /* The bar already has Search, so the header icon is only for product pages. */
+  .has-tab-bar .search-btn-head { display: none; }
+}
+@media (max-width: 360px) {
+  .tab-label { font-size: 10px; }
+  .search-btn-head { width: 30px; }
+}
+
+.nav-sheet {
+  position: fixed; inset: 0; z-index: 1060; display: none;
+  align-items: flex-start; justify-content: center; padding: 72px 16px 24px;
+  background: rgba(29, 29, 31, .6);
+}
+.nav-sheet.open { display: flex; }
+.nav-sheet-card {
+  display: flex; flex-direction: column; width: 100%; max-width: 620px; max-height: 100%;
+  background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-lg);
+  animation: navSheetIn .2s ease-out;
+}
+@keyframes navSheetIn { from { opacity: 0; transform: translateY(14px); } }
+.nav-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 10px 8px 18px; }
+html[dir="rtl"] .nav-sheet-head { padding: 12px 18px 8px 10px; }
+.nav-sheet .nav-sheet-title { margin: 0; font-size: 17px; font-weight: 700; }
+.nav-sheet-close {
+  width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: 999px;
+  background: none; color: var(--ink); font-size: 17px; cursor: pointer;
+}
+.nav-sheet-close:hover { background: var(--bg); }
+.nav-sheet a:hover, .tab-bar a:hover { text-decoration: none; }
+/* The search field has its own clear button, so this one is a word, not a second cross. */
+.nav-search-form .nav-sheet-close { width: auto; padding: 0 10px; font-family: inherit; font-size: 14px; font-weight: 600; }
+
+.nav-cat-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 6px;
+  padding: 4px 12px 20px; overflow-y: auto; overscroll-behavior: contain;
+}
+.nav-sheet .nav-cat {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 6px 2px; border-radius: 10px; color: var(--ink); text-decoration: none;
+}
+.nav-sheet .nav-cat:hover, .nav-sheet .nav-cat:active { background: var(--bg); }
+.nav-cat img, .nav-cat-all { width: 64px; height: 64px; object-fit: contain; }
+.nav-cat-all { display: flex; align-items: center; justify-content: center; color: var(--brand-ink); }
+.nav-cat-name { margin-top: 6px; font-size: 12px; font-weight: 700; line-height: 1.3; }
+.nav-cat-count { margin-top: 2px; font-size: 11px; color: var(--muted); }
+
+.nav-search-form { display: flex; align-items: center; gap: 4px; padding: 10px 8px 6px 14px; }
+html[dir="rtl"] .nav-search-form { padding: 10px 14px 6px 8px; }
+.nav-search-field {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px;
+  border: 1px solid var(--line-2); border-radius: 12px; background: #fff; color: var(--muted);
+}
+.nav-search-field:focus-within { border-color: var(--brand-ink); }
+.nav-search-field > span { display: flex; }
+/* 16px stops iOS Safari zooming the page when the field is focused. */
+.nav-search-field input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none;
+  color: var(--ink); font: inherit; font-size: 16px;
+}
+.nav-sheet .nav-search-status { margin: 0; padding: 6px 18px 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.nav-search-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 20px; }
+.nav-search-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 8px; }
+.nav-sheet .nav-search-chip {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line-2); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.nav-sheet .nav-search-chip:hover { border-color: var(--brand-ink); color: var(--brand-ink); }
+.nav-sheet .nav-search-item {
+  display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 10px;
+  color: var(--ink); text-decoration: none;
+}
+.nav-sheet .nav-search-item:hover, .nav-sheet .nav-search-item:focus-visible { background: var(--bg); }
+.nav-search-item img { width: 60px; height: 60px; object-fit: contain; flex-shrink: 0; }
+.nav-search-text { min-width: 0; display: grid; gap: 3px; }
+.nav-search-name {
+  font-size: 13.5px; font-weight: 600; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.nav-search-price { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.nav-search-out { font-size: 11.5px; font-weight: 600; color: var(--red-dark); }
+.nav-sheet .nav-search-ask {
+  display: flex; align-items: center; justify-content: center; height: 46px; margin: 4px 8px; border-radius: 999px;
+  background: var(--green); color: #052e16; font-size: 14px; font-weight: 700; text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  /* Categories rises from the bar; search takes the full screen so results
+     stay visible above the phone keyboard. */
+  #categorySheet { align-items: flex-end; padding: 0; }
+  #categorySheet .nav-sheet-card { border-radius: 18px 18px 0 0; max-height: 86%; padding-bottom: env(safe-area-inset-bottom); }
+  #searchPanel { padding: 0; background: #fff; }
+  #searchPanel .nav-sheet-card { height: 100%; border-radius: 0; box-shadow: none; padding-top: env(safe-area-inset-top); }
+  .nav-cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .nav-sheet-card { animation: none; } }
+@media print { .tab-bar, .nav-sheet { display: none !important; } body.has-tab-bar { padding-bottom: 0; } }
