@@ -1738,6 +1738,69 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      `noDup=${noEnergyDup} stars=${honestStarsOk} prefill=${prefilledOrder} revCount=${mppt85ProdNode?.aggregateRating?.reviewCount} faq=${mppt85FaqNode?.mainEntity?.length}`);
 }
 
+/* ---------------- Mobile tab bar, category sheet & search panel ---------------- */
+{
+  const boot = (file, url, lang) => {
+    const dom = new JSDOM(fs.readFileSync(file, 'utf8'), {
+      url: 'https://hallroadlahore.com' + url, runScripts: 'outside-only',
+      beforeParse(win) { win.scrollTo = () => {}; }
+    });
+    for (const f of ['site.config.js', 'products.js', 'app.js']) dom.window.eval(fs.readFileSync(f, 'utf8'));
+    dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+    if (lang === 'ur') dom.window.document.getElementById('langToggle').click();
+    return dom.window;
+  };
+  const search = (win, q) => {
+    const i = win.document.getElementById('panelSearchInput');
+    i.value = q; i.dispatchEvent(new win.Event('input'));
+    return [...win.document.querySelectorAll('.nav-search-item')].map(a => a.getAttribute('href'));
+  };
+  const labels = win => [...win.document.querySelectorAll('#tabBar .tab-label')].map(n => n.textContent);
+
+  const home = boot('index.html', '/');
+  const coll = boot('collections/inverters.html', '/collections/inverters.html');
+  const track = boot('track.html', '/track.html');
+  const pdpFile = 'products/simko-3-2kw-pv-inverter-black-panther.html';
+  const pdp = boot(pdpFile, '/' + pdpFile);
+  const want = 'Home|Categories|Search|Track Order|Cart';
+  ok('Tab bar shows Home/Categories/Search/Track Order/Cart on home, collection and static pages',
+     [home, coll, track].every(x => labels(x).join('|') === want) &&
+     [home, coll, track].every(x => x.document.querySelectorAll('.tab-item.active').length === 1), labels(home).join('|'));
+  ok('Product pages keep the buy bar only: no tab bar, but a header search button',
+     !pdp.document.getElementById('tabBar') && !!pdp.document.querySelector('.pdp-mobile-cta') &&
+     !!pdp.document.getElementById('headerSearchBtn'));
+
+  home.document.querySelector('.tab-bar [data-action="open-categories"]').click();
+  const cats = [...home.document.querySelectorAll('#categorySheetGrid a')].map(a => a.getAttribute('href'));
+  ok('Category sheet opens and every link leads to a real page or a real category filter',
+     home.document.getElementById('categorySheet').classList.contains('open') && cats.length === 8 &&
+     cats.every(h => h === '/' || (h.startsWith('/#') ? home.CATEGORIES.some(c => '/#' + c.id === h) : fs.existsSync('.' + h))), cats.join(' '));
+  home.document.querySelector('#categorySheetGrid a[href="/#WaterHeaters"]').click();
+  const filtered = home.document.querySelectorAll('#productGrid .product-card').length;
+  const sheetClosed = !home.document.querySelector('.nav-sheet.open');
+  home.document.querySelector('[data-action="nav-home"]').click();
+  ok('On the homepage a category filters in place, and Home clears the filter again',
+     filtered === 1 && sheetClosed && home.document.querySelectorAll('#productGrid .product-card').length === home.PRODUCTS.length);
+
+  const spaced = search(pdp, '6 kw'), joined = search(pdp, '6kw'), swapped = search(pdp, 'inverter simko');
+  ok('Search works from a product page, in any word order, and links to real product pages',
+     spaced.length > 0 && spaced.join() === joined.join() && swapped.length === 2 && swapped.every(h => h.includes('simko') && fs.existsSync('.' + h)),
+     `6kw=${joined.length} simko=${swapped.length}`);
+  const none = search(pdp, '<img src=x onerror=alert(1)>');
+  ok('Search with no match offers WhatsApp and never injects the query as markup',
+     none.length === 0 && !!pdp.document.querySelector('.nav-search-ask') && !pdp.document.querySelector('#panelSearchBody img'));
+
+  const badge = coll.document.getElementById('tabCartCount');
+  const hiddenEmpty = badge.hidden;
+  coll.HRL.addToCart(coll.PRODUCTS.find(p => p.stock > 1).id, 0, 2, 0);
+  ok('Tab bar cart count is hidden when empty and follows the cart', hiddenEmpty && !badge.hidden && badge.textContent === '2');
+
+  const ur = boot('collections/inverters.html', '/collections/inverters.html', 'ur');
+  ok('Tab bar and category sheet are translated in Urdu',
+     labels(ur).length === 5 && labels(ur).every(x => /[\u0600-\u06ff]/.test(x)) &&
+     [...ur.document.querySelectorAll('.nav-cat-name')].every(n => /[\u0600-\u06ff]/.test(n.textContent)), labels(ur).join('|'));
+}
+
 console.log('\n================ TESTS: hallroadlahore.com (built) ================\n');
 let pass = 0;
 for (const r of results) { if (r.pass) pass++; console.log(`${r.pass ? 'PASS' : 'FAIL'}  ${r.n}${r.d ? '  [' + r.d + ']' : ''}`); }
