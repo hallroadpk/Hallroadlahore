@@ -107,7 +107,7 @@ Points worth keeping straight:
 
 | SKU | Model | Category | Price | Was |
 |---|---|---|---|---|
-| `HRL-PRV-056` | TOB9SD-VAP (40A) | Voltage Protectors | Rs. 4,999 | Rs. 5,555 (10% off) |
+| `HRL-PRV-056` | TOB9SD-VAP (40A) | Voltage Protectors | Rs. 5,500 | Rs. 6,500 (15% off) |
 
 The first entry in the new **Voltage Protectors** category (added to
 `products.json` → `categories`, the homepage tab strip, the shop-by-category
@@ -159,7 +159,7 @@ collection page.
 
 | SKU | Model | Price | Was |
 |---|---|---|---|
-| `HRL-PRV-057` | TOB9S-VAP 63A (8-in-1 WiFi breaker + kWh meter) | Rs. 3,499 | Rs. 3,900 (10% off) |
+| `HRL-PRV-057` | TOB9S-VAP 63A (8-in-1 WiFi breaker + kWh meter) | Rs. 4,500 | Rs. 5,400 (17% off) |
 
 The TOVA-63T (`HRL-PRV-058`) was removed at the owner's request; do not reuse
 its SKU.
