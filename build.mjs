@@ -90,7 +90,7 @@ for (const p of products) {
       errors.push(`${p.slug}: manual file not found: ${p.manual.url}`);
     }
   }
-  if (!p.oldPrice) warnings.push(`${p.slug}: no oldPrice - the card shows no Save badge (every product should carry a real "was" price)`);
+  if (!p.oldPrice) warnings.push(`${p.slug}: no oldPrice - the card shows no Save badge (fine when there is no real earlier price)`);
   if (p.oldPrice && p.oldPrice <= p.price) warnings.push(`${p.slug}: oldPrice ${p.oldPrice} is not above price ${p.price}`);
   const maxDisc = Math.max(...p.variants.map(v => discount(p, v)));
   const minDisc = Math.min(...p.variants.map(v => discount(p, v)));

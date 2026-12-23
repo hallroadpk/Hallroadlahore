@@ -3254,6 +3254,81 @@
       "isNew": true
     },
     {
+      "id": 64,
+      "slug": "taicon-avp-63-63a-voltage-current-protector",
+      "sku": "HRL-PRV-064",
+      "brand": "Taicon",
+      "category": "VoltageProtectors",
+      "stock": 3,
+      "warranty": "1 year warranty.",
+      "title": {
+        "en": "Taicon AVP-63 63A Adjustable Voltage & Current Protector",
+        "ur": "ٹائیکون AVP-63 63A ایڈجسٹ ایبل وولٹیج اور کرنٹ پروٹیکٹر"
+      },
+      "price": 3499,
+      "summary": {
+        "en": "The Taicon AVP-63 protects your fridge, AC and other appliances by cutting the power when voltage goes too high or too low, or when the load draws too much current. It switches back on by itself once the supply is normal. Two screens show live volts and amps, and you set the limits with the buttons on the front. Rated 63 A, single phase, with a 1 year warranty.",
+        "ur": "ٹائیکون AVP-63 وولٹیج بہت زیادہ یا کم ہونے پر، یا لوڈ زیادہ کرنٹ لینے پر بجلی کاٹ کر آپ کے فریج، اے سی اور دیگر آلات کی حفاظت کرتا ہے۔ سپلائی نارمل ہونے پر خود بحال ہو جاتا ہے۔ دو اسکرینوں پر وولٹ اور ایمپیئر نظر آتے ہیں، اور حدیں سامنے کے بٹنوں سے سیٹ ہوتی ہیں۔ 63A، سنگل فیز، 1 سال وارنٹی کے ساتھ۔"
+      },
+      "features": {
+        "en": [
+          "Over-voltage cut-off, adjustable 230-300 V (factory setting 280 V)",
+          "Under-voltage cut-off, adjustable 140-210 V (factory setting 160 V)",
+          "Over-current cut-off, adjustable 1-63 A",
+          "Switches back on by itself after a fault; delay adjustable 1-600 seconds (factory setting 30 seconds)",
+          "Separate live displays for voltage and current, with warning lights for high voltage, low voltage and high current",
+          "Set everything with the front buttons: SET, up and down. The power button turns the output off by hand",
+          "Compact body, 36 mm wide, for the distribution board",
+          "It does not protect against short circuits: fit a circuit breaker (MCB) before it, and use a qualified electrician",
+          "1 year warranty"
+        ],
+        "ur": [
+          "اوور وولٹیج کٹ آف 230-300V تک ایڈجسٹ ایبل (فیکٹری سیٹنگ 280V)",
+          "انڈر وولٹیج کٹ آف 140-210V تک ایڈجسٹ ایبل (فیکٹری سیٹنگ 160V)",
+          "اوور کرنٹ کٹ آف 1-63A تک ایڈجسٹ ایبل",
+          "خرابی کے بعد خود بحال ہوتا ہے؛ وقفہ 1-600 سیکنڈ (فیکٹری سیٹنگ 30 سیکنڈ)",
+          "وولٹیج اور کرنٹ کے الگ لائیو ڈسپلے، زیادہ وولٹیج، کم وولٹیج اور زیادہ کرنٹ کی وارننگ لائٹس کے ساتھ",
+          "تمام سیٹنگ سامنے کے بٹنوں سے: SET، اوپر اور نیچے۔ پاور بٹن سے آؤٹ پٹ ہاتھ سے بند کی جا سکتی ہے",
+          "کمپیکٹ باڈی، چوڑائی 36mm، ڈسٹری بیوشن بورڈ کے لیے",
+          "یہ شارٹ سرکٹ سے حفاظت نہیں کرتا: اس سے پہلے سرکٹ بریکر (MCB) لگائیں اور ماہر الیکٹریشن سے لگوائیں",
+          "1 سال وارنٹی"
+        ]
+      },
+      "specs": {
+        "Model": "AVP-63",
+        "Brand": "Taicon",
+        "Type": "Adjustable voltage and current protector",
+        "Rated Current": "63 A",
+        "Supply": "Single phase AC 230 V, 50/60 Hz",
+        "Over-Voltage Protection": "230 - 300 V (default 280 V)",
+        "Under-Voltage Protection": "140 - 210 V (default 160 V)",
+        "Over-Current Protection": "1 - 63 A",
+        "Reconnect Delay": "1 - 600 s (default 30 s)",
+        "Display": "Voltage and current",
+        "WiFi / App": "No",
+        "Size": "85 x 36 x 66 mm",
+        "Rated Life": "50,000 operations minimum",
+        "Made In": "China"
+      },
+      "images": [
+        "images/products/taicon-avp-63-1.webp",
+        "images/products/taicon-avp-63-2.webp",
+        "images/products/taicon-avp-63-3.webp"
+      ],
+      "zoomImages": [
+        "images/products/taicon-avp-63-1-hd.webp",
+        "images/products/taicon-avp-63-2-hd.webp",
+        "images/products/taicon-avp-63-3-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "AVP-63 (63A)",
+          "extraCost": 0
+        }
+      ],
+      "isNew": true
+    },
+    {
       "id": 59,
       "slug": "simko-pv-7200-pv-inverter-wapda-sharing",
       "sku": "HRL-INV-059",

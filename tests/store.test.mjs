@@ -120,14 +120,16 @@ ok('Product cards are real <a> links to dedicated product pages',
      eco.every(p => p.warranty === '7 days shop replacement warranty.'));
   /* Larger discounts are allowed only where the owner confirmed the old selling price. */
   const CONFIRMED_WAS_PRICE = new Set(['tomzn-tovpd1-63vae-63a-voltage-protector']);
-  const discounts = CATALOG.filter(p => !CONFIRMED_WAS_PRICE.has(p.slug)).map(p => baseDiscount(p));
-  ok('Every product carries a "was" price and a credible discount (10-25%)',
-     CATALOG.every(p => Number.isFinite(p.oldPrice) && p.oldPrice > p.price) &&
+  /* A "was" price is optional: leave it out when there is no real earlier price. */
+  const discounted = CATALOG.filter(p => p.oldPrice !== undefined);
+  const discounts = discounted.filter(p => !CONFIRMED_WAS_PRICE.has(p.slug)).map(p => baseDiscount(p));
+  ok('Every "was" price is above the price, with a credible discount (10-25%)',
+     discounted.every(p => Number.isFinite(p.oldPrice) && p.oldPrice > p.price) &&
      discounts.every(x => x >= 10 && x <= 25),
      [...new Set(discounts)].sort().join(', ') + '%');
-  ok('Every product card shows a Save badge',
-     d.querySelectorAll('#productGrid .product-card .card-save-badge').length === CATALOG.length,
-     d.querySelectorAll('#productGrid .product-card .card-save-badge').length + '/' + CATALOG.length);
+  ok('Save badge shows on exactly the products with a "was" price',
+     d.querySelectorAll('#productGrid .product-card .card-save-badge').length === discounted.length,
+     d.querySelectorAll('#productGrid .product-card .card-save-badge').length + '/' + discounted.length);
 }
 
 /* category tabs: only categories that have products (+ All) */

@@ -176,6 +176,15 @@ app, and no leakage protection, so keep those claims out of its text. Its
 discount is above the usual 25% limit because the owner confirmed the old price;
 the test lists it in `CONFIRMED_WAS_PRICE`. The 8 photos are on plain white.
 
+### Taicon AVP-63 (Dec 2026)
+
+`HRL-PRV-064`, Voltage Protectors, Rs. 3,499, 1 year warranty (printed on the
+box). It has no `oldPrice`, so no discount shows. At the owner's request it sits
+with the other protectors and has no brand shelf or collection page.
+
+The leaflet and the label on the unit disagree on voltage ranges (leaflet
+230-300V / 140-210V, label 130-300V / 80-210V). The page uses the leaflet.
+
 ### itel & Simko listings, rail controls (Dec 2026)
 
 **Two brands joined the catalog**, taking the homepage to **9 brand rails**
