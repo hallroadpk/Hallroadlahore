@@ -1038,9 +1038,9 @@ const collectionDefs = [
   {
     slug: 'tomzn',
     brand: 'TOMZN',
-    title: 'TOMZN Smart WiFi Protectors & Breakers',
-    description: `Original TOMZN TOB9SD-VAP 40A, TOB9S-VAP 63A and TOVA-63T 63A WiFi smart VA protectors and circuit breakers with Tuya app control, kWh energy metering and voltage / leakage protection from Hall Road Lahore. Rs. ${shippingFee} courier delivery, COD with partial advance or ${advanceDiscountPct}% OFF full advance.`,
-    intro: 'DIN-rail WiFi protectors that guard your fridge, AC and whole circuits from over-voltage, under-voltage, overcurrent and leakage — with live V/A/kWh readings and TuyaSmart / Smart Life app control from anywhere.'
+    title: 'TOMZN Voltage Protectors & Smart WiFi Breakers',
+    description: `Original TOMZN TOVPD1-63VAE 63A voltage and current protector, plus TOB9SD-VAP 40A, TOB9S-VAP 63A and TOVA-63T 63A WiFi models with Tuya app control and kWh metering, from Hall Road Lahore. Rs. ${shippingFee} courier delivery, COD with partial advance or ${advanceDiscountPct}% OFF full advance.`,
+    intro: 'DIN-rail protectors that guard your fridge, AC and whole circuits from over-voltage, under-voltage and overcurrent, with live V/A/kWh readings. Choose a WiFi model for TuyaSmart / Smart Life app control, or the TOVPD1-63VAE for simple button settings without an app.'
   },
   {
     slug: 'simtek',
