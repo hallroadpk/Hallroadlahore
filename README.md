@@ -155,12 +155,14 @@ collection page.
 - Type categories (Inverters, Batteries, …) are untouched: they remain the
   SEO/filtering axis. Brands are a second browse axis, not a replacement.
 
-**Two more TOMZN products** joined `HRL-PRV-056` in Voltage Protectors:
+**One more TOMZN product** joined `HRL-PRV-056` in Voltage Protectors:
 
 | SKU | Model | Price | Was |
 |---|---|---|---|
 | `HRL-PRV-057` | TOB9S-VAP 63A (8-in-1 WiFi breaker + kWh meter) | Rs. 3,499 | Rs. 3,900 (10% off) |
-| `HRL-PRV-058` | TOVA-63T 63A (14-in-1 WiFi breaker + leakage protection) | Rs. 4,999 | Rs. 5,555 (10% off) |
+
+The TOVA-63T (`HRL-PRV-058`) was removed at the owner's request; do not reuse
+its SKU.
 
 Specs come from the TOB9S-VAP manual. Replace the photos with your own counter
 photos when you have them. The products.js
