@@ -119,7 +119,8 @@ ok('Product cards are real <a> links to dedicated product pages',
   ok('EcoFlow warranty matches the global 7-day policy',
      eco.every(p => p.warranty === '7 days shop replacement warranty.'));
   /* Larger discounts are allowed only where the owner confirmed the old selling price. */
-  const CONFIRMED_WAS_PRICE = new Set(['tomzn-tovpd1-63vae-63a-voltage-protector']);
+  const CONFIRMED_WAS_PRICE = new Set(['tomzn-tovpd1-63vae-63a-voltage-protector',
+    'automatic-fire-extinguishing-device-distribution-box-din-rail']);
   /* A "was" price is optional: leave it out when there is no real earlier price. */
   const discounted = CATALOG.filter(p => p.oldPrice !== undefined);
   const discounts = discounted.filter(p => !CONFIRMED_WAS_PRICE.has(p.slug)).map(p => baseDiscount(p));
@@ -195,6 +196,7 @@ const DISCOUNT_MARK = new Set([
   'instant-electric-water-heater-tap-digital-display',
   'solar-panel-water-drain-clip-stainless-steel-10pcs',
   'solar-panel-water-drain-clip-plastic-10pcs',
+  'automatic-fire-extinguishing-device-distribution-box-din-rail',
 ]);
 ok('Branded cards show a small transparent brand mark (unbranded + Energy MPPT excluded)',
    d.querySelectorAll('#productGrid .product-card .product-brand-mark').length ===
@@ -205,7 +207,7 @@ ok('EcoFlow logo mark is small (36px wide)',
    [...d.querySelectorAll('#productGrid .product-brand-mark.eco img')].every(img => img.getAttribute('width') === '36'));
 ok('Unbranded cards (water tap + drain clips) show a transparent discount mark instead of a brand',
    d.querySelectorAll('#productGrid .product-discount-mark').length === DISCOUNT_MARK.size &&
-   [...d.querySelectorAll('#productGrid .product-discount-mark')].every(el => /^(10|14|15|20|21|25)% OFF$/.test(el.textContent.trim())));
+   [...d.querySelectorAll('#productGrid .product-discount-mark')].every(el => /^(10|14|15|20|21|25|30)% OFF$/.test(el.textContent.trim())));
 ok('Energy MPPT card has no mark (photo already carries the logo)',
    !d.querySelector('#productGrid .product-card[aria-label*="Energy MPPT"] .product-brand-mark') &&
    !d.querySelector('#productGrid .product-card[aria-label*="Energy MPPT"] .product-discount-mark'));

@@ -185,6 +185,17 @@ with the other protectors and has no brand shelf or collection page.
 The leaflet and the label on the unit disagree on voltage ranges (leaflet
 230-300V / 140-210V, label 130-300V / 80-210V). The page uses the leaflet.
 
+### Fire extinguishing device QRR0.01G (Dec 2026)
+
+`HRL-PRV-065`, Voltage Protectors, Rs. 1,750 (was Rs. 2,500, confirmed by the
+owner, so it is in `CONFIRMED_WAS_PRICE`), 7 days shop replacement. The unit and
+its box carry no brand, so it is listed under the store's own `G Power` brand,
+like the water heater tap. Do not add another seller's brand name to it.
+
+The facts come from the label and box. The 0.1 m³ space, size and "no power"
+come from the maker's information for the same model. The 10 years is service
+life, not warranty.
+
 ### itel & Simko listings, rail controls (Dec 2026)
 
 **Two brands joined the catalog**, taking the homepage to **9 brand rails**
