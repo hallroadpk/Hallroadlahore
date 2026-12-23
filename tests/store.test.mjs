@@ -1770,6 +1770,12 @@ ok('Product cards have WhatsApp quick-order button', d.querySelectorAll('#produc
      !pdp.document.getElementById('tabBar') && !!pdp.document.querySelector('.pdp-mobile-cta') &&
      !!pdp.document.getElementById('headerSearchBtn'));
 
+  /* One search on phones: the header box is hidden in both the critical CSS and styles.css. */
+  const phoneHides = src => /@media \(max-width: ?760px\) ?\{(?:[^{}]|\{[^{}]*\})*\.search-bar ?\{ ?display: ?none;? ?\}/.test(src);
+  ok('Phones show a single search: header box hidden, tab bar Search present',
+     phoneHides(fs.readFileSync('styles.css', 'utf8')) && phoneHides(fs.readFileSync('index.html', 'utf8').match(/<style>[\s\S]*?<\/style>/)[0]) &&
+     home.document.querySelectorAll('.tab-bar [data-action="open-search"]').length === 1);
+
   home.document.querySelector('.tab-bar [data-action="open-categories"]').click();
   const cats = [...home.document.querySelectorAll('#categorySheetGrid a')].map(a => a.getAttribute('href'));
   ok('Category sheet opens and every link leads to a real page or a real category filter',
