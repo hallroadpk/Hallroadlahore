@@ -222,6 +222,8 @@ loads `app.js`.
 - **Search panel** works on every one of those pages (search used to exist only
   on the homepage). Words match in any order, and `6 kw` finds `6kw`. The
   homepage search box uses the same matcher (`matchesSearch()`).
+- **One search per screen**: on phones the homepage header box is hidden (in
+  `styles.css` and the critical CSS in `index.html`); wider screens keep it.
 - **Category sheet** reads `products.json`, so new categories show up by
   themselves. When a category gets its own `/collections/` page, add it to
   `CATEGORY_PAGES` in `app.js`.
