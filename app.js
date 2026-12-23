@@ -276,7 +276,8 @@
   var DISCOUNT_CARD_MARK_SLUGS = {
     'instant-electric-water-heater-tap-digital-display': true,
     'solar-panel-water-drain-clip-stainless-steel-10pcs': true,
-    'solar-panel-water-drain-clip-plastic-10pcs': true
+    'solar-panel-water-drain-clip-plastic-10pcs': true,
+    'automatic-fire-extinguishing-device-distribution-box-din-rail': true
   };
   function baseDiscount(p) {
     var now = variantPrice(p, 0), was = variantOldPrice(p, 0);

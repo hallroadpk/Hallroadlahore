@@ -3329,6 +3329,85 @@
       "isNew": true
     },
     {
+      "id": 65,
+      "slug": "automatic-fire-extinguishing-device-distribution-box-din-rail",
+      "sku": "HRL-PRV-065",
+      "brand": "G Power",
+      "category": "VoltageProtectors",
+      "stock": 100,
+      "warranty": "7 days shop replacement warranty.",
+      "title": {
+        "en": "Automatic Fire Extinguishing Device for Distribution Box - DIN Rail",
+        "ur": "ڈسٹری بیوشن باکس کے لیے خودکار آگ بجھانے والا آلہ - DIN ریل"
+      },
+      "price": 1750,
+      "oldPrice": 2500,
+      "summary": {
+        "en": "A small aerosol fire extinguisher that clips onto the DIN rail inside your distribution box or solar DB, next to the breakers. If a flame reaches its heat-sensing wires, or the heat inside the box reaches about 170°C, it goes off by itself and releases an aerosol to put the fire out. It needs no electricity and no battery. Model QRR0.01G, for closed boxes up to 0.1 m³ (100 litres). It works once and is then replaced.",
+        "ur": "ایک چھوٹا ایروسول فائر ایکسٹنگوشر جو ڈسٹری بیوشن باکس یا سولر DB کے اندر بریکرز کے ساتھ DIN ریل پر لگتا ہے۔ اگر شعلہ اس کی حرارت محسوس کرنے والی تاروں تک پہنچے، یا باکس کے اندر حرارت تقریباً 170°C ہو جائے، تو یہ خود چل کر آگ بجھانے کے لیے ایروسول چھوڑتا ہے۔ اسے بجلی یا بیٹری کی ضرورت نہیں۔ ماڈل QRR0.01G، 0.1 مکعب میٹر (100 لیٹر) تک کے بند باکس کے لیے۔ یہ ایک بار کام کرتا ہے، پھر تبدیل کیا جاتا ہے۔"
+      },
+      "features": {
+        "en": [
+          "Goes off by itself at an open flame or about 170°C, day or night",
+          "No electricity, battery or wiring needed, so it still works in a power cut",
+          "Clips onto the standard 35 mm DIN rail beside your breakers",
+          "Two 10 cm heat-sensing wires, one on each side. They are not power wires: never connect them to electricity",
+          "10 g of extinguishing agent, for a closed box up to 0.1 m³ (100 litres)",
+          "Marked EN 15276-1:2019 and EN 15276-2:2019, with a 10 year service life printed on the unit",
+          "Single use. The body gets very hot after it goes off, so do not touch it until it has cooled",
+          "Keep both ends clear and do not open the unit. Have a qualified electrician fit it",
+          "An extra layer of safety only: you still need proper breakers, correct wiring and a hand-held fire extinguisher",
+          "7 days shop replacement warranty"
+        ],
+        "ur": [
+          "کھلے شعلے یا تقریباً 170°C پر خود چل جاتا ہے، دن ہو یا رات",
+          "بجلی، بیٹری یا وائرنگ کی ضرورت نہیں، اس لیے لوڈشیڈنگ میں بھی کام کرتا ہے",
+          "بریکرز کے ساتھ عام 35mm DIN ریل پر لگ جاتا ہے",
+          "دونوں طرف 10cm کی حرارت محسوس کرنے والی تار۔ یہ بجلی کی تاریں نہیں ہیں: انہیں کبھی بجلی سے نہ جوڑیں",
+          "10 گرام آگ بجھانے والا مواد، 0.1 مکعب میٹر (100 لیٹر) تک کے بند باکس کے لیے",
+          "یونٹ پر EN 15276-1:2019 اور EN 15276-2:2019 اور 10 سال سروس لائف درج ہے",
+          "صرف ایک بار استعمال۔ چلنے کے بعد باڈی بہت گرم ہوتی ہے، ٹھنڈا ہونے تک ہاتھ نہ لگائیں",
+          "دونوں سرے کھلے رکھیں اور یونٹ کو نہ کھولیں۔ ماہر الیکٹریشن سے لگوائیں",
+          "یہ صرف اضافی حفاظت ہے: درست بریکر، صحیح وائرنگ اور عام فائر ایکسٹنگوشر پھر بھی ضروری ہیں",
+          "7 دن کی شاپ ریپلیسمنٹ وارنٹی"
+        ]
+      },
+      "specs": {
+        "Model": "QRR0.01G",
+        "Type": "Heat (hot) aerosol fire extinguishing device",
+        "Activation": "Automatic, at open flame or 170°C",
+        "Power Needed": "None",
+        "Agent Weight": "10 g",
+        "Extinguishing Density": "100 g/m³",
+        "Protected Space": "Closed box up to 0.1 m³ (100 litres)",
+        "Heat-Sensing Wires": "2 x 10 cm",
+        "Mounting": "35 mm DIN rail",
+        "Operating Temperature": "-50°C to +90°C",
+        "Casing Temperature After Use": "Up to 200°C",
+        "Service Life": "10 years",
+        "Standards Marked": "EN 15276-1:2019, EN 15276-2:2019, CE",
+        "Size": "About 77 x 66 x 19 mm",
+        "Made In": "China"
+      },
+      "images": [
+        "images/products/fire-extinguishing-device-qrr0-01g-1.webp",
+        "images/products/fire-extinguishing-device-qrr0-01g-2.webp",
+        "images/products/fire-extinguishing-device-qrr0-01g-3.webp"
+      ],
+      "zoomImages": [
+        "images/products/fire-extinguishing-device-qrr0-01g-1-hd.webp",
+        "images/products/fire-extinguishing-device-qrr0-01g-2-hd.webp",
+        "images/products/fire-extinguishing-device-qrr0-01g-3-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "QRR0.01G (10 g)",
+          "extraCost": 0
+        }
+      ],
+      "isNew": true
+    },
+    {
       "id": 59,
       "slug": "simko-pv-7200-pv-inverter-wapda-sharing",
       "sku": "HRL-INV-059",

@@ -242,7 +242,7 @@ const toSrc = (x) => /^https?:/i.test(x) ? x : '/' + String(x).replace(/^\/+/, '
 const thumbSrc = (x) => /\.webp$/i.test(x) ? x.replace(/\.webp$/, '-400.webp') : x;
 /* Small transparent mark in the top-left of every product photo.
    - EcoFlow: compact logo (36px) with transparent background.
-   - Unbranded products (water tap, drain clips): discount text instead of a
+   - Unbranded products (water tap, drain clips, fire device): discount text instead of a
      brand, because the photo has no logo to show.
    - Energy MPPT: no mark at all — the product photo already carries the logo. */
 const NO_CARD_MARK_SLUGS = new Set(['energy-mppt-80a-solar-charge-controller']);
@@ -250,6 +250,7 @@ const DISCOUNT_CARD_MARK_SLUGS = new Set([
   'instant-electric-water-heater-tap-digital-display',
   'solar-panel-water-drain-clip-stainless-steel-10pcs',
   'solar-panel-water-drain-clip-plastic-10pcs',
+  'automatic-fire-extinguishing-device-distribution-box-din-rail',
 ]);
 function brandMark(product) {
   if (NO_CARD_MARK_SLUGS.has(product.slug)) return '';
