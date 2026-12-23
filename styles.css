@@ -275,6 +275,7 @@ html[dir="rtl"] .discount-badge { left: auto; right: 10px; }
 
 /* ---------- 8. Reviews / trust / footer ---------- */
 .reviews-section, .trust-section-wrap { max-width: var(--maxw); margin: 40px auto; padding: 0 16px; }
+.review-empty { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
 .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
 .review-card { background: #fff; padding: 18px; border-radius: 12px; border: 1px solid var(--line); }
 .stars { color: var(--amber); font-size: 16px; margin-bottom: 8px; letter-spacing: 1px; }
@@ -2171,7 +2172,8 @@ body.page-product { overflow-x: clip; }
   .pdp-shop-actions { width: 100%; }
   .pdp-shop-btn { flex: 1; }
   .pdp-reviews-grid {
-    grid-template-columns: repeat(3, minmax(245px, 1fr));
+    /* One column per item, so one review (or the empty note) fills the width. */
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(245px, 1fr);
     overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px;
   }
   .pdp-review-card { scroll-snap-align: start; }
@@ -4486,7 +4488,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ===================== CARD STAR RATING ==================
-   Real aggregate from the seeded verified reviews (CFG.reviews) — shown only
+   Real aggregate from customer reviews (CFG.reviews) — shown only
    when the product actually has reviews, never invented. Bare selector on
    purpose: the "no border/outline/radius on a product card" test scans rules
    whose selector mentions .product-card. */

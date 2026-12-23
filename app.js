@@ -62,9 +62,8 @@
     if (!p.isNew) return null;
     return el('span', { class: 'card-new-badge', text: 'NEW', 'aria-hidden': 'true' });
   }
-  /* Card star rating — real aggregate of the seeded verified reviews
-     (CFG.reviews) for this SKU. Products without reviews show nothing:
-     the rating is never invented. */
+  /* Card star rating — real aggregate of the customer reviews
+     (CFG.reviews) for this SKU. The rating is never invented. */
   function productRating(p) {
     if (!p || !p.sku || !Array.isArray(CFG.reviews)) return null;
     var list = CFG.reviews.filter(function (r) {
@@ -75,8 +74,10 @@
     return { avg: (sum / list.length), count: list.length };
   }
   function ratingNode(p) {
+    /* No reviews anywhere yet: no row at all, rather than "0.0 (0)" on every card. */
+    if (!(CFG.reviews || []).length) return null;
     var rt = productRating(p);
-    /* Always return a row: unrated products get an aria-hidden empty state with
+    /* Otherwise always return a row: unrated products get an aria-hidden empty state with
        the identical box height, so prices across a grid row never shift by the
        presence (or absence) of stars. */
     if (!rt) {
@@ -100,6 +101,7 @@
      Add it (or the empty spacer) so ratings match the homepage and every
      price in a row sits on the same baseline. Idempotent via the guard. */
   function hydrateCardRatings() {
+    if (!(CFG.reviews || []).length) return;
     var cards = document.querySelectorAll('.product-card');
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
@@ -2826,7 +2828,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
       el('div', { class: 'pdp-comm-form-head' }, [
         el('strong', { text: prod
           ? (lang === 'ur' ? 'اس پروڈکٹ پر ریویو لکھیں' : 'Write a review for ' + prod.title.en)
-          : (lang === 'ur' ? 'اپنا تجربہ شیئر کریں' : 'Write a Verified Store Review') }),
+          : (lang === 'ur' ? 'اپنا تجربہ شیئر کریں' : 'Write a Review') }),
         el('button', {
           type: 'button', class: 'pdp-comm-close',
           'aria-label': lang === 'ur' ? 'بند کریں' : 'Close form',
@@ -3193,8 +3195,18 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var combined = remote.map(function (r) {
       return { sku: r.sku, name: r.name, city: r.city, stars: r.stars, verified: r.verified, en: r.text, ur: r.text };
     }).concat(CFG.reviews || []);
-    /* Cap the homepage wall: the catalog seeds one verified review per product
-       (48 now), and dumping every card here would bury the rest of the page.
+    var head = $('#reviewsHeading');
+    if (head) {
+      head.textContent = combined.length
+        ? (lang === 'ur' ? 'کسٹمرز کی رائے' : 'What Our Customers Say')
+        : (lang === 'ur' ? 'اپنا تجربہ بتائیں' : 'Share Your Experience');
+    }
+    if (!combined.length) {
+      host.appendChild(el('p', { class: 'review-empty', text: lang === 'ur'
+        ? 'کیا آپ نے ہم سے خریداری کی ہے؟ سب سے پہلا ریویو لکھیں یا کوئی سوال پوچھیں۔'
+        : 'Bought from us? Be the first to write a review, or ask us a question.' }));
+    }
+    /* Cap the homepage wall so reviews never bury the rest of the page.
        Product pages keep their own exact-SKU top-3 selection. */
     combined.slice(0, 9).forEach(function (r) {
       host.appendChild(el('div', { class: 'review-card' }, [
@@ -3233,7 +3245,7 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var block = $('#pdpReviewsBlock');
     var grid = $('#pdpReviewsGrid');
     var all = (CFG.reviews || []);
-    if (!block || !grid || !all.length) return;
+    if (!block || !grid) return;
     var p = prodArg || findProduct(modal.productId);
     var pSku = (p && p.sku) ? String(p.sku).toUpperCase() : '';
     var cat = (p && p.category) ? p.category.toLowerCase() : '';
@@ -3275,15 +3287,20 @@ function $(sel, root) { return (root || document).querySelector(sel); }
         ])
       ]));
     });
+    if (!pick.length) {
+      grid.appendChild(el('p', { class: 'review-empty', text: lang === 'ur'
+        ? 'ابھی کوئی ریویو نہیں۔ اگر آپ نے یہ خریدا ہے تو سب سے پہلا ریویو لکھیں۔'
+        : 'No reviews yet. If you bought this, be the first to write one.' }));
+    }
     var hd = $('#pdpReviewsHeading');
-    if (hd) hd.textContent = lang === 'ur' ? 'تصدیق شدہ کسٹمرز کی رائے' : 'Verified store reviews';
+    if (hd) hd.textContent = lang === 'ur' ? 'کسٹمرز کی رائے' : 'Customer reviews';
     var exactEntries = scored.filter(function (x) { return x.exact; });
     var exactCount = exactEntries.length;
     var sub = $('#pdpReviewsSub');
     if (sub) {
       sub.textContent = exactCount > 0
-        ? (lang === 'ur' ? 'اس پروڈکٹ کے ریویوز شامل · پورے پاکستان کے خریدار' : exactCount + ' for this model · Real buyers across Pakistan')
-        : (lang === 'ur' ? 'پورے پاکستان کے اصلی خریدار' : 'Real buyers across Pakistan');
+        ? (lang === 'ur' ? 'اس پروڈکٹ کے ریویوز: ' + exactCount : exactCount + ' for this product')
+        : '';
     }
     var revBtn = $('#openReviewFormBtn');
     if (revBtn) revBtn.textContent = lang === 'ur' ? '★ ریویو لکھیں' : '★ Write a Review';
@@ -4151,7 +4168,6 @@ function $(sel, root) { return (root || document).querySelector(sel); }
     var cartTitle = $('#cartDrawerTitle'); if (cartTitle) cartTitle.textContent = t('yourCart');
     var coBtn = $('[data-action="open-checkout"]'); if (coBtn) coBtn.textContent = t('checkout');
     var coTitle = $('#checkoutTitle'); if (coTitle) coTitle.textContent = t('completeOrder');
-    var revHead = $('#reviewsHeading'); if (revHead) revHead.textContent = lang === 'ur' ? 'کسٹمرز کی رائے' : 'What Our Customers Say';
     var seoTitle = $('#catalogSeoTitle');
     if (seoTitle) seoTitle.textContent = lang === 'ur'
       ? 'سولر انورٹرز، MPPT کنٹرولرز اور بیٹری چارجرز — ہال روڈ لاہور'

@@ -34,9 +34,9 @@ There is **no runtime dependency and no build server**. Everything a visitor nee
 | `variantLabel` | *(optional)* `{ "en": "Pack", "ur": "پیک" }` — the heading above the `variants` buttons. Defaults to "Select option". |
 | `sizes` | *(optional)* a Size selector, e.g. `[{ "name": "30mm" }, { "name": "35mm" }]`. A size never changes the price; the choice is shown in the cart and in the WhatsApp order. Leave it out for products that come in one size. |
 
-### EcoFlow catalogue (price-list import)
+### EcoFlow catalogue
 
-The 18 EcoFlow products were added from the EcoFlow Pakistan price list. The selling `price` is **`RRP + 5%`** (rounded up to the nearest Rs. 100), and `oldPrice` is the struck-through "was" price calculated so the saving shows **15% off** for models up to Rs. 150,000 and **20% off** above that. The dealer **`RDP`** and the old **`Retailer Price`** column are deliberately not published. All products currently have stock; EcoFlow items are set to 5 units with the same **7-day replacement** policy as the rest of the store. Each model has a photo gallery; the seven RAPID Magnetic 10,000mAh angles were supplied by the shop owner. Some gallery shots are representative of the model family — replace them with exact SKU photos when available.
+The 18 EcoFlow products are in `products.json`. All products currently have stock; EcoFlow items are set to 5 units with the same **7-day replacement** policy as the rest of the store. Each model has a photo gallery; the seven RAPID Magnetic 10,000mAh angles were supplied by the shop owner. Some gallery shots are representative of the model family — replace them with exact SKU photos when available.
 
 ### MUST Power MAGNUM-DUAL 4.2KW / 6.2KW hybrid inverters (Dec 2026)
 
@@ -50,9 +50,7 @@ Two hybrid inverters were added from the MUST Power MAGNUM-DUAL series datasheet
 
 Both are `category: "Inverters"`, so they inherit the **100% advance** payment rule
 and the 5-year warranty (2 years parts + 3 years service) recorded in each product's
-`warranty` field. The "was" prices sit at the top of the published market range
-(MUST Power Pakistan lists Rs. 105,000 / Rs. 125,000 MRP) and keep the discount at
-the honest 10/15/20% the test suite enforces — do not inflate them.
+`warranty` field.
 
 Specs come from the official datasheet. `6kw`-class units are flagged as heavy cargo
 in `isHeavyCargoProduct()`; the MAGNUM units are only 7.2kg / 9.0kg, so they ship as
@@ -68,11 +66,6 @@ The fully-featured flagship of the MUST range and mechanically different from th
 MAGNUM units: **IP65 outdoor-rated**, **two MPPT trackers** (2 × 15A, one string
 each) across a **120–500VDC** window, **125A** charging and a **fan-less** natural
 cooling design. 30kg net, 480 × 420 × 215mm, H4/MC4 DC connectors.
-
-Priced from the published market: MUST Power's own site lists this at Rs 265,000 MRP
-(currently Rs 225,000) and other dealers quote Rs 220,000–245,000, so Rs 215,000
-under-cuts the market while still leaving margin. The Rs 239,000 "was" keeps the
-discount at the honest 10% the suite enforces.
 
 > **Batteries.** This is a 48V inverter, so it needs a 48V battery bank (or a
 > 51.2V LiFePO4 pack). The catalog has no battery category yet — add one before
@@ -90,10 +83,6 @@ The slim wall-mount line between the MAGNUM and LIONEX series. Both support
 lithium BMS over RS485. Note the 4KW is 24V and the 6KW is 48V — the 4KW pairs with
 a 24V bank, the 6KW needs 48V.
 
-`oldPrice` is anchored to the market MRP (Rs 135,000 / Rs 160,000 on MUST Power's
-own site) and tuned so the badge shows an exact 20% / 15% — the 10/15/20 rule the
-test suite enforces. Do not inflate it.
-
 ### MUST Power MAXIMUS 48100 lithium battery (Dec 2026)
 
 | SKU | Model | Format | Energy | Price |
@@ -109,10 +98,7 @@ Points worth keeping straight:
 - **This is a 48V/51.2V module.** It suits the OPTIMUM 6KW (`HRL-INV-041`) and
   LIONEX 6KW (`HRL-INV-039`). It does **not** suit the OPTIMUM 4KW
   (`HRL-INV-040`), which is 24V. Voltage is the first thing to check.
-- **No `oldPrice`.** The site has no confirmed MRP for this unit, so it shows no
-  discount badge rather than an invented one. Hall Road market range for a
-  5.12kWh LiFePO4 pack is roughly Rs 225,000–248,500 (August–December 2026);
-  Rs 235,000 sits mid-band. Add `oldPrice` only if a real MRP is confirmed.
+- **No `oldPrice`**, so it shows no discount badge.
 - 6000 cycles @ 80% DOD, 100A continuous charge/discharge, CAN 2.0 /
   RS485 / RS232, up to 15 modules in parallel (76.8kWh), 45kg.
 - Warrantied like the inverters: 5 years total — 2 years parts + 3 years service.
@@ -135,13 +121,9 @@ auto reclosing, countdown, timing, circulate, inching and TuyaSmart /
 Smart Life app control with Alexa & Google Assistant. Specs come from the
 model label on the unit (IEC60947-1, CE).
 
-- **Price rationale:** Rs. 4,999 is the asking price; the Rs. 5,555 "was"
-  keeps the badge at the honest 10% the test suite allows (10/15/20 only).
-  Replace `oldPrice` if a real MRP is confirmed.
 - Gallery: 9 photos in `images/products/tomzn-tob9sd-vap-{1..9}.webp` with
   `-400` thumbs and `-hd` zoom copies (marketing shot, both angles, wiring
-  diagram, app/statistics/feature posters, side-label specs). The
-  alladin.pk screenshot was reference only and is not shipped.
+  diagram, app/statistics/feature posters, side-label specs).
 - Not full-advance: the category is not on the 100% advance list, so it
   ships COD with the normal Rs. 500 booking advance.
 
@@ -180,9 +162,8 @@ collection page.
 | `HRL-PRV-057` | TOB9S-VAP 63A (8-in-1 WiFi breaker + kWh meter) | Rs. 3,499 | Rs. 3,900 (10% off) |
 | `HRL-PRV-058` | TOVA-63T 63A (14-in-1 WiFi breaker + leakage protection) | Rs. 4,999 | Rs. 5,555 (10% off) |
 
-Specs come from the TOB9S-VAP manual and Pakistani retailer listings; photos
-were pulled from supplier listings (alladin.pk / Amazon / smartfuture.pk) —
-replace them with your own counter photos when you have them. The products.js
+Specs come from the TOB9S-VAP manual. Replace the photos with your own counter
+photos when you have them. The products.js
 size gate moved from 2500 to 3000 bytes/product to fit the richer bilingual
 entries.
 
@@ -204,8 +185,8 @@ G Power) and **13 collection pages** (sitemap now 48 products + 24 URLs):
   the 4 photos are the owner's counter shots, auto-oriented and converted.
 - The itel Pro listings are published ahead of stock (owner request) — they
   show the real out-of-stock state and their slugs are whitelisted in
-  `tests/store.test.mjs` (`OUT_OF_STOCK`). Prices track Dec 2026 PK dealer
-  listings; itel Pro IP54 carries a 3-year replacement warranty.
+  `tests/store.test.mjs` (`OUT_OF_STOCK`). itel Pro IP54
+  carries a 3-year replacement warranty.
 - **Rail controls**: each brand rail now has circular ‹ › buttons (desktop,
   only when the rail actually overflows) plus page-colored edge fades and a
   one-time chevron pulse when the shelf first scrolls into view — reduced
@@ -228,6 +209,12 @@ loads `app.js`.
   themselves. When a category gets its own `/collections/` page, add it to
   `CATEGORY_PAGES` in `app.js`.
 - There is no Login tab because the store has no customer accounts.
+
+### What is published (Dec 2026)
+
+`_config.yml` keeps this README, the internal docs, tests and build tools off
+hallroadlahore.com. The GitHub repository itself is public, so never write
+costs, margins, supplier prices or customer details in any file here.
 
 ### Site-wide audit (Dec 2026)
 
@@ -288,7 +275,7 @@ no browser or `rsvg` needed. If you change the bolt, regenerate all of:
 
 ### Storefront interface (Dec 2026)
 
-Two merchandising patterns taken from the reference storefront (alladin.pk):
+Merchandising patterns on the homepage:
 
 1. **MUST Power brand banner** (`images/must-banner.webp`) sits under the EcoFlow and
    Simtek banners on the homepage and links to `/collections/inverters.html`. It is
@@ -323,7 +310,7 @@ Everything the shop needs to know lives in `site.config.js`, and every place you
 - `payment` — **EasyPaisa & JazzCash only (`0313-8085023`)** (no bank accounts displayed on-site), tiered COD partial advance (`Rs. 500` / `Rs. 1,000` / `Rs. 3,000` / full `Rs. 50,000+`), mandatory 100% advance on Inverters, MPPT controllers & EcoFlow power stations/batteries, and `4%` full-advance discount.
 - WhatsApp quick-reply templates & Meta Cloud API auto-messaging guide: see [`docs/WHATSAPP-TEMPLATES.md`](docs/WHATSAPP-TEMPLATES.md).
 - `policy.*` — warranty default, return window, who pays return shipping
-- `reviews` — one seeded, verified review per product (48 entries) driving the star ratings, the PDP review section, the homepage wall (capped at 9 cards) and Google `aggregateRating` JSON-LD. Star policy (owner directive, Dec 2026): **all Simtek products = 5★**; EcoFlow, MUST Power, Alkaram and TOMZN = 4★; Energy, G Power, Simko and itel = 3★. Reviews are bilingual (`en` + `ur`); keep every product on exactly one entry unless you intend to change its average.
+- `reviews` — real customer reviews only, empty until you add some. Each one shows on its product page and the homepage and is sent to Google as a rating, so never add a review a customer did not write. Set `verified: true` only after matching it to an order.
 - `orderEndpoint` — paste your Cloudflare Worker URL (see below) so orders are also logged server-side
 - `analytics.*` — paste GA4 / Meta / TikTok IDs to switch tracking on (off by default)
 

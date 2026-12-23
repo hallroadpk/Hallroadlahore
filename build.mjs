@@ -934,8 +934,8 @@ ${siteHeader('shop')}
       <span id="write-review" class="anchor-offset" aria-hidden="true"></span>
       <div class="pdp-reviews-head">
         <div class="pdp-reviews-title-wrap">
-          <h2 id="pdpReviewsHeading">Verified store reviews</h2>
-          <span class="pdp-reviews-sub" id="pdpReviewsSub">Real buyers across Pakistan</span>
+          <h2 id="pdpReviewsHeading">Customer reviews</h2>
+          <span class="pdp-reviews-sub" id="pdpReviewsSub"></span>
         </div>
         <div class="pdp-community-actions">
           <button type="button" class="pdp-comm-btn primary" id="openReviewFormBtn" aria-expanded="false" aria-controls="pdpReviewFormWrap">&#9733; Write a Review</button>
