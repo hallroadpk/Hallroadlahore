@@ -118,7 +118,9 @@ ok('Product cards are real <a> links to dedicated product pages',
   ok('EcoFlow stock is set to 5 units', eco.every(p => p.stock === 5));
   ok('EcoFlow warranty matches the global 7-day policy',
      eco.every(p => p.warranty === '7 days shop replacement warranty.'));
-  const discounts = CATALOG.map(p => baseDiscount(p));
+  /* Larger discounts are allowed only where the owner confirmed the old selling price. */
+  const CONFIRMED_WAS_PRICE = new Set(['tomzn-tovpd1-63vae-63a-voltage-protector']);
+  const discounts = CATALOG.filter(p => !CONFIRMED_WAS_PRICE.has(p.slug)).map(p => baseDiscount(p));
   ok('Every product carries a "was" price and a credible discount (10-25%)',
      CATALOG.every(p => Number.isFinite(p.oldPrice) && p.oldPrice > p.price) &&
      discounts.every(x => x >= 10 && x <= 25),

@@ -3249,6 +3249,90 @@
       "isNew": true
     },
     {
+      "id": 63,
+      "slug": "tomzn-tovpd1-63vae-63a-voltage-protector",
+      "sku": "HRL-PRV-063",
+      "brand": "TOMZN",
+      "category": "VoltageProtectors",
+      "stock": 10,
+      "warranty": "7 days shop replacement warranty. Tested before dispatch.",
+      "title": {
+        "en": "TOMZN TOVPD1-63VAE 63A Voltage & Current Protector with kWh Meter",
+        "ur": "ٹومزن TOVPD1-63VAE 63A وولٹیج اور کرنٹ پروٹیکٹر — kWh میٹر کے ساتھ"
+      },
+      "price": 3499,
+      "oldPrice": 5499,
+      "summary": {
+        "en": "The TOMZN TOVPD1-63VAE cuts the power when voltage goes too high or too low, or when the load draws too much current, and switches it back on by itself once the supply is normal. One screen shows live volts, amps and units (kWh). You set the limits with the buttons on the front, so no app or WiFi is needed. Rated 63 A, single phase, fits a 35 mm DIN rail.",
+        "ur": "ٹومزن TOVPD1-63VAE وولٹیج بہت زیادہ یا کم ہونے پر، یا لوڈ زیادہ کرنٹ لینے پر بجلی کاٹ دیتا ہے، اور سپلائی نارمل ہونے پر خود بحال کر دیتا ہے۔ ایک ہی اسکرین پر وولٹ، ایمپیئر اور یونٹ (kWh) نظر آتے ہیں۔ حدیں سامنے کے بٹنوں سے سیٹ ہوتی ہیں، ایپ یا وائی فائی کی ضرورت نہیں۔ 63A، سنگل فیز، 35mm DIN ریل پر لگتا ہے۔"
+      },
+      "features": {
+        "en": [
+          "Over-voltage cut-off, adjustable 230-300 V (factory setting 270 V)",
+          "Under-voltage cut-off, adjustable 140-210 V (factory setting 170 V)",
+          "Over-current cut-off, adjustable 1-63 A (factory setting 40 A)",
+          "Switches back on by itself after a fault; delay adjustable 1-500 seconds (factory setting 30 seconds)",
+          "Three-line display: live voltage, live current and total units used (kWh); press the up button to see kW",
+          "Set everything with the front buttons: hold SET for 3 seconds, then use up and down",
+          "Compact 2-module body, 36 mm wide, for a 35 mm DIN rail in the distribution board",
+          "Use it together with a circuit breaker, and have it fitted by a qualified electrician"
+        ],
+        "ur": [
+          "اوور وولٹیج کٹ آف 230-300V تک ایڈجسٹ ایبل (فیکٹری سیٹنگ 270V)",
+          "انڈر وولٹیج کٹ آف 140-210V تک ایڈجسٹ ایبل (فیکٹری سیٹنگ 170V)",
+          "اوور کرنٹ کٹ آف 1-63A تک ایڈجسٹ ایبل (فیکٹری سیٹنگ 40A)",
+          "خرابی کے بعد خود بحال ہوتا ہے؛ وقفہ 1-500 سیکنڈ (فیکٹری سیٹنگ 30 سیکنڈ)",
+          "تین لائن ڈسپلے: وولٹیج، کرنٹ اور کل استعمال شدہ یونٹ (kWh)؛ kW دیکھنے کے لیے اوپر والا بٹن دبائیں",
+          "تمام سیٹنگ سامنے کے بٹنوں سے: SET کو 3 سیکنڈ دبائیں، پھر اوپر اور نیچے والے بٹن استعمال کریں",
+          "کمپیکٹ 2 ماڈیول باڈی، چوڑائی 36mm، ڈسٹری بیوشن بورڈ کی 35mm DIN ریل کے لیے",
+          "اسے سرکٹ بریکر کے ساتھ لگائیں، اور کسی ماہر الیکٹریشن سے لگوائیں"
+        ]
+      },
+      "specs": {
+        "Model": "TOVPD1-63VAE",
+        "Brand": "TOMZN",
+        "Type": "Voltage and current protector with kWh meter",
+        "Rated Current": "63 A",
+        "Supply": "Single phase AC 230 V, 50/60 Hz",
+        "Over-Voltage Protection": "230 - 300 V (default 270 V)",
+        "Under-Voltage Protection": "140 - 210 V (default 170 V)",
+        "Over-Current Protection": "1 - 63 A (default 40 A)",
+        "Reconnect Delay": "1 - 500 s (default 30 s)",
+        "Display": "Voltage, current, energy (kWh)",
+        "WiFi / App": "No",
+        "Size": "85 x 36 mm (front)",
+        "Mounting": "35 mm DIN rail",
+        "Wiring": "L and N in at the top, out at the bottom"
+      },
+      "images": [
+        "images/products/tomzn-tovpd1-63vae-1.webp",
+        "images/products/tomzn-tovpd1-63vae-2.webp",
+        "images/products/tomzn-tovpd1-63vae-3.webp",
+        "images/products/tomzn-tovpd1-63vae-4.webp",
+        "images/products/tomzn-tovpd1-63vae-5.webp",
+        "images/products/tomzn-tovpd1-63vae-6.webp",
+        "images/products/tomzn-tovpd1-63vae-7.webp",
+        "images/products/tomzn-tovpd1-63vae-8.webp"
+      ],
+      "zoomImages": [
+        "images/products/tomzn-tovpd1-63vae-1-hd.webp",
+        "images/products/tomzn-tovpd1-63vae-2-hd.webp",
+        "images/products/tomzn-tovpd1-63vae-3-hd.webp",
+        "images/products/tomzn-tovpd1-63vae-4-hd.webp",
+        "images/products/tomzn-tovpd1-63vae-5-hd.webp",
+        "images/products/tomzn-tovpd1-63vae-6-hd.webp",
+        "images/products/tomzn-tovpd1-63vae-7-hd.webp",
+        "images/products/tomzn-tovpd1-63vae-8-hd.webp"
+      ],
+      "variants": [
+        {
+          "name": "TOVPD1-63VAE (63A)",
+          "extraCost": 0
+        }
+      ],
+      "isNew": true
+    },
+    {
       "id": 59,
       "slug": "simko-pv-7200-pv-inverter-wapda-sharing",
       "sku": "HRL-INV-059",

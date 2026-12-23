@@ -167,11 +167,18 @@ photos when you have them. The products.js
 size gate moved from 2500 to 3000 bytes/product to fit the richer bilingual
 entries.
 
+### TOMZN TOVPD1-63VAE (Dec 2026)
+
+`HRL-PRV-063`, Voltage Protectors, Rs. 3,499 (was Rs. 5,499). It has no WiFi or
+app, and no leakage protection, so keep those claims out of its text. Its
+discount is above the usual 25% limit because the owner confirmed the old price;
+the test lists it in `CONFIRMED_WAS_PRICE`. The 8 photos are on plain white.
+
 ### itel & Simko listings, rail controls (Dec 2026)
 
 **Two brands joined the catalog**, taking the homepage to **9 brand rails**
 (order: TOMZN, Simtek, Simko, MUST Power, EcoFlow, itel, Alkaram, Energy,
-G Power) and **13 collection pages** (sitemap now 48 products + 24 URLs):
+G Power) and **13 collection pages** (sitemap then 48 products + 24 URLs):
 
 | SKU | Product | Price | Was | Stock |
 |---|---|---|---|---|
